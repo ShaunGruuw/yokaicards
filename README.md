@@ -677,7 +677,7 @@ The game keeps its text in `src/games/yokai/i18n/<language>.json`. The shared he
 - Guarantee: Epic or better within 10 packs. Keep it, make it per pack type, or add a second one for Legendary? - no
 - Should Open 10 cost less than 10 packs (a bulk discount)? - no discount
 
-# data for otto
+# data
 
 Promo cards - given away as a gifts / level ups / rewards.
 non promo cards - in packs
