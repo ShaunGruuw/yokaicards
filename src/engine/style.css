@@ -1695,6 +1695,24 @@ body:has(.modal-layer) .gift-waiting {
   border-bottom: 1px solid var(--border-soft);
 }
 
+/* A game's own close picture (GameDef.theme.closeButton) instead of the word "Close". */
+.modal-close.picture {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: var(--close-pic) center / contain no-repeat;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.modal-close.picture:hover,
+.modal-close.picture:focus-visible {
+  background-image: var(--close-lit);
+  outline: none;
+}
+
 .modal-head .screen-title {
   flex: 1;
   font-size: 22px;

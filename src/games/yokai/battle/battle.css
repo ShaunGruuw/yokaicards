@@ -1629,6 +1629,20 @@ body.battle-on .bottom-nav {
   font-weight: 900;
   font-size: 1.4em;
 }
+/* Damage changed by something in play (Battle.previewDamage): orange and an arrow up for more, blue and
+   an arrow down for less. */
+.bt3-frow .dmg.up {
+  color: #e2560e;
+}
+.bt3-frow .dmg.down {
+  color: #2a64d0;
+}
+.bt3-frow .dmg i {
+  margin-left: 0.1em;
+  font-style: normal;
+  font-size: 0.6em;
+  vertical-align: 0.35em;
+}
 .bt3-frow.go {
   cursor: pointer;
   background: linear-gradient(90deg, #f6e6ff, #ffffff 60%, #f0e0ff);

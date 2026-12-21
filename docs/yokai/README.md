@@ -13,6 +13,7 @@ Open only what the task needs.
 | Battle sounds; music ideas | `docs/yokai/current code/yokai-sounds.md`; `docs/yokai/ideas/music.md` |
 | Voicing the tutorial (Kappa, ElevenLabs) | `docs/yokai/ideas/tutorial-voices.md` |
 | Anything PlayFab | `docs/yokai/playfab-todo.md`, then `docs/yokai/current code/cloudscript.js` |
+| The UI's look (menus playful, battle framed) | `docs/yokai/ideas/ui-direction.md` |
 | Art still missing | `docs/yokai/ideas/art.md` |
 | The next set (Yayoi) | `docs/yokai/ideas/second-set.md` |
 | Player features, missions, what players expect | `player-features.md`, `bonuses.md`, `player-expectations.md` in `docs/yokai/ideas/` |
@@ -25,7 +26,7 @@ The current TODO and open questions are at the top and bottom of the main `READM
 
 - Yokai's `cards.json` and `elements.json` are hand-edited (battle cards: yokai, Clear, Item, Supply, Gear, Realm; the nine Realms are admin-only festivals waiting for their Edo sets; see `docs/yokai/current code/yokai-battles.md`). Every set also has element Clear cards (`"fits": "any"`; 50 in Jōmon, 30 in each later set): they go on any yokai, their element icon is their final art, their attacks roll d4 to d20 (single rolls, ranged rolls with several outcomes, handfuls of dice) and sit slightly below the power curve; the ones outside Jōmon are `adminOnly` until their set opens. Source art is in `art/yokai/`, phone-sized `.webp` copies in `public/yokai/`. Every Jōmon yokai has the name and drawing Yokai Idle gives it (Idle's `scripts/yokai-cards-art.json`): keep the two the same. That includes 36 of the artist's yokai (Oni, Kappa, Yuki Onna…), which show Idle's retouched versions (`characters/ai/oni.webp`). Most of the Shadow/Spirit yokai have AI-made art (`art` under `assets/characters/ai/`, `artist` "OttoTsuma (AI)") and kept their old `shadow-…`/`spirit-…` ids, so saves still work. Changing Yokai's packs, economy, gifts or card data needs a title-data redeploy.
 - **The game rules exist twice**: client (`src/engine/services/roll.ts`, `freePacks.ts`, `LocalBackend.ts`) and server (`docs/yokai/current code/cloudscript.js`). Keep them in step.
-- Yokai's look: Yokai Idle's "shrine" style (the engine's default palette in `style.css`).
+- Yokai's look: Yokai Idle's "shrine" style (the engine's default palette in `style.css`), restyled in `src/games/yokai/theme.css`: playful menus with green main actions, darker framed battles (`docs/yokai/ideas/ui-direction.md`).
 
 ## Commands
 

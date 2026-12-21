@@ -383,7 +383,9 @@ export const game: GameDef = {
     // shrine-portrait.webp was removed with the art clean-up; the landscape one covers both for now.
     background: { portrait: 'assets/backgrounds/shrine-landscape.webp', landscape: 'assets/backgrounds/shrine-landscape.webp' },
     switchIcons: { day: 'assets/icons/ui/sun.png', night: 'assets/icons/ui/moon.png' },
-    metaColor: { night: '#0b1020', day: '#e8edf4' },
+    metaColor: { night: '#0b1020', day: '#fbf3e4' },
+    // Yokai Idle's lantern, as on the battle menu.
+    closeButton: { picture: 'assets/icons/ui/CloseButton_Lantern.png', lit: 'assets/icons/ui/CloseButton_Lantern_On.png' },
   },
   welcomeNews: { title: t('welcome.title'), body: t('welcome.body') },
   feedback: FEEDBACK,

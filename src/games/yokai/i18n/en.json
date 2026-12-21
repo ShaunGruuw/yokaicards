@@ -515,6 +515,8 @@
     "attackQ": "Attack and end your turn?",
     "randomBattle": "Random battle",
     "randomBlurb": "Your deck against an NPC deck",
+    "dmgUp": "Printed {n}: more damage now (boosts, weakness)",
+    "dmgDown": "Printed {n}: less damage now (the opponent’s armor, conditions)",
     "back": "Back",
     "auto": "Auto",
     "askEndTurn": "Ask before ending a turn"

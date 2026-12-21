@@ -145,9 +145,20 @@ function kiIcon(el: string, cls = 'bt3-ki') {
  * An attack row's contents, laid out like the printed row: cost, name and damage, and under them the
  * attack's text (e.g. "Discard a Fire ki from this yokai.") so what it costs you is never hidden.
  */
-function rowInner(atk: AttackDef) {
-  const line = `<span class="cost">${atk.cost.map((c) => kiIcon(c)).join('')}</span><b>${esc(atk.name)}</b><span class="dmg">${atk.damage || ''}</span>`;
+function rowInner(atk: AttackDef, hits: number | null = null) {
+  const line = `<span class="cost">${atk.cost.map((c) => kiIcon(c)).join('')}</span><b>${esc(atk.name)}</b>${dmgHtml(atk.damage, hits)}`;
   return atk.text ? `<span class="line">${line}</span><small>${esc(atk.text)}</small>` : line;
+}
+
+/**
+ * An attack's damage. `hits` is what it would really do to the opponent's Active now (Battle.previewDamage):
+ * when that differs from the printed number, the row shows it instead, coloured, with an arrow up or down.
+ */
+function dmgHtml(printed: number, hits: number | null) {
+  if (hits === null || hits === printed) return `<span class="dmg">${printed || ''}</span>`;
+  const up = hits > printed;
+  const why = tx(up ? 'battle.dmgUp' : 'battle.dmgDown', { n: printed });
+  return `<span class="dmg ${up ? 'up' : 'down'}" title="${esc(why)}">${hits}<i aria-hidden="true">${up ? '▲' : '▼'}</i></span>`;
 }
 
 /** Where a yokai in play's rows sit, its Clear cards' included. */
@@ -2480,7 +2491,7 @@ export class BattleTableScreen implements Screen {
       const problem = live ? b.attackProblem(i) : null;
       const cls = !live ? 'show' : problem ? 'off' : 'go';
       const why = problem ? ` data-why="${esc(problem)}"` : '';
-      const btn = (style: string) => `<button class="bt3-frow ${cls}${atk.text ? ' has-text' : ''}" style="${style}" data-attack="${i}"${why}${live ? '' : ' disabled'}>${rowInner(atk)}</button>`;
+      const btn = (style: string) => `<button class="bt3-frow ${cls}${atk.text ? ' has-text' : ''}" style="${style}" data-attack="${i}"${why}${live ? '' : ' disabled'}>${rowInner(atk, live ? b.previewDamage(side, printed) : null)}</button>`;
       if (live) stack.push({ at, html: btn('') });
       else rows.push(btn(rowPos(rowsAt.n, at, 0)));
     });

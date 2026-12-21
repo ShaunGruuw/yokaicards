@@ -104,6 +104,8 @@ export interface GameDef {
     switchIcons: { day: string; night: string };
     /** Browser UI colour (meta theme-color) per theme. The rest of the palette is in the game's theme.css. */
     metaColor: { night: string; day: string };
+    /** A picture for every dialog's close button instead of the word "Close" (public/<game>/), and the one shown on hover or focus. */
+    closeButton?: { picture: string; lit: string };
   };
   /** Built-in news post shown before any online news arrives. */
   welcomeNews: { title: string; body: string };

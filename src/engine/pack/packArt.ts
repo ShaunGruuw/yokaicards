@@ -20,20 +20,20 @@ function drawPillowShading(ctx: CanvasRenderingContext2D) {
   const crimp = H * CRIMP_FRAC;
 
   const sides = ctx.createLinearGradient(0, 0, W, 0);
-  sides.addColorStop(0, 'rgba(10,5,30,0.45)');
-  sides.addColorStop(0.09, 'rgba(10,5,30,0.12)');
+  sides.addColorStop(0, 'rgba(10,5,30,0.28)');
+  sides.addColorStop(0.09, 'rgba(10,5,30,0.07)');
   sides.addColorStop(0.2, 'rgba(10,5,30,0)');
   sides.addColorStop(0.8, 'rgba(10,5,30,0)');
-  sides.addColorStop(0.91, 'rgba(10,5,30,0.12)');
-  sides.addColorStop(1, 'rgba(10,5,30,0.45)');
+  sides.addColorStop(0.91, 'rgba(10,5,30,0.07)');
+  sides.addColorStop(1, 'rgba(10,5,30,0.28)');
   ctx.fillStyle = sides;
   ctx.fillRect(0, crimp, W, H - crimp * 2);
 
   const ends = ctx.createLinearGradient(0, crimp, 0, H - crimp);
-  ends.addColorStop(0, 'rgba(10,5,30,0.4)');
+  ends.addColorStop(0, 'rgba(10,5,30,0.25)');
   ends.addColorStop(0.07, 'rgba(10,5,30,0)');
   ends.addColorStop(0.93, 'rgba(10,5,30,0)');
-  ends.addColorStop(1, 'rgba(10,5,30,0.4)');
+  ends.addColorStop(1, 'rgba(10,5,30,0.25)');
   ctx.fillStyle = ends;
   ctx.fillRect(0, crimp, W, H - crimp * 2);
 
@@ -70,6 +70,12 @@ function drawCrimps(ctx: CanvasRenderingContext2D, color: string) {
       ctx.fillRect(x + 4, y + 6, 2, h - 12);
     }
   }
+}
+
+/** A #rrggbb colour at the given opacity (other colour strings come back unchanged). */
+function withAlpha(hex: string, a: number): string {
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+  return m ? `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${a})` : hex;
 }
 
 export function drawPackFront(chars: (HTMLImageElement | null)[], art: PackArt, cardsPerPack: number): HTMLCanvasElement {
@@ -120,12 +126,12 @@ export function drawPackFront(chars: (HTMLImageElement | null)[], art: PackArt, 
   if (centre) drawFit(ctx, centre, PACK_TEX_W * 0.5, PACK_TEX_H * (art.coverSize ? 0.44 : 0.52), PACK_TEX_H * (art.coverSize ?? 0.82));
   ctx.restore();
 
-  // Title band.
+  // Title band: the pack's own darkest colour, see-through enough that the wrapper stays bright.
   const bandY = PACK_TEX_H * 0.73;
   const band = ctx.createLinearGradient(0, bandY, 0, bandY + 300);
-  band.addColorStop(0, 'rgba(20,10,40,0)');
-  band.addColorStop(0.35, 'rgba(20,10,40,0.85)');
-  band.addColorStop(1, 'rgba(20,10,40,0.92)');
+  band.addColorStop(0, withAlpha(art.colors[0], 0));
+  band.addColorStop(0.35, withAlpha(art.colors[0], 0.62));
+  band.addColorStop(1, withAlpha(art.colors[0], 0.72));
   ctx.fillStyle = band;
   ctx.fillRect(0, bandY, PACK_TEX_W, PACK_TEX_H - bandY - crimp);
 

@@ -1,8 +1,12 @@
 /*
- * Yokai's UI: rounded pill buttons with a hairline edge and soft shadow, a pill End Turn button on
- * the battle mat. Night and day are the same UI; only the colours differ, and every colour the rules
- * below use is a variable. Night is the shrine palette (navy, gold; src/engine/style.css loads first),
- * day a cool light look (pale blue-grey, white panels, slate text, cyan highlights).
+ * Yokai's UI, in two moods (team feedback, December 2026; docs/yokai/ideas/ui-direction.md):
+ * - Menus (Home, packs, gallery, shop…) are bright and playful: chunky pill buttons with a white rim
+ *   and a pressed-down edge, green for the main action (red reads as danger), red kept for badges.
+ * - The battle is darker and framed, like a premium card game: lacquer and gold frames round the
+ *   mats and the versus bar, jade for you, crimson for the opponent, in both themes.
+ * Night and day are the same UI; only the colours differ, and every colour the rules below use is a
+ * variable. Night is the shrine palette (navy, gold; src/engine/style.css loads first), day a warm
+ * light look (cream panels, warm brown text, gold highlights).
  * Rules for engine parts are plain selectors: this file loads after style.css, so they beat the engine's
  * general rules at the same strength but not its more specific ones (a screen's own coloured button,
  * like Missions, keeps its colours). battle/battle.css loads later than this file, so rules for the
@@ -11,6 +15,17 @@
 
 /* ---------- Night colours (the engine's palette plus this file's own variables) ---------- */
 :root {
+  /* The main action: green, with a darker edge underneath for the pressed-down look. */
+  --go-top: #6fd65a;
+  --go: #34a33f;
+  --go-hover: #3fb84a;
+  --go-edge: #1e6e27;
+  --go-glow: rgba(52, 163, 63, 0.35);
+  /* Battle: your side and the opponent's. */
+  --side-me: linear-gradient(90deg, rgba(18, 84, 74, 0.95), rgba(34, 140, 116, 0.95));
+  --side-opp: linear-gradient(90deg, rgba(168, 40, 36, 0.95), rgba(96, 18, 22, 0.95));
+  --lacquer: linear-gradient(180deg, #2a1a1e, #140c10);
+  --frame-gold: #d8a94a;
   --btn-bg: linear-gradient(180deg, rgba(26, 34, 54, 0.95), rgba(9, 13, 23, 0.92));
   --btn-hover-bg: linear-gradient(180deg, rgba(38, 49, 76, 0.96), rgba(14, 20, 34, 0.94));
   --btn-inset: rgba(255, 255, 255, 0.08);
@@ -28,38 +43,38 @@
 
 /* ---------- Day colours ---------- */
 :root[data-theme='day'] {
-  /* Selection, focus and progress: cyan instead of gold. --gold-ink is for text on white. */
-  --gold: #35b8cc;
-  --gold-light: #4fd3e3;
-  --gold-ink: #13798a;
+  /* Selection, focus and progress: a warm gold. --gold-ink is for text on cream. */
+  --gold: #e0a83a;
+  --gold-light: #f2c45a;
+  --gold-ink: #9a5f0c;
   --ink-shadow: none;
 
-  --bg-base: #e8edf4;
+  --bg-base: #fbf3e4;
   /* A light, even wash (the same strength top to bottom): enough for text that sits straight on the
      art (titles, labels) to stay readable. */
-  --bg-overlay: linear-gradient(rgba(236, 241, 248, 0.3), rgba(236, 241, 248, 0.3));
-  --text: #2d3350;
-  --text-muted: #6b7390;
-  --title: #2a3050;
-  --title-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
-  --panel: rgba(255, 255, 255, 0.92);
-  --panel-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(240, 244, 250, 0.94));
-  --border: rgba(200, 210, 226, 0.95);
-  --border-soft: rgba(205, 214, 228, 0.8);
-  --input-bg: #f3f6fa;
-  --head-bg: linear-gradient(180deg, rgba(246, 248, 252, 0.96), rgba(236, 241, 248, 0.9));
-  --locked-bg: linear-gradient(160deg, #eef2f8, #d5dce9);
-  --inspect-bg: rgba(40, 46, 72, 0.45);
-  --hint: #2d3350;
+  --bg-overlay: linear-gradient(rgba(255, 248, 236, 0.3), rgba(255, 248, 236, 0.3));
+  --text: #4a2e1f;
+  --text-muted: #8a6a52;
+  --title: #5a2f1c;
+  --title-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.8);
+  --panel: rgba(255, 251, 242, 0.94);
+  --panel-gradient: linear-gradient(180deg, rgba(255, 253, 247, 0.98), rgba(253, 242, 222, 0.95));
+  --border: rgba(232, 196, 128, 0.95);
+  --border-soft: rgba(236, 210, 160, 0.85);
+  --input-bg: #fffaf0;
+  --head-bg: linear-gradient(180deg, rgba(255, 251, 242, 0.97), rgba(252, 243, 226, 0.92));
+  --locked-bg: linear-gradient(160deg, #fbf1de, #ead7b4);
+  --inspect-bg: rgba(60, 36, 24, 0.45);
+  --hint: #4a2e1f;
   --hint-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.9);
-  --shadow: rgba(60, 76, 110, 0.18);
-  --tab-active: #2a3050;
-  --tab-active-bg: rgba(79, 211, 227, 0.16);
+  --shadow: rgba(120, 80, 40, 0.2);
+  --tab-active: #fff;
+  --tab-active-bg: linear-gradient(180deg, var(--go-top), var(--go));
 
-  --btn-bg: linear-gradient(180deg, #ffffff, #eef2f8);
-  --btn-hover-bg: linear-gradient(180deg, #ffffff, #e4f6f9);
+  --btn-bg: linear-gradient(180deg, #ffffff, #fbf1de);
+  --btn-hover-bg: linear-gradient(180deg, #ffffff, #fdf5e3);
   --btn-inset: #fff;
-  --btn-cancel-bg: linear-gradient(180deg, #f3f5f9, #d9dfe9);
+  --btn-cancel-bg: linear-gradient(180deg, #f7f1e6, #e2d6c2);
   --primary-rim: rgba(255, 255, 255, 0.9);
   --halo: #fff;
   --bar-track: #dde4ef;
@@ -74,7 +89,7 @@
   --mat-dim: saturate(0.8) brightness(0.9);
   --slot-line: rgba(45, 51, 80, 0.35);
   --pile-line: rgba(45, 51, 80, 0.2);
-  --vs-mid-bg: #ffffff;
+  --vs-mid-bg: #1a1014;
   /* Battle popups (piles, picks, game over) and the chips inside them. */
   --ov-panel-bg: linear-gradient(180deg, #ffffff, #eef2f8);
   --chip-bg: rgba(45, 51, 80, 0.07);
@@ -95,13 +110,16 @@
   --signin-input-bg: #f3f6fa;
 }
 
-/* ---------- Buttons: pills with a hairline edge and a soft drop shadow ---------- */
+/* ---------- Buttons: chunky pills with a rim and a pressed-down edge underneath ---------- */
 .btn {
-  border-width: 1px;
+  border-width: 2px;
+  border-color: var(--border);
   border-radius: 999px;
+  font-weight: 800;
   background: var(--btn-bg);
   box-shadow:
-    0 2px 6px var(--shadow),
+    0 3px 0 color-mix(in srgb, var(--border) 70%, #000 30%),
+    0 5px 10px var(--shadow),
     inset 0 1px 0 var(--btn-inset);
 }
 
@@ -109,7 +127,13 @@
   background: var(--btn-hover-bg);
   color: var(--text);
   border-color: var(--gold-light);
-  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--border) 70%, #000 30%),
+    0 2px 6px var(--shadow);
 }
 
 .btn:disabled:hover {
@@ -118,22 +142,42 @@
   box-shadow: none;
 }
 
-/* The main action keeps Yokai's red, as a pill with a rim. */
+/* The main action: green (red reads as danger), with a rim and a darker edge underneath. */
 .btn.primary {
-  background: linear-gradient(180deg, #e8513a, var(--vermilion));
-  border-color: var(--primary-rim);
+  background: linear-gradient(180deg, var(--go-top), var(--go) 70%);
+  /* The rim is the edge's colour, so the edge underneath sits flush (a white rim left a gap). */
+  border-color: var(--go-edge);
   color: #fff;
+  text-shadow: 0 1px 1px var(--go-edge), 0 0 4px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    0 4px 0 var(--go-edge),
+    0 6px 14px var(--go-glow),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn.primary:hover {
-  background: linear-gradient(180deg, #ff6446, var(--vermilion-hover));
+  background: linear-gradient(180deg, #84e56d, var(--go-hover) 70%);
+  border-color: var(--go-edge);
   color: #fff;
+  /* The engine's hover swaps the shadow for an inner glow: keep the edge and the glow. */
+  box-shadow:
+    0 4px 0 var(--go-edge),
+    0 6px 16px var(--go-glow),
+    inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn.primary:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 var(--go-edge),
+    0 3px 8px var(--go-glow);
 }
 
 .btn.buy {
   border-radius: 999px;
-  border-color: transparent;
-  box-shadow: 0 3px 10px rgba(211, 56, 28, 0.28);
+  text-shadow: 0 1px 1px var(--go-edge);
+  box-shadow:
+    0 4px 0 var(--go-edge),
+    0 6px 12px var(--go-glow);
 }
 
 .btn.buy::before,
@@ -142,21 +186,41 @@
   border-radius: 999px;
 }
 
+/* The button's own border is the dark green rim (the engine leaves it transparent and draws a rim
+   inside it; .btn.buy clips to inside its border, so that left a gap of background between the
+   button and its edge underneath). The fill covers everything inside the border. */
+.btn.buy,
+.btn.buy:hover:not(:disabled) {
+  border-color: var(--go-edge);
+}
+
 .btn.buy::before {
-  background: var(--primary-rim);
+  display: none;
+}
+
+/* Keyboard focus: the rim turns gold (the engine coloured the hidden rim layer). */
+.btn.buy:focus-visible {
+  border-color: var(--gold-light);
 }
 
 .btn.buy::after {
-  background: linear-gradient(180deg, #e8513a, var(--vermilion));
+  inset: 0;
 }
 
-.btn.buy:hover {
+.btn.buy::after {
+  background: linear-gradient(180deg, var(--go-top), var(--go) 70%);
+}
+
+.btn.buy:hover:not(:disabled) {
   background: transparent;
-  box-shadow: 0 3px 12px rgba(211, 56, 28, 0.36);
+  color: #fff;
+  box-shadow:
+    0 4px 0 var(--go-edge),
+    0 6px 14px var(--go-glow);
 }
 
 .btn.buy:hover::after {
-  background: linear-gradient(180deg, #ff6446, var(--vermilion-hover));
+  background: linear-gradient(180deg, #84e56d, var(--go-hover) 70%);
 }
 
 /* Reward and result lines in the highlight colour. */
@@ -197,22 +261,208 @@
 
 /* ---------- The battle's End Turn / Ready button: a pill with a highlight rim ---------- */
 :root[data-theme] .bt3-end {
-  border-color: var(--gold-light);
-  background: var(--btn-bg);
-  color: var(--text);
-  text-shadow: none;
+  border-color: var(--frame-gold);
+  background: linear-gradient(180deg, var(--go-top), var(--go) 70%);
+  color: #fff;
+  text-shadow: 0 1px 1px var(--go-edge);
   box-shadow:
-    0 3px 10px var(--end-shadow),
-    0 0 10px color-mix(in srgb, var(--gold-light) 45%, transparent);
+    0 3px 0 var(--go-edge),
+    0 5px 12px var(--end-shadow),
+    0 0 12px var(--go-glow);
 }
 
 :root[data-theme] .bt3-end:disabled {
   filter: none;
-  opacity: 0.6;
-  border-color: var(--border);
+  opacity: 0.7;
+  background: var(--lacquer);
+  color: #e9d9b8;
+  text-shadow: none;
+  border-color: color-mix(in srgb, var(--frame-gold) 50%, transparent);
   box-shadow: 0 3px 10px var(--end-shadow);
 }
 
 :root[data-theme] .bt3-end.cancel {
   background: var(--btn-cancel-bg);
+}
+
+/* =====================================================================================================
+   Menus: bright and playful
+   ===================================================================================================== */
+
+/* Wallet and other pills: a thicker white (night: gold) rim and a small drop. */
+.pill {
+  border: 2px solid var(--primary-rim);
+  box-shadow: 0 2px 0 var(--border-soft), 0 3px 8px var(--shadow);
+  font-weight: 800;
+}
+
+/* Panels: rounder, with a soft gold frame. */
+.player-panel {
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--border-soft), 0 8px 18px var(--shadow);
+}
+
+/* Home's round buttons (Shop, Missions, Kitsune's Trick): green, with a white rim and a pressed edge. */
+.hub-missions.hub-missions {
+  border: 3px solid var(--primary-rim);
+  background: radial-gradient(circle at 35% 28%, var(--go-top), var(--go) 62%, var(--go-edge));
+  box-shadow:
+    0 4px 0 var(--go-edge),
+    0 8px 16px var(--shadow);
+}
+.hub-missions.hub-missions:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--go-edge), 0 4px 10px var(--shadow);
+}
+.hub-missions-label {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* The pack name under the carousel and the hint: a cream ribbon. */
+.hub-hint {
+  border: 2px solid var(--border);
+  box-shadow: 0 3px 0 var(--border-soft);
+}
+
+/* Bottom bar: the open tab is a raised green tile. */
+.bottom-nav {
+  border-top: 2px solid var(--border);
+  box-shadow: 0 -4px 14px var(--shadow);
+}
+.bottom-tab {
+  border-radius: 14px;
+  font-weight: 800;
+}
+.bottom-tab.active {
+  color: #fff;
+  background: linear-gradient(180deg, var(--go-top), var(--go));
+  box-shadow: 0 3px 0 var(--go-edge), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  text-shadow: 0 1px 1px var(--go-edge);
+}
+
+/* Battle menu (Tutorial, Random battle, Challenges): framed cards, the big one green. */
+:root[data-theme] .bt3-mode {
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--border-soft), 0 8px 18px var(--shadow);
+}
+:root[data-theme] .bt3-mode.big {
+  border: 3px solid var(--primary-rim);
+  background: radial-gradient(circle at 30% 20%, var(--go-top), var(--go) 55%, var(--go-edge));
+  box-shadow: 0 5px 0 var(--go-edge), 0 10px 20px var(--shadow);
+}
+:root[data-theme] .bt3-mode.big b {
+  text-shadow: 0 2px 0 var(--go-edge);
+}
+
+/* =====================================================================================================
+   Battle: darker and framed, the same in both themes
+   ===================================================================================================== */
+
+/* The mats keep a dark wash in day mode too, and get a gold-edged lacquer frame. */
+:root[data-theme] body.battle-on {
+  --mat-wash-opp: linear-gradient(rgba(14, 8, 12, 0.48), rgba(14, 8, 12, 0.6));
+  --mat-wash-me: linear-gradient(rgba(14, 8, 12, 0.38), rgba(14, 8, 12, 0.52));
+  --mat-inset: rgba(0, 0, 0, 0.55);
+  --mat-shadow: rgba(0, 0, 0, 0.5);
+  --mat-dim: brightness(0.72) saturate(0.75);
+  --slot-line: rgba(242, 211, 138, 0.35);
+  --pile-line: rgba(242, 211, 138, 0.22);
+}
+:root[data-theme] .bt3-mat {
+  border: 3px solid var(--frame-gold);
+  outline: 2px solid #1a1014;
+  outline-offset: -6px;
+}
+:root[data-theme] .bt3-mat.lit {
+  box-shadow:
+    inset 0 0 50px var(--mat-inset),
+    0 0 0 2px #fff3c4,
+    0 0 26px color-mix(in srgb, var(--mat) 70%, transparent);
+}
+
+/* The versus bar: a lacquer plate with a gold rim; jade for you, crimson for the opponent. */
+:root[data-theme] .bt3-vs-bar {
+  padding: 3px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f2d38a, #a8782a);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme] .bt3-vs-me {
+  background: var(--side-me);
+  border-radius: 11px 0 0 11px;
+}
+:root[data-theme] .bt3-vs-opp {
+  background: var(--side-opp);
+  border-radius: 0 11px 11px 0;
+}
+:root[data-theme] .bt3-vs-mid {
+  color: #f2d38a;
+  background: var(--lacquer);
+}
+:root[data-theme] .bt3-menu {
+  border: 2px solid var(--frame-gold);
+  background: var(--lacquer);
+  color: #f2d38a;
+}
+
+/* =====================================================================================================
+   Green for "on" and "go" everywhere else; red stays for badges, warnings and the opponent
+   ===================================================================================================== */
+
+/* Settings: switches and sliders. */
+.exchange-toggle input[type='checkbox']:checked,
+input[type='checkbox'].toggle:checked {
+  background: var(--go);
+  border-color: var(--primary-rim);
+}
+.settings-row input[type='range'],
+.settings-toggle input {
+  accent-color: var(--go);
+}
+
+/* Progress and levels. */
+.level-ring {
+  background:
+    radial-gradient(closest-side, var(--bg-base) 84%, transparent 85%),
+    conic-gradient(var(--go) calc(var(--p, 0) * 1turn), var(--border-soft) 0);
+}
+.carousel-arrow:hover:not(:disabled) {
+  background: var(--go);
+}
+
+/* Battle: OK / Open pack, Auto switched on, a challenge's number. */
+:root[data-theme] .bt3-ok {
+  border-color: var(--go-edge);
+  background: linear-gradient(180deg, var(--go-top), var(--go) 70%);
+  text-shadow: 0 1px 1px var(--go-edge);
+  box-shadow: 0 4px 0 var(--go-edge), 0 6px 14px var(--go-glow);
+}
+:root[data-theme] .bt3-ok.quiet {
+  background: var(--btn-bg);
+  color: var(--text);
+  text-shadow: none;
+  box-shadow: 0 3px 0 var(--border-soft);
+}
+:root[data-theme] .bt3-auto.on {
+  background: var(--go);
+  border-color: var(--primary-rim);
+}
+:root[data-theme] .bt3-ch-n {
+  background: var(--go);
+}
+
+/* "Woodland Cadets: cleared!" on the results panel: the highlight colour that reads on the panel. */
+:root[data-theme] .bt3-over-reward b {
+  color: var(--gold-ink);
+  text-shadow: var(--ink-shadow);
+}
+
+/* The points in the versus bar: the number in the middle of its ball. */
+:root[data-theme] .bt3-pips i {
+  line-height: 1;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
 }

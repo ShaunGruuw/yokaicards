@@ -2061,8 +2061,11 @@ export class Battle {
     this.queue(...(dealt > 0 ? this.fire('damaged', D, { foe: A, dealt }) : []), { t: 'attackEffects', effects: ctx.after, ctx: { side, as: 'attack', self: A.uid, foe: D.uid, target, dealt, attack: atk.id }, shielded });
   }
 
-  /** An attack's damage to the opponent's Active, with boosts, weakness and armor. Returns what it did. */
-  private hitActive(side: Side, atk: { id: string }, damage: number, pierce: { weakness?: boolean; effects?: boolean } = {}): number {
+  /**
+   * An attack's damage to the opponent's Active once boosts, weakness, conditions and armor are counted,
+   * before anything that rolls or is used up (ward). Changes nothing: the hit and its preview share it.
+   */
+  private struck(side: Side, atk: { id: string }, damage: number, pierce: { weakness?: boolean; effects?: boolean } = {}) {
     const s = this.state;
     const me = s.players[side];
     const A = me.active!;
@@ -2084,12 +2087,29 @@ export class Battle {
     }
     dmg = Math.max(0, dmg);
     const none = dmg > 0 && !pierce.effects && this.untouched(D, A, dmg);
-    if (none) dmg = 0;
-    else if (!pierce.effects) dmg = this.warded(D, dmg);
+    return { A, D, defender, dmg: none ? 0 : dmg, none, weak, weaknessBonus: baseWeakness * (doubled ? 2 : 1) };
+  }
+
+  /**
+   * What this attack of `side`'s Active would do to the opponent's Active now, for the attack button: its
+   * printed damage with everything above counted. What its own text adds (dice, "+30 if…") is left out.
+   * Null when there's nothing to show (no printed damage, or no Active on either side).
+   */
+  previewDamage(side: Side, atk: { id: string; damage: number }): number | null {
+    const s = this.state;
+    if (!atk.damage || !s.players[side].active || !s.players[other(side)].active) return null;
+    return this.struck(side, atk, atk.damage).dmg;
+  }
+
+  /** An attack's damage to the opponent's Active, with boosts, weakness and armor. Returns what it did. */
+  private hitActive(side: Side, atk: { id: string }, damage: number, pierce: { weakness?: boolean; effects?: boolean } = {}): number {
+    const s = this.state;
+    const { D, defender, none, weak, weaknessBonus, dmg: struck } = this.struck(side, atk, damage, pierce);
+    let dmg = struck;
+    if (!none && !pierce.effects) dmg = this.warded(D, dmg);
     D.damage += dmg;
     if (dmg) D.struckTurn = s.turn;
     if (dmg) this.thaw(D);
-    const weaknessBonus = baseWeakness * (doubled ? 2 : 1);
     this.log(none ? en`The attack does no damage to ${defender.name}.` : weak ? en`${defender.name} takes ${dmg} damage (weak to ${defender.weakness}: +${weaknessBonus}).` : en`${defender.name} takes ${dmg} damage.`);
     if (!pierce.effects) this.endure(D, dmg);
     return dmg;
