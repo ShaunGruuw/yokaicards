@@ -10,8 +10,6 @@
 
 ## Art still to draw: 334 pictures
 
-Counted on 20 December 2026, on the `AI` branch. All printings and forms of one yokai share one picture (Great, Ancient, Island, Kurokage…), so this counts pictures, not cards.
-
 | What | Pictures | Cards they cover |
 | --- | --- | --- |
 | Yokai, later sets | **327** | 1,042 |
