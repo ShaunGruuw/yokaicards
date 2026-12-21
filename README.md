@@ -10,8 +10,6 @@
 
 ## Art still to draw: 334 pictures
 
-Counted on 20 December 2026. All printings and forms of one yokai share one picture (Great, Ancient, Island, Kurokage…), so this counts pictures, not cards.
-
 | What | Pictures | Cards they cover |
 | --- | --- | --- |
 | Yokai, later sets | **327** | 1,042 |
@@ -26,6 +24,12 @@ Counted on 20 December 2026. All printings and forms of one yokai share one pict
 - The 7 are later-set Items, Supplies, Gear and Realms that still show "Admin …" and an icon.
 - Clear cards need none: they show their element's icon and the yokai underneath.
 - Cards without a name are called "Admin …" in `adminCards.json`. Looks given out so far: `src/games/yokai/adminLooks.json`. Every yokai now has a picture: those without a drawing of their own show a chibi or another yokai's drawing as a Shadow or Spirit (`"look"`).
+
+## Reviews and coverage
+
+| Date | What | By | Notes |
+| --- | --- | --- | --- |
+| 16 December 2026 | [Yokai Cards｜鳥居が透ける、妖怪のカード【Owly Spotlight】](https://youtu.be/RaWsOLVW8xY) | [Studio Wis](https://www.youtube.com/@StudioWisGames) | YouTube, 5 minutes, Japanese with subtitles. Plays the browser version: opens a Water and a Wood pack, then the gallery, the see-through card and the deck builder. No battles. The narration is an AI voice (AivisSpeech). Links to the [itch.io page](https://ottotsuma.itch.io/yokai-cards). |
 
 ## Running it
 
@@ -108,7 +112,7 @@ A Three.js card-collecting game built around a tactile booster-pack opening expe
 | Cards | Hand-edited battle cards: yokai, Clear, Item, Supply and Gear. The yokai started from Yokai Idle. See [Card data](#card-data). |
 | Card layout | Full-art: the character over the whole card on an element-coloured background, with HP, attacks, weakness and retreat for battles. The border shows the element (Items blue, Supplies orange, Gear green); stars show the rarity. |
 | Face-down cards | Every Yokai card has the same back and the same plain sides, so a face-down card doesn't give away its rarity. |
-| Art credits          | Every yokai shows "Illus. <artist>" (`artist` in `cards.json`). Art by the Yokai Idle artist, Erdjie Bund, and AI-made art from Yokai Idle, credited "OttoTsuma (AI)" (see [Card data](#card-data)).                                                                                                                                                                                                                                                                                |
+| Art credits          | Every yokai shows "Illus. <artist>" (`artist` in `cards.json`). Only art by the Yokai Idle artist, Erdjie Bund, is used on `main` and `dev`. The `AI` branch also uses AI-made art from Yokai Idle, credited "OttoTsuma (AI)" (see [Card data](#card-data)).                                                                                                                                                                                                                                                                                |
 | Look and feel        | Yokai Idle's "shrine" style so both games feel like one maker's: navy/parchment panels, warm gold borders, vermilion hover and main actions, cut-corner "buy" button, shrine background art. Fonts M PLUS Rounded 1c (UI/text) and Yusei Magic (titles), also used on card faces. Day and night themes (night default) with Yokai Idle's sun/moon switch. Plain CSS variables in `src/engine/style.css`; no UI library. |
 | Pack art             | Placeholder wrapper drawn in code. Plan: one pack design per age, built around that age's festival (see [Sets and packs](#sets-and-packs-plan)).                                                                                                                                                                                                                                                                 |
 | Testing              | Desktop browser during development; Android once it's ready.                                                                                                                                                                                                                                                                                                                                                     |
@@ -673,7 +677,7 @@ The game keeps its text in `src/games/yokai/i18n/<language>.json`. The shared he
 - Guarantee: Epic or better within 10 packs. Keep it, make it per pack type, or add a second one for Legendary? - no
 - Should Open 10 cost less than 10 packs (a bulk discount)? - no discount
 
-# Design notes
+# data
 
 Promo cards - given away as a gifts / level ups / rewards.
 non promo cards - in packs
