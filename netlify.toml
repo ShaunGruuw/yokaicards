@@ -1,0 +1,12 @@
+# Yokai Cards on Netlify. A shared build plays as a guest (README, "Sign-in").
+[build]
+  command = "npm run build:yokai"
+  publish = "dist/yokai"
+  # Skips the build (exit 0) when nothing the game uses has changed since its last deploy: only docs or source art.
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)docs' ':(exclude)art' ':(exclude)README.md' ':(exclude)CLAUDE.md'"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# No catch-all redirect: routes are after the # so every page is index.html.
+# No long caching of /assets/*: card art there keeps its filename when it changes.

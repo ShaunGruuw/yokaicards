@@ -1,0 +1,218 @@
+/*
+ * Yokai's UI: rounded pill buttons with a hairline edge and soft shadow, a pill End Turn button on
+ * the battle mat. Night and day are the same UI; only the colours differ, and every colour the rules
+ * below use is a variable. Night is the shrine palette (navy, gold; src/engine/style.css loads first),
+ * day a cool light look (pale blue-grey, white panels, slate text, cyan highlights).
+ * Rules for engine parts are plain selectors: this file loads after style.css, so they beat the engine's
+ * general rules at the same strength but not its more specific ones (a screen's own coloured button,
+ * like Missions, keeps its colours). battle/battle.css loads later than this file, so rules for the
+ * battle are written `:root[data-theme] …` (data-theme is always set, see ui/theme.ts) to win over it.
+ */
+
+/* ---------- Night colours (the engine's palette plus this file's own variables) ---------- */
+:root {
+  --btn-bg: linear-gradient(180deg, rgba(26, 34, 54, 0.95), rgba(9, 13, 23, 0.92));
+  --btn-hover-bg: linear-gradient(180deg, rgba(38, 49, 76, 0.96), rgba(14, 20, 34, 0.94));
+  --btn-inset: rgba(255, 255, 255, 0.08);
+  --btn-cancel-bg: linear-gradient(180deg, #4a5062, #2a2e3a);
+  /* The rim round the red main-action buttons. */
+  --primary-rim: var(--gold-light);
+  /* Highlight colour as text (rewards, results). */
+  --gold-ink: var(--gold-light);
+  --ink-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  /* Glow behind small text drawn on a bar. */
+  --halo: #000;
+  --bar-track: rgba(255, 255, 255, 0.12);
+  --end-shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Day colours ---------- */
+:root[data-theme='day'] {
+  /* Selection, focus and progress: cyan instead of gold. --gold-ink is for text on white. */
+  --gold: #35b8cc;
+  --gold-light: #4fd3e3;
+  --gold-ink: #13798a;
+  --ink-shadow: none;
+
+  --bg-base: #e8edf4;
+  /* A light, even wash (the same strength top to bottom): enough for text that sits straight on the
+     art (titles, labels) to stay readable. */
+  --bg-overlay: linear-gradient(rgba(236, 241, 248, 0.3), rgba(236, 241, 248, 0.3));
+  --text: #2d3350;
+  --text-muted: #6b7390;
+  --title: #2a3050;
+  --title-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(240, 244, 250, 0.94));
+  --border: rgba(200, 210, 226, 0.95);
+  --border-soft: rgba(205, 214, 228, 0.8);
+  --input-bg: #f3f6fa;
+  --head-bg: linear-gradient(180deg, rgba(246, 248, 252, 0.96), rgba(236, 241, 248, 0.9));
+  --locked-bg: linear-gradient(160deg, #eef2f8, #d5dce9);
+  --inspect-bg: rgba(40, 46, 72, 0.45);
+  --hint: #2d3350;
+  --hint-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.9);
+  --shadow: rgba(60, 76, 110, 0.18);
+  --tab-active: #2a3050;
+  --tab-active-bg: rgba(79, 211, 227, 0.16);
+
+  --btn-bg: linear-gradient(180deg, #ffffff, #eef2f8);
+  --btn-hover-bg: linear-gradient(180deg, #ffffff, #e4f6f9);
+  --btn-inset: #fff;
+  --btn-cancel-bg: linear-gradient(180deg, #f3f5f9, #d9dfe9);
+  --primary-rim: rgba(255, 255, 255, 0.9);
+  --halo: #fff;
+  --bar-track: #dde4ef;
+  --end-shadow: rgba(40, 60, 100, 0.3);
+
+  /* Battle mats: a light wash over the realm art instead of a dark one (night's values are the
+     fallbacks in battle/battle.css). */
+  --mat-wash-opp: linear-gradient(rgba(240, 244, 250, 0.12), rgba(226, 233, 243, 0.2));
+  --mat-wash-me: linear-gradient(rgba(240, 244, 250, 0.12), rgba(226, 233, 243, 0.2));
+  --mat-inset: rgba(60, 76, 110, 0.18);
+  --mat-shadow: rgba(60, 76, 110, 0.25);
+  --mat-dim: saturate(0.8) brightness(0.9);
+  --slot-line: rgba(45, 51, 80, 0.35);
+  --pile-line: rgba(45, 51, 80, 0.2);
+  --vs-mid-bg: #ffffff;
+  /* Battle popups (piles, picks, game over) and the chips inside them. */
+  --ov-panel-bg: linear-gradient(180deg, #ffffff, #eef2f8);
+  --chip-bg: rgba(45, 51, 80, 0.07);
+  /* Card of the Game: a gold rim and glow that still show on the white panel. */
+  --best-ring: rgba(226, 168, 52, 0.95);
+  --best-glow: rgba(226, 168, 52, 0.75);
+}
+
+/* In battle the mats cover most of the art and the one line of text there has its own halo, so the wash
+   goes: on the darker parts of the art (the ground round the hand) it reads as haze. */
+:root[data-theme='day'] body.battle-on {
+  --bg-overlay: linear-gradient(transparent, transparent);
+}
+
+:root[data-theme='day'] .signin-modal {
+  --signin-plain: linear-gradient(180deg, #ffffff, #eef2f8);
+  --signin-plain-border: rgba(200, 210, 226, 0.95);
+  --signin-input-bg: #f3f6fa;
+}
+
+/* ---------- Buttons: pills with a hairline edge and a soft drop shadow ---------- */
+.btn {
+  border-width: 1px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  box-shadow:
+    0 2px 6px var(--shadow),
+    inset 0 1px 0 var(--btn-inset);
+}
+
+.btn:hover {
+  background: var(--btn-hover-bg);
+  color: var(--text);
+  border-color: var(--gold-light);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.btn:disabled:hover {
+  background: var(--btn-bg);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+/* The main action keeps Yokai's red, as a pill with a rim. */
+.btn.primary {
+  background: linear-gradient(180deg, #e8513a, var(--vermilion));
+  border-color: var(--primary-rim);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: linear-gradient(180deg, #ff6446, var(--vermilion-hover));
+  color: #fff;
+}
+
+.btn.buy {
+  border-radius: 999px;
+  border-color: transparent;
+  box-shadow: 0 3px 10px rgba(211, 56, 28, 0.28);
+}
+
+.btn.buy::before,
+.btn.buy::after {
+  mask: none;
+  border-radius: 999px;
+}
+
+.btn.buy::before {
+  background: var(--primary-rim);
+}
+
+.btn.buy::after {
+  background: linear-gradient(180deg, #e8513a, var(--vermilion));
+}
+
+.btn.buy:hover {
+  background: transparent;
+  box-shadow: 0 3px 12px rgba(211, 56, 28, 0.36);
+}
+
+.btn.buy:hover::after {
+  background: linear-gradient(180deg, #ff6446, var(--vermilion-hover));
+}
+
+/* Reward and result lines in the highlight colour. */
+.hub-free-go,
+.exchange-result,
+.gift-icon,
+.gift-reward,
+.gifts-result,
+:root[data-theme] .bt3-ch-set.cleared .bt3-ch-text small {
+  color: var(--gold-ink);
+  text-shadow: var(--ink-shadow);
+}
+
+/* ---------- XP and mission bars: the number in the text colour, haloed ---------- */
+.mission-bar {
+  background: var(--bar-track);
+}
+
+.mission-bar::after {
+  color: var(--text);
+  text-shadow:
+    0 0 3px var(--halo),
+    0 0 2px var(--halo);
+}
+
+/* ---------- "Continue your battle?" (battle/resume.ts) ---------- */
+.resume-battle .modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.resume-battle p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---------- The battle's End Turn / Ready button: a pill with a highlight rim ---------- */
+:root[data-theme] .bt3-end {
+  border-color: var(--gold-light);
+  background: var(--btn-bg);
+  color: var(--text);
+  text-shadow: none;
+  box-shadow:
+    0 3px 10px var(--end-shadow),
+    0 0 10px color-mix(in srgb, var(--gold-light) 45%, transparent);
+}
+
+:root[data-theme] .bt3-end:disabled {
+  filter: none;
+  opacity: 0.6;
+  border-color: var(--border);
+  box-shadow: 0 3px 10px var(--end-shadow);
+}
+
+:root[data-theme] .bt3-end.cancel {
+  background: var(--btn-cancel-bg);
+}

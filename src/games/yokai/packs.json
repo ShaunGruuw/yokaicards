@@ -1,0 +1,176 @@
+[
+  {
+    "id": "set1-fire",
+    "setId": "set1",
+    "name": "Fire Booster",
+    "prices": {
+      "KB": 100
+    },
+    "art": {
+      "cover": [
+        "nekomata",
+        "bakeneko",
+        "kitsune"
+      ],
+      "title": "FIRE",
+      "subtitle": "BOOSTER PACK  ·  JŌMON",
+      "colors": [
+        "#3a0d08",
+        "#8a1f12",
+        "#e0602a"
+      ],
+      "glow": "rgba(255,200,140,0.55)",
+      "rays": "rgba(255,170,110,0.10)",
+      "titleColors": [
+        "#fff4c8",
+        "#ffc04b",
+        "#e07a1e"
+      ],
+      "backColors": [
+        "#2a0a06",
+        "#4a1408"
+      ],
+      "crimp": "#3a0d08"
+    },
+    "slots": [
+      {
+        "count": 3,
+        "odds": {
+          "common": 100
+        }
+      },
+      {
+        "count": 1,
+        "odds": {
+          "normal": 90,
+          "rare": 5,
+          "epic": 1.666
+        }
+      },
+      {
+        "count": 1,
+        "odds": {
+          "normal": 60,
+          "rare": 20,
+          "epic": 6.664
+        }
+      }
+    ]
+  },
+  {
+    "id": "set1-water",
+    "setId": "set1",
+    "name": "Water Booster",
+    "prices": {
+      "KB": 100
+    },
+    "art": {
+      "cover": [
+        "raiko-oni",
+        "kappa",
+        "oogoi"
+      ],
+      "title": "WATER",
+      "subtitle": "BOOSTER PACK  ·  JŌMON",
+      "colors": [
+        "#06142e",
+        "#123f7a",
+        "#2a8ac8"
+      ],
+      "glow": "rgba(190,225,255,0.55)",
+      "rays": "rgba(150,200,255,0.10)",
+      "titleColors": [
+        "#ffffff",
+        "#bfe4ff",
+        "#5aa8e0"
+      ],
+      "backColors": [
+        "#061026",
+        "#0c2448"
+      ],
+      "crimp": "#06142e"
+    },
+    "slots": [
+      {
+        "count": 3,
+        "odds": {
+          "common": 100
+        }
+      },
+      {
+        "count": 1,
+        "odds": {
+          "normal": 90,
+          "rare": 5,
+          "epic": 1.666
+        }
+      },
+      {
+        "count": 1,
+        "odds": {
+          "normal": 60,
+          "rare": 20,
+          "epic": 6.664
+        }
+      }
+    ]
+  },
+  {
+    "id": "set1-wood",
+    "setId": "set1",
+    "name": "Wood Booster",
+    "prices": {
+      "KB": 100
+    },
+    "art": {
+      "cover": [
+        "nue",
+        "jorogumo",
+        "ubume"
+      ],
+      "title": "WOOD",
+      "subtitle": "BOOSTER PACK  ·  JŌMON",
+      "colors": [
+        "#0c1f0e",
+        "#2f5a22",
+        "#7a9a3a"
+      ],
+      "glow": "rgba(220,245,190,0.5)",
+      "rays": "rgba(190,230,150,0.10)",
+      "titleColors": [
+        "#f6ffe0",
+        "#c8e88a",
+        "#7aa83a"
+      ],
+      "backColors": [
+        "#0a1a0c",
+        "#1c3418"
+      ],
+      "crimp": "#0c1f0e"
+    },
+    "slots": [
+      {
+        "count": 3,
+        "odds": {
+          "common": 100
+        }
+      },
+      {
+        "count": 1,
+        "odds": {
+          "normal": 90,
+          "rare": 5,
+          "epic": 1.666
+        }
+      },
+      {
+        "count": 1,
+        "odds": {
+          "normal": 60,
+          "rare": 20,
+          "epic": 6.664
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,1271 @@
+{
+  "_note": "AI branch: the drawings of the later sets' placeholder yokai, from Yokai Idle (src is under art/yokai/ai/). scripts/import-idle-art.mjs makes the card-sized copy, public/yokai/assets/characters/ai/<art>.webp. After adding one here, give the card its name, baseJa and art in adminCards.json by hand.",
+  "looks": [
+    {
+      "name": "Spirit Hakutaku",
+      "ja": "霊白沢",
+      "src": "mod-alt/Hakutaku.png",
+      "art": "spirit-hakutaku"
+    },
+    {
+      "name": "Inugami Gyobu",
+      "ja": "隠神刑部",
+      "src": "idle/Inugami_Gyobu.png",
+      "art": "inugami-gyobu"
+    },
+    {
+      "name": "Spirit Kappa",
+      "ja": "霊河童",
+      "src": "mod-alt/kappa3.png",
+      "art": "spirit-kappa"
+    },
+    {
+      "name": "Spirit Ryu",
+      "ja": "霊竜",
+      "src": "mod-alt/Ryu.png",
+      "art": "spirit-ryu"
+    },
+    {
+      "name": "Oshiroi Baba",
+      "ja": "白粉婆",
+      "src": "idle/Oshiroi_Baba.png",
+      "art": "oshiroi-baba"
+    },
+    {
+      "name": "Kyuubi Kitsune",
+      "ja": "九尾の狐",
+      "src": "idle/Kyuubi_no_kiune.png",
+      "art": "kyuubi-kitsune"
+    },
+    {
+      "name": "Spirit Makuragaeshi",
+      "ja": "霊枕返し",
+      "src": "mod-alt/Makuragaeshi2.png",
+      "art": "spirit-makuragaeshi"
+    },
+    {
+      "name": "Shadow Raijin",
+      "ja": "影雷神",
+      "src": "mod-alt/Raijin.png",
+      "art": "shadow-raijin"
+    },
+    {
+      "name": "Shadow Karasu Tengu",
+      "ja": "影烏天狗",
+      "src": "mod-alt/Karasu_Tengu.png",
+      "art": "shadow-karasu-tengu"
+    },
+    {
+      "name": "Chochin-obake",
+      "ja": "提灯お化け",
+      "src": "mod-alt/Bakechochin.png",
+      "art": "chochin-obake"
+    },
+    {
+      "name": "Shuten Doji",
+      "ja": "酒呑童子",
+      "src": "mod-unsorted/Enmadaiou.png",
+      "art": "shuten-doji"
+    },
+    {
+      "name": "Tsumujikaze",
+      "ja": "旋風",
+      "src": "mod-alt/Fuujin_Alt.png",
+      "art": "tsumujikaze"
+    },
+    {
+      "name": "Scorching Hiderigami",
+      "ja": "灼熱の日照り神",
+      "src": "mod-alt/Hiderigami.png",
+      "art": "scorching-hiderigami"
+    },
+    {
+      "name": "Mujina",
+      "ja": "貉",
+      "src": "mod-alt/IcJHo.png",
+      "art": "mujina"
+    },
+    {
+      "name": "Blossom Kenmun",
+      "ja": "花のケンムン",
+      "src": "mod-alt/Kenmun_ai.png",
+      "art": "blossom-kenmun"
+    },
+    {
+      "name": "Kodama",
+      "ja": "木霊",
+      "src": "mod-alt/Kijimuna2.png",
+      "art": "kodama"
+    },
+    {
+      "name": "Sakumei",
+      "ja": "索冥",
+      "src": "mod-alt/Kirin.png",
+      "art": "sakumei"
+    },
+    {
+      "name": "Shadow Tesso",
+      "ja": "影鉄鼠",
+      "src": "mod-alt/Tesso.png",
+      "art": "shadow-tesso"
+    },
+    {
+      "name": "Shishi",
+      "ja": "獅子",
+      "src": "mod-alt/Komainu_Guardian.png",
+      "art": "shishi"
+    },
+    {
+      "name": "Myobu",
+      "ja": "命婦",
+      "src": "mod-alt/Komainu_Guardian_ai_2.png",
+      "art": "myobu"
+    },
+    {
+      "name": "Tamamo-no-Mae",
+      "ja": "玉藻前",
+      "src": "mod-alt/Kyuubi_no_Kitsune.png",
+      "art": "tamamo-no-mae"
+    },
+    {
+      "name": "Midnight Makuragaeshi",
+      "ja": "真夜中の枕返し",
+      "src": "mod-alt/Makuragaeshi3.png",
+      "art": "midnight-makuragaeshi"
+    },
+    {
+      "name": "Baku",
+      "ja": "獏",
+      "src": "mod-alt/Makuragaeshi4.png",
+      "art": "baku"
+    },
+    {
+      "name": "Aoandon",
+      "ja": "青行燈",
+      "src": "mod-alt/Onibi2.png",
+      "art": "aoandon"
+    },
+    {
+      "name": "Enenra",
+      "ja": "煙々羅",
+      "src": "mod-alt/Oshiroi_Baba_ai.png",
+      "art": "enenra"
+    },
+    {
+      "name": "Ryuto",
+      "ja": "龍燈",
+      "src": "mod-alt/Shiranui.png",
+      "art": "ryuto"
+    },
+    {
+      "name": "Kasa-obake",
+      "ja": "傘おばけ",
+      "src": "mod-alt/Tsukumogami.png",
+      "art": "kasa-obake"
+    },
+    {
+      "name": "Yurei",
+      "ja": "幽霊",
+      "src": "mod-alt/Tuntioko.png",
+      "art": "yurei"
+    },
+    {
+      "name": "Onmoraki",
+      "ja": "陰摩羅鬼",
+      "src": "mod-alt/Yatagarasu.png",
+      "art": "onmoraki"
+    },
+    {
+      "name": "Hannya",
+      "ja": "般若",
+      "src": "mod-unsorted/Hannya.png",
+      "art": "hannya"
+    },
+    {
+      "name": "Kijo",
+      "ja": "鬼女",
+      "src": "mod-unsorted/Hannya_Blonde.png",
+      "art": "kijo"
+    },
+    {
+      "name": "Kirin",
+      "ja": "麒麟",
+      "src": "idle-chibi-folder/Kirin.png",
+      "art": "kirin"
+    },
+    {
+      "name": "Onmyoji",
+      "ja": "陰陽師",
+      "src": "mod-unsorted/mage.png",
+      "art": "onmyoji"
+    },
+    {
+      "name": "Dark Samurai",
+      "ja": "闇の侍",
+      "src": "idle/Dark_Samurai.png",
+      "art": "dark-samurai"
+    },
+    {
+      "name": "Gotoku-neko",
+      "ja": "五徳猫",
+      "src": "mod-unsorted/2eb54cde-48d4-4061-8723-28a6e8a9864f-removebg-preview (1).png",
+      "art": "gotoku-neko"
+    },
+    {
+      "name": "Aosagibi",
+      "ja": "青鷺火",
+      "src": "mod-unsorted/3ddcf101-3aa2-4676-8af2-1d26e3d19d1f.png",
+      "art": "aosagibi"
+    },
+    {
+      "name": "Akagitsune",
+      "ja": "赤狐",
+      "src": "mod-unsorted/9e5c15b7-f053-4b10-8d4b-20d8cc305025-removebg-preview (1).png",
+      "art": "akagitsune"
+    },
+    {
+      "name": "Kuraokami",
+      "ja": "闇龗",
+      "src": "mod-unsorted/bed380d7-de34-4121-bfc7-10055034ef0f-removebg-preview (1).png",
+      "art": "kuraokami"
+    },
+    {
+      "name": "Yuki Warashi",
+      "ja": "雪童子",
+      "src": "mod-unsorted/image__2_-removebg-preview (1).png",
+      "art": "yuki-warashi"
+    },
+    {
+      "name": "Chibi Furaribi",
+      "ja": "ちびふらり火",
+      "src": "mod-chibi/Furaribi.png",
+      "art": "chibi-furaribi"
+    },
+    {
+      "name": "Chibi Jinmenju",
+      "ja": "ちび人面樹",
+      "src": "mod-chibi/Jinmenju.png",
+      "art": "chibi-jinmenju"
+    },
+    {
+      "name": "Chibi Kokuko",
+      "ja": "ちび黒狐",
+      "src": "mod-chibi/Kokuko.png",
+      "art": "chibi-kokuko"
+    },
+    {
+      "name": "Chibi Blue Kokuko",
+      "ja": "ちび青の黒狐",
+      "src": "mod-chibi/Kokuko_blue.png",
+      "art": "chibi-blue-kokuko"
+    },
+    {
+      "name": "Chibi Komainu",
+      "ja": "ちび狛犬",
+      "src": "mod-chibi/Komainu.png",
+      "art": "chibi-komainu"
+    },
+    {
+      "name": "Chibi Momotaro",
+      "ja": "ちび桃太郎",
+      "src": "mod-chibi/Momotaro.png",
+      "art": "chibi-momotaro"
+    },
+    {
+      "name": "Chibi Bridal Bakefurugeta",
+      "ja": "ちび花嫁の化け古下駄",
+      "src": "mod-chibi/Bekefurugeta_Wedding.png",
+      "art": "chibi-bridal-bakefurugeta"
+    },
+    {
+      "name": "Flame Noppera-bo",
+      "ja": "炎ののっぺら坊",
+      "src": "mod-chibi/Noppera_bo.png",
+      "art": "flame-noppera-bo"
+    },
+    {
+      "name": "Chibi Jellyfish Umibōzu",
+      "ja": "ちびくらげ海坊主",
+      "src": "mod-chibi/Umibozu_alt.png",
+      "art": "chibi-jellyfish-umibozu"
+    },
+    {
+      "name": "Chibi Akaname",
+      "ja": "ちび垢嘗",
+      "src": "mod-chibi/Akaname.png",
+      "art": "chibi-akaname"
+    },
+    {
+      "name": "Chibi Ame onna",
+      "ja": "ちび雨女",
+      "src": "mod-chibi/Ame.png",
+      "art": "chibi-ame-onna"
+    },
+    {
+      "name": "Chibi Bakecyochin",
+      "ja": "ちび化け提灯",
+      "src": "mod-chibi/Bakecyochin.png",
+      "art": "chibi-bakecyochin"
+    },
+    {
+      "name": "Chibi Bakeneko",
+      "ja": "ちび化け猫",
+      "src": "mod-chibi/Bakeneko.png",
+      "art": "chibi-bakeneko"
+    },
+    {
+      "name": "Chibi Dorotabo",
+      "ja": "ちび泥田坊",
+      "src": "mod-chibi/Dorotabo.png",
+      "art": "chibi-dorotabo"
+    },
+    {
+      "name": "Chibi Futakuchi onna",
+      "ja": "ちび二口女",
+      "src": "mod-chibi/Futakuchi.png",
+      "art": "chibi-futakuchi-onna"
+    },
+    {
+      "name": "Chibi Gashadokuro",
+      "ja": "ちびがしゃどくろ",
+      "src": "mod-chibi/Gashadokuro.png",
+      "art": "chibi-gashadokuro"
+    },
+    {
+      "name": "Chibi Gozu",
+      "ja": "ちび牛頭",
+      "src": "mod-chibi/Gozu.png",
+      "art": "chibi-gozu"
+    },
+    {
+      "name": "Chibi Hakutaku",
+      "ja": "ちび白沢",
+      "src": "mod-chibi/Hakutaku.png",
+      "art": "chibi-hakutaku"
+    },
+    {
+      "name": "Chibi Ryu",
+      "ja": "ちび竜",
+      "src": "mod-chibi/image.png",
+      "art": "chibi-ryu"
+    },
+    {
+      "name": "Chibi Jorogumo",
+      "ja": "ちび女郎蜘蛛",
+      "src": "mod-chibi/Jorogumo.png",
+      "art": "chibi-jorogumo"
+    },
+    {
+      "name": "Chibi Jubokko",
+      "ja": "ちび樹木子",
+      "src": "mod-chibi/Jubokko.png",
+      "art": "chibi-jubokko"
+    },
+    {
+      "name": "Chibi Kamaitachi",
+      "ja": "ちび鎌鼬",
+      "src": "mod-chibi/Kamaitachi.png",
+      "art": "chibi-kamaitachi"
+    },
+    {
+      "name": "Chibi Makuragaeshi",
+      "ja": "ちび枕返し",
+      "src": "mod-chibi/Makuragaeshi.png",
+      "art": "chibi-makuragaeshi"
+    },
+    {
+      "name": "Chibi Nekomata",
+      "ja": "ちび猫又",
+      "src": "mod-chibi/Nekomata.png",
+      "art": "chibi-nekomata"
+    },
+    {
+      "name": "Chibi Noppera Bo",
+      "ja": "ちびのっぺらぼう",
+      "src": "mod-chibi/Noppera.png",
+      "art": "chibi-noppera-bo"
+    },
+    {
+      "name": "Chibi Nue",
+      "ja": "ちび鵺",
+      "src": "mod-chibi/Nue.png",
+      "art": "chibi-nue"
+    },
+    {
+      "name": "Chibi Nurikabe",
+      "ja": "ちびぬりかべ",
+      "src": "mod-chibi/Nurikabe.png",
+      "art": "chibi-nurikabe"
+    },
+    {
+      "name": "Chibi Oni",
+      "ja": "ちび鬼",
+      "src": "mod-chibi/Oni.png",
+      "art": "chibi-oni"
+    },
+    {
+      "name": "Chibi Oogoi",
+      "ja": "ちび大鯉",
+      "src": "mod-chibi/Oogoi.png",
+      "art": "chibi-oogoi"
+    },
+    {
+      "name": "Chibi Oonamazu",
+      "ja": "ちび大ナマズ",
+      "src": "mod-chibi/Oonamazu.png",
+      "art": "chibi-oonamazu"
+    },
+    {
+      "name": "Chibi Raijin",
+      "ja": "ちび雷神",
+      "src": "mod-chibi/Raijin.png",
+      "art": "chibi-raijin"
+    },
+    {
+      "name": "Chibi Rokurokubi",
+      "ja": "ちびろくろ首",
+      "src": "mod-chibi/Rokurokubi.png",
+      "art": "chibi-rokurokubi"
+    },
+    {
+      "name": "Chibi Tanuki",
+      "ja": "ちび狸",
+      "src": "mod-chibi/Tanuki.png",
+      "art": "chibi-tanuki"
+    },
+    {
+      "name": "Chibi Tengu",
+      "ja": "ちび天狗",
+      "src": "mod-chibi/Tengu.png",
+      "art": "chibi-tengu"
+    },
+    {
+      "name": "Chibi Tesso",
+      "ja": "ちび鉄鼠",
+      "src": "mod-chibi/Tesso.png",
+      "art": "chibi-tesso"
+    },
+    {
+      "name": "Chibi Tofu Kozo",
+      "ja": "ちび豆腐小僧",
+      "src": "mod-chibi/Tofu.png",
+      "art": "chibi-tofu-kozo"
+    },
+    {
+      "name": "Chibi Ubume",
+      "ja": "ちび産女",
+      "src": "mod-chibi/Ubume.png",
+      "art": "chibi-ubume"
+    },
+    {
+      "name": "Chibi Umibōzu",
+      "ja": "ちび海坊主",
+      "src": "mod-chibi/Umibozu.png",
+      "art": "chibi-umibozu"
+    },
+    {
+      "name": "Chibi Uwan",
+      "ja": "ちびうわん",
+      "src": "mod-chibi/Uwan.png",
+      "art": "chibi-uwan"
+    },
+    {
+      "name": "Chibi Yosuzume",
+      "ja": "ちび夜雀",
+      "src": "mod-chibi/Yosuzume.png",
+      "art": "chibi-yosuzume"
+    },
+    {
+      "name": "Jade Cat",
+      "ja": "翡翠猫",
+      "src": "idle/jade_cat.png",
+      "art": "jade-cat"
+    },
+    {
+      "name": "Spirit Raijin",
+      "ja": "霊雷神",
+      "src": "mod-alt/Raijin2.png",
+      "art": "spirit-raijin"
+    },
+    {
+      "name": "Akkorokamui",
+      "ja": "アッコロカムイ",
+      "src": "new/akkorokamui.png",
+      "art": "akkorokamui"
+    },
+    {
+      "name": "Bake-kujira",
+      "ja": "化鯨",
+      "src": "new/bake-kujira.png",
+      "art": "bake-kujira"
+    },
+    {
+      "name": "Suiko",
+      "ja": "水虎",
+      "src": "new/suiko.png",
+      "art": "suiko"
+    },
+    {
+      "name": "Namiko-zō",
+      "ja": "波小僧",
+      "src": "new/namiko-zo.png",
+      "art": "namiko-zo"
+    },
+    {
+      "name": "Oitekebori",
+      "ja": "置行堀",
+      "src": "new/oitekebori.png",
+      "art": "oitekebori"
+    },
+    {
+      "name": "Nuppeppō",
+      "ja": "ぬっぺっぽう",
+      "src": "new/nuppeppo.png",
+      "art": "nuppeppo"
+    },
+    {
+      "name": "Kawauso",
+      "ja": "獺",
+      "src": "new/kawauso.png",
+      "art": "kawauso"
+    },
+    {
+      "name": "Tsurara-onna",
+      "ja": "つらら女",
+      "src": "new/tsurara-onna.png",
+      "art": "tsurara-onna"
+    },
+    {
+      "name": "Gambari Nyūdō",
+      "ja": "加牟波理入道",
+      "src": "new/gambari-nyudo.png",
+      "art": "gambari-nyudo"
+    },
+    {
+      "name": "Hanamaru",
+      "ja": "花丸",
+      "src": "new/hanamaru.png",
+      "art": "hanamaru"
+    },
+    {
+      "name": "Hashihime",
+      "ja": "橋姫",
+      "src": "new/hashihime.png",
+      "art": "hashihime"
+    },
+    {
+      "name": "Ippon-Datara",
+      "ja": "一本だたら",
+      "src": "new/ippon-datara.png",
+      "art": "ippon-datara"
+    },
+    {
+      "name": "Korōka",
+      "ja": "狐狼火",
+      "src": "new/koroka.png",
+      "art": "koroka"
+    },
+    {
+      "name": "Ubagabi",
+      "ja": "姥ヶ火",
+      "src": "new/ubagabi.png",
+      "art": "ubagabi"
+    },
+    {
+      "name": "Ungaikyō",
+      "ja": "雲外鏡",
+      "src": "new/ungaikyo.png",
+      "art": "ungaikyo"
+    },
+    {
+      "name": "Yama-warashi",
+      "ja": "山童子",
+      "src": "new/yama-warashi.png",
+      "art": "yama-warashi"
+    },
+    {
+      "name": "Yamabiko",
+      "ja": "山彦",
+      "src": "new/yamabiko.png",
+      "art": "yamabiko"
+    },
+    {
+      "name": "Garappa",
+      "ja": "ガラッパ",
+      "src": "mod-alt/kappa1.png",
+      "art": "shadow-kappa"
+    },
+    {
+      "name": "Makura-kozō",
+      "ja": "枕小僧",
+      "src": "mod-alt/Makuragaeshi.png",
+      "art": "shadow-makuragaeshi"
+    },
+    {
+      "name": "Rasetsunyo",
+      "ja": "羅刹女",
+      "src": "mod-unsorted/Onibi.png",
+      "art": "hinoenma"
+    },
+    {
+      "name": "Yukinko",
+      "ja": "雪ん子",
+      "src": "mod-chibi/Yuki.png",
+      "art": "chibi-yuki-onna"
+    },
+    {
+      "name": "Warabe Miko",
+      "ja": "童巫女",
+      "src": "mod-chibi/miko.png",
+      "art": "chibi-miko"
+    },
+    {
+      "name": "Chibi Baku-onna",
+      "ja": "ちび獏女",
+      "src": "new/chibi-baku-onna.webp",
+      "art": "chibi-baku-onna"
+    },
+    {
+      "name": "Chibi Azuki Arai",
+      "ja": "ちび小豆洗い",
+      "src": "new/chibi-azuki-arai.webp",
+      "art": "chibi-azuki-arai"
+    },
+    {
+      "name": "Chibi Baku",
+      "ja": "ちび獏",
+      "src": "new/chibi-baku.webp",
+      "art": "chibi-baku"
+    },
+    {
+      "name": "Chibi Akkorokamui",
+      "ja": "ちびアッコロカムイ",
+      "src": "new/chibi-akkorokamui.webp",
+      "art": "chibi-akkorokamui"
+    },
+    {
+      "name": "Chibi Enmadaiou",
+      "ja": "ちび閻魔大王",
+      "src": "new/chibi-enmadaiou.webp",
+      "art": "chibi-enmadaiou"
+    },
+    {
+      "name": "Chibi Bakefurugeta",
+      "ja": "ちび化け古下駄",
+      "src": "new/chibi-bakefurugeta.webp",
+      "art": "chibi-bakefurugeta"
+    },
+    {
+      "name": "Chibi Hiderigami",
+      "ja": "ちび日照り神",
+      "src": "new/chibi-hiderigami.webp",
+      "art": "chibi-hiderigami"
+    },
+    {
+      "name": "Chibi Inugami Gyobu",
+      "ja": "ちび隠神刑部",
+      "src": "new/chibi-inugami-gyobu.webp",
+      "art": "chibi-inugami-gyobu"
+    },
+    {
+      "name": "Chibi Blossom Kenmun",
+      "ja": "ちび花のケンムン",
+      "src": "new/chibi-blossom-kenmun.webp",
+      "art": "chibi-blossom-kenmun"
+    },
+    {
+      "name": "Chibi Komainu Miko",
+      "ja": "ちび狛犬の巫女",
+      "src": "new/chibi-komainu-miko.webp",
+      "art": "chibi-komainu-miko"
+    },
+    {
+      "name": "Chibi Karasu Tengu",
+      "ja": "ちび烏天狗",
+      "src": "new/chibi-karasu-tengu.webp",
+      "art": "chibi-karasu-tengu"
+    },
+    {
+      "name": "Chibi Hanamaru",
+      "ja": "ちび花丸",
+      "src": "new/chibi-hanamaru.webp",
+      "art": "chibi-hanamaru"
+    },
+    {
+      "name": "Chibi Aka Oni",
+      "ja": "ちび赤鬼",
+      "src": "new/chibi-aka-oni.webp",
+      "art": "chibi-aka-oni"
+    },
+    {
+      "name": "Chibi Flame Noppera-bo",
+      "ja": "ちび炎ののっぺら坊",
+      "src": "new/chibi-flame-noppera-bo.webp",
+      "art": "chibi-flame-noppera-bo"
+    },
+    {
+      "name": "Chibi Ittan Momen",
+      "ja": "ちび一反木綿",
+      "src": "new/chibi-ittan-momen.webp",
+      "art": "chibi-ittan-momen"
+    },
+    {
+      "name": "Chibi Elder Oshiroi Baba",
+      "ja": "ちび老いた白粉婆",
+      "src": "new/chibi-elder-oshiroi-baba.webp",
+      "art": "chibi-elder-oshiroi-baba"
+    },
+    {
+      "name": "Chibi Aoandon",
+      "ja": "ちび青行燈",
+      "src": "new/chibi-aoandon.webp",
+      "art": "chibi-aoandon"
+    },
+    {
+      "name": "Chibi Chopirako",
+      "ja": "ちびチョウピラコ",
+      "src": "new/chibi-chopirako.webp",
+      "art": "chibi-chopirako"
+    },
+    {
+      "name": "Chibi Myobu",
+      "ja": "ちび命婦",
+      "src": "new/chibi-myobu.webp",
+      "art": "chibi-myobu"
+    },
+    {
+      "name": "Chibi Hashihime",
+      "ja": "ちび橋姫",
+      "src": "new/chibi-hashihime.webp",
+      "art": "chibi-hashihime"
+    },
+    {
+      "name": "Chibi Onibi",
+      "ja": "ちび鬼火",
+      "src": "new/chibi-onibi.webp",
+      "art": "chibi-onibi"
+    },
+    {
+      "name": "Chibi Gambari Nyūdō",
+      "ja": "ちび加牟波理入道",
+      "src": "new/chibi-gambari-nyudo.webp",
+      "art": "chibi-gambari-nyudo"
+    },
+    {
+      "name": "Chibi Pale Gashadokuro",
+      "ja": "ちび青白い餓者髑髏",
+      "src": "new/chibi-pale-gashadokuro.webp",
+      "art": "chibi-pale-gashadokuro"
+    },
+    {
+      "name": "Chibi Kasa-obake",
+      "ja": "ちび傘おばけ",
+      "src": "new/chibi-kasa-obake.webp",
+      "art": "chibi-kasa-obake"
+    },
+    {
+      "name": "Chibi Kenmun",
+      "ja": "ちびケンムン",
+      "src": "new/chibi-kenmun.webp",
+      "art": "chibi-kenmun"
+    },
+    {
+      "name": "Chibi Raiko Oni",
+      "ja": "ちび雷公鬼",
+      "src": "new/chibi-raiko-oni.webp",
+      "art": "chibi-raiko-oni"
+    },
+    {
+      "name": "Chibi Sakumei",
+      "ja": "ちび索冥",
+      "src": "new/chibi-sakumei.webp",
+      "art": "chibi-sakumei"
+    },
+    {
+      "name": "Chibi Byobu-nozoki",
+      "ja": "ちび屏風覗き",
+      "src": "new/chibi-byobu-nozoki.webp",
+      "art": "chibi-byobu-nozoki"
+    },
+    {
+      "name": "Chibi Hyakume",
+      "ja": "ちび百目",
+      "src": "new/chibi-hyakume.webp",
+      "art": "chibi-hyakume"
+    },
+    {
+      "name": "Chibi Hannya",
+      "ja": "ちび般若",
+      "src": "new/chibi-hannya.webp",
+      "art": "chibi-hannya"
+    },
+    {
+      "name": "Chibi Shirime",
+      "ja": "ちび尻目",
+      "src": "new/chibi-shirime.webp",
+      "art": "chibi-shirime"
+    },
+    {
+      "name": "Chibi Amabie",
+      "ja": "ちびアマビエ",
+      "src": "new/chibi-amabie.webp",
+      "art": "chibi-amabie"
+    },
+    {
+      "name": "Chibi Tamamo-no-Mae",
+      "ja": "ちび玉藻前",
+      "src": "new/chibi-tamamo-no-mae.webp",
+      "art": "chibi-tamamo-no-mae"
+    },
+    {
+      "name": "Chibi Oomukade",
+      "ja": "ちび大百足",
+      "src": "new/chibi-oomukade.webp",
+      "art": "chibi-oomukade"
+    },
+    {
+      "name": "Chibi Kijimuna",
+      "ja": "ちびキジムナー",
+      "src": "new/chibi-kijimuna.webp",
+      "art": "chibi-kijimuna"
+    },
+    {
+      "name": "Chibi Ungaikyō",
+      "ja": "ちび雲外鏡",
+      "src": "new/chibi-ungaikyo.webp",
+      "art": "chibi-ungaikyo"
+    },
+    {
+      "name": "Chibi Enenra",
+      "ja": "ちび煙々羅",
+      "src": "new/chibi-enenra.webp",
+      "art": "chibi-enenra"
+    },
+    {
+      "name": "Chibi Hitotsume Kozo",
+      "ja": "ちび一つ目小僧",
+      "src": "new/chibi-hitotsume-kozo.webp",
+      "art": "chibi-hitotsume-kozo"
+    },
+    {
+      "name": "Chibi Tenko",
+      "ja": "ちび天狐",
+      "src": "new/chibi-tenko.webp",
+      "art": "chibi-tenko"
+    },
+    {
+      "name": "Chibi Jade Cat",
+      "ja": "ちび翡翠猫",
+      "src": "new/chibi-jade-cat.webp",
+      "art": "chibi-jade-cat"
+    },
+    {
+      "name": "Chibi Fuujin",
+      "ja": "ちび風神",
+      "src": "new/chibi-fuujin.webp",
+      "art": "chibi-fuujin"
+    },
+    {
+      "name": "Chibi Akagitsune",
+      "ja": "ちび赤狐",
+      "src": "new/chibi-akagitsune.webp",
+      "art": "chibi-akagitsune"
+    },
+    {
+      "name": "Chibi Bake-kujira",
+      "ja": "ちび化鯨",
+      "src": "new/chibi-bake-kujira.webp",
+      "art": "chibi-bake-kujira"
+    },
+    {
+      "name": "Chibi Ippon-Datara",
+      "ja": "ちび一本だたら",
+      "src": "new/chibi-ippon-datara.webp",
+      "art": "chibi-ippon-datara"
+    },
+    {
+      "name": "Chibi Yako",
+      "ja": "ちび野狐",
+      "src": "new/chibi-yako.webp",
+      "art": "chibi-yako"
+    },
+    {
+      "name": "Chibi Hienma",
+      "ja": "ちび飛縁魔",
+      "src": "new/chibi-hienma.webp",
+      "art": "chibi-hienma"
+    },
+    {
+      "name": "Chibi Kodama",
+      "ja": "ちび木霊",
+      "src": "new/chibi-kodama.webp",
+      "art": "chibi-kodama"
+    },
+    {
+      "name": "Chibi Konaki Jiji",
+      "ja": "ちび子泣き爺",
+      "src": "new/chibi-konaki-jiji.webp",
+      "art": "chibi-konaki-jiji"
+    },
+    {
+      "name": "Chibi Kyodai Katatsumuri",
+      "ja": "ちび巨大カタツムリ",
+      "src": "new/chibi-kyodai-katatsumuri.webp",
+      "art": "chibi-kyodai-katatsumuri"
+    },
+    {
+      "name": "Chibi Korpokkur",
+      "ja": "ちびコロポックル",
+      "src": "new/chibi-korpokkur.webp",
+      "art": "chibi-korpokkur"
+    },
+    {
+      "name": "Chibi Wanyudo",
+      "ja": "ちび輪入道",
+      "src": "new/chibi-wanyudo.webp",
+      "art": "chibi-wanyudo"
+    },
+    {
+      "name": "Chibi Yatagarasu",
+      "ja": "ちび八咫烏",
+      "src": "new/chibi-yatagarasu.webp",
+      "art": "chibi-yatagarasu"
+    },
+    {
+      "name": "Chibi Midnight Makuragaeshi",
+      "ja": "ちび真夜中の枕返し",
+      "src": "new/chibi-midnight-makuragaeshi.webp",
+      "art": "chibi-midnight-makuragaeshi"
+    },
+    {
+      "name": "Chibi Kunoichi",
+      "ja": "ちびくノ一",
+      "src": "new/chibi-kunoichi.webp",
+      "art": "chibi-kunoichi"
+    },
+    {
+      "name": "Chibi Kaizoku",
+      "ja": "ちび海賊",
+      "src": "new/chibi-kaizoku.webp",
+      "art": "chibi-kaizoku"
+    },
+    {
+      "name": "Chibi Oni Miner",
+      "ja": "ちび鬼の鉱夫",
+      "src": "new/chibi-oni-miner.webp",
+      "art": "chibi-oni-miner"
+    },
+    {
+      "name": "Chibi Yosei",
+      "ja": "ちび妖精",
+      "src": "new/chibi-yosei.webp",
+      "art": "chibi-yosei"
+    },
+    {
+      "name": "Chibi Mokumokuren",
+      "ja": "ちび目目連",
+      "src": "new/chibi-mokumokuren.webp",
+      "art": "chibi-mokumokuren"
+    },
+    {
+      "name": "Chibi Kappa",
+      "ja": "ちび河童",
+      "src": "new/chibi-kappa.webp",
+      "art": "chibi-kappa"
+    },
+    {
+      "name": "Chibi Kawako",
+      "ja": "ちび川子",
+      "src": "new/chibi-kawako.webp",
+      "art": "chibi-kawako"
+    },
+    {
+      "name": "Chibi Shishi",
+      "ja": "ちび獅子",
+      "src": "new/chibi-shishi.webp",
+      "art": "chibi-shishi"
+    },
+    {
+      "name": "Chibi Kyuubi Kitsune",
+      "ja": "ちび九尾の狐",
+      "src": "new/chibi-kyuubi-kitsune.webp",
+      "art": "chibi-kyuubi-kitsune"
+    },
+    {
+      "name": "Chibi Kawauso",
+      "ja": "ちび獺",
+      "src": "new/chibi-kawauso.webp",
+      "art": "chibi-kawauso"
+    },
+    {
+      "name": "Chibi Kuraokami",
+      "ja": "ちび闇龗",
+      "src": "new/chibi-kuraokami.webp",
+      "art": "chibi-kuraokami"
+    },
+    {
+      "name": "Chibi Namiko-zō",
+      "ja": "ちび波小僧",
+      "src": "new/chibi-namiko-zo.webp",
+      "art": "chibi-namiko-zo"
+    },
+    {
+      "name": "Chibi Oogama",
+      "ja": "ちび大蝦蟇",
+      "src": "new/chibi-oogama.webp",
+      "art": "chibi-oogama"
+    },
+    {
+      "name": "Chibi Nuppeppō",
+      "ja": "ちびぬっぺっぽう",
+      "src": "new/chibi-nuppeppo.webp",
+      "art": "chibi-nuppeppo"
+    },
+    {
+      "name": "Chibi Tabibito",
+      "ja": "ちび旅人",
+      "src": "new/chibi-tabibito.webp",
+      "art": "chibi-tabibito"
+    },
+    {
+      "name": "Chibi Oitekebori",
+      "ja": "ちび置行堀",
+      "src": "new/chibi-oitekebori.webp",
+      "art": "chibi-oitekebori"
+    },
+    {
+      "name": "Chibi Mujina",
+      "ja": "ちび貉",
+      "src": "new/chibi-mujina.webp",
+      "art": "chibi-mujina"
+    },
+    {
+      "name": "Chibi Oshiroi Baba",
+      "ja": "ちび白粉婆",
+      "src": "new/chibi-oshiroi-baba.webp",
+      "art": "chibi-oshiroi-baba"
+    },
+    {
+      "name": "Chibi Ryuto",
+      "ja": "ちび龍燈",
+      "src": "new/chibi-ryuto.webp",
+      "art": "chibi-ryuto"
+    },
+    {
+      "name": "Chibi Sazaeoni",
+      "ja": "ちびサザエ鬼",
+      "src": "new/chibi-sazaeoni.webp",
+      "art": "chibi-sazaeoni"
+    },
+    {
+      "name": "Chibi Nikusui",
+      "ja": "ちび肉吸い",
+      "src": "new/chibi-nikusui.webp",
+      "art": "chibi-nikusui"
+    },
+    {
+      "name": "Chibi Okuri-inu",
+      "ja": "ちび送り犬",
+      "src": "new/chibi-okuri-inu.webp",
+      "art": "chibi-okuri-inu"
+    },
+    {
+      "name": "Chibi Tsurara-onna",
+      "ja": "ちびつらら女",
+      "src": "new/chibi-tsurara-onna.webp",
+      "art": "chibi-tsurara-onna"
+    },
+    {
+      "name": "Chibi Chochin-obake",
+      "ja": "ちび提灯お化け",
+      "src": "new/chibi-chochin-obake.webp",
+      "art": "chibi-chochin-obake"
+    },
+    {
+      "name": "Chibi Tsurube-otoshi",
+      "ja": "ちび釣瓶落とし",
+      "src": "new/chibi-tsurube-otoshi.webp",
+      "art": "chibi-tsurube-otoshi"
+    },
+    {
+      "name": "Chibi Onmyoji",
+      "ja": "ちび陰陽師",
+      "src": "new/chibi-onmyoji.webp",
+      "art": "chibi-onmyoji"
+    },
+    {
+      "name": "Chibi Ubagabi",
+      "ja": "ちび姥ヶ火",
+      "src": "new/chibi-ubagabi.webp",
+      "art": "chibi-ubagabi"
+    },
+    {
+      "name": "Chibi Shiranui",
+      "ja": "ちび不知火",
+      "src": "new/chibi-shiranui.webp",
+      "art": "chibi-shiranui"
+    },
+    {
+      "name": "Chibi Gotoku-neko",
+      "ja": "ちび五徳猫",
+      "src": "new/chibi-gotoku-neko.webp",
+      "art": "chibi-gotoku-neko"
+    },
+    {
+      "name": "Chibi Yama-warashi",
+      "ja": "ちび山童子",
+      "src": "new/chibi-yama-warashi.webp",
+      "art": "chibi-yama-warashi"
+    },
+    {
+      "name": "Chibi Rasetsunyo",
+      "ja": "ちび羅刹女",
+      "src": "new/chibi-hinoenma.webp",
+      "art": "chibi-hinoenma"
+    },
+    {
+      "name": "Chibi Yuki Warashi",
+      "ja": "ちび雪童子",
+      "src": "new/chibi-yuki-warashi.webp",
+      "art": "chibi-yuki-warashi"
+    },
+    {
+      "name": "Chibi Kasha",
+      "ja": "ちび火車",
+      "src": "new/chibi-kasha.webp",
+      "art": "chibi-kasha"
+    },
+    {
+      "name": "Chibi Yamabiko",
+      "ja": "ちび山彦",
+      "src": "new/chibi-yamabiko.webp",
+      "art": "chibi-yamabiko"
+    },
+    {
+      "name": "Chibi Yamawaro",
+      "ja": "ちび山童",
+      "src": "new/chibi-yamawaro.webp",
+      "art": "chibi-yamawaro"
+    },
+    {
+      "name": "Chibi Suiko",
+      "ja": "ちび水虎",
+      "src": "new/chibi-suiko.webp",
+      "art": "chibi-suiko"
+    },
+    {
+      "name": "Chibi Yamauba",
+      "ja": "ちび山姥",
+      "src": "new/chibi-yamauba.webp",
+      "art": "chibi-yamauba"
+    },
+    {
+      "name": "Chibi Yurei",
+      "ja": "ちび幽霊",
+      "src": "new/chibi-yurei.webp",
+      "art": "chibi-yurei"
+    },
+    {
+      "name": "Chibi Kijo",
+      "ja": "ちび鬼女",
+      "src": "new/chibi-kijo.webp",
+      "art": "chibi-kijo"
+    },
+    {
+      "name": "Chibi Tsukumogami",
+      "ja": "ちび付喪神",
+      "src": "new/chibi-tsukumogami.webp",
+      "art": "chibi-tsukumogami"
+    },
+    {
+      "name": "Chibi Ushioni",
+      "ja": "ちび牛鬼",
+      "src": "new/chibi-ushioni.webp",
+      "art": "chibi-ushioni"
+    },
+    {
+      "name": "Chibi Zashiki Warashi",
+      "ja": "ちび座敷童子",
+      "src": "new/chibi-zashiki-warashi.webp",
+      "art": "chibi-zashiki-warashi"
+    },
+    {
+      "name": "Chibi Yadomori",
+      "ja": "ちびヤドモリ",
+      "src": "new/chibi-yadomori.webp",
+      "art": "chibi-yadomori"
+    },
+    {
+      "name": "Chibi Yukinba",
+      "ja": "ちび雪婆",
+      "src": "new/chibi-yukinba.webp",
+      "art": "chibi-yukinba"
+    },
+    {
+      "name": "Chibi Kitsune",
+      "ja": "ちび狐",
+      "src": "new/chibi-kitsune.webp",
+      "art": "chibi-kitsune"
+    },
+    {
+      "name": "Chibi Korōka",
+      "ja": "ちび狐狼火",
+      "src": "new/chibi-koroka.webp",
+      "art": "chibi-koroka"
+    },
+    {
+      "name": "Chibi Oni Festival Spirit",
+      "ja": "ちび鬼祭りの精霊",
+      "src": "new/chibi-oni-festival-spirit.webp",
+      "art": "chibi-oni-festival-spirit"
+    },
+    {
+      "name": "Chibi Scorching Hiderigami",
+      "ja": "ちび灼熱の日照り神",
+      "src": "new/chibi-scorching-hiderigami.webp",
+      "art": "chibi-scorching-hiderigami"
+    },
+    {
+      "name": "Chibi Aosagibi",
+      "ja": "ちび青鷺火",
+      "src": "new/chibi-aosagibi.webp",
+      "art": "chibi-aosagibi"
+    },
+    {
+      "name": "Chibi Shuten Doji",
+      "ja": "ちび酒呑童子",
+      "src": "new/chibi-shuten-doji.webp",
+      "art": "chibi-shuten-doji"
+    },
+    {
+      "name": "Chibi Dark Samurai",
+      "ja": "ちび闇の侍",
+      "src": "new/chibi-dark-samurai.webp",
+      "art": "chibi-dark-samurai"
+    },
+    {
+      "name": "Chibi Kirin",
+      "ja": "ちび麒麟",
+      "src": "new/chibi-kirin.webp",
+      "art": "chibi-kirin"
+    },
+    {
+      "name": "Chibi Onmoraki",
+      "ja": "ちび陰摩羅鬼",
+      "src": "new/chibi-onmoraki.webp",
+      "art": "chibi-onmoraki"
+    },
+    {
+      "name": "Chibi Tsumujikaze",
+      "ja": "ちび旋風",
+      "src": "new/chibi-tsumujikaze.webp",
+      "art": "chibi-tsumujikaze"
+    },
+    {
+      "name": "Chibi Yamata no Orochi",
+      "ja": "ちび八岐大蛇",
+      "src": "new/chibi-yamata-no-orochi.webp",
+      "art": "chibi-yamata-no-orochi"
+    }
+  ]
+}

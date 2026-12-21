@@ -1,0 +1,8 @@
+[
+  {
+    "id": "welcome",
+    "title": "Welcome to Yokai Cards!",
+    "message": "Thanks for playing. Here's a pack on us.",
+    "reward": { "packs": 1 }
+  }
+]

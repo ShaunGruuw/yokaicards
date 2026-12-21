@@ -1,0 +1,142 @@
+[
+  {
+    "id": "Fire",
+    "name": "Fire",
+    "color": "#FF7700",
+    "icon": "assets/icons/elements/big/icon_elem_fire.png",
+    "strongAgainst": [
+      "Wood",
+      "Ice"
+    ],
+    "weakAgainst": [
+      "Water",
+      "Earth"
+    ]
+  },
+  {
+    "id": "Lightning",
+    "name": "Lightning",
+    "color": "#ffd63d",
+    "icon": "assets/icons/elements/big/icon_elem_lightning.png",
+    "strongAgainst": [
+      "Ice",
+      "Shadow"
+    ],
+    "weakAgainst": [
+      "Earth",
+      "Wood"
+    ]
+  },
+  {
+    "id": "Ice",
+    "name": "Ice",
+    "color": "#CDEBE1",
+    "icon": "assets/icons/elements/big/icon_elem_ice.png",
+    "strongAgainst": [
+      "Earth",
+      "Wind"
+    ],
+    "weakAgainst": [
+      "Lightning",
+      "Fire"
+    ]
+  },
+  {
+    "id": "Wood",
+    "name": "Wood",
+    "color": "#777A44",
+    "icon": "assets/icons/elements/big/icon_elem_wood.png",
+    "strongAgainst": [
+      "Water",
+      "Lightning"
+    ],
+    "weakAgainst": [
+      "Fire",
+      "Toxic"
+    ]
+  },
+  {
+    "id": "Water",
+    "name": "Water",
+    "color": "#2666b0",
+    "icon": "assets/icons/elements/big/icon_elem_water.png",
+    "strongAgainst": [
+      "Fire",
+      "Earth"
+    ],
+    "weakAgainst": [
+      "Wood",
+      "Toxic"
+    ]
+  },
+  {
+    "id": "Earth",
+    "name": "Earth",
+    "color": "#be8354",
+    "icon": "assets/icons/elements/big/icon_elem_earth.png",
+    "strongAgainst": [
+      "Fire",
+      "Lightning"
+    ],
+    "weakAgainst": [
+      "Ice",
+      "Water"
+    ]
+  },
+  {
+    "id": "Wind",
+    "name": "Wind",
+    "color": "#2ff289",
+    "icon": "assets/icons/elements/big/icon_elem_wind.png",
+    "strongAgainst": [
+      "Light",
+      "Toxic"
+    ],
+    "weakAgainst": [
+      "Ice",
+      "Shadow"
+    ]
+  },
+  {
+    "id": "Shadow",
+    "name": "Shadow",
+    "color": "#7B7A72",
+    "icon": "assets/icons/elements/big/icon_elem_shadow.png",
+    "strongAgainst": [
+      "Wind",
+      "Light"
+    ],
+    "weakAgainst": [
+      "Light",
+      "Lightning"
+    ]
+  },
+  {
+    "id": "Light",
+    "name": "Light",
+    "color": "#f1f1f1",
+    "icon": "assets/icons/elements/big/icon_elem_light.png",
+    "strongAgainst": [
+      "Shadow",
+      "Toxic"
+    ],
+    "weakAgainst": [
+      "Shadow",
+      "Wind"
+    ]
+  },
+  {
+    "id": "Toxic",
+    "name": "Toxic",
+    "color": "#4db560",
+    "icon": "assets/icons/elements/big/icon_elem_toxic.png",
+    "strongAgainst": [
+      "Water",
+      "Wood"
+    ],
+    "weakAgainst": [
+      "Wind",
+      "Light"
+    ]
+  }
+]

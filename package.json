@@ -1,0 +1,39 @@
+{
+  "name": "yokai-cards",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite --mode yokai",
+    "dev": "vite --mode yokai",
+    "dev:yokai": "vite --mode yokai",
+    "dev:lan": "vite --host --mode yokai",
+    "build": "node scripts/build-all.mjs",
+    "build:all": "node scripts/build-all.mjs",
+    "build:yokai": "node scripts/typecheck.mjs yokai && vite build --mode yokai",
+    "preview": "vite preview --mode yokai",
+    "typecheck": "node scripts/typecheck.mjs",
+    "shots": "node scripts/shots.mjs",
+    "make-icons": "node scripts/make-icons.mjs",
+    "playfab:build": "node scripts/playfab-build.mjs",
+    "playfab:deploy": "node scripts/playfab-deploy.mjs",
+    "playfab:lock": "node scripts/playfab-lock.mjs",
+    "playfab:test": "node scripts/playfab-test.mjs",
+    "playfab:gift": "node scripts/playfab-gift.mjs",
+    "battle:test": "node scripts/battle-test.mjs",
+    "battle:arena": "node scripts/battle-arena.mjs"
+  },
+  "dependencies": {
+    "@fontsource/m-plus-rounded-1c": "^5.3.0",
+    "@fontsource/yusei-magic": "^5.3.0",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "puppeteer-core": "^25.17.0",
+    "sharp": "^0.35.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

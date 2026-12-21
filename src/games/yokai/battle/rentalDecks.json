@@ -1,0 +1,62 @@
+[
+  {
+    "id": "rental-fire",
+    "name": "Fire",
+    "ki": ["Fire"],
+    "cards": {"bakeneko": 2, "kitsune": 2, "bakecyochin": 2, "oni": 2, "nekomata": 1, "clear-fire-rising-flame": 2, "clear-fire-inferno": 1, "clear-fire-wildfire": 1, "clear-fire-flame-dash": 1, "clear-fire-ember-toss": 1, "clear-fire-ember-gamble": 1, "clear-fire-three-torches": 1, "festival-lantern": 2, "kusanagi": 1}
+  },
+  {
+    "id": "rental-lightning",
+    "name": "Lightning",
+    "ki": ["Lightning"],
+    "cards": {"tengu": 2, "spirit-raiko-oni": 2, "spirit-raijin": 2, "raijin": 2, "shadow-tengu": 1, "clear-lightning-sky-lance": 1, "clear-lightning-spark-horn": 1, "clear-lightning-thunderclap": 1, "clear-lightning-static-snap": 2, "clear-lightning-lucky-spark": 1, "clear-lightning-four-drums": 1, "clear-lightning-thunder-gods-drum": 1, "tengu-feather": 2, "kusanagi": 1}
+  },
+  {
+    "id": "rental-ice",
+    "name": "Ice",
+    "ki": ["Ice"],
+    "cards": {"futakuchi-onna": 2, "shadow-makuragaeshi": 2, "spirit-ubume": 2, "mining-mask": 2, "clear-shadow-nightmare-edge": 2, "clear-shadow-heavy-lament": 2, "clear-ice-frost-breath": 2, "clear-ice-hailstones": 2, "clear-ice-snow-dice": 1, "clear-ice-blizzard": 1, "kusanagi": 1, "harpoon": 1}
+  },
+  {
+    "id": "rental-wood",
+    "name": "Wood",
+    "ki": ["Wood"],
+    "cards": {"tanuki": 2, "tofu-kozo": 2, "jubokko": 2, "shadow-jubokko": 2, "clear-wood-leaf-shuriken": 1, "clear-wood-bean-sprout": 1, "clear-wood-thorn-coil": 1, "clear-wood-seedling": 2, "clear-wood-falling-acorns": 1, "clear-wood-seed-dice": 1, "clear-wood-great-cedar": 1, "herb-mortar": 2, "straw-decoy": 2}
+  },
+  {
+    "id": "rental-water",
+    "name": "Water",
+    "ki": ["Water"],
+    "cards": {"kappa": 2, "oogoi": 2, "ame-onna": 2, "umibozu": 2, "ryu": 1, "clear-water-tidal-slap": 2, "clear-water-tsunami": 1, "clear-water-carp-leap": 1, "clear-water-riptide": 1, "clear-water-wavelet": 1, "clear-water-skipping-stones": 1, "clear-water-towering-wave": 1, "fishing-net": 2, "harpoon": 1}
+  },
+  {
+    "id": "rental-earth",
+    "name": "Earth",
+    "ki": ["Earth"],
+    "cards": {"oni-miner": 2, "dorotabo": 2, "nurikabe": 2, "spirit-dorotabo": 2, "shadow-oni-miner": 1, "clear-earth-rockslide": 1, "clear-earth-landslide": 1, "clear-earth-mud-burrow": 1, "clear-earth-mud-claw": 1, "clear-earth-pebble-toss": 1, "clear-earth-rolling-stones": 1, "clear-earth-clay-dice": 1, "clear-earth-great-tremor": 1, "miners-hammer": 2, "mining-mask": 1}
+  },
+  {
+    "id": "rental-wind",
+    "name": "Wind",
+    "ki": ["Wind"],
+    "cards": {"shadow-ryu": 2, "clear-water-thunderhead": 2, "clear-water-falling-stars": 1, "spirit-karasu-tengu": 2, "karasu-tengu": 2, "shadow-karasu-tengu": 2, "clear-wind-feather-gale": 1, "clear-wind-diving-spear": 1, "clear-wind-breeze": 2, "clear-wind-scattered-leaves": 1, "clear-wind-wind-dice": 1, "clear-wind-typhoon": 1, "harpoon": 1, "kusanagi": 1}
+  },
+  {
+    "id": "rental-shadow",
+    "name": "Shadow",
+    "ki": ["Shadow"],
+    "cards": {"shadow-rokurokubi": 2, "makuragaeshi": 2, "shadow-noppera-bo": 2, "shadow-futakuchi-onna": 2, "nue": 1, "ubume": 1, "clear-shadow-long-coil": 1, "clear-shadow-dream-pull": 1, "clear-shadow-blank-stare": 1, "clear-shadow-hungry-mouth": 1, "clear-shadow-shade": 1, "clear-shadow-flickering-shadows": 1, "clear-shadow-bone-dice": 1, "clear-shadow-midnight-march": 1, "kusanagi": 1, "harpoon": 1}
+  },
+  {
+    "id": "rental-light",
+    "name": "Light",
+    "ki": ["Light"],
+    "cards": {"hakutaku": 2, "shadow-bakeneko": 2, "shadow-zashiki-warashi": 2, "shadow-bakecyochin": 1, "shadow-hakutaku": 1, "mining-mask": 2, "clear-fire-cat-burglar": 1, "clear-fire-lantern-blaze": 1, "clear-light-playtime": 1, "clear-light-glimmer": 2, "clear-light-scattered-light": 1, "clear-light-star-dice": 1, "clear-light-radiance": 1, "kusanagi": 1, "harpoon": 1}
+  },
+  {
+    "id": "rental-toxic",
+    "name": "Toxic",
+    "ki": ["Toxic"],
+    "cards": {"jorogumo": 2, "shadow-jorogumo": 2, "shadow-akaname": 2, "spirit-akaname": 2, "clear-toxic-venom-web": 1, "clear-toxic-web-fang": 1, "clear-toxic-slime-lash": 1, "clear-toxic-plague-tongue": 1, "clear-toxic-sting": 1, "clear-toxic-bitter-drops": 1, "clear-toxic-venom-dice": 1, "clear-toxic-miasma": 1, "jorogumo-silk": 2, "harpoon": 1, "shadow-tesso": 1}
+  }
+]

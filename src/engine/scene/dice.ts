@@ -1,0 +1,327 @@
+/**
+ * 3D dice for battles: d4, d6, d8, d10, d12 and d20 that tumble in and land on a given face, big, on their own
+ * canvas in an overlay above the dimmed battle. The rules decide the result first; the dice only
+ * show it.
+ *
+ *   const dice = new DiceRoller(overlayEl);
+ *   await dice.roll([[{ kind: 'd6', value: 5 }, { kind: 'd6', value: 2 }]]);   // one row: 2d6 together
+ *   await dice.roll([[{ kind: 'd8', value: 3, color: '#FF7700' }]]);           // in a colour of your own
+ *   dice.clear();
+ */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+export type DieKind = 'd4' | 'd6' | 'd8' | 'd10' | 'd12' | 'd20';
+
+interface Die {
+  mesh: THREE.Mesh;
+  /** Local normal of each face, by the number on it. */
+  normals: Map<number, THREE.Vector3>;
+}
+
+const ROLL_TIME = 0.95;
+
+/** One face's texture: the number in the middle of a light face (triangle faces: at its centroid; `small`: a kite or pentagon). */
+function faceTexture(n: number, triangle: boolean, color: string, small = false): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  g.fillStyle = color;
+  g.fillRect(0, 0, 128, 128);
+  g.fillStyle = ink(color);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = `bold ${triangle ? 40 : small ? 48 : 64}px system-ui, sans-serif`;
+  const y = triangle ? 128 * (1 - 0.43) : 64;
+  g.fillText(String(n), 64, y + 2);
+  // 6 and 9 look alike upside down.
+  if (n === 6 || n === 9) g.fillRect(64 - (triangle ? 10 : small ? 12 : 16), y + (triangle ? 20 : small ? 23 : 30), triangle ? 20 : small ? 24 : 32, triangle ? 4 : small ? 5 : 6);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+const COLORS: Record<DieKind, string> = { d4: '#ffe3b0', d6: '#fff6e6', d8: '#dff3d8', d10: '#ffd9d2', d12: '#ead9ff', d20: '#d9e8ff' };
+
+/** The number's colour on a face of this colour: dark on light faces, light on dark ones. */
+function ink(color: string): string {
+  const c = new THREE.Color(color);
+  return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b > 0.22 ? '#1b1426' : '#fff8ea';
+}
+
+function material(n: number, kind: DieKind, color: string): THREE.MeshStandardMaterial {
+  return new THREE.MeshStandardMaterial({ map: faceTexture(n, kind !== 'd6', color), roughness: 0.35, metalness: 0.05 });
+}
+
+/** A polyhedron with one material (and number) per triangle. */
+function polyDie(geo: THREE.BufferGeometry, kind: DieKind, color: string): Die {
+  const g = geo.toNonIndexed();
+  const pos = g.getAttribute('position');
+  const faces = pos.count / 3;
+  const uv = new Float32Array(pos.count * 2);
+  const normals = new Map<number, THREE.Vector3>();
+  const mats: THREE.Material[] = [];
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const c = new THREE.Vector3();
+  for (let f = 0; f < faces; f++) {
+    // Each triangle gets the whole texture's triangle, so the number sits at its centroid.
+    uv.set([0.5, 0.93, 0.06, 0.18, 0.94, 0.18], f * 6);
+    g.addGroup(f * 3, 3, f);
+    mats.push(material(f + 1, kind, color));
+    a.fromBufferAttribute(pos, f * 3);
+    b.fromBufferAttribute(pos, f * 3 + 1);
+    c.fromBufferAttribute(pos, f * 3 + 2);
+    normals.set(f + 1, a.clone().add(b).add(c).normalize());
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.computeVertexNormals();
+  return { mesh: new THREE.Mesh(g, mats), normals };
+}
+
+/**
+ * A polyhedron whose faces are more than one triangle (the d10's kites, the d12's pentagons):
+ * triangles that lie in one plane share a number, drawn at the middle of the face.
+ */
+function flatFaceDie(geo: THREE.BufferGeometry, color: string): Die {
+  const g = geo.index ? geo.toNonIndexed() : geo;
+  const pos = g.getAttribute('position');
+  const point = (i: number) => new THREE.Vector3().fromBufferAttribute(pos, i);
+  const faces: { normal: THREE.Vector3; tris: number[] }[] = [];
+  for (let f = 0; f < pos.count / 3; f++) {
+    const [a, b, c] = [point(f * 3), point(f * 3 + 1), point(f * 3 + 2)];
+    const normal = b.clone().sub(a).cross(c.clone().sub(a)).normalize();
+    const face = faces.find((x) => x.normal.dot(normal) > 0.999);
+    if (face) face.tris.push(f);
+    else faces.push({ normal, tris: [f] });
+  }
+  // One face's triangles in a row, so each face is one group (and one material).
+  const sorted = new Float32Array(pos.count * 3);
+  const uv = new Float32Array(pos.count * 2);
+  const normals = new Map<number, THREE.Vector3>();
+  const mats: THREE.Material[] = [];
+  let at = 0;
+  faces.forEach((face, n) => {
+    const points = face.tris.flatMap((f) => [point(f * 3), point(f * 3 + 1), point(f * 3 + 2)]);
+    const centre = points.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(points.length);
+    // "Up" on the face points at the corner furthest from its middle (a kite's sharp end).
+    const far = points.reduce((best, p) => (p.distanceTo(centre) > best.distanceTo(centre) ? p : best), points[0]);
+    const up = far.clone().sub(centre).normalize();
+    const right = up.clone().cross(face.normal).normalize();
+    const reach = far.distanceTo(centre) * 2.1;
+    for (const p of points) {
+      const d = p.clone().sub(centre);
+      uv.set([0.5 + d.dot(right) / reach, 0.5 + d.dot(up) / reach], at * 2);
+      sorted.set([p.x, p.y, p.z], at * 3);
+      at++;
+    }
+    g.addGroup(at - points.length, points.length, n);
+    mats.push(new THREE.MeshStandardMaterial({ map: faceTexture(n + 1, false, color, true), roughness: 0.35, metalness: 0.05 }));
+    normals.set(n + 1, face.normal);
+  });
+  g.setAttribute('position', new THREE.BufferAttribute(sorted, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.computeVertexNormals();
+  return { mesh: new THREE.Mesh(g, mats), normals };
+}
+
+/** A d10: ten kites round two points (a pentagonal trapezohedron). */
+function d10Geometry(size: number): THREE.BufferGeometry {
+  // The ring zigzags by ±LIFT, which is what makes each kite flat with the points at ±1.
+  const LIFT = 0.1056;
+  const ring = Array.from({ length: 10 }, (_, k) => new THREE.Vector3(Math.cos((k * Math.PI) / 5), k % 2 ? -LIFT : LIFT, Math.sin((k * Math.PI) / 5)));
+  const tris: THREE.Vector3[] = [];
+  for (let k = 0; k < 10; k++) {
+    // The kite whose far corner is ring[k]: its point is on the other side from that corner.
+    const tip = new THREE.Vector3(0, k % 2 ? 1 : -1, 0);
+    for (const [a, b] of [[ring[(k + 9) % 10], ring[k]], [ring[k], ring[(k + 1) % 10]]]) {
+      const outward = b.clone().sub(tip).cross(a.clone().sub(tip)).dot(tip.clone().add(a).add(b)) > 0;
+      tris.push(tip, ...(outward ? [b, a] : [a, b]));
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(tris.flatMap((p) => [p.x * size, p.y * size, p.z * size])), 3));
+  return g;
+}
+
+function cubeDie(color: string): Die {
+  // Opposite faces add up to 7: +x 1, −x 6, +y 2, −y 5, +z 3, −z 4 (BoxGeometry's material order).
+  const order = [1, 6, 2, 5, 3, 4];
+  const dirs = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -1)];
+  const geo = new RoundedBox(1, 0.12);
+  const mesh = new THREE.Mesh(geo, order.map((n) => material(n, 'd6', color)));
+  return { mesh, normals: new Map(order.map((n, i) => [n, dirs[i]])) };
+}
+
+/** A box with slightly rounded corners (a BoxGeometry whose corners are pulled in). */
+class RoundedBox extends THREE.BoxGeometry {
+  constructor(size: number, round: number) {
+    super(size, size, size, 6, 6, 6);
+    const p = this.getAttribute('position');
+    const v = new THREE.Vector3();
+    const h = size / 2;
+    const inner = h - round;
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      const c = new THREE.Vector3(THREE.MathUtils.clamp(v.x, -inner, inner), THREE.MathUtils.clamp(v.y, -inner, inner), THREE.MathUtils.clamp(v.z, -inner, inner));
+      const d = v.clone().sub(c);
+      if (d.length() > 0) d.setLength(round);
+      p.setXYZ(i, c.x + d.x, c.y + d.y, c.z + d.z);
+    }
+    this.computeVertexNormals();
+  }
+}
+
+/** `color`: the faces' colour (e.g. the attack's element); left out, each kind of die has its own. */
+function makeDie(kind: DieKind, color = COLORS[kind]): Die {
+  if (kind === 'd6') return cubeDie(color);
+  if (kind === 'd4') return polyDie(new THREE.TetrahedronGeometry(0.75), 'd4', color);
+  if (kind === 'd8') return polyDie(new THREE.OctahedronGeometry(0.72), 'd8', color);
+  if (kind === 'd10') return flatFaceDie(d10Geometry(0.68), color);
+  if (kind === 'd12') return flatFaceDie(new THREE.DodecahedronGeometry(0.64), color);
+  return polyDie(new THREE.IcosahedronGeometry(0.62), 'd20', color);
+}
+
+interface Rolling {
+  die: Die;
+  from: THREE.Vector3;
+  to: THREE.Vector3;
+  target: THREE.Quaternion;
+  axis: THREE.Vector3;
+  spin: number;
+  start: number;
+  scale: number;
+}
+
+/** Camera distance; the view is about VIEW_H world units tall at z = 0. */
+const CAM_Z = 20;
+const FOV = 30;
+
+/**
+ * Big dice on their own transparent canvas, filling `container` (an overlay above the screen).
+ * Each row of dice is thrown in together and lands at the same time; rows stack vertically
+ * (e.g. the NPC's 2d6 above yours).
+ */
+export class DiceRoller {
+  private renderer: THREE.WebGLRenderer;
+  private scene = new THREE.Scene();
+  private camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+  private rolling: Rolling[] = [];
+  private time = 0;
+  private last = 0;
+  private raf = 0;
+  private speed = 1;
+  private done: (() => void) | null = null;
+
+  constructor(private container: HTMLElement) {
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    const canvas = this.renderer.domElement;
+    canvas.className = 'dice-canvas';
+    Object.assign(canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none' });
+    container.append(canvas);
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    const key = new THREE.DirectionalLight(0xffffff, 1.6);
+    key.position.set(-3, 5, 8);
+    this.scene.add(key, new THREE.AmbientLight(0xffffff, 0.5));
+    this.camera.position.set(0, 0, CAM_Z);
+  }
+
+  private viewSize() {
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    const vh = 2 * CAM_Z * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+    return { vw: vh * (w / h), vh };
+  }
+
+  /** Throws the rows of dice in; resolves when they have all landed. They stay until clear(). A die's `color` is its faces' colour. */
+  roll(rows: { kind: DieKind; value: number; color?: string }[][], fast = false): Promise<void> {
+    this.clear();
+    const { vw, vh } = this.viewSize();
+    const most = Math.max(1, ...rows.map((r) => r.length));
+    const size = Math.min(vh * (rows.length > 1 ? 0.13 : 0.2), (vw * (rows.length > 1 ? 0.55 : 0.7)) / (most * 1.35));
+    const gap = size * 1.4;
+    rows.forEach((row, ri) => {
+      const y = rows.length === 1 ? 0 : (0.5 - ri / (rows.length - 1)) * vh * 0.36;
+      row.forEach((d, i) => {
+        const die = makeDie(d.kind, d.color);
+        const to = new THREE.Vector3((i - (row.length - 1) / 2) * gap, y, 0);
+        // Thrown in from the lower left, towards the camera then down onto the table.
+        const from = to.clone().add(new THREE.Vector3(-vw * 0.55 + Math.random() * size, -vh * 0.35, 3));
+        const n = die.normals.get(d.value) ?? new THREE.Vector3(0, 0, 1);
+        const target = new THREE.Quaternion()
+          .setFromAxisAngle(new THREE.Vector3(0, 0, 1), (Math.random() - 0.5) * 0.5)
+          .multiply(new THREE.Quaternion().setFromUnitVectors(n, new THREE.Vector3(0, 0, 1)));
+        const axis = new THREE.Vector3(Math.random() - 0.3, Math.random() - 0.5, Math.random() - 0.5).normalize();
+        die.mesh.scale.setScalar(size);
+        die.mesh.visible = false;
+        this.scene.add(die.mesh);
+        this.rolling.push({ die, from, to, target, axis, spin: Math.PI * (5 + Math.random() * 2), start: i * 0.05, scale: size });
+      });
+    });
+    this.speed = fast ? 2.2 : 1;
+    this.time = 0;
+    this.last = performance.now();
+    cancelAnimationFrame(this.raf);
+    const tick = (now: number) => {
+      this.frame(Math.min(0.05, (now - this.last) / 1000));
+      this.last = now;
+      this.renderer.render(this.scene, this.camera);
+      if (this.rolling.length) this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+    return new Promise((resolve) => (this.done = resolve));
+  }
+
+  clear() {
+    for (const r of this.rolling) {
+      r.die.mesh.removeFromParent();
+      r.die.mesh.geometry.dispose();
+      for (const m of r.die.mesh.material as THREE.MeshStandardMaterial[]) {
+        m.map?.dispose();
+        m.dispose();
+      }
+    }
+    this.rolling = [];
+    cancelAnimationFrame(this.raf);
+    this.renderer.clear();
+    this.done?.();
+    this.done = null;
+  }
+
+  dispose() {
+    this.clear();
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+  }
+
+  private frame(dt: number) {
+    this.time += dt * this.speed;
+    let settled = true;
+    for (const r of this.rolling) {
+      const t = THREE.MathUtils.clamp((this.time - r.start) / ROLL_TIME, 0, 1);
+      if (t < 1) settled = false;
+      const e = 1 - Math.pow(1 - t, 3);
+      const m = r.die.mesh;
+      m.visible = this.time >= r.start;
+      m.position.lerpVectors(r.from, r.to, e);
+      // Bounces that shrink, like a die hitting a table.
+      m.position.z += Math.abs(Math.sin(t * Math.PI * 2.5)) * (1 - t) * r.scale * 2;
+      // Spin that slows to a stop on the target face.
+      m.quaternion.copy(r.target).premultiply(new THREE.Quaternion().setFromAxisAngle(r.axis, r.spin * (1 - e)));
+    }
+    if (settled && this.done && this.rolling.length) {
+      const d = this.done;
+      this.done = null;
+      d();
+    }
+  }
+}

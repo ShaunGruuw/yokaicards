@@ -1,0 +1,10 @@
+[
+  {"id": "yayoi", "name": "Yayoi", "points": "Yayoi Rice", "coin": "assets/icons/coins/icon_rice_yayoi_rice.png", "festival": "assets/icons/festivals/icon_festival_02yayoi.png", "colors": ["#2c160c", "#7a4a26", "#c8995a"]},
+  {"id": "kofun", "name": "Kofun", "points": "Kofun Bronze", "coin": "assets/icons/coins/icon_coin_06Kofun_Bronze.png", "festival": "assets/icons/festivals/icon_festival_04kofun.png", "colors": ["#3a0c14", "#96303a", "#e08a86"]},
+  {"id": "asuka", "name": "Asuka", "points": "Wadōkaichin", "coin": "assets/icons/coins/icon_coin_02Wadokaichin.png", "festival": "assets/icons/festivals/icon_festival_05asuka.png", "colors": ["#0e2030", "#33597a", "#9ac0d0"]},
+  {"id": "hakuho", "name": "Hakuhō", "points": "Fuhonsen", "coin": "assets/icons/coins/icon_coin_07Fuhonsen.png", "festival": "assets/icons/festivals/icon_festival_hakuho.png", "colors": ["#10210f", "#3f6548", "#a9b878"]},
+  {"id": "nara", "name": "Nara", "points": "Magic", "coin": "assets/icons/ui/icon_skill_14magic.png", "festival": "assets/icons/festivals/icon_festival_06nara.png", "colors": ["#342511", "#86602d", "#d1a74d"]},
+  {"id": "heian", "name": "Heian", "points": "Kōchōsen", "coin": "assets/icons/coins/icon_coin_03Kochosen.png", "festival": "assets/icons/festivals/icon_festival_07heian.png", "colors": ["#071f1c", "#17564c", "#5fa88a"]},
+  {"id": "kamakura", "name": "Kamakura", "points": "Eirakusen", "coin": "assets/icons/coins/icon_coin_04Eirakusen.png", "festival": "assets/icons/festivals/icon_festival_08kamakura.png", "colors": ["#061b3a", "#12558c", "#38c0b8"]},
+  {"id": "muromachi", "name": "Muromachi", "points": "Kōshūsen", "coin": "assets/icons/coins/icon_coin_05Koshusen.png", "festival": "assets/icons/festivals/icon_festival_09muromachi.png", "colors": ["#3a0a24", "#a83a62", "#f0a8a0"]}
+]

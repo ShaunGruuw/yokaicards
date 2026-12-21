@@ -1,0 +1,8 @@
+node_modules/
+dist/
+shots/
+*.log
+.env.local
+.env.*.local
+playfab/generated/
+.env

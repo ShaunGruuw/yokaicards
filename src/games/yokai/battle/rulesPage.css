@@ -1,0 +1,88 @@
+/* The rules page (rulesPage.ts): a dialog with a row of buttons that jump to each section. */
+.rules-page .modal-body {
+  padding-top: 0;
+}
+.rp-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 0 4px;
+}
+.rules-page section {
+  outline: none;
+  padding-top: 14px;
+}
+.rules-page h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-title);
+  font-size: 19px;
+  color: var(--title);
+}
+.rules-page .modal-list {
+  margin: 0 0 10px;
+}
+.rules-page dl {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.rules-page dl > div {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.rules-page dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.rules-page dt .bt3-status {
+  flex: none;
+  font-size: 20px;
+  color: #fff;
+}
+.rules-page dt .bt3-status:not(:has(img)) {
+  font-size: 15px;
+}
+.rules-page dd {
+  margin: 2px 0 0;
+}
+.rp-chart {
+  width: 100%;
+  margin-bottom: 10px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.rp-chart th,
+.rp-chart td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: left;
+}
+.rp-chart thead th {
+  color: var(--text-muted);
+}
+.rp-el {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.rp-el + .rp-el {
+  margin-top: 3px;
+}
+.rp-el img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* The small buttons at the bottom of the Battle tab: the tutorial again, the rules. */
+.bt3-mode-small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.bt3-mode-rules {
+  border-radius: 999px;
+}
