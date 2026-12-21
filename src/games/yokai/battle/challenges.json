@@ -812,7 +812,7 @@
       "Wood"
     ],
     "cards": {
-      "admin-a1a-001": 2,
+      "admin-p-a-060": 2,
       "admin-a1a-002": 1,
       "admin-a1a-003": 1,
       "admin-a1a-004": 2,
@@ -833,7 +833,7 @@
     "setId": "yayoi",
     "name": "Admin Yayoi-014 & Festival Lantern",
     "stars": [
-      "admin-a1a-014",
+      "admin-p-a-028",
       "festival-lantern"
     ],
     "difficulty": "advanced",
@@ -849,7 +849,7 @@
       "admin-a1a-011": 2,
       "admin-a1a-012": 1,
       "admin-a1a-013": 2,
-      "admin-a1a-014": 2,
+      "admin-p-a-028": 2,
       "warm-broth": 1,
       "yokai-bait": 2,
       "travel-sack": 2,
@@ -1011,7 +1011,7 @@
       "Wood"
     ],
     "cards": {
-      "admin-a1a-001": 2,
+      "admin-p-a-060": 2,
       "admin-a1a-002": 1,
       "admin-a1a-041": 2,
       "admin-a1a-042": 1,
@@ -1085,7 +1085,7 @@
     "setId": "yayoi",
     "name": "Admin Yayoi-014 & Great Nekomata",
     "stars": [
-      "admin-a1a-014",
+      "admin-p-a-028",
       "shadow-nekomata"
     ],
     "difficulty": "expert",
@@ -1097,7 +1097,7 @@
       "shadow-oni-festival-spirit": 2,
       "clear-fire-grand-procession": 2,
       "admin-a1a-013": 2,
-      "admin-a1a-014": 2,
+      "admin-p-a-028": 2,
       "shadow-nekomata": 2,
       "warm-broth": 2,
       "light-yukata": 2,
@@ -1248,7 +1248,7 @@
     "name": "Admin Kofun-012 & Hanamaru",
     "stars": [
       "admin-a2-012",
-      "admin-a2-022"
+      "admin-p-a-116"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -1260,7 +1260,7 @@
       "admin-a2-005": 1,
       "admin-a2-008": 1,
       "admin-a2-009": 1,
-      "admin-a2-010": 1,
+      "admin-p-a-035": 1,
       "admin-a2-011": 1,
       "admin-a2-012": 1,
       "admin-a2-013": 1,
@@ -1271,7 +1271,7 @@
       "admin-a2-018": 1,
       "admin-a2-021": 1,
       "admin-a2-019": 1,
-      "admin-a2-022": 1,
+      "admin-p-a-116": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -1282,7 +1282,7 @@
     "name": "Admin Kofun-024 & Chibi Momotaro",
     "stars": [
       "admin-a2-024",
-      "admin-a2-143"
+      "admin-p-a-115"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -1294,7 +1294,7 @@
       "admin-a2-024": 1,
       "admin-a2-025": 1,
       "admin-a2-026": 1,
-      "admin-a2-027": 2,
+      "admin-p-a-040": 2,
       "admin-a2-028": 2,
       "admin-a2-030": 1,
       "admin-a2-130": 1,
@@ -1303,7 +1303,7 @@
       "admin-a2-133": 1,
       "admin-a2-134": 1,
       "admin-a2-142": 1,
-      "admin-a2-143": 1,
+      "admin-p-a-115": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -1348,7 +1348,7 @@
     "name": "Admin Kofun-053 & Admin Kofun-057",
     "stars": [
       "admin-a2-053",
-      "admin-a2-057"
+      "admin-p-a-036"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -1362,7 +1362,7 @@
       "admin-a2-054": 1,
       "admin-a2-055": 1,
       "admin-a2-056": 1,
-      "admin-a2-057": 1,
+      "admin-p-a-036": 1,
       "admin-a2-058": 2,
       "admin-a2-059": 2,
       "admin-a2-062": 1,
@@ -1388,7 +1388,7 @@
       "Shadow"
     ],
     "cards": {
-      "admin-a2-063": 1,
+      "admin-p-a-041": 1,
       "admin-a2-064": 1,
       "admin-a2-065": 1,
       "admin-a2-066": 1,
@@ -1446,7 +1446,7 @@
     "name": "Makura-kozō & Chibi Momotaro",
     "stars": [
       "admin-a2-109",
-      "admin-a2-143"
+      "admin-p-a-115"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -1469,7 +1469,7 @@
       "admin-a2-130": 1,
       "admin-a2-131": 1,
       "admin-a2-141": 1,
-      "admin-a2-143": 1,
+      "admin-p-a-115": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -1553,7 +1553,7 @@
       "admin-a2-024": 1,
       "admin-a2-025": 2,
       "admin-a2-026": 1,
-      "admin-a2-027": 2,
+      "admin-p-a-040": 2,
       "admin-a2-028": 2,
       "admin-a2-029": 1,
       "admin-a2-130": 2,
@@ -1586,7 +1586,7 @@
       "admin-a2-047": 1,
       "admin-a2-048": 1,
       "admin-a2-034": 1,
-      "admin-a2-050": 1,
+      "admin-p-a-048": 1,
       "admin-a2-049": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
@@ -1684,7 +1684,7 @@
     "setId": "kofun",
     "name": "Great Makura-kozō",
     "stars": [
-      "admin-a2-110"
+      "admin-p-a-042"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -1698,7 +1698,7 @@
       "admin-a2-101": 1,
       "admin-a2-104": 1,
       "admin-a2-109": 1,
-      "admin-a2-110": 1,
+      "admin-p-a-042": 1,
       "admin-a2-132": 2,
       "admin-a2-133": 2,
       "admin-a2-134": 1,
@@ -1751,7 +1751,7 @@
     ],
     "cards": {
       "admin-a2-062": 1,
-      "admin-a2-063": 2,
+      "admin-p-a-041": 2,
       "admin-a2-064": 2,
       "admin-a2-065": 1,
       "admin-a2-079": 1,
@@ -1808,7 +1808,7 @@
       "bakecyochin": 2,
       "clear-fire-flame-dash": 2,
       "gashadokuro": 2,
-      "admin-a2-027": 2,
+      "admin-p-a-040": 2,
       "admin-a2-028": 2,
       "admin-a2-029": 2,
       "yokai-bait": 2,
@@ -1831,7 +1831,7 @@
       "Water"
     ],
     "cards": {
-      "admin-a2-050": 2,
+      "admin-p-a-048": 2,
       "oonamazu": 2,
       "admin-a2-049": 2,
       "admin-a2-126": 2,
@@ -1926,7 +1926,7 @@
     "setId": "kofun",
     "name": "Great Makura-kozō & Great Admin Promo-100",
     "stars": [
-      "admin-a2-110",
+      "admin-p-a-042",
       "admin-a2-099"
     ],
     "difficulty": "expert",
@@ -1937,7 +1937,7 @@
     "cards": {
       "admin-a2-098": 2,
       "admin-a2-099": 2,
-      "admin-a2-110": 2,
+      "admin-p-a-042": 2,
       "karasu-tengu": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -1963,7 +1963,7 @@
     "cards": {
       "spirit-ubume": 2,
       "clear-shadow-heavy-lament": 2,
-      "admin-a2-111": 2,
+      "admin-p-a-039": 2,
       "admin-a2-119": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -1992,7 +1992,7 @@
       "admin-a2a-005": 1,
       "admin-a2a-006": 2,
       "admin-a2a-007": 1,
-      "admin-a2a-008": 1,
+      "admin-p-a-043": 1,
       "admin-a2a-001": 1,
       "admin-a2a-009": 1,
       "admin-a2a-064": 1,
@@ -2092,7 +2092,7 @@
       "admin-a2a-066": 1,
       "admin-a2a-067": 1,
       "admin-a2a-068": 1,
-      "admin-a2a-063": 1,
+      "admin-p-a-049": 1,
       "admin-a2a-070": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -2117,7 +2117,7 @@
       "admin-a2a-005": 1,
       "admin-a2a-006": 2,
       "admin-a2a-007": 1,
-      "admin-a2a-008": 1,
+      "admin-p-a-043": 1,
       "admin-a2a-001": 2,
       "admin-a2a-062": 2,
       "admin-a2a-010": 1,
@@ -2147,7 +2147,7 @@
       "admin-a2a-066": 2,
       "admin-a2a-067": 2,
       "admin-a2a-068": 1,
-      "admin-a2a-063": 1,
+      "admin-p-a-049": 1,
       "admin-a2a-070": 1,
       "admin-a2a-071": 1,
       "warm-broth": 1,
@@ -2190,7 +2190,7 @@
     "name": "Great Chibi Inugami Gyobu & Heaven's Drum",
     "stars": [
       "admin-a2a-071",
-      "admin-a2a-026"
+      "admin-p-a-044"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -2199,13 +2199,13 @@
     ],
     "cards": {
       "admin-a2a-025": 2,
-      "admin-a2a-026": 1,
+      "admin-p-a-044": 1,
       "admin-a2a-027": 2,
       "admin-a2a-028": 1,
       "admin-a2a-035": 1,
       "admin-a2a-064": 2,
       "admin-a2a-065": 1,
-      "admin-a2a-063": 1,
+      "admin-p-a-049": 1,
       "admin-a2a-069": 1,
       "admin-a2a-070": 1,
       "admin-a2a-071": 1,
@@ -2232,7 +2232,7 @@
       "admin-a2a-038": 2,
       "admin-a2a-043": 2,
       "admin-a2a-044": 1,
-      "admin-a2a-045": 2,
+      "admin-p-a-046": 2,
       "admin-a2a-046": 2,
       "admin-a2a-047": 1,
       "admin-a2a-036": 2,
@@ -2341,7 +2341,7 @@
       "Fire"
     ],
     "cards": {
-      "admin-a2-027": 2,
+      "admin-p-a-040": 2,
       "admin-a2-028": 2,
       "admin-a2-029": 2,
       "admin-a2a-013": 2,
@@ -2367,7 +2367,7 @@
       "Water"
     ],
     "cards": {
-      "admin-a2-050": 2,
+      "admin-p-a-048": 2,
       "admin-a2-049": 2,
       "spirit-noppera-bo": 2,
       "admin-a2a-022": 2,
@@ -2395,7 +2395,7 @@
     ],
     "cards": {
       "admin-a2a-025": 2,
-      "admin-a2a-026": 2,
+      "admin-p-a-044": 2,
       "admin-a2-061": 2,
       "admin-a2a-071": 2,
       "yokai-bait": 2,
@@ -2421,7 +2421,7 @@
     ],
     "cards": {
       "spirit-ittan-momen": 2,
-      "admin-a2a-045": 2,
+      "admin-p-a-046": 2,
       "admin-a2a-046": 2,
       "admin-a2a-047": 2,
       "admin-a1a-047": 2,
@@ -2498,7 +2498,7 @@
       "Wood"
     ],
     "cards": {
-      "admin-a2b-005": 2,
+      "admin-p-a-052": 2,
       "admin-a2b-006": 2,
       "admin-a2b-007": 1,
       "admin-a2b-001": 2,
@@ -2534,7 +2534,7 @@
       "admin-a2b-013": 2,
       "admin-a2b-058": 2,
       "admin-a2b-059": 1,
-      "admin-a2b-068": 1,
+      "admin-p-a-051": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
       "travel-sack": 2,
@@ -2587,8 +2587,8 @@
       "admin-a2b-024": 1,
       "admin-a2b-026": 2,
       "admin-a2b-027": 2,
-      "admin-a2b-028": 1,
-      "admin-a2b-025": 2,
+      "admin-p-a-054": 1,
+      "admin-p-a-058": 2,
       "admin-a2b-022": 1,
       "admin-a2b-062": 2,
       "admin-a2b-063": 1,
@@ -2639,11 +2639,11 @@
       "Earth"
     ],
     "cards": {
-      "admin-a2b-042": 2,
+      "admin-p-a-059": 2,
       "admin-a2b-043": 1,
       "admin-a2b-037": 2,
       "admin-a2b-038": 2,
-      "admin-a2b-039": 1,
+      "admin-p-a-055": 1,
       "admin-a2b-040": 1,
       "admin-a2b-041": 1,
       "admin-a2b-044": 1,
@@ -2726,13 +2726,13 @@
     "cards": {
       "admin-a2b-033": 2,
       "admin-a2b-034": 1,
-      "admin-a2b-064": 2,
+      "admin-p-a-057": 2,
       "admin-a2b-065": 1,
       "admin-a2b-060": 2,
       "admin-a2b-061": 1,
       "admin-a2b-066": 2,
       "admin-a2b-067": 1,
-      "admin-a2b-068": 2,
+      "admin-p-a-051": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
       "travel-sack": 2,
@@ -2808,7 +2808,7 @@
     "cards": {
       "admin-a2b-018": 2,
       "admin-a2b-019": 2,
-      "admin-a2-050": 2,
+      "admin-p-a-048": 2,
       "spirit-zashiki-warashi": 2,
       "admin-a1a-019": 2,
       "light-yukata": 2,
@@ -2835,7 +2835,7 @@
       "spirit-tengu": 2,
       "clear-lightning-storm-fan": 2,
       "admin-a2-053": 2,
-      "admin-a2b-025": 2,
+      "admin-p-a-058": 2,
       "admin-a2b-022": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -2887,7 +2887,7 @@
     ],
     "cards": {
       "spirit-ittan-momen": 2,
-      "admin-a2b-042": 2,
+      "admin-p-a-059": 2,
       "admin-a2b-043": 2,
       "uwan": 2,
       "light-yukata": 2,
@@ -2905,7 +2905,7 @@
     "name": "Great Admin Promo 2-040 & Great Makura-kozō",
     "stars": [
       "admin-a2b-048",
-      "admin-a2-110"
+      "admin-p-a-042"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -2917,7 +2917,7 @@
       "admin-a2b-048": 2,
       "admin-a2b-050": 2,
       "admin-a2b-051": 2,
-      "admin-a2-110": 2,
+      "admin-p-a-042": 2,
       "yokai-bait": 2,
       "dark-horn": 2,
       "travel-sack": 2,
@@ -2932,7 +2932,7 @@
     "name": "Great Admin Promo 2-038 & Oshiroi Baba",
     "stars": [
       "admin-a2b-054",
-      "admin-a2-111"
+      "admin-p-a-039"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -2943,7 +2943,7 @@
       "admin-a2b-052": 2,
       "admin-a2b-053": 2,
       "admin-a2b-054": 2,
-      "admin-a2-111": 2,
+      "admin-p-a-039": 2,
       "admin-a2a-069": 2,
       "yokai-bait": 2,
       "leather-hide": 2,
@@ -3066,7 +3066,7 @@
     "setId": "heian",
     "name": "Island Stone Mill",
     "stars": [
-      "admin-a3-002"
+      "admin-p-a-069"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -3075,7 +3075,7 @@
     ],
     "cards": {
       "admin-a3-001": 1,
-      "admin-a3-002": 1,
+      "admin-p-a-069": 1,
       "admin-a3-005": 1,
       "admin-a3-009": 1,
       "admin-a3-010": 1,
@@ -3130,7 +3130,7 @@
     "setId": "heian",
     "name": "Island Wildfire",
     "stars": [
-      "admin-a3-041"
+      "admin-p-a-070"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -3139,7 +3139,7 @@
     ],
     "cards": {
       "admin-a3-040": 1,
-      "admin-a3-041": 1,
+      "admin-p-a-070": 1,
       "admin-a3-042": 1,
       "admin-a3-043": 1,
       "admin-a3-045": 1,
@@ -3150,7 +3150,7 @@
       "admin-a3-054": 1,
       "admin-a3-044": 1,
       "admin-a3-056": 1,
-      "admin-a3-097": 1,
+      "admin-p-a-071": 1,
       "yokai-bait": 2,
       "soy-sauce": 1,
       "admin-a3-145": 1,
@@ -3209,7 +3209,7 @@
       "admin-a3-079": 1,
       "admin-a3-081": 1,
       "admin-a3-082": 1,
-      "admin-a3-083": 1,
+      "admin-p-a-066": 1,
       "admin-a3-070": 1,
       "admin-a3-084": 1,
       "admin-a3-088": 1,
@@ -3226,7 +3226,7 @@
     "setId": "heian",
     "name": "Admin Heian-100",
     "stars": [
-      "admin-a3-100"
+      "admin-p-a-068"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -3241,7 +3241,7 @@
       "admin-a3-095": 1,
       "admin-a3-098": 1,
       "admin-a3-099": 1,
-      "admin-a3-100": 1,
+      "admin-p-a-068": 1,
       "admin-a3-101": 1,
       "admin-a3-102": 1,
       "admin-a3-103": 1,
@@ -3333,7 +3333,7 @@
     ],
     "cards": {
       "admin-a3-001": 2,
-      "admin-a3-002": 1,
+      "admin-p-a-069": 1,
       "admin-a3-005": 1,
       "admin-a3-009": 1,
       "admin-a3-010": 1,
@@ -3393,7 +3393,7 @@
     ],
     "cards": {
       "admin-a3-040": 2,
-      "admin-a3-041": 1,
+      "admin-p-a-070": 1,
       "admin-a3-045": 1,
       "admin-a3-046": 1,
       "admin-a3-047": 2,
@@ -3401,7 +3401,7 @@
       "admin-a3-054": 1,
       "admin-a3-044": 1,
       "admin-a3-056": 1,
-      "admin-a3-097": 2,
+      "admin-p-a-071": 2,
       "admin-a3-049": 1,
       "warm-broth": 2,
       "yokai-bait": 2,
@@ -3453,7 +3453,7 @@
       "admin-a3-072": 1,
       "admin-a3-078": 2,
       "admin-a3-079": 2,
-      "admin-a3-085": 2,
+      "admin-p-a-067": 2,
       "admin-a3-086": 2,
       "admin-a3-087": 1,
       "admin-a3-084": 1,
@@ -3482,7 +3482,7 @@
       "admin-a3-096": 1,
       "admin-a3-098": 1,
       "admin-a3-099": 1,
-      "admin-a3-100": 1,
+      "admin-p-a-068": 1,
       "admin-a3-101": 1,
       "admin-a3-102": 2,
       "admin-a3-103": 1,
@@ -3535,7 +3535,7 @@
       "Ice"
     ],
     "cards": {
-      "admin-a3-085": 2,
+      "admin-p-a-067": 2,
       "admin-a3-086": 2,
       "admin-a3-122": 1,
       "admin-a3-093": 2,
@@ -3624,7 +3624,7 @@
       "admin-a3-046": 2,
       "admin-a3-047": 1,
       "admin-a3-048": 2,
-      "admin-a3-097": 2,
+      "admin-p-a-071": 2,
       "admin-a3-049": 2,
       "warm-broth": 1,
       "light-yukata": 1,
@@ -3652,7 +3652,7 @@
     "cards": {
       "admin-a2a-025": 2,
       "admin-a3-058": 2,
-      "admin-a2b-025": 2,
+      "admin-p-a-058": 2,
       "admin-a3-066": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -3678,7 +3678,7 @@
       "Shadow"
     ],
     "cards": {
-      "admin-a3-085": 2,
+      "admin-p-a-067": 2,
       "admin-a3-086": 1,
       "admin-a3-087": 2,
       "admin-a2-078": 1,
@@ -3761,7 +3761,7 @@
       "Ice"
     ],
     "cards": {
-      "admin-a3-085": 2,
+      "admin-p-a-067": 2,
       "admin-a3-086": 1,
       "admin-a3-122": 2,
       "admin-a3-093": 2,
@@ -3795,7 +3795,7 @@
       "admin-a3a-016": 2,
       "admin-a3-133": 2,
       "admin-a3-136": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-054": 2,
       "admin-a3a-055": 1,
       "yokai-bait": 2,
@@ -3817,12 +3817,12 @@
     "cards": {
       "admin-a3-106": 2,
       "admin-a3-110": 2,
-      "admin-a3a-044": 2,
+      "admin-p-a-082": 2,
       "admin-a3a-039": 2,
       "admin-a3a-040": 1,
       "admin-a3-133": 2,
       "admin-a3-136": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-054": 2,
       "admin-a3a-055": 1,
       "yokai-bait": 2,
@@ -3849,7 +3849,7 @@
       "admin-a3a-051": 2,
       "admin-a3-133": 2,
       "admin-a3-136": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-054": 2,
       "admin-a3a-055": 1,
       "yokai-bait": 2,
@@ -3869,14 +3869,14 @@
       "Wood"
     ],
     "cards": {
-      "admin-a3a-008": 1,
+      "admin-p-a-075": 1,
       "admin-a3a-001": 2,
       "admin-a3a-002": 1,
       "admin-a3a-003": 2,
       "admin-a3a-004": 1,
       "admin-a3a-005": 1,
       "admin-a3a-007": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-058": 1,
       "admin-a3a-059": 2,
       "admin-a3a-062": 1,
@@ -3890,7 +3890,7 @@
     "setId": "kamakura",
     "name": "Spirit Komainu Miko",
     "stars": [
-      "admin-a3a-021"
+      "admin-p-a-074"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -3904,9 +3904,9 @@
       "admin-a3a-016": 2,
       "admin-a3a-017": 1,
       "admin-a3a-018": 2,
-      "admin-a3a-020": 1,
-      "admin-a3a-021": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-077": 1,
+      "admin-p-a-074": 1,
+      "admin-p-a-083": 2,
       "admin-a3a-058": 1,
       "admin-a3a-059": 1,
       "yokai-bait": 2,
@@ -3927,7 +3927,7 @@
       "Toxic"
     ],
     "cards": {
-      "admin-a3a-044": 2,
+      "admin-p-a-082": 2,
       "admin-a3a-045": 1,
       "admin-a3a-037": 2,
       "admin-a3a-038": 1,
@@ -3935,7 +3935,7 @@
       "admin-a3a-040": 1,
       "admin-a3a-041": 1,
       "admin-a3a-042": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-058": 1,
       "admin-a3a-059": 1,
       "admin-a3a-062": 1,
@@ -3948,7 +3948,7 @@
     "setId": "kamakura",
     "name": "Spirit Byobu-nozoki",
     "stars": [
-      "admin-a3a-053"
+      "admin-p-a-080"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -3962,8 +3962,8 @@
       "admin-a3a-050": 1,
       "admin-a3a-051": 2,
       "admin-a3a-052": 1,
-      "admin-a3a-053": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-080": 1,
+      "admin-p-a-083": 2,
       "admin-a3a-058": 1,
       "admin-a3a-059": 2,
       "yokai-bait": 2,
@@ -3988,7 +3988,7 @@
       "admin-a3a-029": 1,
       "admin-a3a-035": 2,
       "admin-a3a-036": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-058": 1,
       "admin-a3a-054": 2,
       "admin-a3a-055": 1,
@@ -4012,12 +4012,12 @@
       "Wood"
     ],
     "cards": {
-      "admin-a3a-008": 2,
+      "admin-p-a-075": 2,
       "admin-a3a-001": 2,
       "admin-a3a-002": 2,
       "admin-a3a-007": 2,
       "admin-a3a-006": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-058": 1,
       "admin-a3a-062": 1,
       "yokai-bait": 2,
@@ -4032,7 +4032,7 @@
     "setId": "kamakura",
     "name": "Great Chibi Komainu Miko",
     "stars": [
-      "admin-a3a-019"
+      "admin-p-a-084"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -4046,9 +4046,9 @@
       "admin-a3a-016": 2,
       "admin-a3a-017": 1,
       "admin-a3a-018": 1,
-      "admin-a3a-021": 1,
-      "admin-a3a-019": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-074": 1,
+      "admin-p-a-084": 1,
+      "admin-p-a-083": 2,
       "admin-a3a-058": 1,
       "yokai-bait": 2,
       "harvest-sickle": 1,
@@ -4097,7 +4097,7 @@
       "Toxic"
     ],
     "cards": {
-      "admin-a3a-044": 2,
+      "admin-p-a-082": 2,
       "admin-a3a-045": 1,
       "admin-a3a-037": 2,
       "admin-a3a-038": 1,
@@ -4154,7 +4154,7 @@
       "Wood"
     ],
     "cards": {
-      "admin-a3a-008": 2,
+      "admin-p-a-075": 2,
       "admin-a3a-007": 2,
       "admin-a3a-006": 2,
       "admin-a3a-062": 2,
@@ -4172,7 +4172,7 @@
     "setId": "kamakura",
     "name": "Great Chibi Komainu Miko & Great Raiko Oni",
     "stars": [
-      "admin-a3a-019",
+      "admin-p-a-084",
       "admin-a2b-022"
     ],
     "difficulty": "expert",
@@ -4182,9 +4182,9 @@
     ],
     "cards": {
       "admin-a3-066": 2,
-      "admin-a3a-021": 2,
+      "admin-p-a-074": 2,
       "admin-a2b-022": 1,
-      "admin-a3a-019": 2,
+      "admin-p-a-084": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
       "harvest-sickle": 2,
@@ -4208,7 +4208,7 @@
       "Earth"
     ],
     "cards": {
-      "admin-a2b-042": 2,
+      "admin-p-a-059": 2,
       "admin-a2-092": 2,
       "admin-a3-098": 2,
       "admin-a3a-033": 2,
@@ -4236,7 +4236,7 @@
       "Toxic"
     ],
     "cards": {
-      "admin-a3a-044": 2,
+      "admin-p-a-082": 2,
       "admin-a3a-045": 2,
       "admin-a3a-042": 2,
       "admin-a3a-043": 2,
@@ -4255,7 +4255,7 @@
     "name": "Great Island Mud Burrow & Oshiroi Baba",
     "stars": [
       "admin-a3a-047",
-      "admin-a2-111"
+      "admin-p-a-039"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -4267,7 +4267,7 @@
       "admin-a3-119": 2,
       "admin-a3a-046": 2,
       "admin-a3a-047": 2,
-      "admin-a2-111": 2,
+      "admin-p-a-039": 2,
       "yokai-bait": 2,
       "leather-hide": 2,
       "dark-horn": 2,
@@ -4292,7 +4292,7 @@
       "admin-a3b-003": 2,
       "admin-a3b-004": 1,
       "admin-a3b-006": 2,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-054": 2,
       "admin-a3b-058": 2,
       "admin-a3b-062": 2,
@@ -4318,7 +4318,7 @@
       "admin-a3b-011": 2,
       "admin-a3b-012": 1,
       "admin-a3b-014": 2,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-054": 2,
       "admin-a3b-058": 2,
       "admin-a3b-062": 2,
@@ -4340,11 +4340,11 @@
       "Water"
     ],
     "cards": {
-      "admin-a3b-018": 2,
+      "admin-p-a-085": 2,
       "admin-a3a-011": 2,
       "admin-a3b-022": 2,
       "admin-a3b-023": 1,
-      "admin-a3a-057": 2,
+      "admin-p-a-083": 2,
       "admin-a3a-054": 2,
       "admin-a3b-058": 2,
       "admin-a3b-062": 2,
@@ -4379,7 +4379,7 @@
       "admin-a3b-062": 1,
       "admin-a3b-063": 1,
       "admin-a3b-064": 1,
-      "admin-a3b-065": 1,
+      "admin-p-a-091": 1,
       "yokai-bait": 2,
       "admin-a3b-067": 1,
       "travel-sack": 2
@@ -4411,7 +4411,7 @@
       "admin-a3b-062": 1,
       "admin-a3b-063": 1,
       "admin-a3b-064": 1,
-      "admin-a3b-065": 1,
+      "admin-p-a-091": 1,
       "yokai-bait": 2,
       "admin-a3b-067": 1,
       "travel-sack": 2
@@ -4431,7 +4431,7 @@
       "Water"
     ],
     "cards": {
-      "admin-a3b-018": 1,
+      "admin-p-a-085": 1,
       "admin-a3b-019": 1,
       "admin-a3b-020": 1,
       "admin-a3b-021": 1,
@@ -4444,7 +4444,7 @@
       "admin-a3b-059": 1,
       "admin-a3b-060": 1,
       "admin-a3b-064": 1,
-      "admin-a3b-065": 1,
+      "admin-p-a-091": 1,
       "yokai-bait": 2,
       "admin-a3b-067": 1,
       "travel-sack": 2
@@ -4455,7 +4455,7 @@
     "setId": "muromachi",
     "name": "Thunderbeast Form",
     "stars": [
-      "admin-a3b-025"
+      "admin-p-a-086"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -4467,14 +4467,14 @@
       "admin-a3b-027": 1,
       "admin-a3b-054": 1,
       "admin-a3b-055": 2,
-      "admin-a3b-025": 1,
+      "admin-p-a-086": 1,
       "admin-a3b-058": 1,
       "admin-a3b-059": 1,
       "admin-a3b-060": 1,
       "admin-a3b-062": 2,
       "admin-a3b-063": 1,
       "admin-a3b-064": 1,
-      "admin-a3b-065": 1,
+      "admin-p-a-091": 1,
       "yokai-bait": 2,
       "admin-a3b-067": 1,
       "travel-sack": 2
@@ -4499,8 +4499,8 @@
       "admin-a3b-031": 1,
       "admin-a3b-032": 1,
       "admin-a3b-036": 1,
-      "admin-a3b-037": 1,
-      "admin-a3b-035": 1,
+      "admin-p-a-087": 1,
+      "admin-p-a-113": 1,
       "admin-a3b-055": 2,
       "admin-a3b-028": 1,
       "admin-a3b-033": 1,
@@ -4536,7 +4536,7 @@
       "admin-a3b-062": 2,
       "admin-a3b-063": 1,
       "admin-a3b-064": 1,
-      "admin-a3b-065": 1,
+      "admin-p-a-091": 1,
       "yokai-bait": 2,
       "admin-a3b-067": 1,
       "travel-sack": 2
@@ -4555,7 +4555,7 @@
       "Ice"
     ],
     "cards": {
-      "admin-a3b-048": 2,
+      "admin-p-a-090": 2,
       "admin-a3b-047": 2,
       "admin-a3b-049": 2,
       "admin-a3b-050": 1,
@@ -4565,7 +4565,7 @@
       "admin-a3b-062": 2,
       "admin-a3b-063": 1,
       "admin-a3b-064": 1,
-      "admin-a3b-065": 1,
+      "admin-p-a-091": 1,
       "yokai-bait": 2,
       "admin-a3b-067": 1,
       "travel-sack": 2
@@ -4577,7 +4577,7 @@
     "name": "Great Foxfire Form & Great Hiderigami",
     "stars": [
       "admin-a3b-009",
-      "admin-a3b-056"
+      "admin-p-a-109"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -4592,7 +4592,7 @@
       "admin-a3b-014": 2,
       "admin-a3b-015": 1,
       "admin-a3b-055": 2,
-      "admin-a3b-056": 1,
+      "admin-p-a-109": 1,
       "admin-a3b-008": 1,
       "admin-a3b-009": 1,
       "warm-broth": 1,
@@ -4644,14 +4644,14 @@
     "cards": {
       "admin-a3b-029": 2,
       "admin-a3b-030": 2,
-      "admin-a3b-035": 1,
+      "admin-p-a-113": 1,
       "admin-a3b-055": 2,
-      "admin-a3b-056": 1,
+      "admin-p-a-109": 1,
       "admin-a3b-033": 1,
       "admin-a3b-034": 1,
       "admin-a3b-054": 1,
       "admin-a3b-064": 2,
-      "admin-a3b-065": 1,
+      "admin-p-a-091": 1,
       "yokai-bait": 2,
       "admin-a3b-066": 1,
       "admin-a3b-067": 1,
@@ -4674,7 +4674,7 @@
     "cards": {
       "admin-a3b-055": 2,
       "admin-a3b-016": 1,
-      "admin-a3b-025": 1,
+      "admin-p-a-086": 1,
       "admin-a3b-051": 2,
       "admin-a3b-052": 2,
       "admin-a3b-053": 1,
@@ -4707,7 +4707,7 @@
       "admin-a3b-058": 2,
       "admin-a3b-059": 1,
       "admin-a3b-064": 2,
-      "admin-a3b-065": 1,
+      "admin-p-a-091": 1,
       "admin-a3b-057": 1,
       "yokai-bait": 2,
       "admin-a3b-067": 2,
@@ -4757,7 +4757,7 @@
     "cards": {
       "admin-a3b-010": 1,
       "admin-a3b-055": 2,
-      "admin-a3b-056": 2,
+      "admin-p-a-109": 2,
       "admin-a3b-008": 2,
       "admin-a3b-009": 2,
       "yokai-bait": 2,
@@ -4813,7 +4813,7 @@
     ],
     "cards": {
       "admin-a3b-055": 2,
-      "admin-a3b-056": 2,
+      "admin-p-a-109": 2,
       "admin-a3b-028": 2,
       "admin-a3b-033": 2,
       "admin-a3b-034": 2,
@@ -4845,7 +4845,7 @@
       "admin-a4-011": 2,
       "admin-a4-016": 2,
       "admin-a4-129": 2,
-      "admin-a4-135": 2,
+      "admin-a2-127": 2,
       "admin-a4-138": 2,
       "admin-a4-140": 2,
       "admin-a4-145": 1,
@@ -4871,7 +4871,7 @@
       "admin-a4-030": 2,
       "admin-a4-035": 2,
       "admin-a4-129": 2,
-      "admin-a4-135": 2,
+      "admin-a2-127": 2,
       "admin-a4-138": 2,
       "admin-a4-140": 2,
       "admin-a4-145": 1,
@@ -4894,10 +4894,10 @@
       "admin-a4-038": 2,
       "admin-a4-046": 2,
       "admin-a4-047": 1,
-      "admin-a4-049": 2,
+      "admin-p-a-099": 2,
       "admin-a4-051": 2,
       "admin-a4-129": 2,
-      "admin-a4-135": 2,
+      "admin-a2-127": 2,
       "admin-a4-138": 2,
       "admin-a4-140": 2,
       "admin-a4-145": 1,
@@ -4982,7 +4982,7 @@
       "admin-a4-046": 2,
       "admin-a4-047": 1,
       "admin-a4-048": 1,
-      "admin-a4-049": 1,
+      "admin-p-a-099": 1,
       "admin-a4-050": 1,
       "admin-a4-051": 1,
       "admin-a4-052": 1,
@@ -5107,9 +5107,9 @@
       "admin-a4-110": 1,
       "admin-a4-111": 1,
       "admin-a4-115": 1,
-      "admin-a4-116": 1,
+      "admin-p-a-100": 1,
       "admin-a4-117": 2,
-      "admin-a4-118": 1,
+      "admin-p-a-096": 1,
       "admin-a4-140": 1,
       "admin-a4-141": 1,
       "admin-a4-142": 1,
@@ -5165,10 +5165,10 @@
     "cards": {
       "admin-a4-035": 2,
       "admin-a4-036": 1,
-      "admin-a4-049": 2,
+      "admin-p-a-099": 2,
       "admin-a4-050": 1,
       "admin-a4-072": 2,
-      "admin-a4-135": 2,
+      "admin-a2-127": 2,
       "admin-a4-136": 2,
       "admin-a4-137": 1,
       "admin-a4-138": 2,
@@ -5252,7 +5252,7 @@
       "admin-a4-041": 2,
       "admin-a4-042": 2,
       "admin-a4-043": 1,
-      "admin-a4-049": 2,
+      "admin-p-a-099": 2,
       "admin-a4-050": 1,
       "admin-a4-051": 2,
       "admin-a4-052": 1,
@@ -5363,8 +5363,8 @@
       "admin-a4-113": 2,
       "admin-a4-114": 1,
       "admin-a4-117": 2,
-      "admin-a4-118": 1,
-      "admin-a4-120": 2,
+      "admin-p-a-096": 1,
+      "admin-p-a-117": 2,
       "admin-a4-134": 2,
       "admin-a4-112": 1,
       "admin-a4-142": 1,
@@ -5453,7 +5453,7 @@
       "shadow-jubokko": 2,
       "clear-wood-thorn-coil": 2,
       "clear-wood-great-blood-tree": 2,
-      "admin-a2-022": 2,
+      "admin-p-a-116": 2,
       "admin-a4-021": 2,
       "yokai-bait": 2,
       "admin-a3-144": 1,
@@ -5482,7 +5482,7 @@
       "admin-a4-032": 1,
       "admin-a4-033": 1,
       "admin-a4-034": 2,
-      "admin-a3a-021": 1,
+      "admin-p-a-074": 1,
       "admin-a4-066": 1,
       "admin-a4-149": 2,
       "yokai-bait": 2,
@@ -5538,7 +5538,7 @@
     "cards": {
       "admin-a4-064": 2,
       "admin-a4-065": 2,
-      "admin-a3a-021": 2,
+      "admin-p-a-074": 2,
       "admin-a4-066": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -5564,7 +5564,7 @@
     ],
     "cards": {
       "admin-a4-134": 2,
-      "admin-a3b-056": 2,
+      "admin-p-a-109": 2,
       "admin-a3b-028": 1,
       "admin-a3b-034": 2,
       "admin-a4-083": 2,
@@ -5591,7 +5591,7 @@
       "Earth"
     ],
     "cards": {
-      "admin-a2b-042": 2,
+      "admin-p-a-059": 2,
       "admin-a2-092": 2,
       "admin-a4-099": 2,
       "admin-a4-100": 2,
@@ -5612,7 +5612,7 @@
     "name": "Great Admin Muromachi-043 & Great Makura-kozō",
     "stars": [
       "admin-a4-112",
-      "admin-a2-110"
+      "admin-p-a-042"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -5620,8 +5620,8 @@
       "Toxic"
     ],
     "cards": {
-      "admin-a4-120": 2,
-      "admin-a2-110": 1,
+      "admin-p-a-117": 2,
+      "admin-p-a-042": 1,
       "admin-a4-134": 2,
       "admin-a3b-043": 1,
       "admin-a4-112": 2,
@@ -5651,7 +5651,7 @@
     "cards": {
       "admin-a4-006": 2,
       "admin-a4-123": 2,
-      "admin-a2-111": 2,
+      "admin-p-a-039": 2,
       "admin-a4-124": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -5679,7 +5679,7 @@
       "admin-a4-027": 2,
       "admin-a4-035": 2,
       "admin-a4a-008": 2,
-      "admin-a4-135": 1,
+      "admin-a2-127": 1,
       "admin-a4-138": 2,
       "admin-a4a-060": 2,
       "admin-a4a-064": 2,
@@ -5706,7 +5706,7 @@
       "admin-a4-055": 2,
       "admin-a4a-013": 2,
       "admin-a4a-014": 1,
-      "admin-a4-135": 1,
+      "admin-a2-127": 1,
       "admin-a4-138": 2,
       "admin-a4a-060": 2,
       "admin-a4a-064": 2,
@@ -5799,7 +5799,7 @@
     "setId": "admin_set_2",
     "name": "Admin Momoyama-022",
     "stars": [
-      "admin-a4a-022"
+      "admin-p-a-104"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -5811,7 +5811,7 @@
       "admin-a4a-016": 1,
       "admin-a4a-019": 1,
       "admin-a4a-021": 2,
-      "admin-a4a-022": 1,
+      "admin-p-a-104": 1,
       "admin-a4a-024": 1,
       "admin-a4a-057": 2,
       "admin-a4a-058": 1,
@@ -5857,7 +5857,7 @@
     "name": "Chibi Nikusui & Shadow Hitotsume Kozo",
     "stars": [
       "admin-a4a-037",
-      "admin-a4a-036"
+      "admin-p-a-101"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -5871,7 +5871,7 @@
       "admin-a4a-035": 1,
       "admin-a4a-038": 2,
       "admin-a4a-039": 1,
-      "admin-a4a-036": 1,
+      "admin-p-a-101": 1,
       "admin-a4a-037": 1,
       "admin-a4a-057": 1,
       "admin-a4a-058": 1,
@@ -5895,7 +5895,7 @@
       "Earth"
     ],
     "cards": {
-      "admin-a4a-043": 2,
+      "admin-p-a-108": 2,
       "admin-a4a-044": 1,
       "admin-a4a-040": 2,
       "admin-a4a-041": 1,
@@ -5940,7 +5940,7 @@
     "setId": "admin_set_2",
     "name": "Great Chibi Nekomata",
     "stars": [
-      "admin-a4a-010"
+      "admin-p-a-110"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -5950,7 +5950,7 @@
     "cards": {
       "admin-a4a-008": 2,
       "admin-a4a-009": 2,
-      "admin-a4a-010": 1,
+      "admin-p-a-110": 1,
       "admin-a4a-056": 1,
       "admin-a4a-066": 2,
       "admin-a4a-011": 2,
@@ -5979,7 +5979,7 @@
       "admin-a4a-016": 2,
       "admin-a4a-019": 2,
       "admin-a4a-021": 2,
-      "admin-a4a-022": 1,
+      "admin-p-a-104": 1,
       "admin-a4a-024": 2,
       "admin-a4a-023": 1,
       "admin-a4a-020": 1,
@@ -6022,7 +6022,7 @@
     "name": "Chibi Nikusui & Shadow Hitotsume Kozo",
     "stars": [
       "admin-a4a-037",
-      "admin-a4a-036"
+      "admin-p-a-101"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6036,7 +6036,7 @@
       "admin-a4a-035": 1,
       "admin-a4a-038": 2,
       "admin-a4a-039": 1,
-      "admin-a4a-036": 1,
+      "admin-p-a-101": 1,
       "admin-a4a-037": 2,
       "warm-broth": 1,
       "light-yukata": 1,
@@ -6062,7 +6062,7 @@
       "admin-a4a-014": 2,
       "admin-a4a-042": 1,
       "admin-a4a-023": 1,
-      "admin-a4a-043": 2,
+      "admin-p-a-108": 2,
       "admin-a4a-044": 2,
       "admin-a4a-045": 2,
       "admin-a4a-065": 2,
@@ -6104,7 +6104,7 @@
     "setId": "admin_set_2",
     "name": "Great Chibi Nekomata & Great Foxfire Form",
     "stars": [
-      "admin-a4a-010",
+      "admin-p-a-110",
       "admin-a3b-009"
     ],
     "difficulty": "expert",
@@ -6114,7 +6114,7 @@
     ],
     "cards": {
       "admin-a4-032": 2,
-      "admin-a4a-010": 2,
+      "admin-p-a-110": 2,
       "admin-a4-134": 2,
       "admin-a3b-009": 2,
       "light-yukata": 1,
@@ -6134,7 +6134,7 @@
     "name": "Great Suiko & Admin Momoyama-022",
     "stars": [
       "admin-a4a-020",
-      "admin-a4a-022"
+      "admin-p-a-104"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -6143,7 +6143,7 @@
     ],
     "cards": {
       "admin-a4a-021": 2,
-      "admin-a4a-022": 2,
+      "admin-p-a-104": 2,
       "admin-a4a-023": 2,
       "admin-a4a-020": 2,
       "light-yukata": 1,
@@ -6172,7 +6172,7 @@
     "cards": {
       "spirit-tengu": 2,
       "clear-lightning-storm-fan": 2,
-      "admin-a3a-021": 1,
+      "admin-p-a-074": 1,
       "admin-a4-066": 1,
       "admin-a2b-022": 1,
       "admin-a4a-025": 2,
@@ -6191,7 +6191,7 @@
     "name": "Chibi Nikusui & Shadow Hitotsume Kozo",
     "stars": [
       "admin-a4a-037",
-      "admin-a4a-036"
+      "admin-p-a-101"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -6202,7 +6202,7 @@
       "admin-a2-068": 2,
       "clear-shadow-ghost-cradle": 1,
       "clear-shadow-mothers-wail": 2,
-      "admin-a4a-036": 2,
+      "admin-p-a-101": 2,
       "admin-a4a-037": 2,
       "yokai-bait": 2,
       "admin-a3-144": 2,
@@ -6248,7 +6248,7 @@
     "setId": "admin_set_3",
     "name": "Admin Keichō-016",
     "stars": [
-      "admin-a4b-016"
+      "admin-a4-014"
     ],
     "difficulty": "beginner",
     "blurb": "",
@@ -6256,16 +6256,16 @@
       "Wood"
     ],
     "cards": {
-      "admin-a4b-011": 2,
-      "admin-a4b-020": 2,
-      "admin-a4b-038": 2,
-      "admin-a4b-014": 2,
-      "admin-a4b-016": 1,
-      "admin-a4b-267": 2,
-      "admin-a4b-277": 1,
-      "admin-a4b-272": 2,
-      "admin-a4b-294": 2,
-      "admin-a4b-290": 2,
+      "shadow-tofu-kozo": 2,
+      "admin-a2-006": 2,
+      "admin-a3-010": 2,
+      "admin-a4-013": 2,
+      "admin-a4-014": 1,
+      "admin-a3b-051": 2,
+      "shadow-zashiki-warashi": 1,
+      "admin-a1a-057": 2,
+      "admin-p-a-057": 2,
+      "admin-a3-129": 2,
       "yokai-bait": 2
     }
   },
@@ -6274,7 +6274,7 @@
     "setId": "admin_set_3",
     "name": "River Stones",
     "stars": [
-      "admin-a4b-112"
+      "clear-water-river-stones"
     ],
     "difficulty": "beginner",
     "blurb": "",
@@ -6282,16 +6282,16 @@
       "Water"
     ],
     "cards": {
-      "admin-a4b-083": 2,
-      "admin-a4b-093": 2,
-      "admin-a4b-110": 2,
-      "admin-a4b-112": 1,
-      "admin-a4b-102": 2,
-      "admin-a4b-267": 2,
-      "admin-a4b-277": 2,
-      "admin-a4b-272": 2,
-      "admin-a4b-294": 1,
-      "admin-a4b-290": 2,
+      "kappa": 2,
+      "spirit-ryu": 2,
+      "spirit-kappa": 2,
+      "clear-water-river-stones": 1,
+      "admin-a4-060": 2,
+      "admin-a3b-051": 2,
+      "shadow-zashiki-warashi": 2,
+      "admin-a1a-057": 2,
+      "admin-p-a-057": 1,
+      "admin-a3-129": 2,
       "yokai-bait": 2
     }
   },
@@ -6300,7 +6300,7 @@
     "setId": "admin_set_3",
     "name": "Admin Keichō-207",
     "stars": [
-      "admin-a4b-207"
+      "admin-a2a-046"
     ],
     "difficulty": "beginner",
     "blurb": "",
@@ -6308,16 +6308,16 @@
       "Earth"
     ],
     "cards": {
-      "admin-a4b-189": 2,
-      "admin-a4b-203": 2,
-      "admin-a4b-205": 2,
-      "admin-a4b-207": 1,
-      "admin-a4b-216": 2,
-      "admin-a4b-267": 2,
-      "admin-a4b-277": 2,
-      "admin-a4b-272": 1,
-      "admin-a4b-294": 2,
-      "admin-a4b-290": 2,
+      "shadow-oni-miner": 2,
+      "admin-a2a-042": 2,
+      "admin-p-a-046": 2,
+      "admin-a2a-046": 1,
+      "admin-a3-093": 2,
+      "admin-a3b-051": 2,
+      "shadow-zashiki-warashi": 2,
+      "admin-a1a-057": 1,
+      "admin-p-a-057": 2,
+      "admin-a3-129": 2,
       "yokai-bait": 2
     }
   },
@@ -6326,7 +6326,7 @@
     "setId": "admin_set_3",
     "name": "Admin Keichō-053",
     "stars": [
-      "admin-a4b-053"
+      "admin-a2b-007"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -6334,22 +6334,22 @@
       "Wood"
     ],
     "cards": {
-      "admin-a4b-032": 1,
-      "admin-a4b-034": 1,
-      "admin-a4b-036": 1,
-      "admin-a4b-049": 1,
-      "admin-a4b-051": 1,
-      "admin-a4b-053": 1,
-      "admin-a4b-038": 1,
-      "admin-a4b-040": 1,
-      "admin-a4b-047": 1,
-      "admin-a4b-014": 1,
-      "admin-a4b-016": 1,
-      "admin-a4b-018": 1,
-      "admin-a4b-025": 1,
-      "admin-a4b-027": 1,
-      "admin-a4b-045": 1,
-      "admin-a4b-030": 1,
+      "admin-a1a-004": 1,
+      "admin-a1a-005": 1,
+      "admin-a1a-006": 1,
+      "admin-p-a-052": 1,
+      "admin-a2b-006": 1,
+      "admin-a2b-007": 1,
+      "admin-a3-010": 1,
+      "admin-a3-011": 1,
+      "admin-p-a-075": 1,
+      "admin-a4-013": 1,
+      "admin-a4-014": 1,
+      "admin-a4-015": 1,
+      "admin-a4-023": 1,
+      "admin-a4-024": 1,
+      "admin-a3a-007": 1,
+      "admin-p-a-116": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -6359,7 +6359,7 @@
     "setId": "admin_set_3",
     "name": "Yuki Warashi",
     "stars": [
-      "admin-a4b-076"
+      "admin-a2a-013"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -6367,21 +6367,21 @@
       "Fire"
     ],
     "cards": {
-      "admin-a4b-055": 1,
-      "admin-a4b-057": 1,
-      "admin-a4b-061": 1,
-      "admin-a4b-071": 1,
-      "admin-a4b-073": 1,
-      "admin-a4b-078": 1,
-      "admin-a4b-080": 1,
-      "admin-a4b-069": 1,
-      "admin-a4b-076": 1,
-      "admin-a4b-277": 1,
-      "admin-a4b-280": 1,
-      "admin-a4b-272": 1,
-      "admin-a4b-294": 1,
-      "admin-a4b-285": 1,
-      "admin-a4b-064": 1,
+      "bakeneko": 1,
+      "clear-fire-rising-flame": 1,
+      "shadow-oni-festival-spirit": 1,
+      "admin-p-a-040": 1,
+      "admin-a2-028": 1,
+      "admin-a3-030": 1,
+      "admin-a3-032": 1,
+      "admin-a3b-010": 1,
+      "admin-a2a-013": 1,
+      "shadow-zashiki-warashi": 1,
+      "karasu-tengu": 1,
+      "admin-a1a-057": 1,
+      "admin-p-a-057": 1,
+      "admin-a3b-055": 1,
+      "admin-a3b-008": 1,
       "warm-broth": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -6392,7 +6392,7 @@
     "setId": "admin_set_3",
     "name": "Mist Blade",
     "stars": [
-      "admin-a4b-114"
+      "clear-water-mist-blade"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -6400,22 +6400,22 @@
       "Water"
     ],
     "cards": {
-      "admin-a4b-083": 1,
-      "admin-a4b-085": 1,
-      "admin-a4b-093": 1,
-      "admin-a4b-110": 1,
-      "admin-a4b-112": 1,
-      "admin-a4b-114": 1,
-      "admin-a4b-096": 1,
-      "admin-a4b-116": 1,
-      "admin-a4b-118": 1,
-      "admin-a4b-088": 1,
-      "admin-a4b-090": 1,
-      "admin-a4b-102": 1,
-      "admin-a4b-104": 1,
-      "admin-a4b-108": 1,
-      "admin-a4b-285": 1,
-      "admin-a4b-099": 1,
+      "kappa": 1,
+      "clear-water-tidal-slap": 1,
+      "spirit-ryu": 1,
+      "spirit-kappa": 1,
+      "clear-water-river-stones": 1,
+      "clear-water-mist-blade": 1,
+      "admin-a1a-017": 1,
+      "admin-a3b-022": 1,
+      "admin-a3b-023": 1,
+      "admin-a4-041": 1,
+      "admin-a4-042": 1,
+      "admin-a4-060": 1,
+      "admin-a4-061": 1,
+      "admin-p-a-048": 1,
+      "admin-a3b-055": 1,
+      "admin-a1a-019": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -6425,7 +6425,7 @@
     "setId": "admin_set_3",
     "name": "Admin Keichō-137",
     "stars": [
-      "admin-a4b-137"
+      "admin-a2-053"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -6433,21 +6433,21 @@
       "Lightning"
     ],
     "cards": {
-      "admin-a4b-128": 1,
-      "admin-a4b-133": 1,
-      "admin-a4b-135": 1,
-      "admin-a4b-137": 1,
-      "admin-a4b-140": 1,
-      "admin-a4b-143": 1,
-      "admin-a4b-146": 1,
-      "admin-a4b-149": 1,
-      "admin-a4b-267": 1,
-      "admin-a4b-277": 1,
-      "admin-a4b-280": 1,
-      "admin-a4b-272": 1,
-      "admin-a4b-274": 1,
-      "admin-a4b-282": 1,
-      "admin-a4b-294": 1,
+      "shadow-raijin": 1,
+      "spirit-tengu": 1,
+      "clear-lightning-storm-fan": 1,
+      "admin-a2-053": 1,
+      "admin-a4-064": 1,
+      "admin-p-a-058": 1,
+      "admin-a3-066": 1,
+      "admin-p-a-074": 1,
+      "admin-a3b-051": 1,
+      "shadow-zashiki-warashi": 1,
+      "karasu-tengu": 1,
+      "admin-a1a-057": 1,
+      "admin-a1a-058": 1,
+      "admin-a2-124": 1,
+      "admin-p-a-057": 1,
       "yokai-bait": 2,
       "admin-a4b-318": 1,
       "travel-sack": 2
@@ -6458,7 +6458,7 @@
     "setId": "admin_set_3",
     "name": "Chibi Noppera Bo",
     "stars": [
-      "admin-a4b-170"
+      "admin-a2-078"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -6466,21 +6466,21 @@
       "Shadow"
     ],
     "cards": {
-      "admin-a4b-151": 1,
-      "admin-a4b-153": 1,
-      "admin-a4b-156": 1,
-      "admin-a4b-161": 1,
-      "admin-a4b-164": 1,
-      "admin-a4b-166": 1,
-      "admin-a4b-168": 1,
-      "admin-a4b-180": 1,
-      "admin-a4b-182": 1,
-      "admin-a4b-173": 1,
-      "admin-a4b-175": 1,
-      "admin-a4b-185": 1,
-      "admin-a4b-187": 1,
-      "admin-a4b-178": 1,
-      "admin-a4b-170": 1,
+      "shadow-futakuchi-onna": 1,
+      "clear-shadow-hungry-mouth": 1,
+      "yuki-onna": 1,
+      "admin-a2-066": 1,
+      "admin-a2-068": 1,
+      "admin-a2-069": 1,
+      "clear-shadow-mothers-wail": 1,
+      "admin-p-a-067": 1,
+      "admin-a3-086": 1,
+      "admin-a3b-031": 1,
+      "admin-a3b-032": 1,
+      "admin-a3b-036": 1,
+      "admin-p-a-087": 1,
+      "admin-a3-077": 1,
+      "admin-a2-078": 1,
       "warm-broth": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -6491,7 +6491,7 @@
     "setId": "admin_set_3",
     "name": "Admin Keichō-212",
     "stars": [
-      "admin-a4b-212"
+      "admin-a2-092"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -6499,21 +6499,21 @@
       "Earth"
     ],
     "cards": {
-      "admin-a4b-189": 1,
-      "admin-a4b-191": 1,
-      "admin-a4b-194": 1,
-      "admin-a4b-203": 1,
-      "admin-a4b-205": 1,
-      "admin-a4b-207": 1,
-      "admin-a4b-210": 1,
-      "admin-a4b-212": 1,
-      "admin-a4b-216": 1,
-      "admin-a4b-218": 1,
-      "admin-a4b-220": 1,
-      "admin-a4b-200": 1,
-      "admin-a4b-198": 1,
-      "admin-a4b-224": 1,
-      "admin-a4b-272": 1,
+      "shadow-oni-miner": 1,
+      "clear-earth-boulder-lift": 1,
+      "shadow-dorotabo": 1,
+      "admin-a2a-042": 1,
+      "admin-p-a-046": 1,
+      "admin-a2a-046": 1,
+      "admin-p-a-059": 1,
+      "admin-a2-092": 1,
+      "admin-a3-093": 1,
+      "admin-p-a-071": 1,
+      "admin-a3a-032": 1,
+      "admin-a4-099": 1,
+      "admin-a2a-036": 1,
+      "admin-a1a-047": 1,
+      "admin-a1a-057": 1,
       "warm-broth": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -6524,7 +6524,7 @@
     "setId": "admin_set_3",
     "name": "Admin Keichō-239",
     "stars": [
-      "admin-a4b-239"
+      "admin-a3b-043"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -6532,21 +6532,21 @@
       "Toxic"
     ],
     "cards": {
-      "admin-a4b-242": 1,
-      "admin-a4b-226": 1,
-      "admin-a4b-228": 1,
-      "admin-a4b-230": 1,
-      "admin-a4b-236": 1,
-      "admin-a4b-233": 1,
-      "admin-a4b-246": 1,
-      "admin-a4b-277": 1,
-      "admin-a4b-280": 1,
-      "admin-a4b-272": 1,
-      "admin-a4b-274": 1,
-      "admin-a4b-282": 1,
-      "admin-a4b-285": 1,
-      "admin-a4b-239": 1,
-      "admin-a4b-306": 1,
+      "admin-a2-098": 1,
+      "admin-a2a-048": 1,
+      "admin-a2a-049": 1,
+      "admin-a2a-050": 1,
+      "admin-a2b-047": 1,
+      "admin-a3-110": 1,
+      "admin-a3a-042": 1,
+      "shadow-zashiki-warashi": 1,
+      "karasu-tengu": 1,
+      "admin-a1a-057": 1,
+      "admin-a1a-058": 1,
+      "admin-a2-124": 1,
+      "admin-a3b-055": 1,
+      "admin-a3b-043": 1,
+      "admin-p-a-051": 1,
       "warm-broth": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -6557,7 +6557,7 @@
     "setId": "admin_set_3",
     "name": "Admin Keichō-255",
     "stars": [
-      "admin-a4b-255"
+      "admin-a3-119"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -6565,21 +6565,21 @@
       "Ice"
     ],
     "cards": {
-      "admin-a4b-216": 1,
-      "admin-a4b-255": 1,
-      "admin-a4b-262": 1,
-      "admin-a4b-264": 1,
-      "admin-a4b-249": 1,
-      "admin-a4b-257": 1,
-      "admin-a4b-260": 1,
-      "admin-a4b-277": 1,
-      "admin-a4b-280": 1,
-      "admin-a4b-272": 1,
-      "admin-a4b-274": 1,
-      "admin-a4b-282": 1,
-      "admin-a4b-290": 1,
-      "admin-a4b-292": 1,
-      "admin-a4b-285": 1,
+      "admin-a3-093": 1,
+      "admin-a3-119": 1,
+      "admin-a2b-052": 1,
+      "admin-a2b-053": 1,
+      "admin-a3a-046": 1,
+      "admin-a3-121": 1,
+      "admin-a3-123": 1,
+      "shadow-zashiki-warashi": 1,
+      "karasu-tengu": 1,
+      "admin-a1a-057": 1,
+      "admin-a1a-058": 1,
+      "admin-a2-124": 1,
+      "admin-a3-129": 1,
+      "admin-a3-130": 1,
+      "admin-a3b-055": 1,
       "warm-broth": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -6590,7 +6590,7 @@
     "setId": "admin_set_3",
     "name": "Admin Keichō-302",
     "stars": [
-      "admin-a4b-302"
+      "admin-a3a-061"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -6598,20 +6598,20 @@
       "Light"
     ],
     "cards": {
-      "admin-a4b-277": 1,
-      "admin-a4b-280": 1,
-      "admin-a4b-272": 1,
-      "admin-a4b-274": 1,
-      "admin-a4b-282": 2,
-      "admin-a4b-294": 1,
-      "admin-a4b-290": 1,
-      "admin-a4b-292": 1,
-      "admin-a4b-285": 1,
-      "admin-a4b-306": 1,
-      "admin-a4b-300": 1,
-      "admin-a4b-302": 1,
-      "admin-a4b-297": 1,
-      "admin-a4b-304": 1,
+      "shadow-zashiki-warashi": 1,
+      "karasu-tengu": 1,
+      "admin-a1a-057": 1,
+      "admin-a1a-058": 1,
+      "admin-a2-124": 2,
+      "admin-p-a-057": 1,
+      "admin-a3-129": 1,
+      "admin-a3-130": 1,
+      "admin-a3b-055": 1,
+      "admin-p-a-051": 1,
+      "admin-a3a-060": 1,
+      "admin-a3a-061": 1,
+      "admin-a2a-069": 1,
+      "admin-a3a-062": 1,
       "warm-broth": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -6622,8 +6622,8 @@
     "setId": "admin_set_3",
     "name": "Great Chibi Hanamaru & Great Chibi Kijimuna",
     "stars": [
-      "admin-a4b-044",
-      "admin-a4b-023"
+      "admin-a3a-006",
+      "admin-a4-021"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6631,19 +6631,19 @@
       "Wood"
     ],
     "cards": {
-      "admin-a4b-049": 2,
-      "admin-a4b-051": 2,
-      "admin-a4b-053": 2,
-      "admin-a4b-047": 2,
-      "admin-a4b-045": 2,
-      "admin-a4b-044": 1,
-      "admin-a4b-023": 1,
-      "admin-a4b-304": 1,
+      "admin-p-a-052": 2,
+      "admin-a2b-006": 2,
+      "admin-a2b-007": 2,
+      "admin-p-a-075": 2,
+      "admin-a3a-007": 2,
+      "admin-a3a-006": 1,
+      "admin-a4-021": 1,
+      "admin-a3a-062": 1,
       "yokai-bait": 2,
       "admin-a4b-324": 1,
       "travel-sack": 2,
-      "admin-a4b-328": 1,
-      "admin-a4b-350": 1
+      "admin-a1-266": 1,
+      "admin-a3a-069": 1
     }
   },
   {
@@ -6651,8 +6651,8 @@
     "setId": "admin_set_3",
     "name": "Crimson Hellfire & Great Nekomata",
     "stars": [
-      "admin-a4b-059",
-      "admin-a4b-067"
+      "clear-fire-crimson-hellfire",
+      "shadow-nekomata"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6660,19 +6660,19 @@
       "Fire"
     ],
     "cards": {
-      "admin-a4b-055": 2,
-      "admin-a4b-057": 2,
-      "admin-a4b-059": 1,
-      "admin-a4b-069": 2,
-      "admin-a4b-067": 1,
-      "admin-a4b-285": 2,
-      "admin-a4b-064": 2,
-      "admin-a4b-297": 1,
+      "bakeneko": 2,
+      "clear-fire-rising-flame": 2,
+      "clear-fire-crimson-hellfire": 1,
+      "admin-a3b-010": 2,
+      "shadow-nekomata": 1,
+      "admin-a3b-055": 2,
+      "admin-a3b-008": 2,
+      "admin-a2a-069": 1,
       "yokai-bait": 2,
-      "admin-a4b-314": 1,
+      "admin-a3-144": 1,
       "admin-a4b-310": 1,
       "travel-sack": 2,
-      "admin-a4b-346": 1
+      "admin-a1a-068": 1
     }
   },
   {
@@ -6680,8 +6680,8 @@
     "setId": "admin_set_3",
     "name": "Great Akkorokamui & Great Oonamazu",
     "stars": [
-      "admin-a4b-107",
-      "admin-a4b-101"
+      "admin-a2-049",
+      "oonamazu"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6689,19 +6689,19 @@
       "Water"
     ],
     "cards": {
-      "admin-a4b-110": 2,
-      "admin-a4b-112": 2,
-      "admin-a4b-114": 2,
-      "admin-a4b-108": 2,
-      "admin-a4b-101": 1,
-      "admin-a4b-107": 1,
-      "admin-a4b-306": 1,
+      "spirit-kappa": 2,
+      "clear-water-river-stones": 2,
+      "clear-water-mist-blade": 2,
+      "admin-p-a-048": 2,
+      "oonamazu": 1,
+      "admin-a2-049": 1,
+      "admin-p-a-051": 1,
       "yokai-bait": 2,
-      "admin-a4b-314": 1,
+      "admin-a3-144": 1,
       "travel-sack": 2,
-      "admin-a4b-346": 2,
-      "admin-a4b-326": 1,
-      "admin-a4b-330": 1
+      "admin-a1a-068": 2,
+      "admin-a2-150": 1,
+      "admin-a2a-072": 1
     }
   },
   {
@@ -6709,7 +6709,7 @@
     "setId": "admin_set_3",
     "name": "Great Raiko Oni",
     "stars": [
-      "admin-a4b-131"
+      "raiko-oni"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6717,14 +6717,14 @@
       "Lightning"
     ],
     "cards": {
-      "admin-a4b-128": 2,
-      "admin-a4b-130": 1,
-      "admin-a4b-133": 2,
-      "admin-a4b-135": 2,
-      "admin-a4b-137": 2,
-      "admin-a4b-143": 2,
-      "admin-a4b-149": 1,
-      "admin-a4b-131": 1,
+      "shadow-raijin": 2,
+      "admin-a3-058": 1,
+      "spirit-tengu": 2,
+      "clear-lightning-storm-fan": 2,
+      "admin-a2-053": 2,
+      "admin-p-a-058": 2,
+      "admin-p-a-074": 1,
+      "raiko-oni": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
       "admin-a4b-310": 1,
@@ -6737,8 +6737,8 @@
     "setId": "admin_set_3",
     "name": "Great Nue & Great Spirit Ryu",
     "stars": [
-      "admin-a4b-158",
-      "admin-a4b-159"
+      "shadow-nue",
+      "admin-a1a-032"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6746,19 +6746,19 @@
       "Shadow"
     ],
     "cards": {
-      "admin-a4b-156": 1,
-      "admin-a4b-164": 2,
-      "admin-a4b-166": 2,
-      "admin-a4b-168": 2,
-      "admin-a4b-170": 1,
-      "admin-a4b-158": 1,
-      "admin-a4b-159": 1,
-      "admin-a4b-290": 2,
-      "admin-a4b-292": 2,
+      "yuki-onna": 1,
+      "admin-a2-068": 2,
+      "admin-a2-069": 2,
+      "clear-shadow-mothers-wail": 2,
+      "admin-a2-078": 1,
+      "shadow-nue": 1,
+      "admin-a1a-032": 1,
+      "admin-a3-129": 2,
+      "admin-a3-130": 2,
       "yokai-bait": 2,
-      "admin-a4b-314": 1,
+      "admin-a3-144": 1,
       "travel-sack": 2,
-      "admin-a4b-338": 1
+      "admin-a1-272": 1
     }
   },
   {
@@ -6766,8 +6766,8 @@
     "setId": "admin_set_3",
     "name": "Great Admin Kofun-092 & Great Admin Kofun-123",
     "stars": [
-      "admin-a4b-214",
-      "admin-a4b-209"
+      "admin-a2b-043",
+      "admin-a2a-047"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6775,19 +6775,19 @@
       "Earth"
     ],
     "cards": {
-      "admin-a4b-205": 2,
-      "admin-a4b-207": 2,
-      "admin-a4b-209": 1,
-      "admin-a4b-210": 2,
-      "admin-a4b-214": 1,
-      "admin-a4b-199": 2,
-      "admin-a4b-224": 1,
-      "admin-a4b-306": 2,
+      "admin-p-a-046": 2,
+      "admin-a2a-046": 2,
+      "admin-a2a-047": 1,
+      "admin-p-a-059": 2,
+      "admin-a2b-043": 1,
+      "admin-a2a-036": 2,
+      "admin-a1a-047": 1,
+      "admin-p-a-051": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
-      "admin-a4b-314": 1,
+      "admin-a3-144": 1,
       "travel-sack": 2,
-      "admin-a4b-326": 1
+      "admin-a2-150": 1
     }
   },
   {
@@ -6795,8 +6795,8 @@
     "setId": "admin_set_3",
     "name": "Great Chibi Ungaikyō & Great Admin Asuka-050",
     "stars": [
-      "admin-a4b-248",
-      "admin-a4b-232"
+      "admin-a3a-043",
+      "admin-a4-109"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6804,19 +6804,19 @@
       "Toxic"
     ],
     "cards": {
-      "admin-a4b-226": 2,
-      "admin-a4b-228": 2,
-      "admin-a4b-232": 1,
-      "admin-a4b-246": 2,
-      "admin-a4b-248": 1,
-      "admin-a4b-280": 1,
-      "admin-a4b-285": 2,
-      "admin-a4b-239": 2,
+      "admin-a2a-048": 2,
+      "admin-a2a-049": 2,
+      "admin-a4-109": 1,
+      "admin-a3a-042": 2,
+      "admin-a3a-043": 1,
+      "karasu-tengu": 1,
+      "admin-a3b-055": 2,
+      "admin-a3b-043": 2,
       "yokai-bait": 2,
-      "admin-a4b-314": 1,
+      "admin-a3-144": 1,
       "travel-sack": 2,
-      "admin-a4b-350": 1,
-      "admin-a4b-336": 1
+      "admin-a3a-069": 1,
+      "admin-a4-158": 1
     }
   },
   {
@@ -6824,8 +6824,8 @@
     "setId": "admin_set_3",
     "name": "Great Admin Ansei-095 & Great Oshiroi Baba",
     "stars": [
-      "admin-a4b-259",
-      "admin-a4b-252"
+      "admin-a3-122",
+      "admin-a4-124"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6833,19 +6833,19 @@
       "Ice"
     ],
     "cards": {
-      "admin-a4b-180": 2,
-      "admin-a4b-182": 2,
-      "admin-a4b-259": 1,
-      "admin-a4b-216": 2,
-      "admin-a4b-255": 2,
-      "admin-a4b-257": 2,
-      "admin-a4b-260": 1,
-      "admin-a4b-252": 1,
+      "admin-p-a-067": 2,
+      "admin-a3-086": 2,
+      "admin-a3-122": 1,
+      "admin-a3-093": 2,
+      "admin-a3-119": 2,
+      "admin-a3-121": 2,
+      "admin-a3-123": 1,
+      "admin-a4-124": 1,
       "yokai-bait": 2,
-      "admin-a4b-314": 1,
+      "admin-a3-144": 1,
       "admin-a4b-322": 1,
       "travel-sack": 2,
-      "admin-a4b-348": 1
+      "admin-a3-155": 1
     }
   },
   {
@@ -6853,8 +6853,8 @@
     "setId": "admin_set_3",
     "name": "Great Chibi Baku & Great Chibi Oni",
     "stars": [
-      "admin-a4b-289",
-      "admin-a4b-068"
+      "admin-a4-149",
+      "admin-a4-034"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -6864,19 +6864,19 @@
       "Lightning"
     ],
     "cards": {
-      "admin-a4b-068": 1,
-      "admin-a4b-280": 1,
-      "admin-a4b-290": 2,
-      "admin-a4b-292": 2,
-      "admin-a4b-306": 2,
-      "admin-a4b-300": 2,
-      "admin-a4b-302": 1,
-      "admin-a4b-297": 1,
-      "admin-a4b-289": 1,
+      "admin-a4-034": 1,
+      "karasu-tengu": 1,
+      "admin-a3-129": 2,
+      "admin-a3-130": 2,
+      "admin-p-a-051": 2,
+      "admin-a3a-060": 2,
+      "admin-a3a-061": 1,
+      "admin-a2a-069": 1,
+      "admin-a4-149": 1,
       "yokai-bait": 2,
       "admin-a4b-310": 1,
       "travel-sack": 2,
-      "admin-a4b-346": 2
+      "admin-a1a-068": 2
     }
   },
   {
@@ -6884,8 +6884,8 @@
     "setId": "admin_set_3",
     "name": "Great Chibi Hanamaru & Great Admin Kamakura-005",
     "stars": [
-      "admin-a4b-044",
-      "admin-a4b-042"
+      "admin-a3a-006",
+      "admin-a3-012"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -6893,17 +6893,17 @@
       "Wood"
     ],
     "cards": {
-      "admin-a4b-038": 2,
-      "admin-a4b-042": 2,
-      "admin-a4b-045": 2,
-      "admin-a4b-044": 2,
+      "admin-a3-010": 2,
+      "admin-a3-012": 2,
+      "admin-a3a-007": 2,
+      "admin-a3a-006": 2,
       "yokai-bait": 2,
-      "admin-a4b-314": 2,
+      "admin-a3-144": 2,
       "admin-a4b-324": 2,
       "travel-sack": 2,
-      "admin-a4b-328": 1,
-      "admin-a4b-346": 1,
-      "admin-a4b-350": 2
+      "admin-a1-266": 1,
+      "admin-a1a-068": 1,
+      "admin-a3a-069": 2
     }
   },
   {
@@ -6911,8 +6911,8 @@
     "setId": "admin_set_3",
     "name": "Crimson Hellfire & Great Nekomata",
     "stars": [
-      "admin-a4b-059",
-      "admin-a4b-067"
+      "clear-fire-crimson-hellfire",
+      "shadow-nekomata"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -6920,17 +6920,17 @@
       "Fire"
     ],
     "cards": {
-      "admin-a4b-055": 2,
-      "admin-a4b-059": 2,
+      "bakeneko": 2,
+      "clear-fire-crimson-hellfire": 2,
       "admin-a4-032": 2,
-      "admin-a4b-067": 2,
+      "shadow-nekomata": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
-      "admin-a4b-314": 2,
+      "admin-a3-144": 2,
       "admin-a4b-310": 2,
       "admin-a4b-320": 2,
       "travel-sack": 2,
-      "admin-a4b-326": 1
+      "admin-a2-150": 1
     }
   },
   {
@@ -6938,8 +6938,8 @@
     "setId": "admin_set_3",
     "name": "Great Akkorokamui & Great Oonamazu",
     "stars": [
-      "admin-a4b-107",
-      "admin-a4b-101"
+      "admin-a2-049",
+      "oonamazu"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -6947,18 +6947,18 @@
       "Water"
     ],
     "cards": {
-      "admin-a4b-110": 2,
-      "admin-a4b-114": 2,
-      "admin-a4b-108": 2,
-      "admin-a4b-101": 1,
-      "admin-a4b-107": 2,
+      "spirit-kappa": 2,
+      "clear-water-mist-blade": 2,
+      "admin-p-a-048": 2,
+      "oonamazu": 1,
+      "admin-a2-049": 2,
       "yokai-bait": 2,
-      "admin-a4b-314": 2,
+      "admin-a3-144": 2,
       "admin-a4b-310": 1,
       "travel-sack": 2,
       "fishing-net": 1,
-      "admin-a4b-346": 2,
-      "admin-a4b-326": 1
+      "admin-a1a-068": 2,
+      "admin-a2-150": 1
     }
   },
   {
@@ -6966,8 +6966,8 @@
     "setId": "admin_set_3",
     "name": "Great Raiko Oni & Great Island Heaven's Drum",
     "stars": [
-      "admin-a4b-131",
-      "admin-a4b-130"
+      "raiko-oni",
+      "admin-a3-058"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -6976,16 +6976,16 @@
     ],
     "cards": {
       "admin-a2a-025": 2,
-      "admin-a4b-130": 2,
-      "admin-a4b-149": 2,
+      "admin-a3-058": 2,
+      "admin-p-a-074": 2,
       "admin-a4-066": 2,
-      "admin-a4b-131": 2,
+      "raiko-oni": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
       "admin-a4b-310": 1,
       "admin-a4b-320": 2,
       "travel-sack": 2,
-      "admin-a4b-326": 1
+      "admin-a2-150": 1
     }
   },
   {
@@ -6993,8 +6993,8 @@
     "setId": "admin_set_3",
     "name": "Great Nue & Great Spirit Ryu",
     "stars": [
-      "admin-a4b-158",
-      "admin-a4b-159"
+      "shadow-nue",
+      "admin-a1a-032"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -7002,18 +7002,18 @@
       "Shadow"
     ],
     "cards": {
-      "admin-a4b-164": 2,
-      "admin-a4b-168": 2,
-      "admin-a4b-158": 2,
-      "admin-a4b-159": 2,
+      "admin-a2-068": 2,
+      "clear-shadow-mothers-wail": 2,
+      "shadow-nue": 2,
+      "admin-a1a-032": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
-      "admin-a4b-316": 1,
-      "admin-a4b-314": 2,
+      "admin-a2-146": 1,
+      "admin-a3-144": 2,
       "travel-sack": 2,
-      "admin-a4b-334": 1,
+      "admin-a1-270": 1,
       "admin-a1a-066": 1,
-      "admin-a4b-326": 1
+      "admin-a2-150": 1
     }
   },
   {
@@ -7021,8 +7021,8 @@
     "setId": "admin_set_3",
     "name": "Great Admin Kofun-092 & Great Admin Asuka-038",
     "stars": [
-      "admin-a4b-214",
-      "admin-a4b-202"
+      "admin-a2b-043",
+      "admin-a4-100"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -7030,16 +7030,16 @@
       "Earth"
     ],
     "cards": {
-      "admin-a4b-210": 2,
-      "admin-a4b-214": 2,
-      "admin-a4b-200": 2,
-      "admin-a4b-202": 2,
+      "admin-p-a-059": 2,
+      "admin-a2b-043": 2,
+      "admin-a4-099": 2,
+      "admin-a4-100": 2,
       "admin-a4-101": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
       "admin-a4b-322": 2,
       "travel-sack": 2,
-      "admin-a4b-326": 2
+      "admin-a2-150": 2
     }
   },
   {
@@ -7047,8 +7047,8 @@
     "setId": "admin_set_3",
     "name": "Great Chibi Ungaikyō & Great Makura-kozō",
     "stars": [
-      "admin-a4b-248",
-      "admin-a4b-245"
+      "admin-a3a-043",
+      "admin-p-a-042"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -7056,18 +7056,18 @@
       "Toxic"
     ],
     "cards": {
-      "admin-a3a-044": 2,
+      "admin-p-a-082": 2,
       "admin-a3a-045": 2,
-      "admin-a4b-245": 2,
-      "admin-a4b-248": 2,
-      "admin-a4b-304": 1,
+      "admin-p-a-042": 2,
+      "admin-a3a-043": 2,
+      "admin-a3a-062": 1,
       "yokai-bait": 2,
       "admin-a4-154": 1,
       "travel-sack": 2,
-      "admin-a4b-346": 2,
-      "admin-a4b-326": 1,
-      "admin-a4b-342": 1,
-      "admin-a4b-350": 2
+      "admin-a1a-068": 2,
+      "admin-a2-150": 1,
+      "admin-a2-154": 1,
+      "admin-a3a-069": 2
     }
   },
   {
@@ -7075,8 +7075,8 @@
     "setId": "admin_set_3",
     "name": "Great Admin Ansei-095 & Great Kuraokami",
     "stars": [
-      "admin-a4b-259",
-      "admin-a4b-254"
+      "admin-a3-122",
+      "admin-a2-119"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -7084,18 +7084,18 @@
       "Ice"
     ],
     "cards": {
-      "admin-a4b-180": 2,
-      "admin-a4b-182": 1,
-      "admin-a4b-259": 2,
-      "admin-a4b-260": 1,
-      "admin-a4b-254": 2,
+      "admin-p-a-067": 2,
+      "admin-a3-086": 1,
+      "admin-a3-122": 2,
+      "admin-a3-123": 1,
+      "admin-a2-119": 2,
       "yokai-bait": 2,
-      "admin-a4b-314": 2,
+      "admin-a3-144": 2,
       "admin-a4b-322": 2,
       "travel-sack": 2,
-      "admin-a4b-326": 1,
-      "admin-a4b-342": 1,
-      "admin-a4b-348": 2
+      "admin-a2-150": 1,
+      "admin-a2-154": 1,
+      "admin-a3-155": 2
     }
   },
   {
@@ -7103,8 +7103,8 @@
     "setId": "admin_set_3",
     "name": "Great Chibi Baku & Great Chibi Oni",
     "stars": [
-      "admin-a4b-289",
-      "admin-a4b-068"
+      "admin-a4-149",
+      "admin-a4-034"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -7116,18 +7116,18 @@
     "cards": {
       "admin-a4-032": 1,
       "admin-a4-033": 1,
-      "admin-a4b-068": 2,
+      "admin-a4-034": 2,
       "admin-a4a-023": 1,
-      "admin-a4b-149": 1,
+      "admin-p-a-074": 1,
       "admin-a4-066": 1,
-      "admin-a4b-289": 2,
+      "admin-a4-149": 2,
       "yokai-bait": 2,
       "admin-a4b-310": 1,
       "admin-a4b-320": 2,
       "travel-sack": 2,
-      "admin-a4b-338": 1,
-      "admin-a4b-346": 2,
-      "admin-a4b-330": 1
+      "admin-a1-272": 1,
+      "admin-a1a-068": 2,
+      "admin-a2a-072": 1
     }
   },
   {
@@ -7157,7 +7157,7 @@
       "admin-b1-025": 1,
       "admin-b1-026": 1,
       "admin-b1-009": 1,
-      "admin-b1-180": 1,
+      "admin-p-b-005": 1,
       "admin-b1-181": 1,
       "admin-b1-185": 1,
       "yokai-bait": 2
@@ -7178,14 +7178,14 @@
     "cards": {
       "admin-b1-028": 1,
       "admin-b1-030": 1,
-      "admin-b1-033": 2,
+      "admin-p-b-007": 2,
       "admin-b1-034": 1,
       "admin-b1-037": 1,
       "admin-b1-039": 1,
       "admin-b1-041": 1,
       "admin-b1-042": 1,
       "admin-b1-045": 1,
-      "admin-b1-180": 1,
+      "admin-p-b-005": 1,
       "admin-b1-181": 1,
       "admin-b1-185": 1,
       "admin-b1-188": 1,
@@ -7209,7 +7209,7 @@
       "Water"
     ],
     "cards": {
-      "admin-b1-048": 1,
+      "admin-p-b-008": 1,
       "admin-b1-053": 1,
       "admin-b1-054": 1,
       "admin-b1-056": 1,
@@ -7223,7 +7223,7 @@
       "admin-b1-074": 1,
       "admin-b1-076": 1,
       "admin-b1-078": 1,
-      "admin-b1-180": 1,
+      "admin-p-b-005": 1,
       "admin-b1-181": 1,
       "admin-b1-188": 1,
       "yokai-bait": 2
@@ -7242,14 +7242,14 @@
       "Lightning"
     ],
     "cards": {
-      "admin-b1-082": 1,
+      "admin-p-b-015": 1,
       "admin-b1-083": 1,
       "admin-b1-086": 2,
       "admin-b1-087": 1,
       "admin-b1-090": 1,
       "admin-b1-092": 1,
       "admin-b1-095": 1,
-      "admin-b1-180": 1,
+      "admin-p-b-005": 1,
       "admin-b1-181": 1,
       "admin-b1-185": 1,
       "admin-b1-188": 1,
@@ -7408,8 +7408,8 @@
     ],
     "cards": {
       "admin-b1-028": 1,
-      "admin-b1-029": 1,
-      "admin-b1-033": 2,
+      "admin-p-b-013": 1,
+      "admin-p-b-007": 2,
       "admin-b1-034": 1,
       "admin-b1-035": 1,
       "admin-b1-037": 1,
@@ -7440,7 +7440,7 @@
       "Water"
     ],
     "cards": {
-      "admin-b1-048": 1,
+      "admin-p-b-008": 1,
       "admin-b1-049": 1,
       "admin-b1-050": 2,
       "admin-b1-051": 1,
@@ -7464,7 +7464,7 @@
     "setId": "admin_set_4",
     "name": "Admin Kan'ei-088 & Admin Kan'ei-084",
     "stars": [
-      "admin-b1-088",
+      "admin-p-b-004",
       "admin-b1-084"
     ],
     "difficulty": "intermediate",
@@ -7473,12 +7473,12 @@
       "Lightning"
     ],
     "cards": {
-      "admin-b1-082": 2,
+      "admin-p-b-015": 2,
       "admin-b1-083": 1,
       "admin-b1-084": 1,
       "admin-b1-086": 2,
       "admin-b1-087": 1,
-      "admin-b1-088": 1,
+      "admin-p-b-004": 1,
       "admin-b1-089": 1,
       "admin-b1-090": 1,
       "admin-b1-091": 1,
@@ -7510,7 +7510,7 @@
       "admin-b1-099": 1,
       "admin-b1-100": 1,
       "admin-b1-107": 1,
-      "admin-b1-108": 1,
+      "admin-p-b-010": 1,
       "admin-b1-112": 2,
       "admin-b1-113": 1,
       "admin-b1-114": 1,
@@ -7529,7 +7529,7 @@
     "setId": "admin_set_4",
     "name": "Admin Kan'ei-132 & Shadow Nurikabe",
     "stars": [
-      "admin-b1-132",
+      "admin-p-b-016",
       "admin-b1-137"
     ],
     "difficulty": "intermediate",
@@ -7545,7 +7545,7 @@
       "admin-b1-129": 1,
       "admin-b1-130": 2,
       "admin-b1-131": 1,
-      "admin-b1-132": 1,
+      "admin-p-b-016": 1,
       "admin-b1-143": 1,
       "admin-b1-144": 1,
       "admin-b1-137": 1,
@@ -7662,7 +7662,7 @@
       "Fire"
     ],
     "cards": {
-      "admin-b1-033": 2,
+      "admin-p-b-007": 2,
       "admin-b1-034": 2,
       "admin-b1-036": 1,
       "admin-b1-044": 1,
@@ -7670,7 +7670,7 @@
       "admin-b1-046": 1,
       "admin-b1-188": 2,
       "admin-b1-189": 2,
-      "admin-b1-208": 1,
+      "admin-b1-206": 1,
       "yokai-bait": 2,
       "hot-tongs": 1,
       "travel-sack": 2,
@@ -7698,7 +7698,7 @@
       "admin-b1-075": 1,
       "admin-b1-078": 2,
       "admin-b1-079": 2,
-      "admin-b1-208": 1,
+      "admin-b1-206": 1,
       "warm-broth": 1,
       "yokai-bait": 2,
       "iron-anvil": 1,
@@ -7724,9 +7724,9 @@
       "admin-b1-094": 1,
       "admin-b1-095": 2,
       "admin-b1-096": 2,
-      "admin-b1-184": 2,
+      "admin-p-b-011": 2,
       "admin-b1-081": 1,
-      "admin-b1-207": 1,
+      "admin-b1-206": 1,
       "light-yukata": 2,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -7750,7 +7750,7 @@
       "admin-b1-117": 2,
       "admin-b1-118": 2,
       "admin-b1-119": 1,
-      "admin-b1-106": 1,
+      "admin-p-b-025": 1,
       "admin-b1-196": 2,
       "admin-b1-102": 1,
       "admin-b1-198": 1,
@@ -7792,7 +7792,7 @@
     "setId": "admin_set_4",
     "name": "Ancient Hashihime",
     "stars": [
-      "admin-b1-151"
+      "admin-p-b-009"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -7805,7 +7805,7 @@
       "admin-b1-155": 2,
       "admin-b1-156": 2,
       "admin-b1-157": 1,
-      "admin-b1-151": 1,
+      "admin-p-b-009": 1,
       "admin-b1-198": 1,
       "admin-b1-199": 2,
       "admin-b1-200": 2,
@@ -7859,7 +7859,7 @@
       "admin-b1-017": 2,
       "admin-b1-018": 2,
       "admin-b1-002": 1,
-      "admin-b1-184": 2,
+      "admin-p-b-011": 2,
       "admin-a2a-010": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -7876,7 +7876,7 @@
     "name": "Ancient Admin Kan'ei-035 & Great Chibi Nekomata",
     "stars": [
       "admin-b1-036",
-      "admin-a4a-010"
+      "admin-p-a-110"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -7885,10 +7885,10 @@
     ],
     "cards": {
       "admin-a3b-010": 1,
-      "admin-b1-033": 2,
+      "admin-p-b-007": 2,
       "admin-b1-034": 1,
       "admin-b1-036": 2,
-      "admin-a4a-010": 2,
+      "admin-p-a-110": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
       "admin-a3-144": 2,
@@ -7940,9 +7940,9 @@
       "Lightning"
     ],
     "cards": {
-      "admin-a3a-021": 2,
+      "admin-p-a-074": 2,
       "admin-a2b-022": 1,
-      "admin-b1-184": 2,
+      "admin-p-b-011": 2,
       "admin-b1-081": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -7969,7 +7969,7 @@
     "cards": {
       "admin-b1-119": 1,
       "admin-a3-084": 1,
-      "admin-b1-106": 1,
+      "admin-p-b-025": 1,
       "admin-b1-121": 2,
       "admin-b1-196": 2,
       "admin-b1-102": 2,
@@ -8015,7 +8015,7 @@
     "setId": "admin_set_4",
     "name": "Ancient Hashihime & Admin Kan'ei-157",
     "stars": [
-      "admin-b1-151",
+      "admin-p-b-009",
       "admin-b1-157"
     ],
     "difficulty": "expert",
@@ -8027,8 +8027,8 @@
       "admin-b1-155": 2,
       "admin-b1-156": 1,
       "admin-b1-157": 2,
-      "admin-a4-120": 1,
-      "admin-b1-151": 2,
+      "admin-p-a-117": 1,
+      "admin-p-b-009": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
       "admin-a3-144": 2,
@@ -8086,10 +8086,10 @@
       "admin-b1a-007": 2,
       "admin-b1a-008": 1,
       "admin-b1a-009": 2,
-      "admin-b1-180": 2,
+      "admin-p-b-005": 2,
       "admin-b1-190": 2,
       "admin-b1-193": 1,
-      "admin-b1a-062": 2,
+      "admin-p-b-019": 2,
       "admin-b1a-056": 2,
       "yokai-bait": 2
     }
@@ -8114,7 +8114,7 @@
       "admin-b1a-011": 2,
       "admin-b1-199": 2,
       "admin-b1-209": 2,
-      "admin-b1a-062": 2,
+      "admin-p-b-019": 2,
       "admin-b1a-056": 2,
       "admin-b1a-057": 1,
       "yokai-bait": 2
@@ -8133,15 +8133,15 @@
       "Water"
     ],
     "cards": {
-      "admin-b1-048": 2,
+      "admin-p-b-008": 2,
       "admin-b1-063": 2,
       "admin-b1a-017": 2,
       "admin-b1a-018": 1,
       "admin-b1a-022": 2,
-      "admin-b1-180": 1,
+      "admin-p-b-005": 1,
       "admin-b1-188": 2,
       "admin-b1-199": 2,
-      "admin-b1a-062": 2,
+      "admin-p-b-019": 2,
       "admin-b1a-056": 2,
       "yokai-bait": 2
     }
@@ -8189,11 +8189,11 @@
     ],
     "cards": {
       "admin-b1a-011": 2,
-      "admin-b1a-012": 1,
+      "admin-p-b-020": 1,
       "admin-b1a-013": 1,
       "admin-b1a-015": 2,
       "admin-b1a-016": 1,
-      "admin-b1a-062": 1,
+      "admin-p-b-019": 1,
       "admin-b1a-063": 1,
       "admin-b1a-056": 2,
       "admin-b1a-057": 1,
@@ -8224,7 +8224,7 @@
       "admin-b1a-021": 2,
       "admin-b1a-022": 2,
       "admin-b1a-023": 1,
-      "admin-b1a-062": 1,
+      "admin-p-b-019": 1,
       "admin-b1a-063": 1,
       "admin-b1a-056": 1,
       "admin-b1a-057": 1,
@@ -8252,7 +8252,7 @@
       "admin-b1a-040": 1,
       "admin-b1a-043": 2,
       "admin-b1a-044": 1,
-      "admin-b1a-062": 2,
+      "admin-p-b-019": 2,
       "admin-b1a-063": 1,
       "admin-b1a-056": 1,
       "admin-b1a-057": 1,
@@ -8269,7 +8269,7 @@
     "setId": "admin_set_5",
     "name": "Chibi Kuraokami",
     "stars": [
-      "admin-b1a-054"
+      "admin-p-b-023"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -8281,8 +8281,8 @@
       "admin-b1a-051": 1,
       "admin-b1a-041": 2,
       "admin-b1a-053": 1,
-      "admin-b1a-054": 1,
-      "admin-b1a-062": 1,
+      "admin-p-b-023": 1,
+      "admin-p-b-019": 1,
       "admin-b1a-063": 1,
       "admin-b1a-056": 2,
       "admin-b1a-057": 1,
@@ -8336,11 +8336,11 @@
     ],
     "cards": {
       "admin-b1a-011": 2,
-      "admin-b1a-012": 2,
+      "admin-p-b-020": 2,
       "admin-b1a-014": 1,
       "admin-b1a-015": 2,
       "admin-b1a-016": 2,
-      "admin-b1a-062": 2,
+      "admin-p-b-019": 2,
       "admin-b1a-063": 1,
       "admin-b1a-064": 2,
       "warm-broth": 1,
@@ -8368,7 +8368,7 @@
       "admin-b1a-021": 1,
       "admin-b1a-022": 2,
       "admin-b1a-023": 2,
-      "admin-b1a-062": 2,
+      "admin-p-b-019": 2,
       "admin-b1a-063": 1,
       "admin-b1a-065": 1,
       "warm-broth": 1,
@@ -8394,7 +8394,7 @@
       "admin-b1a-040": 1,
       "admin-b1a-043": 2,
       "admin-b1a-044": 2,
-      "admin-b1a-062": 2,
+      "admin-p-b-019": 2,
       "admin-b1a-042": 1,
       "admin-b1a-059": 2,
       "admin-b1a-060": 2,
@@ -8421,7 +8421,7 @@
       "admin-b1a-052": 1,
       "admin-b1a-041": 2,
       "admin-b1a-053": 2,
-      "admin-b1a-054": 1,
+      "admin-p-b-023": 1,
       "admin-b1a-059": 2,
       "admin-b1a-060": 2,
       "admin-b1a-061": 1,
@@ -8465,7 +8465,7 @@
     "name": "Ancient Inferno Y & Great Chibi Nekomata",
     "stars": [
       "admin-b1a-014",
-      "admin-a4a-010"
+      "admin-p-a-110"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -8475,9 +8475,9 @@
     "cards": {
       "admin-a3b-010": 1,
       "admin-b1a-011": 2,
-      "admin-b1a-012": 2,
+      "admin-p-b-020": 2,
       "admin-b1a-014": 2,
-      "admin-a4a-010": 2,
+      "admin-p-a-110": 2,
       "yokai-bait": 2,
       "hot-tongs": 2,
       "leather-hide": 1,
@@ -8503,7 +8503,7 @@
       "admin-b1a-017": 2,
       "admin-b1a-018": 2,
       "admin-b1a-020": 2,
-      "admin-a2-050": 2,
+      "admin-p-a-048": 2,
       "admin-a1a-061": 1,
       "admin-a1a-019": 1,
       "light-yukata": 2,
@@ -8532,7 +8532,7 @@
       "admin-a2-091": 2,
       "admin-a2-092": 2,
       "admin-b1-124": 2,
-      "admin-b1a-062": 2,
+      "admin-p-b-019": 2,
       "admin-b1a-042": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
@@ -8560,7 +8560,7 @@
       "admin-b1a-052": 2,
       "admin-b1a-041": 2,
       "admin-b1a-053": 2,
-      "admin-b1a-055": 2,
+      "admin-p-b-012": 2,
       "yokai-bait": 2,
       "iron-anvil": 2,
       "travel-sack": 2,
@@ -8685,7 +8685,7 @@
     "setId": "admin_set_6",
     "name": "Admin Kyōhō-026",
     "stars": [
-      "admin-b2-026"
+      "admin-p-b-031"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -8695,7 +8695,7 @@
     "cards": {
       "admin-b2-024": 1,
       "admin-b2-025": 1,
-      "admin-b2-026": 1,
+      "admin-p-b-031": 1,
       "admin-b2-139": 1,
       "admin-b2-140": 1,
       "admin-b2-082": 2,
@@ -8767,7 +8767,7 @@
       "admin-b2-129": 1,
       "admin-b2-049": 2,
       "admin-b2-050": 1,
-      "admin-b2-052": 1,
+      "admin-p-b-027": 1,
       "admin-b2-051": 1,
       "admin-b2-056": 1,
       "admin-b2-057": 1,
@@ -8795,7 +8795,7 @@
       "admin-b2-067": 1,
       "admin-b2-068": 1,
       "admin-b2-131": 1,
-      "admin-b2-070": 1,
+      "admin-p-b-050": 1,
       "admin-b2-128": 1,
       "admin-b2-129": 1,
       "admin-b2-063": 2,
@@ -8894,7 +8894,7 @@
       "admin-b2-137": 1,
       "admin-b2-020": 2,
       "admin-b2-021": 1,
-      "admin-b2-138": 1,
+      "admin-p-b-030": 1,
       "admin-b2-142": 2,
       "admin-b2-143": 1,
       "yokai-bait": 2,
@@ -8945,7 +8945,7 @@
     "cards": {
       "admin-b2-024": 2,
       "admin-b2-025": 2,
-      "admin-b2-026": 1,
+      "admin-p-b-031": 1,
       "admin-b2-082": 2,
       "admin-b2-018": 1,
       "admin-b2-027": 1,
@@ -9006,7 +9006,7 @@
       "admin-b2-053": 2,
       "admin-b2-049": 2,
       "admin-b2-050": 1,
-      "admin-b2-052": 2,
+      "admin-p-b-027": 2,
       "admin-b2-056": 2,
       "admin-b2-057": 1,
       "light-yukata": 1,
@@ -9031,7 +9031,7 @@
     "cards": {
       "admin-b2-058": 2,
       "admin-b2-059": 1,
-      "admin-b2-070": 2,
+      "admin-p-b-050": 2,
       "admin-b2-063": 2,
       "admin-b2-064": 2,
       "admin-b2-066": 1,
@@ -9066,7 +9066,7 @@
       "admin-b2-129": 1,
       "admin-b2-077": 2,
       "admin-b2-078": 1,
-      "admin-b2-092": 2,
+      "admin-p-b-096": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -9121,7 +9121,7 @@
       "admin-b2-021": 1,
       "admin-b2-132": 2,
       "admin-b2-133": 1,
-      "admin-b2-138": 1,
+      "admin-p-b-030": 1,
       "yokai-bait": 2,
       "rice-bowl": 2,
       "travel-sack": 2,
@@ -9144,7 +9144,7 @@
     "cards": {
       "admin-b1-017": 1,
       "admin-b1-018": 1,
-      "admin-b1-184": 2,
+      "admin-p-b-011": 2,
       "admin-a2a-010": 2,
       "admin-b2-017": 2,
       "admin-b1-020": 1,
@@ -9171,7 +9171,7 @@
       "Fire"
     ],
     "cards": {
-      "admin-b1-033": 2,
+      "admin-p-b-007": 2,
       "admin-b1-034": 1,
       "admin-b1-036": 2,
       "admin-b2-027": 2,
@@ -9231,7 +9231,7 @@
       "admin-b2-054": 2,
       "admin-b2-055": 2,
       "admin-b2-053": 2,
-      "admin-b2-052": 2,
+      "admin-p-b-027": 2,
       "admin-a4a-025": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
@@ -9256,7 +9256,7 @@
       "Shadow"
     ],
     "cards": {
-      "admin-b2-070": 2,
+      "admin-p-b-050": 2,
       "shadow-nue": 1,
       "admin-b2-063": 2,
       "admin-b2-064": 1,
@@ -9359,7 +9359,7 @@
     "setId": "admin_set_7",
     "name": "Admin Hōreki-002",
     "stars": [
-      "admin-b2a-002"
+      "admin-p-b-069"
     ],
     "difficulty": "beginner",
     "blurb": "",
@@ -9368,7 +9368,7 @@
     ],
     "cards": {
       "admin-b2a-001": 2,
-      "admin-b2a-002": 1,
+      "admin-p-b-069": 1,
       "admin-b2a-004": 2,
       "admin-b2a-007": 2,
       "admin-b2a-010": 2,
@@ -9394,7 +9394,7 @@
     ],
     "cards": {
       "admin-b2-054": 2,
-      "admin-b2a-038": 2,
+      "admin-p-b-039": 2,
       "admin-b2a-039": 1,
       "admin-b2a-041": 2,
       "admin-b2a-043": 2,
@@ -9446,7 +9446,7 @@
     ],
     "cards": {
       "admin-b2a-001": 1,
-      "admin-b2a-002": 1,
+      "admin-p-b-069": 1,
       "admin-b2a-004": 1,
       "admin-b2a-005": 1,
       "admin-b2a-007": 1,
@@ -9481,7 +9481,7 @@
       "admin-b2a-016": 2,
       "admin-b2a-017": 1,
       "admin-b2a-018": 1,
-      "admin-b2a-019": 2,
+      "admin-p-b-035": 2,
       "admin-b2a-079": 2,
       "admin-b2a-080": 1,
       "admin-b2a-081": 2,
@@ -9506,7 +9506,7 @@
       "Water"
     ],
     "cards": {
-      "admin-b2a-022": 2,
+      "admin-p-b-033": 2,
       "admin-b2a-023": 1,
       "admin-b2a-024": 1,
       "admin-b2a-025": 1,
@@ -9517,7 +9517,7 @@
       "admin-b2a-030": 1,
       "admin-b2a-031": 1,
       "admin-b2a-032": 1,
-      "admin-b2a-033": 1,
+      "admin-p-b-036": 1,
       "admin-b2a-079": 1,
       "admin-b2a-080": 1,
       "admin-b2a-084": 1,
@@ -9538,7 +9538,7 @@
       "Lightning"
     ],
     "cards": {
-      "admin-b2a-038": 2,
+      "admin-p-b-039": 2,
       "admin-b2a-039": 1,
       "admin-b2a-040": 1,
       "admin-b2a-041": 2,
@@ -9560,7 +9560,7 @@
     "setId": "admin_set_7",
     "name": "Admin Hōreki-074",
     "stars": [
-      "admin-b2a-074"
+      "admin-p-b-038"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -9570,7 +9570,7 @@
     "cards": {
       "admin-b2a-072": 2,
       "admin-b2a-073": 1,
-      "admin-b2a-074": 1,
+      "admin-p-b-038": 1,
       "admin-b2a-075": 2,
       "admin-b2a-076": 1,
       "admin-b2a-077": 2,
@@ -9590,7 +9590,7 @@
     "setId": "admin_set_7",
     "name": "Great Admin Hakuhō-007",
     "stars": [
-      "admin-b2a-003"
+      "admin-p-b-063"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -9599,8 +9599,8 @@
     ],
     "cards": {
       "admin-b2a-001": 2,
-      "admin-b2a-002": 2,
-      "admin-b2a-003": 1,
+      "admin-p-b-069": 2,
+      "admin-p-b-063": 1,
       "admin-b2a-004": 2,
       "admin-b2a-005": 1,
       "admin-b2a-012": 2,
@@ -9647,7 +9647,7 @@
     "setId": "admin_set_7",
     "name": "Great Chibi Namiko-zō",
     "stars": [
-      "admin-b2a-037"
+      "admin-p-b-041"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -9660,11 +9660,11 @@
       "admin-b2a-029": 2,
       "admin-b2a-030": 1,
       "admin-b2a-032": 1,
-      "admin-b2a-033": 1,
+      "admin-p-b-036": 1,
       "admin-b2a-034": 2,
       "admin-b2a-035": 2,
       "admin-b2a-036": 1,
-      "admin-b2a-037": 1,
+      "admin-p-b-041": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
       "travel-sack": 2,
@@ -9684,7 +9684,7 @@
       "Lightning"
     ],
     "cards": {
-      "admin-b2a-038": 2,
+      "admin-p-b-039": 2,
       "admin-b2a-039": 2,
       "admin-b2a-040": 1,
       "admin-b2a-041": 2,
@@ -9697,7 +9697,7 @@
       "yokai-bait": 2,
       "bow-drill": 1,
       "travel-sack": 2,
-      "admin-b2a-089": 1
+      "admin-a2b-069": 1
     }
   },
   {
@@ -9732,7 +9732,7 @@
     "setId": "admin_set_7",
     "name": "Great Admin Hakuhō-007 & Great Green-Masked Chibi Azuki Arai",
     "stars": [
-      "admin-b2a-003",
+      "admin-p-b-063",
       "admin-b2-017"
     ],
     "difficulty": "expert",
@@ -9743,8 +9743,8 @@
     "cards": {
       "admin-b2-017": 1,
       "admin-b2a-001": 2,
-      "admin-b2a-002": 1,
-      "admin-b2a-003": 2,
+      "admin-p-b-069": 1,
+      "admin-p-b-063": 2,
       "admin-b2a-007": 1,
       "admin-b2a-008": 1,
       "admin-b2a-009": 1,
@@ -9790,7 +9790,7 @@
     "setId": "admin_set_7",
     "name": "Great Chibi Namiko-zō & Great Suiko",
     "stars": [
-      "admin-b2a-037",
+      "admin-p-b-041",
       "admin-a4a-020"
     ],
     "difficulty": "expert",
@@ -9803,7 +9803,7 @@
       "admin-b2a-034": 2,
       "admin-b2a-035": 1,
       "admin-b2a-036": 2,
-      "admin-b2a-037": 2,
+      "admin-p-b-041": 2,
       "admin-a3-144": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -9819,7 +9819,7 @@
     "name": "Great Admin Kyōhō-057 & Great Chibi Komainu Miko",
     "stars": [
       "admin-b2a-042",
-      "admin-a3a-019"
+      "admin-p-a-084"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -9828,8 +9828,8 @@
     ],
     "cards": {
       "admin-a3-066": 1,
-      "admin-a3a-019": 1,
-      "admin-a3a-021": 2,
+      "admin-p-a-084": 1,
+      "admin-p-a-074": 2,
       "admin-b2a-041": 2,
       "admin-b2a-042": 2,
       "light-yukata": 1,
@@ -9838,7 +9838,7 @@
       "linking-threads": 2,
       "harpoon": 1,
       "travel-sack": 2,
-      "admin-b2a-089": 1,
+      "admin-a2b-069": 1,
       "admin-b2a-093": 1
     }
   },
@@ -9883,8 +9883,8 @@
     ],
     "cards": {
       "admin-b2a-016": 1,
-      "admin-b2a-019": 2,
-      "admin-b2b-007": 2,
+      "admin-p-b-035": 2,
+      "admin-p-b-101": 2,
       "admin-b2b-010": 1,
       "admin-b2b-012": 2,
       "admin-b2b-013": 1,
@@ -9910,7 +9910,7 @@
     ],
     "cards": {
       "admin-b2a-025": 2,
-      "admin-b2b-015": 2,
+      "admin-p-b-042": 2,
       "admin-b2b-018": 2,
       "admin-b2b-019": 1,
       "admin-b2b-021": 2,
@@ -9937,7 +9937,7 @@
     "cards": {
       "admin-b2a-067": 2,
       "admin-b2a-069": 1,
-      "admin-b2b-037": 2,
+      "admin-p-b-047": 2,
       "admin-b2b-043": 2,
       "admin-b2b-045": 2,
       "admin-b2b-051": 2,
@@ -9961,7 +9961,7 @@
       "Fire"
     ],
     "cards": {
-      "admin-b2b-007": 2,
+      "admin-p-b-101": 2,
       "admin-b2b-008": 1,
       "admin-b2b-010": 1,
       "admin-b2b-011": 1,
@@ -9969,9 +9969,9 @@
       "admin-b2b-013": 1,
       "admin-b2b-014": 2,
       "admin-b2b-058": 1,
-      "admin-b2b-059": 1,
+      "admin-p-b-048": 1,
       "admin-b2b-060": 1,
-      "admin-b2b-061": 1,
+      "admin-p-b-046": 1,
       "admin-b2b-062": 1,
       "admin-b2b-063": 1,
       "admin-b2b-064": 1,
@@ -9992,16 +9992,16 @@
       "Water"
     ],
     "cards": {
-      "admin-b2b-015": 2,
+      "admin-p-b-042": 2,
       "admin-b2b-017": 2,
       "admin-b2b-018": 2,
       "admin-b2b-019": 1,
       "admin-b2b-020": 1,
       "admin-b2b-021": 1,
       "admin-b2b-058": 1,
-      "admin-b2b-059": 1,
+      "admin-p-b-048": 1,
       "admin-b2b-060": 1,
-      "admin-b2b-061": 1,
+      "admin-p-b-046": 1,
       "admin-b2b-062": 1,
       "admin-b2b-063": 1,
       "admin-b2b-064": 1,
@@ -10027,9 +10027,9 @@
       "admin-b2b-024": 2,
       "admin-b2b-026": 2,
       "admin-b2b-058": 2,
-      "admin-b2b-059": 1,
+      "admin-p-b-048": 1,
       "admin-b2b-060": 1,
-      "admin-b2b-061": 2,
+      "admin-p-b-046": 2,
       "admin-b2b-062": 1,
       "admin-b2b-063": 1,
       "admin-b2b-064": 1,
@@ -10050,7 +10050,7 @@
       "Toxic"
     ],
     "cards": {
-      "admin-b2b-037": 2,
+      "admin-p-b-047": 2,
       "admin-b2b-038": 1,
       "admin-b2b-041": 1,
       "admin-b2b-042": 1,
@@ -10058,9 +10058,9 @@
       "admin-b2b-044": 1,
       "admin-b2b-045": 1,
       "admin-b2b-058": 1,
-      "admin-b2b-059": 1,
+      "admin-p-b-048": 1,
       "admin-b2b-060": 1,
-      "admin-b2b-061": 1,
+      "admin-p-b-046": 1,
       "admin-b2b-062": 1,
       "admin-b2b-063": 1,
       "admin-b2b-064": 1,
@@ -10088,9 +10088,9 @@
       "admin-b2b-049": 2,
       "admin-b2b-050": 1,
       "admin-b2b-058": 1,
-      "admin-b2b-059": 1,
+      "admin-p-b-048": 1,
       "admin-b2b-060": 1,
-      "admin-b2b-061": 1,
+      "admin-p-b-046": 1,
       "admin-b2b-062": 1,
       "admin-b2b-063": 1,
       "admin-b2b-064": 1,
@@ -10111,7 +10111,7 @@
       "Fire"
     ],
     "cards": {
-      "admin-b2b-007": 2,
+      "admin-p-b-101": 2,
       "admin-b2b-008": 2,
       "admin-b2b-009": 1,
       "admin-b2b-010": 2,
@@ -10119,7 +10119,7 @@
       "admin-b2b-012": 2,
       "admin-b2b-013": 1,
       "admin-b2b-014": 2,
-      "admin-b2b-061": 1,
+      "admin-p-b-046": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -10138,7 +10138,7 @@
       "Water"
     ],
     "cards": {
-      "admin-b2b-015": 2,
+      "admin-p-b-042": 2,
       "admin-b2b-016": 1,
       "admin-b2b-018": 2,
       "admin-b2b-019": 2,
@@ -10193,7 +10193,7 @@
       "Toxic"
     ],
     "cards": {
-      "admin-b2b-037": 2,
+      "admin-p-b-047": 2,
       "admin-b2b-038": 2,
       "admin-b2b-039": 1,
       "admin-b2b-041": 2,
@@ -10227,7 +10227,7 @@
       "admin-b2b-048": 2,
       "admin-b2b-049": 2,
       "admin-b2b-050": 2,
-      "admin-b2b-061": 1,
+      "admin-p-b-046": 1,
       "admin-b2b-064": 1,
       "warm-broth": 1,
       "light-yukata": 1,
@@ -10241,7 +10241,7 @@
     "name": "Ancient Inferno X & Great Chibi Nekomata",
     "stars": [
       "admin-b2b-009",
-      "admin-a4a-010"
+      "admin-p-a-110"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -10249,8 +10249,8 @@
       "Fire"
     ],
     "cards": {
-      "admin-a4a-010": 2,
-      "admin-b2b-007": 2,
+      "admin-p-a-110": 2,
+      "admin-p-b-101": 2,
       "admin-b2b-008": 2,
       "admin-b2b-009": 2,
       "admin-b2b-014": 1,
@@ -10276,8 +10276,8 @@
       "Water"
     ],
     "cards": {
-      "admin-b2a-033": 2,
-      "admin-b2b-015": 2,
+      "admin-p-b-036": 2,
+      "admin-p-b-042": 2,
       "admin-b2b-016": 2,
       "admin-b2b-021": 2,
       "yokai-bait": 2,
@@ -10303,11 +10303,11 @@
       "Lightning"
     ],
     "cards": {
-      "admin-a3a-021": 2,
+      "admin-p-a-074": 2,
       "admin-b1-081": 2,
       "admin-b2b-026": 2,
       "admin-b2b-027": 2,
-      "admin-b1-184": 2,
+      "admin-p-b-011": 2,
       "weavers-loom": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
@@ -10331,7 +10331,7 @@
     ],
     "cards": {
       "admin-b1-109": 2,
-      "admin-b2b-037": 2,
+      "admin-p-b-047": 2,
       "admin-b2b-038": 1,
       "admin-b2b-039": 2,
       "admin-a3-144": 2,
@@ -10386,7 +10386,7 @@
     ],
     "cards": {
       "admin-b3-001": 1,
-      "admin-b3-005": 2,
+      "admin-p-b-061": 2,
       "admin-b3-009": 2,
       "admin-b3-010": 1,
       "admin-b3-011": 1,
@@ -10396,7 +10396,7 @@
       "admin-b3-127": 1,
       "admin-b3-129": 1,
       "admin-b3-131": 1,
-      "admin-b3-135": 1,
+      "admin-b1-199": 1,
       "admin-b3-137": 1,
       "admin-b3-142": 1,
       "admin-b3-145": 1,
@@ -10426,7 +10426,7 @@
       "admin-b3-093": 1,
       "admin-b3-095": 2,
       "admin-b3-127": 1,
-      "admin-b3-135": 1,
+      "admin-b1-199": 1,
       "admin-b3-137": 1,
       "admin-b3-142": 1,
       "admin-b3-145": 1,
@@ -10453,9 +10453,9 @@
       "admin-b3-104": 1,
       "admin-b3-107": 2,
       "admin-b3-109": 2,
-      "admin-b3-111": 2,
+      "admin-a4a-051": 2,
       "admin-b3-127": 1,
-      "admin-b3-135": 1,
+      "admin-b1-199": 1,
       "admin-b3-137": 1,
       "admin-b3-142": 1,
       "admin-b3-145": 1,
@@ -10476,7 +10476,7 @@
     ],
     "cards": {
       "admin-b3-001": 1,
-      "admin-b3-005": 2,
+      "admin-p-b-061": 2,
       "admin-b3-009": 2,
       "admin-b3-011": 1,
       "admin-b3-013": 1,
@@ -10513,7 +10513,7 @@
       "admin-b3-031": 2,
       "admin-b3-130": 1,
       "admin-b3-131": 1,
-      "admin-b3-135": 1,
+      "admin-b1-199": 1,
       "admin-b3-140": 1,
       "admin-b3-142": 1,
       "yokai-bait": 2,
@@ -10533,7 +10533,7 @@
       "Water"
     ],
     "cards": {
-      "admin-b3-033": 2,
+      "admin-a4-038": 2,
       "admin-b3-034": 1,
       "admin-b3-035": 1,
       "admin-b3-036": 1,
@@ -10543,7 +10543,7 @@
       "admin-b3-046": 2,
       "admin-b3-130": 1,
       "admin-b3-131": 1,
-      "admin-b3-135": 1,
+      "admin-b1-199": 1,
       "admin-b3-142": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -10572,7 +10572,7 @@
       "admin-b3-062": 1,
       "admin-b3-130": 1,
       "admin-b3-131": 1,
-      "admin-b3-135": 1,
+      "admin-b1-199": 1,
       "admin-b3-142": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -10600,7 +10600,7 @@
       "admin-b3-092": 2,
       "admin-b3-093": 1,
       "admin-b3-131": 1,
-      "admin-b3-135": 1,
+      "admin-b1-199": 1,
       "admin-b3-142": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -10627,10 +10627,10 @@
       "admin-b3-104": 1,
       "admin-b3-107": 2,
       "admin-b3-109": 1,
-      "admin-b3-111": 1,
+      "admin-a4a-051": 1,
       "admin-b3-115": 1,
       "admin-b3-131": 1,
-      "admin-b3-135": 1,
+      "admin-b1-199": 1,
       "admin-b3-142": 1,
       "yokai-bait": 2,
       "travel-sack": 2
@@ -10657,7 +10657,7 @@
       "admin-b3-123": 1,
       "admin-b3-130": 1,
       "admin-b3-131": 1,
-      "admin-b3-135": 1,
+      "admin-b1-199": 1,
       "admin-b3-142": 1,
       "admin-b3-145": 2,
       "admin-b3-146": 1,
@@ -10685,7 +10685,7 @@
       "admin-b3-127": 2,
       "admin-b3-128": 1,
       "admin-b3-131": 2,
-      "admin-b3-135": 2,
+      "admin-b1-199": 2,
       "admin-b3-140": 1,
       "admin-b3-142": 2,
       "admin-b3-143": 1,
@@ -10698,7 +10698,7 @@
     "setId": "admin_set_9",
     "name": "Ancient Admin Tenmei-007",
     "stars": [
-      "admin-b3-008"
+      "admin-p-b-087"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -10709,9 +10709,9 @@
       "admin-b3-001": 2,
       "admin-b3-002": 1,
       "admin-b3-003": 2,
-      "admin-b3-005": 2,
+      "admin-p-b-061": 2,
       "admin-b3-006": 2,
-      "admin-b3-008": 1,
+      "admin-p-b-087": 1,
       "admin-b3-014": 1,
       "admin-b3-019": 2,
       "admin-b3-020": 1,
@@ -10736,7 +10736,7 @@
     "cards": {
       "admin-b3-021": 2,
       "admin-b3-023": 1,
-      "admin-b3-025": 1,
+      "admin-p-b-049": 1,
       "admin-b3-026": 2,
       "admin-b3-027": 2,
       "admin-b3-028": 1,
@@ -10853,9 +10853,9 @@
       "admin-b3-104": 1,
       "admin-b3-105": 2,
       "admin-b3-106": 1,
-      "admin-b3-111": 2,
+      "admin-a4a-051": 2,
       "admin-b3-112": 2,
-      "admin-b3-114": 1,
+      "admin-p-b-060": 1,
       "admin-b3-115": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
@@ -10952,7 +10952,7 @@
     "setId": "admin_set_9",
     "name": "Ancient Admin Tenmei-007",
     "stars": [
-      "admin-b3-008"
+      "admin-p-b-087"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -10960,9 +10960,9 @@
       "Wood"
     ],
     "cards": {
-      "admin-b3-005": 2,
+      "admin-p-b-061": 2,
       "admin-b3-006": 2,
-      "admin-b3-008": 2,
+      "admin-p-b-087": 2,
       "admin-b3-018": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -10990,7 +10990,7 @@
       "shadow-nekomata": 2,
       "admin-b3-021": 2,
       "admin-b3-023": 2,
-      "admin-b3-025": 1,
+      "admin-p-b-049": 1,
       "yokai-bait": 2,
       "rice-bowl": 2,
       "carpenters-saw": 1,
@@ -11018,7 +11018,7 @@
       "admin-b3-048": 2,
       "admin-b3-049": 2,
       "admin-b3-050": 2,
-      "admin-b1-184": 2,
+      "admin-p-b-011": 2,
       "admin-a3b-066": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
@@ -11043,7 +11043,7 @@
     "cards": {
       "spirit-tengu": 2,
       "clear-lightning-storm-fan": 2,
-      "admin-a3a-021": 1,
+      "admin-p-a-074": 1,
       "admin-a4a-025": 2,
       "admin-b3-054": 2,
       "weavers-loom": 2,
@@ -11069,7 +11069,7 @@
     ],
     "cards": {
       "admin-a4-102": 1,
-      "admin-b2-092": 2,
+      "admin-p-b-096": 2,
       "admin-b3-079": 2,
       "admin-b3-081": 2,
       "light-yukata": 2,
@@ -11095,10 +11095,10 @@
       "Toxic"
     ],
     "cards": {
-      "admin-a2-110": 1,
+      "admin-p-a-042": 1,
       "admin-b3-105": 2,
       "admin-b3-106": 2,
-      "admin-b3-114": 2,
+      "admin-p-b-060": 2,
       "admin-b3-115": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
@@ -11276,7 +11276,7 @@
     "setId": "admin_set_10",
     "name": "Sunshower Form",
     "stars": [
-      "admin-b3a-008"
+      "admin-p-b-065"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -11286,7 +11286,7 @@
     "cards": {
       "admin-b3a-006": 2,
       "admin-b3a-007": 1,
-      "admin-b3a-008": 1,
+      "admin-p-b-065": 1,
       "admin-b3a-009": 2,
       "admin-b3a-010": 1,
       "admin-b3a-011": 2,
@@ -11332,7 +11332,7 @@
     "setId": "admin_set_10",
     "name": "Admin Kansei-060",
     "stars": [
-      "admin-b3a-060"
+      "admin-p-b-068"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -11347,7 +11347,7 @@
       "admin-b3a-057": 2,
       "admin-b3a-058": 1,
       "admin-b3a-059": 2,
-      "admin-b3a-060": 1,
+      "admin-p-b-068": 1,
       "admin-b3a-064": 1,
       "admin-b3a-062": 2,
       "admin-b3a-067": 1,
@@ -11368,7 +11368,7 @@
       "Water"
     ],
     "cards": {
-      "admin-b3a-008": 1,
+      "admin-p-b-065": 1,
       "admin-b3a-009": 2,
       "admin-b3a-010": 2,
       "admin-b3a-011": 2,
@@ -11487,11 +11487,11 @@
     "cards": {
       "admin-b3a-006": 2,
       "admin-b3a-007": 1,
-      "admin-b3a-040": 2,
+      "admin-p-b-070": 2,
       "admin-b3a-057": 2,
       "admin-b3a-058": 2,
       "admin-b3a-059": 2,
-      "admin-b3a-060": 1,
+      "admin-p-b-068": 1,
       "admin-b3a-067": 1,
       "admin-b3a-068": 1,
       "light-yukata": 1,
@@ -11625,7 +11625,7 @@
     ],
     "cards": {
       "admin-a4-034": 2,
-      "admin-a3a-021": 2,
+      "admin-p-a-074": 2,
       "admin-a2b-035": 1,
       "admin-b3a-068": 2,
       "leather-hide": 1,
@@ -11651,7 +11651,7 @@
       "Water"
     ],
     "cards": {
-      "admin-b3b-011": 2,
+      "admin-p-b-071": 2,
       "admin-b3b-012": 2,
       "admin-b3b-013": 1,
       "admin-b3b-014": 2,
@@ -11679,7 +11679,7 @@
     ],
     "cards": {
       "admin-b3b-008": 1,
-      "admin-b3b-011": 1,
+      "admin-p-b-071": 1,
       "admin-b3b-014": 2,
       "admin-b3b-016": 1,
       "admin-b3b-026": 2,
@@ -11708,7 +11708,7 @@
     ],
     "cards": {
       "admin-b3b-008": 1,
-      "admin-b3b-011": 1,
+      "admin-p-b-071": 1,
       "admin-b3b-014": 2,
       "admin-b3b-016": 1,
       "admin-b3b-043": 1,
@@ -11727,7 +11727,7 @@
     "setId": "admin_set_11",
     "name": "Admin Bunka-017",
     "stars": [
-      "admin-b3b-017"
+      "admin-p-b-073"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -11735,11 +11735,11 @@
       "Water"
     ],
     "cards": {
-      "admin-b3b-011": 2,
+      "admin-p-b-071": 2,
       "admin-b3b-012": 2,
       "admin-b3b-013": 1,
       "admin-b3b-016": 2,
-      "admin-b3b-017": 1,
+      "admin-p-b-073": 1,
       "admin-b3b-018": 1,
       "admin-b3b-019": 1,
       "admin-b3b-020": 1,
@@ -11771,7 +11771,7 @@
       "admin-b3b-033": 1,
       "admin-b3b-034": 2,
       "admin-b3b-035": 1,
-      "admin-b3b-073": 1,
+      "admin-b3b-030": 1,
       "admin-b3b-051": 1,
       "admin-b3b-053": 2,
       "admin-b3b-056": 1,
@@ -11850,8 +11850,8 @@
     ],
     "cards": {
       "admin-b3b-021": 2,
-      "admin-b3b-022": 1,
-      "admin-b3b-023": 2,
+      "admin-p-b-074": 1,
+      "admin-p-b-078": 2,
       "admin-b3b-024": 1,
       "admin-b3b-030": 1,
       "admin-b3b-053": 2,
@@ -11938,7 +11938,7 @@
       "admin-b3b-005": 2,
       "admin-b3b-006": 2,
       "admin-b3b-007": 1,
-      "admin-b3b-059": 2,
+      "admin-p-b-076": 2,
       "admin-b3b-060": 1,
       "admin-b3b-061": 1,
       "weavers-apron": 1,
@@ -11962,7 +11962,7 @@
     "cards": {
       "admin-b3b-014": 2,
       "admin-b3b-015": 2,
-      "admin-b2b-040": 2,
+      "admin-p-b-095": 2,
       "admin-a4a-059": 2,
       "leather-hide": 2,
       "light-yukata": 2,
@@ -11987,7 +11987,7 @@
     ],
     "cards": {
       "admin-a4-066": 2,
-      "admin-b3b-023": 2,
+      "admin-p-b-078": 2,
       "admin-b3b-024": 2,
       "leather-hide": 1,
       "linking-threads": 1,
@@ -12070,7 +12070,7 @@
       "admin-b3b-002": 2,
       "admin-b3b-003": 2,
       "admin-b1-120": 1,
-      "admin-b3b-059": 2,
+      "admin-p-b-076": 2,
       "admin-b3b-060": 2,
       "planting-hoe": 2,
       "light-yukata": 1,
@@ -12282,7 +12282,7 @@
       "admin-b4-129": 1,
       "admin-b4-132": 1,
       "admin-b4-134": 1,
-      "admin-b4-135": 1,
+      "admin-p-b-100": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -12365,7 +12365,7 @@
       "admin-b4-012": 1,
       "admin-b4-104": 1,
       "admin-b4-105": 2,
-      "admin-b4-106": 2,
+      "admin-p-b-086": 2,
       "admin-b4-107": 1,
       "admin-b4-108": 1,
       "admin-b4-110": 1,
@@ -12507,7 +12507,7 @@
       "Lightning"
     ],
     "cards": {
-      "admin-b4-054": 2,
+      "admin-p-b-085": 2,
       "admin-b4-055": 1,
       "admin-b4-062": 2,
       "admin-b4-063": 1,
@@ -12591,7 +12591,7 @@
       "admin-b4-012": 2,
       "admin-b4-104": 1,
       "admin-b4-105": 2,
-      "admin-b4-106": 2,
+      "admin-p-b-086": 2,
       "admin-b4-107": 2,
       "admin-b4-109": 1,
       "admin-b4-110": 2,
@@ -12622,7 +12622,7 @@
       "admin-b4-117": 2,
       "admin-b4-119": 1,
       "admin-b4-120": 1,
-      "admin-b4-124": 2,
+      "admin-p-b-102": 2,
       "admin-b4-132": 2,
       "admin-b4-133": 2,
       "light-yukata": 1,
@@ -12702,7 +12702,7 @@
     "cards": {
       "admin-a3b-010": 1,
       "admin-a4-032": 1,
-      "admin-b3-025": 1,
+      "admin-p-b-049": 1,
       "admin-b4-024": 2,
       "admin-b4-025": 1,
       "admin-b4-026": 2,
@@ -12730,7 +12730,7 @@
     ],
     "cards": {
       "admin-b1a-021": 1,
-      "admin-b2a-037": 2,
+      "admin-p-b-041": 2,
       "admin-b4-034": 2,
       "admin-b4-035": 2,
       "weavers-loom": 2,
@@ -12784,7 +12784,7 @@
       "Lightning"
     ],
     "cards": {
-      "admin-b4-054": 2,
+      "admin-p-b-085": 2,
       "admin-b4-055": 2,
       "admin-a3-145": 1,
       "harvest-sickle": 1,
@@ -12838,7 +12838,7 @@
       "Toxic"
     ],
     "cards": {
-      "admin-a2-110": 1,
+      "admin-p-a-042": 1,
       "admin-b3-105": 2,
       "admin-b3-106": 2,
       "admin-b3-115": 1,
@@ -12868,7 +12868,7 @@
     ],
     "cards": {
       "admin-b2a-077": 2,
-      "admin-b4-106": 2,
+      "admin-p-b-086": 2,
       "admin-b4-107": 1,
       "admin-b4-109": 2,
       "admin-b4-111": 1,
@@ -12899,7 +12899,7 @@
       "admin-b4-116": 2,
       "admin-b4-117": 2,
       "admin-b4-120": 2,
-      "admin-b4-124": 2,
+      "admin-p-b-102": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
       "leather-hide": 2,
@@ -12951,7 +12951,7 @@
     ],
     "cards": {
       "admin-b4a-006": 1,
-      "admin-b4a-015": 2,
+      "admin-p-b-090": 2,
       "admin-b4a-019": 2,
       "admin-b4a-022": 2,
       "admin-b4a-024": 1,
@@ -12977,7 +12977,7 @@
       "Shadow"
     ],
     "cards": {
-      "admin-b4a-015": 2,
+      "admin-p-b-090": 2,
       "admin-b4a-025": 2,
       "admin-b4a-027": 2,
       "admin-b4a-029": 1,
@@ -13004,7 +13004,7 @@
     ],
     "cards": {
       "admin-b4a-006": 1,
-      "admin-b4a-015": 2,
+      "admin-p-b-090": 2,
       "admin-b4a-038": 2,
       "admin-b4a-040": 2,
       "admin-b4a-042": 2,
@@ -13029,7 +13029,7 @@
       "Shadow"
     ],
     "cards": {
-      "admin-b4a-015": 1,
+      "admin-p-b-090": 1,
       "admin-b4a-016": 1,
       "admin-b4a-025": 2,
       "admin-b4a-027": 1,
@@ -13037,7 +13037,7 @@
       "admin-b4a-029": 1,
       "admin-b4a-030": 1,
       "admin-b4a-031": 1,
-      "admin-b4a-032": 1,
+      "admin-p-b-094": 1,
       "admin-b4a-033": 1,
       "admin-b4a-034": 1,
       "admin-b4a-051": 1,
@@ -13122,7 +13122,7 @@
       "admin-b4a-007": 1,
       "admin-b4a-008": 2,
       "admin-b4a-009": 1,
-      "admin-b4a-010": 2,
+      "admin-p-b-093": 2,
       "admin-b4a-011": 2,
       "admin-b4a-012": 1,
       "admin-b4a-060": 2,
@@ -13148,9 +13148,9 @@
       "Water"
     ],
     "cards": {
-      "admin-b4a-013": 2,
+      "admin-p-b-089": 2,
       "admin-b4a-014": 1,
-      "admin-b4a-015": 2,
+      "admin-p-b-090": 2,
       "admin-b4a-016": 1,
       "admin-b4a-017": 2,
       "admin-b4a-018": 1,
@@ -13213,7 +13213,7 @@
       "admin-b4a-029": 1,
       "admin-b4a-030": 1,
       "admin-b4a-031": 2,
-      "admin-b4a-032": 1,
+      "admin-p-b-094": 1,
       "admin-b4a-033": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
@@ -13295,9 +13295,9 @@
     ],
     "cards": {
       "admin-b1a-014": 2,
-      "admin-b2b-007": 2,
+      "admin-p-b-101": 2,
       "admin-b2b-008": 2,
-      "admin-b3-025": 1,
+      "admin-p-b-049": 1,
       "admin-b4a-007": 2,
       "light-yukata": 2,
       "yokai-bait": 2,
@@ -13322,7 +13322,7 @@
     "cards": {
       "admin-b4-034": 2,
       "admin-b4-035": 2,
-      "admin-b4a-013": 1,
+      "admin-p-b-089": 1,
       "admin-b4a-014": 2,
       "weavers-loom": 1,
       "light-yukata": 1,
@@ -13375,7 +13375,7 @@
       "Shadow"
     ],
     "cards": {
-      "admin-b2-070": 2,
+      "admin-p-b-050": 2,
       "admin-b4a-025": 2,
       "admin-b4a-026": 2,
       "admin-b2-124": 2,
@@ -13431,7 +13431,7 @@
     "cards": {
       "admin-a4-060": 2,
       "admin-a4-061": 2,
-      "admin-b2a-037": 1,
+      "admin-p-b-041": 1,
       "admin-b4a-058": 2,
       "admin-b4a-059": 2,
       "light-yukata": 1,
@@ -13448,7 +13448,7 @@
     "setId": "admin_set_14",
     "name": "Admin Kaei-022",
     "stars": [
-      "admin-b4b-022"
+      "admin-p-b-069"
     ],
     "difficulty": "beginner",
     "blurb": "",
@@ -13456,18 +13456,18 @@
       "Wood"
     ],
     "cards": {
-      "admin-b4b-001": 2,
-      "admin-b4b-004": 1,
-      "admin-b4b-005": 1,
-      "admin-b4b-007": 1,
-      "admin-b4b-010": 2,
-      "admin-b4b-014": 2,
-      "admin-b4b-016": 2,
-      "admin-b4b-018": 2,
-      "admin-b4b-021": 2,
-      "admin-b4b-022": 1,
-      "admin-b4b-024": 1,
-      "admin-b4b-025": 1,
+      "admin-b1a-001": 2,
+      "admin-b3b-001": 1,
+      "admin-b3b-002": 1,
+      "admin-b2b-001": 1,
+      "admin-p-b-061": 2,
+      "admin-b4-010": 2,
+      "admin-b1-015": 2,
+      "admin-b1-017": 2,
+      "admin-b2a-001": 2,
+      "admin-p-b-069": 1,
+      "admin-b2a-007": 1,
+      "admin-b2a-008": 1,
       "yokai-bait": 2
     }
   },
@@ -13476,7 +13476,7 @@
     "setId": "admin_set_14",
     "name": "Admin Kaei-040",
     "stars": [
-      "admin-b4b-040"
+      "admin-b1-034"
     ],
     "difficulty": "beginner",
     "blurb": "",
@@ -13484,16 +13484,16 @@
       "Fire"
     ],
     "cards": {
-      "admin-b4b-029": 2,
-      "admin-b4b-033": 1,
-      "admin-b4b-036": 2,
-      "admin-b4b-039": 2,
-      "admin-b4b-040": 1,
-      "admin-b4b-042": 2,
-      "admin-b4b-046": 2,
-      "admin-b4b-049": 2,
-      "admin-b4b-178": 2,
-      "admin-b4b-187": 2,
+      "admin-p-b-101": 2,
+      "admin-p-b-077": 1,
+      "admin-b4-024": 2,
+      "admin-p-b-007": 2,
+      "admin-b1-034": 1,
+      "admin-b3-021": 2,
+      "admin-b2a-016": 2,
+      "admin-p-b-035": 2,
+      "admin-b4-129": 2,
+      "admin-p-b-019": 2,
       "yokai-bait": 2
     }
   },
@@ -13502,7 +13502,7 @@
     "setId": "admin_set_14",
     "name": "Tidal Slap",
     "stars": [
-      "admin-b4b-053"
+      "admin-b1a-018"
     ],
     "difficulty": "beginner",
     "blurb": "",
@@ -13510,16 +13510,16 @@
       "Water"
     ],
     "cards": {
-      "admin-b4b-052": 2,
-      "admin-b4b-053": 1,
-      "admin-b4b-057": 2,
-      "admin-b4b-062": 2,
-      "admin-b4b-065": 1,
-      "admin-b4b-069": 2,
-      "admin-b4b-071": 2,
-      "admin-b4b-074": 2,
-      "admin-b4b-078": 2,
-      "admin-b4b-178": 2,
+      "admin-b1a-017": 2,
+      "admin-b1a-018": 1,
+      "admin-p-b-042": 2,
+      "admin-b2-033": 2,
+      "admin-b4-034": 1,
+      "admin-b3b-014": 2,
+      "admin-b1-071": 2,
+      "admin-b3-048": 2,
+      "admin-b2a-034": 2,
+      "admin-b4-129": 2,
       "yokai-bait": 2
     }
   },
@@ -13528,7 +13528,7 @@
     "setId": "admin_set_14",
     "name": "Thousand Leaves",
     "stars": [
-      "admin-b4b-006"
+      "admin-b3b-003"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -13536,21 +13536,21 @@
       "Wood"
     ],
     "cards": {
-      "admin-b4b-001": 2,
-      "admin-b4b-004": 1,
-      "admin-b4b-005": 1,
-      "admin-b4b-006": 1,
-      "admin-b4b-007": 1,
-      "admin-b4b-010": 1,
-      "admin-b4b-011": 1,
-      "admin-b4b-013": 1,
-      "admin-b4b-014": 1,
-      "admin-b4b-016": 1,
-      "admin-b4b-018": 1,
-      "admin-b4b-021": 1,
-      "admin-b4b-022": 1,
-      "admin-b4b-024": 1,
-      "admin-b4b-025": 1,
+      "admin-b1a-001": 2,
+      "admin-b3b-001": 1,
+      "admin-b3b-002": 1,
+      "admin-b3b-003": 1,
+      "admin-b2b-001": 1,
+      "admin-p-b-061": 1,
+      "admin-b3-006": 1,
+      "admin-b3-013": 1,
+      "admin-b4-010": 1,
+      "admin-b1-015": 1,
+      "admin-b1-017": 1,
+      "admin-b2a-001": 1,
+      "admin-p-b-069": 1,
+      "admin-b2a-007": 1,
+      "admin-b2a-008": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -13560,7 +13560,7 @@
     "setId": "admin_set_14",
     "name": "Admin Kaei-048",
     "stars": [
-      "admin-b4b-048"
+      "admin-b2a-018"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -13568,17 +13568,17 @@
       "Fire"
     ],
     "cards": {
-      "admin-b4b-029": 2,
-      "admin-b4b-036": 2,
-      "admin-b4b-037": 1,
-      "admin-b4b-039": 2,
-      "admin-b4b-040": 1,
-      "admin-b4b-042": 1,
-      "admin-b4b-044": 1,
-      "admin-b4b-046": 2,
-      "admin-b4b-047": 1,
-      "admin-b4b-048": 1,
-      "admin-b4b-049": 2,
+      "admin-p-b-101": 2,
+      "admin-b4-024": 2,
+      "admin-b4-025": 1,
+      "admin-p-b-007": 2,
+      "admin-b1-034": 1,
+      "admin-b3-021": 1,
+      "admin-p-b-049": 1,
+      "admin-b2a-016": 2,
+      "admin-b2a-017": 1,
+      "admin-b2a-018": 1,
+      "admin-p-b-035": 2,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -13588,7 +13588,7 @@
     "setId": "admin_set_14",
     "name": "Admin Kaei-076",
     "stars": [
-      "admin-b4b-076"
+      "admin-b3-050"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -13596,18 +13596,18 @@
       "Water"
     ],
     "cards": {
-      "admin-b4b-052": 2,
-      "admin-b4b-053": 1,
-      "admin-b4b-057": 1,
-      "admin-b4b-062": 2,
-      "admin-b4b-063": 1,
-      "admin-b4b-065": 1,
-      "admin-b4b-067": 1,
-      "admin-b4b-069": 1,
-      "admin-b4b-071": 2,
-      "admin-b4b-074": 2,
-      "admin-b4b-075": 1,
-      "admin-b4b-076": 1,
+      "admin-b1a-017": 2,
+      "admin-b1a-018": 1,
+      "admin-p-b-042": 1,
+      "admin-b2-033": 2,
+      "admin-b2-034": 1,
+      "admin-b4-034": 1,
+      "admin-b4-036": 1,
+      "admin-b3b-014": 1,
+      "admin-b1-071": 2,
+      "admin-b3-048": 2,
+      "admin-b3-049": 1,
+      "admin-b3-050": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -13617,7 +13617,7 @@
     "setId": "admin_set_14",
     "name": "Heaven's Drum",
     "stars": [
-      "admin-b4b-083"
+      "admin-b4-050"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -13625,17 +13625,17 @@
       "Lightning"
     ],
     "cards": {
-      "admin-b4b-082": 2,
-      "admin-b4b-083": 1,
-      "admin-b4b-084": 2,
-      "admin-b4b-085": 1,
-      "admin-b4b-088": 2,
-      "admin-b4b-089": 1,
-      "admin-b4b-091": 2,
-      "admin-b4b-094": 1,
-      "admin-b4b-095": 1,
-      "admin-b4b-098": 2,
-      "admin-b4b-102": 1,
+      "admin-p-b-082": 2,
+      "admin-b4-050": 1,
+      "admin-b1a-024": 2,
+      "admin-b1a-025": 1,
+      "admin-p-b-015": 2,
+      "admin-b1-083": 1,
+      "admin-b2b-026": 2,
+      "admin-b4-060": 1,
+      "admin-b4-061": 1,
+      "admin-b2-054": 2,
+      "admin-b3a-018": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -13645,7 +13645,7 @@
     "setId": "admin_set_14",
     "name": "Admin Kaei-112",
     "stars": [
-      "admin-b4b-112"
+      "admin-b3b-030"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -13653,17 +13653,17 @@
       "Shadow"
     ],
     "cards": {
-      "admin-b4b-104": 2,
-      "admin-b4b-105": 1,
-      "admin-b4b-111": 1,
-      "admin-b4b-112": 1,
-      "admin-b4b-113": 1,
-      "admin-b4b-118": 1,
-      "admin-b4b-119": 1,
-      "admin-b4b-121": 2,
-      "admin-b4b-178": 2,
-      "admin-b4b-183": 2,
-      "admin-b4b-186": 2,
+      "admin-b4-071": 2,
+      "admin-b4-072": 1,
+      "admin-p-b-050": 1,
+      "admin-b3b-030": 1,
+      "admin-b1-120": 1,
+      "admin-b3-072": 1,
+      "admin-b3-073": 1,
+      "admin-b2a-054": 2,
+      "admin-b4-129": 2,
+      "admin-p-b-011": 2,
+      "admin-b1-196": 2,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -13673,7 +13673,7 @@
     "setId": "admin_set_14",
     "name": "Island Venom Web",
     "stars": [
-      "admin-b4b-138"
+      "admin-b2-097"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -13681,16 +13681,16 @@
       "Toxic"
     ],
     "cards": {
-      "admin-b4b-137": 2,
-      "admin-b4b-138": 1,
-      "admin-b4b-139": 2,
-      "admin-b4b-140": 1,
-      "admin-b4b-145": 2,
-      "admin-b4b-147": 2,
-      "admin-b4b-151": 1,
-      "admin-b4b-178": 2,
-      "admin-b4b-184": 2,
-      "admin-b4b-186": 1,
+      "admin-b2-096": 2,
+      "admin-b2-097": 1,
+      "admin-p-b-047": 2,
+      "admin-b2b-038": 1,
+      "admin-b3-105": 2,
+      "admin-b1-159": 2,
+      "admin-b3-115": 1,
+      "admin-b4-129": 2,
+      "admin-b1-193": 2,
+      "admin-b1-196": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -13700,7 +13700,7 @@
     "setId": "admin_set_14",
     "name": "Admin Kaei-164",
     "stars": [
-      "admin-b4b-164"
+      "admin-b1-172"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -13708,16 +13708,16 @@
       "Ice"
     ],
     "cards": {
-      "admin-b4b-153": 2,
-      "admin-b4b-158": 2,
-      "admin-b4b-159": 1,
-      "admin-b4b-161": 2,
-      "admin-b4b-162": 1,
-      "admin-b4b-164": 1,
-      "admin-b4b-165": 2,
-      "admin-b4b-178": 2,
-      "admin-b4b-195": 2,
-      "admin-b4b-196": 1,
+      "admin-b2-110": 2,
+      "admin-p-b-086": 2,
+      "admin-b4-107": 1,
+      "admin-b1-170": 2,
+      "admin-b1-171": 1,
+      "admin-b1-172": 1,
+      "admin-b1-173": 2,
+      "admin-b4-129": 2,
+      "admin-b3-145": 2,
+      "admin-b3-146": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -13727,7 +13727,7 @@
     "setId": "admin_set_14",
     "name": "Gnawing Swarm",
     "stars": [
-      "admin-b4b-179"
+      "admin-b4-130"
     ],
     "difficulty": "intermediate",
     "blurb": "",
@@ -13735,16 +13735,16 @@
       "Light"
     ],
     "cards": {
-      "admin-b4b-178": 2,
-      "admin-b4b-179": 1,
-      "admin-b4b-183": 2,
-      "admin-b4b-184": 1,
-      "admin-b4b-185": 1,
-      "admin-b4b-186": 2,
-      "admin-b4b-187": 2,
-      "admin-b4b-193": 2,
-      "admin-b4b-195": 2,
-      "admin-b4b-196": 1,
+      "admin-b4-129": 2,
+      "admin-b4-130": 1,
+      "admin-p-b-011": 2,
+      "admin-b1-193": 1,
+      "admin-b1-194": 1,
+      "admin-b1-196": 2,
+      "admin-p-b-019": 2,
+      "admin-b4-140": 2,
+      "admin-b3-145": 2,
+      "admin-b3-146": 1,
       "yokai-bait": 2,
       "travel-sack": 2
     }
@@ -13754,8 +13754,8 @@
     "setId": "admin_set_14",
     "name": "Ancient Admin Tenmei-007 & Great Admin Hakuhō-007",
     "stars": [
-      "admin-b4b-012",
-      "admin-b4b-023"
+      "admin-p-b-087",
+      "admin-p-b-063"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -13763,17 +13763,17 @@
       "Wood"
     ],
     "cards": {
-      "admin-b4b-010": 2,
-      "admin-b4b-011": 2,
-      "admin-b4b-012": 1,
-      "admin-b4b-013": 2,
-      "admin-b4b-021": 2,
-      "admin-b4b-022": 2,
-      "admin-b4b-023": 1,
-      "admin-b4b-027": 1,
+      "admin-p-b-061": 2,
+      "admin-b3-006": 2,
+      "admin-p-b-087": 1,
+      "admin-b3-013": 2,
+      "admin-b2a-001": 2,
+      "admin-p-b-069": 2,
+      "admin-p-b-063": 1,
+      "admin-b4-019": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
-      "admin-b4b-201": 1,
+      "admin-b1a-103": 1,
       "travel-sack": 2,
       "admin-b4b-227": 1
     }
@@ -13783,8 +13783,8 @@
     "setId": "admin_set_14",
     "name": "Ancient Admin Kan'ei-035 & Great Admin Sengoku-029",
     "stars": [
-      "admin-b4b-041",
-      "admin-b4b-038"
+      "admin-b1-036",
+      "admin-b4-026"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -13792,20 +13792,20 @@
       "Fire"
     ],
     "cards": {
-      "admin-b4b-036": 2,
-      "admin-b4b-037": 2,
-      "admin-b4b-038": 1,
-      "admin-b4b-039": 2,
-      "admin-b4b-040": 2,
-      "admin-b4b-041": 1,
-      "admin-b4b-044": 1,
-      "admin-b4b-051": 1,
-      "admin-b4b-180": 1,
+      "admin-b4-024": 2,
+      "admin-b4-025": 2,
+      "admin-b4-026": 1,
+      "admin-p-b-007": 2,
+      "admin-b1-034": 2,
+      "admin-b1-036": 1,
+      "admin-p-b-049": 1,
+      "admin-b2-027": 1,
+      "admin-b2-124": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
-      "admin-b4b-203": 1,
+      "admin-b1-331": 1,
       "travel-sack": 2,
-      "admin-b4b-213": 1
+      "admin-b3a-071": 1
     }
   },
   {
@@ -13813,8 +13813,8 @@
     "setId": "admin_set_14",
     "name": "Ancient Tsunami & Great Admin Kan'ei-057",
     "stars": [
-      "admin-b4b-054",
-      "admin-b4b-068"
+      "admin-b1a-020",
+      "admin-b4-037"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -13822,15 +13822,15 @@
       "Water"
     ],
     "cards": {
-      "admin-b4b-052": 2,
-      "admin-b4b-053": 2,
-      "admin-b4b-054": 1,
-      "admin-b4b-067": 2,
-      "admin-b4b-068": 1,
-      "admin-b4b-078": 2,
-      "admin-b4b-079": 2,
-      "admin-b4b-080": 1,
-      "admin-b4b-180": 1,
+      "admin-b1a-017": 2,
+      "admin-b1a-018": 2,
+      "admin-b1a-020": 1,
+      "admin-b4-036": 2,
+      "admin-b4-037": 1,
+      "admin-b2a-034": 2,
+      "admin-b2a-035": 2,
+      "admin-b2a-036": 1,
+      "admin-b2-124": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
       "travel-sack": 2,
@@ -13842,8 +13842,8 @@
     "setId": "admin_set_14",
     "name": "Ancient Admin Asuka-028 & Great Admin Kyōhō-057",
     "stars": [
-      "admin-b4b-092",
-      "admin-b4b-101"
+      "admin-b2b-027",
+      "admin-b2a-042"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -13851,17 +13851,17 @@
       "Lightning"
     ],
     "cards": {
-      "admin-b4b-082": 2,
-      "admin-b4b-083": 1,
-      "admin-b4b-091": 2,
-      "admin-b4b-092": 1,
-      "admin-b4b-094": 2,
-      "admin-b4b-095": 2,
-      "admin-b4b-100": 2,
-      "admin-b4b-101": 1,
+      "admin-p-b-082": 2,
+      "admin-b4-050": 1,
+      "admin-b2b-026": 2,
+      "admin-b2b-027": 1,
+      "admin-b4-060": 2,
+      "admin-b4-061": 2,
+      "admin-b2-056": 2,
+      "admin-b2a-042": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
-      "admin-b4b-199": 1,
+      "admin-b2a-131": 1,
       "admin-b4b-211": 1,
       "travel-sack": 2
     }
@@ -13871,8 +13871,8 @@
     "setId": "admin_set_14",
     "name": "Ancient Mother's Wail & Great Jade Cat",
     "stars": [
-      "admin-b4b-106",
-      "admin-b4b-115"
+      "admin-b2-066",
+      "admin-b2-073"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -13880,20 +13880,20 @@
       "Shadow"
     ],
     "cards": {
-      "admin-b4b-104": 2,
-      "admin-b4b-105": 2,
-      "admin-b4b-106": 1,
-      "admin-b4b-108": 1,
-      "admin-b4b-109": 1,
-      "admin-b4b-111": 2,
-      "admin-b4b-115": 1,
-      "admin-b4b-118": 2,
-      "admin-b4b-119": 1,
+      "admin-b4-071": 2,
+      "admin-b4-072": 2,
+      "admin-b2-066": 1,
+      "admin-b4-074": 1,
+      "admin-b1-109": 1,
+      "admin-p-b-050": 2,
+      "admin-b2-073": 1,
+      "admin-b3-072": 2,
+      "admin-b3-073": 1,
       "warm-broth": 1,
       "yokai-bait": 2,
       "travel-sack": 2,
-      "admin-b4b-214": 1,
-      "admin-b4b-236": 1
+      "admin-b2-149": 1,
+      "admin-b2-155": 1
     }
   },
   {
@@ -13901,8 +13901,8 @@
     "setId": "admin_set_14",
     "name": "Ancient Admin Kofun-092 & Great Admin Momoyama-047",
     "stars": [
-      "admin-b4b-127",
-      "admin-b4b-133"
+      "admin-b3-081",
+      "admin-b3-088"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -13910,19 +13910,19 @@
       "Earth"
     ],
     "cards": {
-      "admin-b4b-110": 1,
-      "admin-b4b-126": 2,
-      "admin-b4b-127": 1,
-      "admin-b4b-132": 2,
-      "admin-b4b-133": 1,
-      "admin-b4b-135": 2,
-      "admin-b4b-184": 2,
-      "admin-b4b-185": 1,
+      "admin-b4-068": 1,
+      "admin-b3-079": 2,
+      "admin-b3-081": 1,
+      "admin-b3-087": 2,
+      "admin-b3-088": 1,
+      "admin-p-b-096": 2,
+      "admin-b1-193": 2,
+      "admin-b1-194": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
       "travel-sack": 2,
-      "admin-b4b-217": 1,
-      "admin-b4b-221": 1,
+      "admin-b3-149": 1,
+      "admin-b4-152": 1,
       "admin-b4b-228": 1
     }
   },
@@ -13931,8 +13931,8 @@
     "setId": "admin_set_14",
     "name": "Ancient Silencing Bite & Great Admin Momoyama-054",
     "stars": [
-      "admin-b4b-141",
-      "admin-b4b-148"
+      "admin-b2b-039",
+      "admin-b1-160"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -13940,15 +13940,15 @@
       "Toxic"
     ],
     "cards": {
-      "admin-b4b-109": 1,
-      "admin-b4b-139": 2,
-      "admin-b4b-140": 2,
-      "admin-b4b-141": 1,
-      "admin-b4b-147": 2,
-      "admin-b4b-148": 1,
-      "admin-b4b-150": 1,
-      "admin-b4b-151": 2,
-      "admin-b4b-152": 1,
+      "admin-b1-109": 1,
+      "admin-p-b-047": 2,
+      "admin-b2b-038": 2,
+      "admin-b2b-039": 1,
+      "admin-b1-159": 2,
+      "admin-b1-160": 1,
+      "admin-p-b-060": 1,
+      "admin-b3-115": 2,
+      "admin-b3a-047": 1,
       "warm-broth": 1,
       "yokai-bait": 2,
       "admin-b4b-202": 1,
@@ -13961,8 +13961,8 @@
     "setId": "admin_set_14",
     "name": "Ancient Admin Sengoku-123 & Great Admin Hakuhō-057",
     "stars": [
-      "admin-b4b-156",
-      "admin-b4b-168"
+      "admin-b2b-047",
+      "admin-b2a-078"
     ],
     "difficulty": "advanced",
     "blurb": "",
@@ -13970,19 +13970,19 @@
       "Ice"
     ],
     "cards": {
-      "admin-b4b-007": 2,
-      "admin-b4b-108": 1,
-      "admin-b4b-121": 2,
-      "admin-b4b-156": 1,
-      "admin-b4b-161": 2,
-      "admin-b4b-162": 2,
-      "admin-b4b-163": 1,
-      "admin-b4b-168": 1,
+      "admin-b2b-001": 2,
+      "admin-b4-074": 1,
+      "admin-b2a-054": 2,
+      "admin-b2b-047": 1,
+      "admin-b1-170": 2,
+      "admin-b1-171": 2,
+      "admin-b2-120": 1,
+      "admin-b2a-078": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
-      "admin-b4b-210": 1,
+      "admin-b2b-117": 1,
       "travel-sack": 2,
-      "admin-b4b-221": 1,
+      "admin-b4-152": 1,
       "admin-b4b-232": 1
     }
   },
@@ -13991,7 +13991,7 @@
     "setId": "admin_set_14",
     "name": "Great Cloth Whirl",
     "stars": [
-      "admin-b4b-017"
+      "admin-b1-016"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -14001,14 +14001,14 @@
     "cards": {
       "admin-b1a-005": 2,
       "admin-b1a-006": 2,
-      "admin-b4b-016": 2,
-      "admin-b4b-017": 2,
+      "admin-b1-015": 2,
+      "admin-b1-016": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
       "admin-b4a-068": 2,
-      "admin-b4b-201": 2,
+      "admin-b1a-103": 2,
       "travel-sack": 2,
-      "admin-b4b-225": 2,
+      "admin-b1-225": 2,
       "admin-b4b-227": 1
     }
   },
@@ -14017,7 +14017,7 @@
     "setId": "admin_set_14",
     "name": "Ancient Inferno X",
     "stars": [
-      "admin-b4b-031"
+      "admin-b2b-009"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -14025,18 +14025,18 @@
       "Fire"
     ],
     "cards": {
-      "admin-a4b-069": 2,
-      "admin-b4b-029": 2,
-      "admin-b4b-030": 2,
-      "admin-b4b-031": 2,
-      "admin-b4b-032": 1,
+      "admin-a3b-010": 2,
+      "admin-p-b-101": 2,
+      "admin-b2b-008": 2,
+      "admin-b2b-009": 2,
+      "admin-b1a-014": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
-      "admin-b4b-203": 2,
+      "admin-b1-331": 2,
       "admin-b4b-205": 1,
-      "admin-a4b-326": 1,
+      "admin-a2-150": 1,
       "travel-sack": 2,
-      "admin-b4b-225": 1,
+      "admin-b1-225": 1,
       "admin-b4b-233": 1
     }
   },
@@ -14045,7 +14045,7 @@
     "setId": "admin_set_14",
     "name": "Great Mist Blade",
     "stars": [
-      "admin-b4b-073"
+      "admin-b1-073"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -14053,17 +14053,17 @@
       "Water"
     ],
     "cards": {
-      "admin-a4b-114": 1,
+      "clear-water-mist-blade": 1,
       "admin-a4a-020": 2,
-      "admin-b4b-071": 2,
-      "admin-b4b-072": 1,
-      "admin-b4b-073": 2,
-      "admin-b4b-081": 1,
+      "admin-b1-071": 2,
+      "admin-b1-072": 1,
+      "admin-b1-073": 2,
+      "admin-p-b-041": 1,
       "admin-a4b-310": 2,
-      "admin-a4b-314": 2,
+      "admin-a3-144": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
-      "admin-a4b-330": 1,
+      "admin-a2a-072": 1,
       "travel-sack": 2,
       "admin-b4b-229": 1
     }
@@ -14073,7 +14073,7 @@
     "setId": "admin_set_14",
     "name": "Great Shadow Komainu Miko",
     "stars": [
-      "admin-b4b-103"
+      "admin-b3a-019"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -14081,18 +14081,18 @@
       "Lightning"
     ],
     "cards": {
-      "admin-a4b-135": 2,
-      "admin-b4b-084": 2,
-      "admin-b4b-086": 2,
-      "admin-b4b-102": 2,
-      "admin-b4b-103": 2,
+      "clear-lightning-storm-fan": 2,
+      "admin-b1a-024": 2,
+      "admin-b3-054": 2,
+      "admin-b3a-018": 2,
+      "admin-b3a-019": 2,
       "yokai-bait": 2,
-      "admin-b4b-208": 1,
-      "admin-a4b-326": 1,
+      "admin-b3a-070": 1,
+      "admin-a2-150": 1,
       "travel-sack": 2,
       "admin-b3a-073": 2,
-      "admin-b4b-218": 1,
-      "admin-b4b-225": 1
+      "admin-b1a-068": 1,
+      "admin-b1-225": 1
     }
   },
   {
@@ -14100,7 +14100,7 @@
     "setId": "admin_set_14",
     "name": "Ancient Mother's Wail",
     "stars": [
-      "admin-b4b-106"
+      "admin-b2-066"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -14108,18 +14108,18 @@
       "Shadow"
     ],
     "cards": {
-      "admin-b4b-104": 2,
-      "admin-b4b-105": 1,
-      "admin-b4b-106": 2,
-      "admin-b4b-111": 2,
-      "admin-b4b-114": 1,
-      "admin-b4b-115": 1,
-      "admin-a4b-314": 2,
+      "admin-b4-071": 2,
+      "admin-b4-072": 1,
+      "admin-b2-066": 2,
+      "admin-p-b-050": 2,
+      "admin-b3b-032": 1,
+      "admin-b2-073": 1,
+      "admin-a3-144": 2,
       "yokai-bait": 2,
-      "admin-a4b-326": 1,
+      "admin-a2-150": 1,
       "travel-sack": 2,
-      "admin-b4b-214": 2,
-      "admin-b4b-236": 2
+      "admin-b2-149": 2,
+      "admin-b2-155": 2
     }
   },
   {
@@ -14127,7 +14127,7 @@
     "setId": "admin_set_14",
     "name": "Ancient Admin Kofun-092",
     "stars": [
-      "admin-b4b-127"
+      "admin-b3-081"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -14135,18 +14135,18 @@
       "Earth"
     ],
     "cards": {
-      "admin-b4b-126": 2,
-      "admin-b4b-127": 2,
-      "admin-b4b-135": 2,
-      "admin-b4b-136": 1,
+      "admin-b3-079": 2,
+      "admin-b3-081": 2,
+      "admin-p-b-096": 2,
+      "admin-b3a-036": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
       "admin-a4b-320": 1,
-      "admin-a4b-326": 1,
-      "admin-a4b-338": 1,
+      "admin-a2-150": 1,
+      "admin-a1-272": 1,
       "travel-sack": 2,
-      "admin-b4b-217": 1,
-      "admin-b4b-225": 2,
+      "admin-b3-149": 1,
+      "admin-b1-225": 2,
       "admin-b4b-228": 2
     }
   },
@@ -14155,7 +14155,7 @@
     "setId": "admin_set_14",
     "name": "Great Admin Promo-106",
     "stars": [
-      "admin-b4b-146"
+      "admin-b3-106"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -14163,20 +14163,20 @@
       "Toxic"
     ],
     "cards": {
-      "admin-b4b-142": 1,
-      "admin-b4b-143": 1,
-      "admin-b4b-145": 2,
-      "admin-b4b-146": 2,
-      "admin-b4b-149": 1,
-      "admin-b4b-151": 1,
-      "admin-b4b-152": 1,
+      "admin-b3b-041": 1,
+      "admin-p-b-009": 1,
+      "admin-b3-105": 2,
+      "admin-b3-106": 2,
+      "admin-b4-103": 1,
+      "admin-b3-115": 1,
+      "admin-b3a-047": 1,
       "light-yukata": 1,
       "yokai-bait": 2,
       "admin-b4b-204": 2,
-      "admin-a4b-326": 1,
-      "admin-a4b-338": 1,
+      "admin-a2-150": 1,
+      "admin-a1-272": 1,
       "travel-sack": 2,
-      "admin-b4b-225": 2
+      "admin-b1-225": 2
     }
   },
   {
@@ -14184,7 +14184,7 @@
     "setId": "admin_set_14",
     "name": "Great Heavy Lament",
     "stars": [
-      "admin-b4b-166"
+      "admin-b1-174"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -14194,16 +14194,16 @@
     "cards": {
       "spirit-ubume": 2,
       "admin-b2a-077": 2,
-      "admin-b4b-153": 2,
-      "admin-b4b-154": 2,
-      "admin-b4b-166": 2,
+      "admin-b2-110": 2,
+      "admin-b2-111": 2,
+      "admin-b1-174": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
       "iron-anvil": 1,
-      "admin-b4b-210": 2,
-      "admin-a4b-326": 1,
+      "admin-b2b-117": 2,
+      "admin-a2-150": 1,
       "travel-sack": 2,
-      "admin-b4b-225": 1
+      "admin-b1-225": 1
     }
   },
   {
@@ -14211,7 +14211,7 @@
     "setId": "admin_set_14",
     "name": "Ancient Chibi Hiderigami",
     "stars": [
-      "admin-b4b-173"
+      "admin-b4-120"
     ],
     "difficulty": "expert",
     "blurb": "",
@@ -14222,15 +14222,15 @@
     "cards": {
       "admin-a4-032": 1,
       "admin-a4-066": 1,
-      "admin-b4b-169": 2,
-      "admin-b4b-170": 2,
-      "admin-b4b-173": 2,
-      "admin-b4b-177": 2,
+      "admin-b4-116": 2,
+      "admin-b4-117": 2,
+      "admin-b4-120": 2,
+      "admin-p-b-102": 2,
       "light-yukata": 1,
       "yokai-bait": 2,
-      "admin-a4b-326": 1,
+      "admin-a2-150": 1,
       "travel-sack": 2,
-      "admin-b4b-225": 2,
+      "admin-b1-225": 2,
       "admin-b4b-233": 2
     }
   },
@@ -14252,9 +14252,9 @@
       "admin-c1-032": 2,
       "admin-c1-034": 2,
       "admin-c1-036": 1,
-      "admin-c1-040": 2,
+      "admin-b1-071": 2,
       "admin-c1-102": 1,
-      "admin-c1-105": 2,
+      "shadow-karasu-tengu": 2,
       "admin-c1-108": 1,
       "admin-c1-113": 2,
       "admin-c1-115": 1,
@@ -14283,8 +14283,8 @@
       "admin-c1-035": 1,
       "admin-c1-036": 1,
       "admin-c1-037": 1,
-      "admin-c1-040": 1,
-      "admin-c1-105": 1,
+      "admin-b1-071": 1,
+      "shadow-karasu-tengu": 1,
       "admin-c1-106": 1,
       "admin-c1-108": 1,
       "admin-c1-113": 1,
@@ -14393,9 +14393,9 @@
       "admin-c1-056": 1,
       "admin-c1-060": 2,
       "admin-c1-061": 2,
-      "admin-c1-064": 2,
-      "admin-c1-065": 2,
-      "admin-c1-066": 1,
+      "admin-p-c-006": 2,
+      "admin-p-c-007": 2,
+      "admin-p-c-008": 1,
       "admin-c1-107": 2,
       "admin-c1-112": 2,
       "light-yukata": 2,
@@ -14416,7 +14416,7 @@
       "Wood"
     ],
     "cards": {
-      "admin-a1a-001": 2,
+      "admin-p-a-060": 2,
       "admin-c1-005": 2,
       "admin-c1-014": 2,
       "admin-c1-015": 2,
@@ -14444,7 +14444,7 @@
     "cards": {
       "clear-water-mist-blade": 2,
       "admin-a4a-020": 2,
-      "admin-c1-040": 2,
+      "admin-b1-071": 2,
       "admin-c1-041": 2,
       "admin-c1-042": 2,
       "admin-a3-144": 1,
@@ -14555,7 +14555,7 @@
       "admin-b1-121": 2,
       "admin-b4-116": 2,
       "admin-b4-117": 2,
-      "admin-b4-124": 1,
+      "admin-p-b-102": 1,
       "admin-c1-101": 2,
       "yokai-bait": 2,
       "stone-needle": 2,

@@ -31,7 +31,7 @@ Updated 17 December 2026. There's no hurry: guests' saves don't have to last unt
 | --- | --- | --- |
 | Cards in `cards.json` | 281 | 1,051 (322 playable, 729 `adminOnly`) |
 | Set 1 (Jōmon) | 226 cards, 104 a pack | 276 cards, 154 a pack |
-| Other card sources | none | `adminCards.json`: 4,391 test cards and 32 admin packs, client only |
+| Other card sources | none | `adminCards.json`: 2,315 test cards and 32 admin packs, client only |
 | Challenges | 5 | 525, each with a hidden mission and a stat |
 | Missions (`achievements`) | a handful | 526 |
 | Level rewards | a pack a level | a pack a level, plus a card at 92 levels |
@@ -56,7 +56,7 @@ The title's real limits are still unconfirmed (Game Manager → Settings → Lim
 - ~~Ten new Jōmon cards are not on the server~~: live since 17 December 2026. Set 1 is 276 cards there too, so a player who had 100% drops below it; rewards already claimed stay claimed.
 - ~~`cardPool` carries all 1,051 cards~~: done, open sets only.
 - **Later sets have no server side at all.** Yayoi to Muromachi each have 30 Clear cards in `cards.json` but no entry in `packs.json`, no milestones and no points currency (`points` lists only `set1`). Opening a set means all four, then a title-data redeploy.
-- **Admin packs exist only on the client.** The 32 packs and 4,391 cards in `adminCards.json` are never sent to PlayFab, so a signed-in admin cannot open them on the server. Decide: keep them Dev mode only (and say so), or add an admin-only pack path to the CloudScript.
+- **Admin packs exist only on the client.** The 32 packs and 2,315 cards in `adminCards.json` are never sent to PlayFab, so a signed-in admin cannot open them on the server. Decide: keep them Dev mode only (and say so), or add an admin-only pack path to the CloudScript.
 - ~~The random battle levels are not on the server~~: live since 17 December 2026.
 - **31 challenges have a mission but no XP**: they're all of Jōmon's (`a1-…`). Check that it's meant.
 - ~~`addStat` reads 100 KB of title data~~: done, about 8 KB and one call a battle.
