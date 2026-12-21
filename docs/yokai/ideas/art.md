@@ -1,6 +1,6 @@
 # Finished art
 
-What still uses stand-in art in Yokai Cards, as of 16 December 2026. No AI-made art on `main` or `dev`, only on the `AI` branch.
+What still uses stand-in art in Yokai Cards, as of 16 December 2026.
 
 | What | Now | Needed |
 | --- | --- | --- |

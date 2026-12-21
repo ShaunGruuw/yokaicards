@@ -35,7 +35,7 @@ Written 16 December 2026 from articles, reviews and itch.io comments, compared w
 
 **Not Netlify Forms.** Our Netlify account is on the legacy Free plan: 100 messages a month per site, and reaching the limit pauses **every site on the account** until it's upgraded to a paid plan. A spammer could do that on purpose. Switching to the newer Free plan makes forms unlimited, but it can't be undone and its 300 credits a month cover far less: 15 for each production deploy and 20 for each GB, against 100 GB a month now.
 
-**Not PlayFab again.** Yokai Idle sent feedback from the game to PlayFab to Google Apps Script to a Google Sheet (`../idle/docs/playfab-feedback.md`), and its button was removed because of errors. It also needs a signed-in player, and here nearly everyone is a guest.
+**Not PlayFab again.** Yokai Idle sent feedback from the game to PlayFab to Google Apps Script to a Google Sheet, and its button was removed because of errors. It also needs a signed-in player, and here nearly everyone is a guest.
 
 ## Netlify's limits during the trial
 

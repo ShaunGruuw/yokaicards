@@ -1,7 +1,6 @@
 /**
  * node scripts/import-idle-art.mjs: brings Yokai Idle's other character art into Yokai Cards.
- * AI branch only: none of this art is by the Yokai Idle artist (Idle credits it to OttoTsuma), so it
- * must never reach main or dev. The script stops on any other branch.
+ * None of this art is by the Yokai Idle artist (Idle credits it to OttoTsuma).
  *
  *   1. Copies the source PNGs we don't have yet into art/yokai/ai/<group>/ (never bundled).
  *   2. Makes the card-sized copy of each drawing listed in CARD_ART:
@@ -16,15 +15,9 @@
  * It does not touch cards.json or adminCards.json: point a card's "art" at the new file by hand.
  * The Idle repo is ../idle, or IDLE_DIR. Existing files are kept; --force remakes them.
  */
-import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import sharp from 'sharp';
 
-const branch = execSync('git branch --show-current').toString().trim();
-if (branch !== 'AI') {
-  console.error(`This art is AI-made and only allowed on the AI branch (now on "${branch}").`);
-  process.exit(1);
-}
 const force = process.argv.includes('--force');
 const idle = process.env.IDLE_DIR ?? '../idle';
 

@@ -1,5 +1,5 @@
 {
-  "_note": "AI branch: the drawings of the later sets' placeholder yokai, from Yokai Idle (src is under art/yokai/ai/). scripts/import-idle-art.mjs makes the card-sized copy, public/yokai/assets/characters/ai/<art>.webp. After adding one here, give the card its name, baseJa and art in adminCards.json by hand.",
+  "_note": "The drawings of the later sets' placeholder yokai, from Yokai Idle (src is under art/yokai/ai/). scripts/import-idle-art.mjs makes the card-sized copy, public/yokai/assets/characters/ai/<art>.webp. After adding one here, give the card its name, baseJa and art in adminCards.json by hand.",
   "looks": [
     {
       "name": "Spirit Hakutaku",

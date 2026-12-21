@@ -1,6 +1,6 @@
 # Yokai Cards: guide
 
-Yokai Cards is a companion to Yokai Idle (sibling repo, default `../idle`), live-ish on PlayFab, with battles against an NPC on the mat at `#/battle`. Code: `src/games/yokai/` and `src/engine/battle/`. Shared commands and rules are in `CLAUDE.md`.
+Yokai Cards is a companion to Yokai Idle, live-ish on PlayFab, with battles against an NPC on the mat at `#/battle`. Code: `src/games/yokai/` and `src/engine/battle/`. Shared commands and rules are in `CLAUDE.md`.
 
 ## What to read
 
@@ -20,7 +20,6 @@ Open only what the task needs.
 
 The current TODO and open questions are at the top and bottom of the main `README.md`.
 
-Yokai Idle is a separate game. Open `../idle` only when the task involves it (its art, names or translations, shared Koban, its trailer rules).
 
 ## How it fits together
 
@@ -44,7 +43,7 @@ Cards:
 Art:
 
 - `node scripts/build-portraits.mjs`: cuts Yokai's profile pictures (faces) out of the card art into `public/yokai/assets/portraits/`. Run it after adding a yokai to `src/games/yokai/portraits.json` or changing its art.
-- `node scripts/import-idle-art.mjs`: copies Yokai Idle's other character art (not by the artist; Idle credits it to OttoTsuma) into `art/yokai/ai/` and makes the card-sized copies listed in its `CARD_ART` and in `adminLooks.json` (`public/yokai/assets/characters/ai/`; item and place icons need no copy, the cards use Idle's own PNGs in `assets/icons/_ITEMS/` and `assets/icons/_ICONS/SKILLS/`). It never edits `cards.json`. It runs only on a branch called `AI`.
+- `node scripts/import-idle-art.mjs`: copies Yokai Idle's other character art (not by the artist; Idle credits it to OttoTsuma) into `art/yokai/ai/` and makes the card-sized copies listed in its `CARD_ART` and in `adminLooks.json` (`public/yokai/assets/characters/ai/`; item and place icons need no copy, the cards use Idle's own PNGs in `assets/icons/_ITEMS/` and `assets/icons/_ICONS/SKILLS/`). It never edits `cards.json`. It needs the Yokai Idle repo (`../idle`, or `IDLE_DIR`).
 
 PlayFab:
 

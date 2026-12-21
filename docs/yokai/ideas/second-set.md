@@ -20,5 +20,4 @@ Its challenges are already built, using Jōmon cards and stand-ins as needed.
 **To decide after the trial:**
 
 - What counts as a small audience, and how to measure it. Guests play without an account, so PlayFab doesn't count them. The itch.io page's own statistics should give views and browser plays, but not who comes back or finishes a battle.
-- If it's AI art: the game is labelled AI-free on the web, and AI art is only allowed on the `AI` branch. Either the label changes, or the AI sets ship as a separate version.
 - Which yokai, how many cards, and one pack or several. A smaller set with one pack would be quicker.

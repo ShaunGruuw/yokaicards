@@ -7,7 +7,7 @@ Vite only ships `public/<game>/` and what the code imports, and nothing imports 
 art/
   yokai/         Yokai Cards
     characters/  the Yokai Idle artist's drawings
-    ai/          AI branch only: Yokai Idle's AI-made character art (node scripts/import-idle-art.mjs)
+    ai/          Yokai Idle's AI-made character art (node scripts/import-idle-art.mjs)
 ```
 
 When a drawing is final, export it into the game's public folder under the name the game expects

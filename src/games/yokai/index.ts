@@ -273,9 +273,9 @@ export const game: GameDef = {
   // Play tests: bump in meta.json (and SAVE_VERSION in docs/yokai/current code/cloudscript.js) to wipe every old save.
   saveVersion: meta.saveVersion,
   language: LANGUAGE,
-  // Kappa, the tutorial coach (public/yokai/voice/, docs/yokai/ideas/tutorial-voices.md). AI branch only.
+  // Kappa, the tutorial coach (public/yokai/voice/, docs/yokai/ideas/tutorial-voices.md).
   voice: { languages: [{ id: 'ja', name: '日本語' }, { id: 'en', name: 'English' }] },
-  // Played in order, each once (docs/yokai/ideas/music.md). AI branch only.
+  // Played in order, each once (docs/yokai/ideas/music.md).
   music: ['music/night-parade.mp3', 'music/taiko-drums.mp3'],
   cards,
   packs: [...(packsJson as unknown as GameDef['packs']).map(localPack), ...adminPackDefs],
