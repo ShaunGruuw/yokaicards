@@ -1726,6 +1726,20 @@ body:has(.modal-layer) .gift-waiting {
   padding: 12px 16px 16px;
 }
 
+/* A yes/no question (askYesNo in ui/modal.ts). */
+.ask-modal .modal-body {
+  text-align: center;
+}
+.ask-modal p {
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+.ask-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
 .modal-note {
   margin: 0 0 10px;
   font-size: 14px;

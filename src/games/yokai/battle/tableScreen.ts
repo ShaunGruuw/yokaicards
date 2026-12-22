@@ -22,6 +22,7 @@ import { feedbackLink } from '../../../engine/services/feedback';
 import { giftRewardParts, giftRewardText } from '../../../engine/services/gifts';
 import { ICONS } from '../../../engine/ui/icons';
 import { openPendingGift } from '../../../engine/ui/giftFlow';
+import { askYesNo } from '../../../engine/ui/modal';
 import { ACHIEVEMENTS, addRewards, playerLevel, type Reward } from '../../../engine/data/economy';
 import './battle.css';
 import { whoActs } from '../../../engine/battle/ai';
@@ -49,7 +50,8 @@ import { storageKey } from '../../../engine/services/storage';
 import { BattleFx } from './fx';
 import { askResume, savedLabel, savedProgress } from './resume';
 import { clearBattle, saveBattle, savedBattle } from './saved';
-import { coachDone, coachTalking, coachVoice, elementSound, loadSounds, loadVoice, sound, stopVoice } from './sounds';
+import { coachDone, coachTalking, coachVoice, conditionSound, elementSound, loadSounds, loadVoice, rollSound, sound, stopVoice } from './sounds';
+import type { SoundName } from './sounds';
 import { local, t as tx } from '../text';
 import { t as tEngine } from '../../../engine/text';
 import { conditionName, says } from './words';
@@ -321,9 +323,13 @@ export class BattleTableScreen implements Screen {
         if (t.closest('.dk-tile, .bt3-mode-rules')) return sound('menu');
         const row = t.closest<HTMLElement>('[data-ch]');
         if (row && row.dataset.unlocked !== 'true' && !t.closest('[data-claim]')) return sound('cant');
-        if (t.closest('.bt3-mode, .bt3-mode-tut, .bt3-start, [data-ch], [data-set], [data-claim], [data-level], [data-free]')) {
+        // Going somewhere (a mode, a set, a challenge, a level): the soft tap. Doing something (start, claim): confirm.
+        if (t.closest('.bt3-mode-tut, .bt3-start, [data-claim], [data-free]')) {
           loadSounds();
           sound('confirm');
+        } else if (t.closest('.bt3-mode, [data-ch], [data-set], [data-level]')) {
+          loadSounds();
+          sound('nav');
         }
       },
       true,
@@ -395,7 +401,7 @@ export class BattleTableScreen implements Screen {
           <button class="btn small bt3-mode-rules">${tx('rulesPage.title')}</button>
         </div>
       </div>`;
-    el.querySelector('.bt3-mode.tutorial, .bt3-mode-tut')?.addEventListener('click', () => this.start(true));
+    el.querySelector('.bt3-mode.tutorial, .bt3-mode-tut')?.addEventListener('click', () => void this.start(true));
     el.querySelector('.bt3-mode-rules')!.addEventListener('click', () => openRules());
     el.querySelector('.bt3-mode.resume')?.addEventListener('click', () => this.resume());
     el.querySelector('.bt3-mode.random')!.addEventListener('click', () => this.showLevels());
@@ -667,12 +673,13 @@ export class BattleTableScreen implements Screen {
       save();
       this.showPicker();
     });
-    el.querySelector('.bt3-start')!.addEventListener('click', () => this.start());
+    el.querySelector('.bt3-start')!.addEventListener('click', () => void this.start());
     el.querySelector('.dk-back')!.addEventListener('click', () => (this.challenge ? this.showChallengeList(this.challenge.setId) : this.showLevels()));
   }
 
-  private start(tutorial = this.tutorialMode) {
-    if (savedBattle(this.ctx.backend) && !confirm(tx('resume.replace'))) return;
+  private async start(tutorial = this.tutorialMode) {
+    if (savedBattle(this.ctx.backend) && !(await this.askGiveUp(tx('resume.replace')))) return;
+    if (!this.alive) return;
     this.tutorialMode = tutorial;
     if (tutorial) this.challenge = this.level = null;
     this.tut = null;
@@ -700,7 +707,7 @@ export class BattleTableScreen implements Screen {
         if (this.level) startStreakBattle(this.level);
       }
     } catch (e) {
-      alert(e instanceof Error ? e.message : String(e));
+      this.toast(e instanceof Error ? e.message : String(e));
       return;
     }
     this.benchView = [Array(battleRules.benchSize).fill(null), Array(battleRules.benchSize).fill(null)];
@@ -1186,10 +1193,19 @@ export class BattleTableScreen implements Screen {
         if (id && b.def(id).kind !== 'yokai') table.flyIn(getCard(id), center('opp-hand'), { zone: 'opp-discard', key: `top:${id}` });
       }
     }
-    // Draws: new hand cards come from the deck.
-    for (const item of this.handItems()) if (!before.hand.has(item.key) && s.phase !== 'setup') table.flyIn(item.card, center('me-deck'), { zone: 'hand', key: item.key });
+    // Draws: new hand cards come from the deck (one sound for them all).
+    let drew = false;
+    for (const item of this.handItems())
+      if (!before.hand.has(item.key) && s.phase !== 'setup') {
+        table.flyIn(item.card, center('me-deck'), { zone: 'hand', key: item.key });
+        drew = true;
+      }
     const oppHand = s.players[NPC].hand.length;
-    for (let i = before.oppHand; i < oppHand; i++) table.flyIn(getCard(s.players[NPC].hand[i]), center('opp-deck'), { zone: 'opp-hand', key: `o${i}` }, { faceDown: true });
+    for (let i = before.oppHand; i < oppHand; i++) {
+      table.flyIn(getCard(s.players[NPC].hand[i]), center('opp-deck'), { zone: 'opp-hand', key: `o${i}` }, { faceDown: true });
+      if (s.phase !== 'setup') drew = true;
+    }
+    if (drew) sound('draw');
   }
 
   /** HP, ki, tokens and Clear rows on each card in play; damage numbers pop up. */
@@ -1202,6 +1218,7 @@ export class BattleTableScreen implements Screen {
     let hurt: { dmg: number; conds: string[] } | null = null;
     let healed = false;
     let cured = false;
+    let newCondition: string | null = null;
     for (const side of [ME, NPC]) {
       const p = s.players[side];
       const slots: [string, InPlay | null][] = [[activeZone(side), p.active], ...Array.from({ length: battleRules.benchSize }, (_, i): [string, InPlay | null] => [benchZone(side, i), this.benchAt(side, i)])];
@@ -1229,6 +1246,7 @@ export class BattleTableScreen implements Screen {
           <div class="bt3-hp ${hp <= max / 4 ? 'low' : hp <= max / 2 ? 'mid' : ''}"><b>${from}</b><div class="bar"><div style="width:${(100 * from) / max}%"></div></div></div>
           <div class="bt3-kis">${ip.ki.map((k) => kiIcon(k)).join('')}</div>`;
         if (was && was.zone === zone && was.conds.some((c) => !ip.conditions.includes(c as Condition))) cured = true;
+        newCondition ??= (was && ip.conditions.find((c) => !was.conds.includes(c))) || null;
         if (from !== hp) {
           const dmg = ip.damage - was!.damage;
           if (dmg < 0) healed = true;
@@ -1246,6 +1264,7 @@ export class BattleTableScreen implements Screen {
     }
     if (healed) sound('heal');
     else if (cured && !hurt) sound('cure');
+    if (newCondition) conditionSound(newCondition);
   }
 
   /** Moves an HP box from one value to another: the bar slides, the number counts. */
@@ -1319,9 +1338,9 @@ export class BattleTableScreen implements Screen {
     if (choice?.of === 'yokai' && !this.auto) this.say(kiFrom ? tx('battle.tapKiFrom') : choice.ki ? tx('battle.tapKiTarget', { ki: getElement(choice.ki)?.name ?? choice.ki }) : tx('battle.tapCardTarget'));
     // A banner at the start of each turn.
     if (s.phase === 'play' && s.turn !== this.lastTurnShown) {
-      // The conch for the first turn of the battle, a drum for each of yours after it.
+      // The conch for the first turn of the battle, a drum for each turn after it (softer for the NPC's).
       if (!this.lastTurnShown) sound('start');
-      else if (s.current === ME) sound('turn');
+      else sound(s.current === ME ? 'turn' : 'npcTurn');
       this.lastTurnShown = s.turn;
       this.banner(s.current === ME ? tx('battle.yourTurn') : tx('battle.npcTurn'), tx('battle.turn', { n: s.turn }), s.current === ME ? 'me' : 'opp');
     }
@@ -1373,6 +1392,30 @@ export class BattleTableScreen implements Screen {
     el.hidden = true;
   }
 
+  /** "Give up?" in the game's own window, never the browser's. */
+  private askGiveUp(question: string): Promise<boolean> {
+    return askYesNo(tx('battle.giveUp'), question, { yes: tx('battle.giveUp'), no: tx('battle.cancel') });
+  }
+
+  /** The sound for an action, other than attacks and Ki (they have their own); `card`: the hand card it plays. */
+  private actionSound(a: Action, card: string | null): SoundName | null {
+    switch (a.t) {
+      case 'retreat':
+        return 'retreat';
+      case 'promote':
+        return 'promote';
+      case 'useAbility':
+        return 'ability';
+      case 'useRealm':
+        return 'realm';
+    }
+    if (!card || !this.battle) return null;
+    const d = this.battle.def(card);
+    if (d.kind === 'yokai') return a.t === 'playYokai' ? 'bench' : null;
+    if (d.kind === 'clear') return d.stage === 2 ? 'clear2' : 'clear';
+    return d.kind === 'realm' ? 'realm' : 'trainer';
+  }
+
   /** A card the NPC played, big in the middle for a moment. */
   private async showPlayed(id: string, caption: string, ms: number) {
     const el = this.el?.querySelector<HTMLElement>('.bt3-show');
@@ -1420,6 +1463,7 @@ export class BattleTableScreen implements Screen {
       attack = { name: b.yokaiOf(ip).name, atk: atk?.name ?? tx('battle.attack'), who: s.current, element: b.yokaiOf(ip).element };
     }
     const played = !landed && 'hand' in a && (by === NPC || this.auto) ? s.players[by].hand[a.hand] : null;
+    const actSound = this.actionSound(a, 'hand' in a ? (s.players[by].hand[a.hand] ?? null) : null);
     // My setup: where I put each Bench card is where it stays.
     const spots = a.t === 'setup' && a.player === ME ? this.staged.bench.map((x, i) => (x === null ? -1 : i)).filter((i) => i >= 0) : null;
     // For the end screen: damage you do on your turn, and which of your cards did it.
@@ -1461,11 +1505,11 @@ export class BattleTableScreen implements Screen {
     this.busy = true;
     const fast = this.auto;
     const alive = () => this.alive && this.battle === b;
+    if (actSound && alive()) sound(actSound);
     if (played) {
       const d = b.def(played);
       if (d.kind !== 'yokai') await this.showPlayed(played, by === ME ? tx('battle.youPlay', { card: d.name }) : tx('battle.npcPlays', { card: d.name }), fast ? 450 : 1300);
     }
-    if (a.t === 'playClear' && alive()) sound('clear');
     // Ki that flies makes its sound when it arrives.
     if (a.t === 'attachKi' && (fast || skipKi !== null) && alive()) sound('ki');
     // An attack: the attacker rises toward the middle and its attack is called; it stays up through
@@ -1740,6 +1784,7 @@ export class BattleTableScreen implements Screen {
     ov.classList.add('on');
     // Each side rolls dice of its deck's colour.
     const rows = rolls.map((r) => r.faces.map((value) => ({ kind: (r.die === '2d6' ? 'd6' : r.die) as DieKind, value: Math.min(value, dieMax(r.die === '2d6' ? 'd6' : r.die)), color: this.diceColors?.[r.who] })));
+    rollSound(rows.flat().map((d) => d.kind));
     await this.dice!.roll(rows, fast);
     if (!this.el) return;
     sound('dice');
@@ -1760,6 +1805,8 @@ export class BattleTableScreen implements Screen {
       result.textContent = r0.ok === undefined ? String(t) : r0.ok ? tx('battle.success', { n: t }) : tx('battle.miss', { n: t });
       if (r0.ok !== undefined) result.classList.add(r0.ok ? 'ok' : 'no');
     }
+    // A roll with a success range: a short "yes" or "no" with the result.
+    if (rolls.length === 1 && r0.ok !== undefined) sound(r0.ok ? 'diceOk' : 'diceMiss');
     result.classList.add('show');
     await wait(fast ? 350 : 1100);
   }
@@ -2856,9 +2903,11 @@ export class BattleTableScreen implements Screen {
         return openRules();
       }
       if (t.dataset.concede !== undefined) {
-        if (!confirm(tx('battle.confirmGiveUp'))) return;
-        this.closeSheet();
-        void this.perform({ t: 'concede', player: ME }, ME);
+        void this.askGiveUp(tx('battle.confirmGiveUp')).then((yes) => {
+          if (!yes || !this.alive || this.battle !== b) return;
+          this.closeSheet();
+          void this.perform({ t: 'concede', player: ME }, ME);
+        });
         return;
       }
     };
@@ -2888,7 +2937,7 @@ export class BattleTableScreen implements Screen {
     const pips = Array.from({ length: battleRules.pointsToWin }, (_, i) => `<i class="${i < points ? 'on' : ''} ${i >= first && i < points ? 'new' : ''}" style="--n:${Math.max(0, i - first)}">${i < points ? i + 1 : ''}</i>`).join('');
     el.innerHTML = `<div class="rings"></div><div class="band"><small>${tx('battle.plusPoints', { n: gained })}</small><b>${side === ME ? tx('battle.you') : 'NPC'}</b><div class="pips">${pips}</div></div>`;
     this.el!.append(el);
-    sound('point');
+    sound(side === ME ? 'point' : 'npcPoint');
     await wait(this.auto ? 900 : 1700);
     el.classList.add('out');
     await wait(300);
@@ -3038,7 +3087,7 @@ export class BattleTableScreen implements Screen {
       }
       if (t.dataset.again !== undefined) {
         this.endBattleView();
-        this.start();
+        void this.start();
       } else if (t.dataset.leave !== undefined) {
         if (this.tutorialMode) this.showModes();
         else if (this.challenge) this.showChallengeList(this.challenge.setId);

@@ -47,6 +47,7 @@ export function mountBottomNav(root: HTMLElement, backend: Backend) {
     b.innerHTML = `${icon}<span>${label}</span>`;
     b.addEventListener('click', () => {
       sfx.unlock();
+      sfx.cue('tab');
       onClick();
     });
     return b;

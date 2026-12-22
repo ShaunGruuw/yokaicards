@@ -185,7 +185,7 @@ export class GalleryScreen implements Screen {
         btn.disabled = true;
         try {
           await backend.upgradeCard!(card.id);
-          sfx.chime();
+          sfx.cue('upgrade', () => sfx.chime());
           this.ctx.sparkles.burst();
           this.inspector.close();
           // Rebuild the gallery so every count, level and face is current.

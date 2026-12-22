@@ -31,7 +31,7 @@ export function openMissions(backend: Backend) {
     render();
     try {
       await backend.claimGift(m.id);
-      sfx.place();
+      sfx.cue('claim', () => sfx.place());
       result.textContent = t('gifts.claimed', { list: giftRewardText(m.def.reward) });
       // Packs: open them now.
       if (m.def.reward.packs || Object.keys(m.def.reward.packsOf ?? {}).length) {

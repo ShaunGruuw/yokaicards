@@ -529,7 +529,14 @@ export class OpeningScreen implements Screen {
     if (!run || !c) return;
     const tier = RARITIES[c.def.rarity];
     sfx.reveal(tier.order);
-    if (!tier.reveal) return;
+    if (!tier.reveal) {
+      if (tier.shine) {
+        haptic(15);
+        this.ctx.sparkles.burst();
+        this.flare(run, tier.color, 0.55, 2.4, 0.6);
+      }
+      return;
+    }
     // Epic and up: a flare of the tier colour behind the card, sparkles, and (reveal 2) a flash.
     haptic([20, 40, 20]);
     this.ctx.sparkles.burst();
@@ -538,13 +545,14 @@ export class OpeningScreen implements Screen {
   }
 
   /** Coloured light swelling and fading behind the stack. */
-  private flare(run: PackRun, color: string, size: number) {
+  /** `seconds`: how long it swells and fades; `opacity`: how bright it starts. */
+  private flare(run: PackRun, color: string, size: number, seconds = 0.9, opacity = 0.9) {
     if (!run.stack) return;
     const mat = new THREE.SpriteMaterial({
       map: glowTexture(),
       color,
       transparent: true,
-      opacity: 0.9,
+      opacity,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       toneMapped: false,
@@ -558,8 +566,8 @@ export class OpeningScreen implements Screen {
       sprite.removeFromParent();
       mat.dispose();
     };
-    gsap.to(sprite.scale, { x: s, y: s, duration: 0.9 * M, ease: 'power2.out' });
-    gsap.to(mat, { opacity: 0, duration: 0.9 * M, ease: 'power1.in', onComplete: done });
+    gsap.to(sprite.scale, { x: s, y: s, duration: seconds * M, ease: 'power2.out' });
+    gsap.to(mat, { opacity: 0, duration: seconds * M, ease: 'power1.in', onComplete: done });
     this.cleanups.push(() => {
       gsap.killTweensOf([sprite.scale, mat]);
       done();
@@ -659,7 +667,6 @@ export class OpeningScreen implements Screen {
     // Recap of everything pulled; flicking the new-card stack goes on to place them in the gallery,
     // or Continue goes home when nothing was new.
     this.hud?.clearForRecap();
-    sfx.chime();
     const wished = new Set([...seen].filter((id) => this.ctx.marks.has('wishlist', id)));
     showRecap(this.hud!.el, results, newCards, wished, this.shellsEarned, () => {
       this.ctx.pendingNewCards = newCards.map((c) => c.id);

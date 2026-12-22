@@ -250,7 +250,7 @@ export class ShopScreen implements Screen {
       render();
       try {
         await backend.buyOffer(offer.id, price.currency, buying);
-        sfx.chime();
+        sfx.cue('buy', () => sfx.chime());
         message = t('shop.bought', { what: giftRewardText(timesReward(offer.reward, buying)) });
         n = 1;
       } catch (e) {

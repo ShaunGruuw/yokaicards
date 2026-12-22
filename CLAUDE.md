@@ -28,6 +28,7 @@ Phone portrait is the main target; desktop must also work. Stack: Vite + TypeScr
 - `art/yokai/` holds the source drawings. Nothing in it is bundled. Final drawings get exported into `public/yokai/`.
 - The game turns engine screens on or off (`GameDef.features`, e.g. decks) and can add its own (`GameDef.screens`: a route, an optional bottom-nav tab, and a lazy `load()`). Screens that move 3D cards around use `src/engine/cards/cardTable.ts`.
 - Theme colours: use CSS variables, never the gold or vermilion values directly. `theme.css` overrides the engine's; check day mode too.
+- Never use the browser's `alert()`, `confirm()` or `prompt()`: a game shows its own windows. Ask yes/no with `askYesNo` (`src/engine/ui/modal.ts`); show a message in the screen's own toast or a modal.
 - Never hard-code the game's rarity ids, currency codes, set ids or text in the engine. Add a `GameDef` field instead.
 - Screens only talk to `ctx.backend` (the `Backend` interface). The modes are Dev (`LocalBackend`, dev builds only), Guest (local) and Signed in (`PlayFabBackend`, the server rolls packs).
 - Dev tools (Dev mode, free packs, Reveal all, Testing) show only for admins: a signed-in player whose read-only PlayFab data has `admin` = `true`, or anyone on the admin dev server (`npm run dev`, not `npm start`; `src/engine/services/mode.ts`). Play testers never see them, nor the Sign in button (admins only; a signed-out admin taps the Settings title seven times).

@@ -277,6 +277,28 @@ export const game: GameDef = {
   voice: { languages: [{ id: 'ja', name: '日本語' }, { id: 'en', name: 'English' }] },
   // Played in order, each once (docs/yokai/ideas/music.md).
   music: ['music/night-parade.mp3', 'music/taiko-drums.mp3'],
+  // Pack, card and menu sounds: AI-made (ElevenLabs), in public/yokai/sfx/ai/.
+  sounds: {
+    tearTick: { file: 'sfx/ai/pack-tear-tick.mp3', gain: 0.5 },
+    rip: { file: 'sfx/ai/pack-seal-rip.mp3', gain: 0.8 },
+    whoosh: { file: 'sfx/ai/pack-cards-out.mp3', gain: 0.7 },
+    flick: { file: 'sfx/ai/card-flick.mp3', gain: 0.7 },
+    place: { file: 'sfx/ai/card-place.mp3', gain: 0.6 },
+    chime: { file: 'sfx/ai/celebrate-chime.mp3', gain: 0.7 },
+    claim: { file: 'sfx/ai/reward-claim.mp3', gain: 0.5 },
+    buy: { file: 'sfx/ai/exchange-buy.mp3', gain: 0.7 },
+    upgrade: { file: 'sfx/ai/card-upgrade.mp3', gain: 0.7 },
+    tab: { file: 'sfx/ai/tab-tap.mp3', gain: 0.75 },
+    modalOpen: { file: 'sfx/ai/modal-open.mp3', gain: 0.5 },
+    modalClose: { file: 'sfx/ai/modal-close.mp3', gain: 0.5 },
+    shuffle: { file: 'sfx/ai/shuffle.mp3', gain: 0.7 },
+    deal: { file: 'sfx/ai/deal.mp3', gain: 0.6 },
+    slide: { file: 'sfx/ai/card-slide.mp3', gain: 0.6 },
+    reveal: [
+      { from: 'rare', file: 'sfx/ai/reveal-rare.mp3', gain: 0.8 },
+      { from: 'legendary', file: 'sfx/ai/reveal-super-rare.mp3', gain: 0.9 },
+    ],
+  },
   cards,
   packs: [...(packsJson as unknown as GameDef['packs']).map(localPack), ...adminPackDefs],
   // The other ages: shown blacked out in the pack list until they're made.
@@ -300,7 +322,7 @@ export const game: GameDef = {
   rarities: [
     { id: 'common', label: local('rarity.common', 'Common'), color: '#B4B4B4', stars: 1 },
     { id: 'normal', label: local('rarity.normal', 'Normal'), color: '#4169E1', stars: 2 },
-    { id: 'rare', label: local('rarity.rare', 'Rare'), color: '#BA55D3', stars: 3 },
+    { id: 'rare', label: local('rarity.rare', 'Rare'), color: '#BA55D3', stars: 3, shine: true },
     { id: 'epic', label: local('rarity.epic', 'Epic'), color: '#FF0000', stars: 4, foil: 0.6, reveal: 2 },
     { id: 'legendary', label: local('rarity.legendary', 'Legendary'), color: '#FFA500', stars: 5, foil: 0.6, reveal: 2 },
     { id: 'mythic', label: local('rarity.mythic', 'Mythic'), color: '#7000FF', stars: 6, foil: 0.85, reveal: 2 },

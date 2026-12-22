@@ -194,7 +194,7 @@ export class ExchangeScreen implements Screen {
       render();
       try {
         const r = await backend.buyCard(pack.id, card.id);
-        sfx.place();
+        sfx.cue('buy', () => sfx.place());
         result.textContent = tx(r.isNew ? 'exchange.addedNew' : 'exchange.added', { name: card.name });
         img.animate([{ transform: 'scale(1.06)', filter: 'brightness(1.5)' }, { transform: 'none', filter: 'none' }], { duration: 450, easing: 'ease-out' });
       } catch (e) {

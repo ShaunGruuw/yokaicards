@@ -18,6 +18,11 @@ export interface RarityDef {
    * (Yokai: none now). 2: also a screen flash (Yokai: epic and up). Unset: a plain reveal.
    */
   reveal?: 1 | 2;
+  /**
+   * For a plain reveal: a soft glow of the rarity's colour swells behind the card and fades over
+   * about 2.5 s, with sparkles, as the card shows; nothing before the pack opens (Yokai: rare).
+   */
+  shine?: boolean;
 }
 
 export const RARITIES: Record<RarityId, RarityDef> = Object.fromEntries(

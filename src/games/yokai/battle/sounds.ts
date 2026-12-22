@@ -25,16 +25,44 @@ const SOUNDS = {
   clear: { files: ['ステータス上昇魔法2'], gain: 0.7 },
   ki: { files: ['パワーチャージ'], gain: 0.6 },
   versus: { files: ['対戦カード表示1'], gain: 0.8 },
-  start: { files: ['ほら貝を吹き鳴らす'], gain: 0.7 },
+  start: { files: ['時代劇演出2'], gain: 0.7 },
   turn: { files: ['和太鼓でドン'], gain: 0.8 },
   point: { files: ['和太鼓でドドン'], gain: 0.9 },
   dice: { files: ['和太鼓でカカッ'], gain: 0.7 },
   win: { files: ['拍子木2'], gain: 0.8 },
   lose: { files: ['呪いの旋律'], gain: 0.8 },
-  confirm: { files: ['決定ボタンを押す22'], gain: 0.6 },
+  confirm: { files: ['ai/confirm'], gain: 0.7 },
   cancel: { files: ['キャンセル3'], gain: 0.6 },
   cant: { files: ['ビープ音1'], gain: 0.5 },
-  menu: { files: ['メニューを開く4'], gain: 0.6 },
+  // Opening a sheet (deck choices, the battle menu, rules): the same sound as the engine's windows.
+  menu: { files: ['ai/modal-open'], gain: 0.5 },
+  // AI-made (ElevenLabs) drafts in public/yokai/sfx/ai/, for moments that had none.
+  bench: { files: ['ai/bench-play'], gain: 0.8 },
+  draw: { files: ['ai/draw-card'], gain: 0.6 },
+  trainer: { files: ['ai/trainer-play'], gain: 0.7 },
+  realm: { files: ['ai/realm'], gain: 0.7 },
+  clear2: { files: ['ai/clear-2'], gain: 0.8 },
+  retreat: { files: ['ai/retreat'], gain: 0.7 },
+  promote: { files: ['ai/promote'], gain: 0.7 },
+  ability: { files: ['ai/ability'], gain: 0.7 },
+  diceOk: { files: ['ai/dice-success'], gain: 0.7 },
+  diceMiss: { files: ['ai/dice-miss'], gain: 0.7 },
+  npcTurn: { files: ['ai/npc-turn'], gain: 0.7 },
+  npcPoint: { files: ['ai/npc-point'], gain: 0.8 },
+  condition: { files: ['ai/condition-generic'], gain: 0.7 },
+  asleep: { files: ['ai/condition-asleep'], gain: 0.7 },
+  paralyzed: { files: ['ai/condition-paralyzed'], gain: 0.7 },
+  confused: { files: ['ai/condition-confused'], gain: 0.7 },
+  frozen: { files: ['ai/condition-frozen'], gain: 0.7 },
+  afraid: { files: ['ai/condition-afraid'], gain: 0.7 },
+  // Moving between the screens before a battle (modes, sets, challenges): the bottom bar's tap.
+  nav: { files: ['ai/tab-tap'], gain: 0.75 },
+  rollD4: { files: ['ai/dice-d4'], gain: 0.7 },
+  rollD6: { files: ['ai/dice-d6'], gain: 0.7 },
+  rollD8: { files: ['ai/dice-d8'], gain: 0.7 },
+  rollD10: { files: ['ai/dice-d10'], gain: 0.7 },
+  rollD12: { files: ['ai/dice-d12'], gain: 0.7 },
+  rollD20: { files: ['ai/dice-d20'], gain: 0.7 },
 } satisfies Record<string, { files: string[]; gain: number }>;
 
 export type SoundName = keyof typeof SOUNDS;
@@ -53,11 +81,33 @@ const ELEMENT: Record<string, SoundName> = {
   Toxic: 'poison',
 };
 
-const url = (file: string) => assetUrl(`sfx/${encodeURIComponent(file)}.mp3`);
+const url = (file: string) => assetUrl(`sfx/${file.split('/').map(encodeURIComponent).join('/')}.mp3`);
 
 export function sound(name: SoundName) {
   const s = SOUNDS[name];
   sfx.play(url(s.files[Math.floor(Math.random() * s.files.length)]), s.gain);
+}
+
+/** A condition going on, by its kind; those without their own sound share one. */
+const CONDITION: Record<string, SoundName> = {
+  asleep: 'asleep',
+  drowsy: 'asleep',
+  paralyzed: 'paralyzed',
+  confused: 'confused',
+  frozen: 'frozen',
+  frostburned: 'frozen',
+  afraid: 'afraid',
+};
+
+export function conditionSound(condition: string) {
+  sound(CONDITION[condition] ?? 'condition');
+}
+
+/** Dice tumbling as they're thrown: one rolling sound for each kind of die in the throw. */
+const ROLL: Record<string, SoundName> = { d4: 'rollD4', d6: 'rollD6', d8: 'rollD8', d10: 'rollD10', d12: 'rollD12', d20: 'rollD20' };
+
+export function rollSound(kinds: string[]) {
+  for (const k of new Set(kinds)) if (ROLL[k]) sound(ROLL[k]);
 }
 
 export function elementSound(element: string | null) {

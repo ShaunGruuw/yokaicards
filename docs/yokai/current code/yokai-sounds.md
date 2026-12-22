@@ -45,7 +45,7 @@ Page: **演出・アニメ**, https://soundeffect-lab.info/sound/anime/ (the tai
 | Moment in the game | File |
 | --- | --- |
 | The VS intro | `対戦カード表示1.mp3` |
-| The battle starts (the first turn's ribbon) | `ほら貝を吹き鳴らす.mp3` |
+| The battle starts (the first turn's ribbon) | `時代劇演出2.mp3` (the conch, `ほら貝を吹き鳴らす.mp3`, didn't sound Japanese enough; 22 December 2026) |
 | "Your turn" ribbon (not the NPC's) | `和太鼓でドン.mp3` |
 | A point is scored | `和太鼓でドドン.mp3` |
 | The dice land | `和太鼓でカカッ.mp3` |
@@ -67,3 +67,11 @@ Page: **ボタン・システム音**, https://soundeffect-lab.info/sound/button
 
 - Listen through a battle and tune the levels in `sounds.ts` (they were set without hearing them).
 - Sounds for the rest of the app, and background music: `docs/yokai/ideas/music.md`.
+
+## AI-made sounds (ElevenLabs)
+
+They fill the moments that had no sound, and replace a few 効果音ラボ ones. The files are in `public/yokai/sfx/ai/`, named after the moment.
+
+- **Battles** (`sounds.ts`, the entries after `menu`): a yokai to the Bench, drawing, Items/Supplies/Gear, Realms, Clear II, retreat, promote, abilities, dice success and miss, the NPC's turn and points, and conditions going on (asleep, paralysed, confused, frozen, afraid, one for the rest).
+- **Packs, cards and menus** (`sounds` in `src/games/yokai/index.ts`, `GameDef.sounds`): they take the place of the engine's synthesised placeholders (tear, rip, whoosh, flick, place, chime, rare reveals) and add claim, buy, upgrade, bottom-bar tabs, windows opening and closing, the daily pick's shuffle and deal, and the recap's slide.
+- **In place of 効果音ラボ sounds:** opening a sheet (`menu`: the deck choices, the battle menu, rules) uses `modal-open`, the engine's window sound. The screens before a battle use `tab-tap` (`nav`) for going somewhere (a mode, a set, a challenge, a level) and an AI `confirm` (in place of `決定ボタンを押す22`) for Start, Claim and picking a deck. Each die shape has its own rolling sound (`dice-d4` … `dice-d20`) as it's thrown; the taiko `和太鼓でカカッ` still marks the landing.

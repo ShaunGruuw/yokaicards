@@ -18,6 +18,28 @@ import type { AppContext } from '../context';
 import type { Screen } from '../router';
 import type { LanguageChoice } from '../i18n';
 
+/**
+ * The engine's sound moments. With a synthesised placeholder: tearTick (the pack tear moving), rip
+ * (the seal coming off), whoosh (cards out of the pack, a card flung away), flick (the next card,
+ * picking a card up), place (a card landing; also each card dealt, unless `deal`), chime
+ * (celebrations: set complete, level; the pack recap has none). Instead of a placeholder: shuffle
+ * (the daily pick shuffling, once for all of it, instead of three flicks), slide (a new card flicked
+ * off the pack recap's stack, instead of whoosh). Silent without a file: claim (mission or gift),
+ * buy (shop, Point Exchange), upgrade (a card levelled up), tab (bottom bar), modalOpen, modalClose.
+ */
+export type EngineSound = 'tearTick' | 'rip' | 'whoosh' | 'flick' | 'place' | 'chime' | 'claim' | 'buy' | 'upgrade' | 'tab' | 'modalOpen' | 'modalClose' | 'shuffle' | 'deal' | 'slide';
+
+/** A sound file under the game's public folder, and how loud, 0–1 (default 1). */
+export interface SoundFile {
+  file: string;
+  gain?: number;
+}
+
+export interface EngineSounds extends Partial<Record<EngineSound, SoundFile>> {
+  /** A card revealed: the entry with the highest rarity the card reaches plays (rarity ids). Below them all: the placeholder. */
+  reveal?: (SoundFile & { from: string })[];
+}
+
 export interface GameDef {
   /** Folder name under src/games and public/, e.g. "yokai". */
   id: string;
@@ -37,6 +59,8 @@ export interface GameDef {
   voice?: { languages: { id: string; name: string }[] };
   /** Background music: files under the game's public folder, played in order, each once (audio/music.ts). */
   music?: string[];
+  /** Sound files for the engine's moments (audio/sfx.ts). A moment left out keeps its synthesised placeholder, or stays silent. */
+  sounds?: EngineSounds;
 
   cards: CardDef[];
   packs: PackDef[];

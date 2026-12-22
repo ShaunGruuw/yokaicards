@@ -111,7 +111,6 @@ export function showRecap(container: HTMLElement, results: PackResult[], newCard
 
 /** Step 2: only the new cards, to flick up into the gallery. */
 function showNewCards(el: HTMLElement, newCards: CardDef[], onContinue: () => void) {
-  sfx.chime();
   el.classList.add('recap-new-only');
   el.innerHTML = `
     <div class="recap-new-screen">
@@ -165,7 +164,7 @@ function newCardStack(footer: HTMLElement, cards: CardDef[], onGo: () => void): 
     drag = null;
     stack.classList.add('flung');
     hint.classList.add('gone');
-    sfx.whoosh();
+    sfx.cue('slide', () => sfx.whoosh());
     haptic(12);
     const len = Math.hypot(dirX, dirY) || 1;
     const far = Math.hypot(window.innerWidth, window.innerHeight);

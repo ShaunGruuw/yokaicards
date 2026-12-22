@@ -129,8 +129,11 @@ export function openPick(backend: Backend) {
     if (!REDUCED_MOTION) {
       slots.forEach((_, i) => place(i, 0, (i - 2) * 3));
       await wait(MOVE_MS);
+      // One shuffle sound for all three rounds if the game has one; otherwise a flick each round.
+      const shuffleFile = sfx.has('shuffle');
+      if (shuffleFile) sfx.cue('shuffle');
       for (let round = 0; round < 3 && open(); round++) {
-        sfx.flick();
+        if (!shuffleFile) sfx.flick();
         slots.forEach((_, i) => place(i, ((i + round) % 2 ? 1 : -1) * 44, ((i + round) % 2 ? 1 : -1) * 7));
         await wait(230);
         slots.forEach((_, i) => place(i, 0, (i - 2) * 2));
@@ -138,7 +141,7 @@ export function openPick(backend: Backend) {
       }
       if (!open()) return;
       for (const s of slots) {
-        sfx.place();
+        sfx.cue('deal', () => sfx.place());
         s.el.style.transform = '';
         await wait(90);
       }

@@ -1,9 +1,14 @@
 /**
  * Sound: effects (the engine's own, packs and cards moving, are placeholders synthesised with Web
- * Audio; a game plays its own sound files with play()), spoken lines (voice()) and music
+ * Audio, unless the game gives a file for them in GameDef.sounds; a game plays its own other sound
+ * files with play()), spoken lines (voice()) and music
  * (audio/music.ts). Each has its own on/off and volume (Channel), set in Settings.
  */
+import { game } from '@game';
 import { storageKey } from '../services/storage';
+import { assetUrl } from '../cards/faceRenderer';
+import { RARITIES } from '../data/rarities';
+import type { EngineSound } from '../data/game';
 
 /** A volume with its own on/off, saved on the device: sound effects, voice or music. */
 export class Channel {
@@ -111,6 +116,27 @@ class Sfx {
     this.noise = ctx.createBuffer(1, len, ctx.sampleRate);
     const data = this.noise.getChannelData(0);
     for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    // The game's files for the engine's moments: fetched now, so the first one isn't late.
+    const { reveal = [], ...rest } = game.sounds ?? {};
+    this.preload([...Object.values(rest), ...reveal].map((s) => assetUrl(s.file)));
+  }
+
+  /** Plays the game's file for one of the engine's moments (GameDef.sounds); false if it has none. */
+  private gameSound(name: EngineSound): boolean {
+    const s = game.sounds?.[name];
+    if (!s) return false;
+    this.play(assetUrl(s.file), s.gain ?? 1);
+    return true;
+  }
+
+  /** Does the game have its own file for this moment? */
+  has(name: EngineSound): boolean {
+    return !!game.sounds?.[name];
+  }
+
+  /** One of the engine's moments: the game's file, or else `fallback` (a placeholder), or nothing. */
+  cue(name: EngineSound, fallback?: () => void) {
+    if (!this.gameSound(name)) fallback?.();
   }
 
   /** Sends an <audio> element through the music channel. Once per element; false if audio isn't unlocked. */
@@ -269,24 +295,32 @@ class Sfx {
 
   /** Small crackle while the tear travels. */
   tearTick() {
+    if (this.gameSound('tearTick')) return;
     this.noiseBurst({ dur: 0.05, freq: 3000 + Math.random() * 2500, q: 2, gain: 0.35 });
   }
 
   /** The seal coming off. */
   rip(gain = 0.6) {
+    if (this.gameSound('rip')) return;
     this.noiseBurst({ dur: 0.28, freq: 5000, sweepTo: 1500, q: 0.8, gain });
   }
 
   whoosh() {
+    if (this.gameSound('whoosh')) return;
     this.noiseBurst({ dur: 0.55, freq: 400, sweepTo: 2200, q: 1.5, gain: 0.35 });
   }
 
   flick() {
+    if (this.gameSound('flick')) return;
     this.noiseBurst({ dur: 0.16, freq: 2400, sweepTo: 900, q: 1.2, gain: 0.4 });
   }
 
   /** Short sting when a card is revealed; higher rarity = more notes. */
   reveal(rarityOrder: number) {
+    const file = (game.sounds?.reveal ?? [])
+      .filter((s) => (RARITIES[s.from]?.order ?? Infinity) <= rarityOrder)
+      .sort((a, b) => RARITIES[b.from].order - RARITIES[a.from].order)[0];
+    if (file) return this.play(assetUrl(file.file), file.gain ?? 1);
     if (rarityOrder < 2) return;
     const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568];
     for (let i = 0; i < Math.min(notes.length, rarityOrder + 1); i++) {
@@ -296,11 +330,13 @@ class Sfx {
 
   /** A card dropping into its gallery slot. */
   place() {
+    if (this.gameSound('place')) return;
     this.tone(1318.5, 0, 0.22, 0.07);
     this.tone(1975.5, 0.04, 0.18, 0.04);
   }
 
   chime() {
+    if (this.gameSound('chime')) return;
     [784, 988, 1175].forEach((f, i) => this.tone(f, i * 0.08, 0.7, 0.1));
   }
 }

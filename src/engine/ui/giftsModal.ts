@@ -43,7 +43,7 @@ export function openGifts(backend: Backend) {
         await claim(g);
         got.push(g.reward);
       }
-      sfx.place();
+      sfx.cue('claim', () => sfx.place());
       result.textContent = t('gifts.claimed', { list: giftRewardText(addRewards(got)) });
       // The cards they got, shown before any pack opens.
       const cards: Record<string, number> = {};

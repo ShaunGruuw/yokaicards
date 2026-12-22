@@ -1,6 +1,7 @@
 import { game } from '@game';
 import { html, t } from '../text';
 import { cssUrl } from './theme';
+import { sfx } from '../audio/sfx';
 /**
  * Simple dialog over the current screen: title, Close button, scrolling body.
  * Closes on Close, Esc, or a tap on the dimmed backdrop. `sheet`: slides up from the bottom of the screen.
@@ -39,6 +40,7 @@ export function openModal(title: string, opts: { className?: string; sheet?: boo
 
   const close = () => {
     if (!layer.isConnected) return;
+    sfx.cue('modalClose');
     layer.remove();
     window.removeEventListener('keydown', onKey, true);
     opts.onClose?.();
@@ -54,6 +56,35 @@ export function openModal(title: string, opts: { className?: string; sheet?: boo
   layer.querySelector('.modal-close')!.addEventListener('click', close);
   window.addEventListener('keydown', onKey, true);
   document.getElementById('app')!.append(layer);
+  sfx.cue('modalOpen');
   layer.querySelector<HTMLButtonElement>('.modal-close')!.focus({ preventScroll: true });
   return { el: dialog, body: layer.querySelector('.modal-body')!, close };
+}
+
+/**
+ * A yes/no question in the game's own window. Use it instead of the browser's confirm(), which a
+ * game must never show. Resolves true for yes; No, the close button or a tap outside are no.
+ */
+export function askYesNo(title: string, question: string, labels: { yes: string; no: string }): Promise<boolean> {
+  return new Promise((resolve) => {
+    let answer = false;
+    const modal = openModal(title, { className: 'ask-modal', onClose: () => resolve(answer) });
+    modal.body.innerHTML = `
+      <p></p>
+      <div class="ask-buttons">
+        <button type="button" class="btn small" data-no></button>
+        <button type="button" class="btn primary" data-yes></button>
+      </div>`;
+    modal.body.querySelector('p')!.textContent = question;
+    const yes = modal.body.querySelector<HTMLButtonElement>('[data-yes]')!;
+    const no = modal.body.querySelector<HTMLButtonElement>('[data-no]')!;
+    yes.textContent = labels.yes;
+    no.textContent = labels.no;
+    yes.addEventListener('click', () => {
+      answer = true;
+      modal.close();
+    });
+    no.addEventListener('click', () => modal.close());
+    no.focus({ preventScroll: true });
+  });
 }

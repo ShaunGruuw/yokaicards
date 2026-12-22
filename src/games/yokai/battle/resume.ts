@@ -4,7 +4,7 @@
  */
 import { navigate } from '../../../engine/router';
 import type { Backend } from '../../../engine/services/Backend';
-import { openModal } from '../../../engine/ui/modal';
+import { askYesNo, openModal } from '../../../engine/ui/modal';
 import { html, t } from '../text';
 import { levelName, RANDOM_LEVELS } from './randomBattle';
 import { clearBattle, savedBattle, type SavedBattle } from './saved';
@@ -43,8 +43,8 @@ export function askResume(backend: Backend, then: { resume: () => void; giveUp?:
     close();
     then.resume();
   });
-  modal.body.querySelector('[data-giveup]')!.addEventListener('click', () => {
-    if (!confirm(t('battle.confirmGiveUp'))) return;
+  modal.body.querySelector('[data-giveup]')!.addEventListener('click', async () => {
+    if (!(await askYesNo(t('battle.giveUp'), t('battle.confirmGiveUp'), { yes: t('battle.giveUp'), no: t('battle.cancel') }))) return;
     clearBattle(backend);
     close();
     then.giveUp?.();
