@@ -16,6 +16,7 @@ import { battleRules } from './cards';
 import { local, t } from '../text';
 import rentalJson from './rentalDecks.json';
 import challengeJson from './challenges.json';
+import { OPPONENT_CHALLENGES, OPPONENT_SET } from './opponents';
 
 /** A premade deck anyone can play with, owned or not, and nobody can edit. */
 export interface RentalDeck {
@@ -42,10 +43,11 @@ export interface Challenge extends RentalDeck {
   stars?: string[];
   difficulty: 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'meta';
 }
-export const CHALLENGES = challengeJson as unknown as Challenge[];
+// The character challenges (opponents.ts), in their own set "opponents".
+export const CHALLENGES = [...(challengeJson as unknown as Challenge[]), ...OPPONENT_CHALLENGES];
 
-/** The sets with challenges, in order (Jōmon first). */
-export const CHALLENGE_SETS = [...new Set(CHALLENGES.map((c) => c.setId))];
+/** The sets with challenges, in order (Jōmon first); not the characters'. */
+export const CHALLENGE_SETS = [...new Set(CHALLENGES.map((c) => c.setId))].filter((s) => s !== OPPONENT_SET);
 
 /** One set's challenges, in order. */
 export const challengesOf = (setId: string) => CHALLENGES.filter((c) => c.setId === setId);

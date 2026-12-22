@@ -11,7 +11,9 @@
     "offTurnOn": "サウンドオフ。オンにする",
     "onTurnOff": "サウンドオン。オフにする",
     "off": "サウンドオフ",
-    "on": "サウンドオン"
+    "on": "サウンドオン",
+    "prevTrack": "前の曲",
+    "nextTrack": "次の曲"
   },
   "theme": {
     "toNight": "夜モードに切り替え",

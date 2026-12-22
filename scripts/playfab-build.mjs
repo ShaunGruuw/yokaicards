@@ -33,13 +33,18 @@ export async function build() {
   const cards = await readJson('src/games/yokai/cards.json');
   const packs = await readJson('src/games/yokai/packs.json');
 
-  const challenges = await readJson('src/games/yokai/battle/challenges.json');
+  // The character challenges (battle/opponents.json, Mari's deck a set) after the sets' own. Their ids
+  // have no set prefix ("mari", "mari_yayoi"), so the CloudScript doesn't chain them after anyone.
+  const challenges = [...(await readJson('src/games/yokai/battle/challenges.json')), ...(await readJson('src/games/yokai/battle/opponents.json'))];
+  const OPPONENT_SET = 'opponents';
 
   // Only what players can reach: a set opens here when it gets a pack in packs.json. Cards and challenges of
   // sets that aren't open would only cost space, and give a cheat more to claim.
   const openSets = new Set(packs.map((p) => p.setId));
-  const openChallenges = challenges.filter((c) => openSets.has(c.setId)).map((c) => c.id);
-  const closed = new Set(challenges.filter((c) => !openSets.has(c.setId)).map((c) => `challenge-${c.id}`));
+  // A character's deck (opponents.json) opens with its unlockSet.
+  const isOpen = (c) => openSets.has(c.setId === OPPONENT_SET ? c.unlockSet : c.setId);
+  const openChallenges = challenges.filter(isOpen).map((c) => c.id);
+  const closed = new Set(challenges.filter((c) => !isOpen(c)).map((c) => `challenge-${c.id}`));
   // The CloudScript tells a set's challenges by the text before the last "-", in the order listed.
   const setOf = {};
   for (const c of challenges) {

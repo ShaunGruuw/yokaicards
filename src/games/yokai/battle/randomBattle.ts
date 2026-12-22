@@ -9,6 +9,7 @@ import { ACHIEVEMENTS, REPEAT_REWARDS } from '../../../engine/data/economy';
 import { storageKey } from '../../../engine/services/storage';
 import { local } from '../text';
 import { CHALLENGES, challengeChoice, type Challenge, type DeckChoice } from './setup';
+import { opponentOf } from './opponents';
 
 export const RANDOM_LEVELS = ['beginner', 'intermediate', 'advanced', 'expert'] as const;
 export type RandomLevel = (typeof RANDOM_LEVELS)[number];
@@ -21,9 +22,9 @@ export const levelStats = (level: RandomLevel) => ({ wins: `randomWins-${level}`
 /** The level a challenge's deck plays at: Jōmon's "meta" decks are Expert. */
 const levelOf = (c: Challenge): RandomLevel => (c.difficulty === 'meta' ? 'expert' : c.difficulty);
 
-/** The decks an NPC of this level may bring: no set's decks that wait for cards. */
+/** The decks an NPC of this level may bring: no set's decks that wait for cards, and no character's (opponents.ts). */
 export function levelDecks(level: RandomLevel, sets: string[]): DeckChoice[] {
-  return CHALLENGES.filter((c) => levelOf(c) === level && sets.includes(c.setId))
+  return CHALLENGES.filter((c) => levelOf(c) === level && sets.includes(c.setId) && !opponentOf(c.id))
     .map(challengeChoice)
     .filter((d) => !d.problem);
 }

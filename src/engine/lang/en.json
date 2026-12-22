@@ -11,7 +11,9 @@
     "offTurnOn": "Sound off. Turn sound on",
     "onTurnOff": "Sound on. Turn sound off",
     "off": "Sound off",
-    "on": "Sound on"
+    "on": "Sound on",
+    "prevTrack": "Previous track",
+    "nextTrack": "Next track"
   },
   "theme": {
     "toNight": "Switch to night mode",

@@ -57,6 +57,7 @@ import { t as tEngine } from '../../../engine/text';
 import { conditionName, says } from './words';
 import { CONDITION_ICON, conditionBadge, HEAL_ART, IMMUNE_ART, STATUS_ART, statusArt } from './conditionArt';
 import { openRules } from './rulesPage';
+import { loadOpponent, OPPONENT_SET, opponentChallenge, opponentOf, opponentSay, openOpponents, type OpponentChallenge } from './opponents';
 
 const ME: Side = 0;
 const NPC: Side = 1;
@@ -382,7 +383,7 @@ export class BattleTableScreen implements Screen {
     this.endBattleView();
     const el = this.el!;
     const done = tutorialDone(this.ctx.backend);
-    const open = this.challengeSets().flatMap(challengesOf);
+    const open = [...this.challengeSets().flatMap(challengesOf), ...this.openOpponents().flat()];
     const cleared = open.filter((c) => this.challengeState(c).cleared).length;
     const toClaim = open.filter((c) => this.challengeState(c).claimable).length;
     const levelClaims = RANDOM_LEVELS.flatMap((l) => levelTasks(this.ctx, l)).filter((x) => x.claimable).length;
@@ -484,7 +485,8 @@ export class BattleTableScreen implements Screen {
     const list = challengesOf(c.setId);
     const index = list.indexOf(c);
     const previous = index > 0 ? list[index - 1] : null;
-    const unlocked = !previous || (st.stats[challengeMission(previous.id).stat] ?? 0) > 0;
+    // A character (opponents.ts) is open from the start.
+    const unlocked = c.setId === OPPONENT_SET || !previous || (st.stats[challengeMission(previous.id).stat] ?? 0) > 0;
     return { cleared, claimed, claimable: cleared && !claimed, unlocked };
   }
 
@@ -506,17 +508,115 @@ export class BattleTableScreen implements Screen {
     return CHALLENGE_SETS.filter((s, i) => i === 0 || owned.has(s) || (admin && PACKS.some((p) => p.setId === s)));
   }
 
-  /** Challenges: straight to Jōmon's, or a pick of set once the player can play another. */
+  /** The characters' decks this player can play (opponents.ts): one a set they can play, by character. */
+  private openOpponents(): OpponentChallenge[][] {
+    return openOpponents(this.challengeSets());
+  }
+
+  /**
+   * Challenges: straight to Jōmon's, or a pick of set once the player can play another (or
+   * a character, opponents.ts, each its own row there).
+   */
   private showChallenges() {
     const sets = this.challengeSets();
-    if (sets.length > 1) this.showChallengeSets(sets);
+    if (this.hasChallengeSets()) this.showChallengeSets(sets);
     else this.showChallengeList(sets[0]);
+  }
+
+  /** Is there a pick of set (or character) above a set's challenges? */
+  private hasChallengeSets() {
+    return this.challengeSets().length > 1 || this.openOpponents().length > 0;
   }
 
   /** The back button from a set's challenges or a challenge's deck pick. */
   private backFromChallenges() {
-    if (this.challengeSets().length > 1) this.showChallenges();
+    if (this.hasChallengeSets()) this.showChallenges();
     else this.showModes();
+  }
+
+  /** Back from a challenge's deck pick or result: its set's list, or the character's (or the pick of set, for one deck). */
+  private backToChallenge(c: Challenge) {
+    if (c.setId !== OPPONENT_SET) return this.showChallengeList(c.setId);
+    const decks = this.openOpponents().find((g) => g.some((d) => d.id === c.id));
+    if (decks && decks.length > 1) this.showOpponentList(decks[0].id);
+    else this.showChallenges();
+  }
+
+  /** A challenge's status: its claim button, cleared, locked, or its first-win reward. */
+  private challengeStatus(c: Challenge) {
+    const st = this.challengeState(c);
+    const reward = challengeRewardText(c);
+    return st.claimable
+      ? `<button class="btn small primary" data-claim="${c.id}">${tx('challenge.claim')}</button>`
+      : st.cleared
+        ? `<span class="bt3-ch-done">✓ ${tx('challenge.cleared')}</span>`
+        : !st.unlocked
+          ? `<span class="bt3-ch-reward">${tx('challenge.locked')}</span>`
+          : reward
+            ? `<span class="bt3-ch-reward">${esc(tx('challenge.firstWin', { reward }))}</span>`
+            : '';
+  }
+
+  /**
+   * A character's row on the pick of set (opponents.ts), with their picture: with one deck
+   * open, that challenge (straight to the deck pick); with more, how many are cleared (to their list).
+   */
+  private opponentRow(decks: OpponentChallenge[]) {
+    const [first] = decks;
+    const who = first.opponent;
+    if (decks.length === 1) {
+      const c = first;
+      return `<div class="bt3-ch bt3-ch-set bt3-ch-opponent ${this.challengeState(c).cleared ? 'cleared' : ''}" data-opponent="${esc(c.id)}" role="button" tabindex="0">
+        <img class="bt3-ch-art" src="${assetUrl(who.art)}" alt="" />
+        <span class="bt3-ch-text"><b>${esc(who.name)}</b><small>${esc([local(`challenge.levels.${c.difficulty}`, c.difficulty), local(`challenges.${c.id}.blurb`, c.blurb)].filter(Boolean).join(' · '))}</small>
+          <span class="bt3-ch-ki">${c.ki.map((k) => kiIcon(k)).join('')}</span>${this.challengeStatus(c)}</span>
+      </div>`;
+    }
+    const cleared = decks.filter((c) => this.challengeState(c).cleared).length;
+    const toClaim = decks.filter((c) => this.challengeState(c).claimable).length;
+    return `<div class="bt3-ch bt3-ch-set bt3-ch-opponent ${cleared === decks.length ? 'cleared' : ''}" data-opponent-list="${esc(first.id)}" role="button" tabindex="0">
+        <img class="bt3-ch-art" src="${assetUrl(who.art)}" alt="" />
+        <span class="bt3-ch-text"><b>${esc(who.name)}</b><small>${esc([local(`challenges.${first.id}.blurb`, first.blurb), tx('challenge.blurb', { n: cleared, of: decks.length })].filter(Boolean).join(' · '))}</small></span>
+        ${toClaim ? `<i class="bt3-mode-badge">${toClaim}</i>` : ''}
+      </div>`;
+  }
+
+  /** A character's decks, one a set the player can play, in any order (opponents.ts). */
+  private showOpponentList(firstId: string) {
+    const decks = this.openOpponents().find((g) => g[0].id === firstId);
+    if (!decks) return this.showChallenges();
+    this.endBattleView();
+    const el = this.el!;
+    el.className = 'screen bt3 bt3-picker';
+    const rows = decks.map((c) => `<div class="bt3-ch bt3-ch-set ${this.challengeState(c).cleared ? 'cleared' : ''}" data-ch="${esc(c.id)}" role="button" tabindex="0">
+        <img class="bt3-ch-art" src="${assetUrl(challengeSetArt(c.unlockSet))}" alt="" />
+        <span class="bt3-ch-text"><b>${esc(game.setNames[c.unlockSet] ?? c.unlockSet)}</b><small>${esc([local(`challenge.levels.${c.difficulty}`, c.difficulty), challengeName(c) !== c.name ? challengeName(c) : ''].filter(Boolean).join(' · '))}</small>
+          <span class="bt3-ch-ki">${c.ki.map((k) => kiIcon(k)).join('')}</span>${this.challengeStatus(c)}</span>
+      </div>`).join('');
+    el.innerHTML = `
+      <button class="btn small dk-back">‹ ${tx('battle.back')}</button>
+      <div class="bt3-modes bt3-challenges">
+        <h1 class="bt3-modes-title">${esc(decks[0].opponent.name)}</h1>
+        <p class="bt3-ch-hint">${tx('challenge.opponentHint')}</p>
+        ${rows}
+      </div>`;
+    el.querySelector('.dk-back')!.addEventListener('click', () => this.showChallenges());
+    el.querySelectorAll<HTMLElement>('[data-claim]').forEach((btn) =>
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        btn.setAttribute('disabled', '');
+        void this.claimChallenge(btn.dataset.claim!).then(() => this.alive && this.showOpponentList(firstId));
+      }),
+    );
+    el.querySelectorAll<HTMLElement>('[data-ch]').forEach((row) => {
+      const open = () => {
+        this.level = null;
+        this.challenge = opponentChallenge(row.dataset.ch);
+        this.showPicker();
+      };
+      row.addEventListener('click', open);
+      row.addEventListener('keydown', (e) => e.key === 'Enter' && e.target === row && open());
+    });
   }
 
   /** Which set's challenges to play: each with its festival and how many are cleared. */
@@ -533,12 +633,12 @@ export class BattleTableScreen implements Screen {
         <span class="bt3-ch-text"><b>${esc(game.setNames[setId] ?? setId)}</b><small>${esc(tx('challenge.blurb', { n: cleared, of: list.length }))}</small></span>
         ${toClaim ? `<i class="bt3-mode-badge">${toClaim}</i>` : ''}
       </div>`;
-    }).join('');
+    }).join('') + this.openOpponents().map((decks) => this.opponentRow(decks)).join('');
     el.innerHTML = `
       <button class="btn small dk-back">‹ ${tx('battle.back')}</button>
       <div class="bt3-modes bt3-challenges">
         <h1 class="bt3-modes-title">${tx('challenge.title')}</h1>
-        <p class="bt3-ch-hint">${tx('challenge.pickSet')}</p>
+        <p class="bt3-ch-hint">${tx(sets.length > 1 ? 'challenge.pickSet' : 'challenge.pickOpponent')}</p>
         ${rows}
       </div>`;
     el.querySelector('.dk-back')!.addEventListener('click', () => this.showModes());
@@ -546,6 +646,28 @@ export class BattleTableScreen implements Screen {
       const open = () => this.showChallengeList(row.dataset.set!);
       row.addEventListener('click', open);
       row.addEventListener('keydown', (e) => e.key === 'Enter' && open());
+    });
+    // A character with one deck open: straight to the deck pick, its reward claimed from here; with more, their list.
+    el.querySelectorAll<HTMLElement>('[data-opponent-list]').forEach((row) => {
+      const open = () => this.showOpponentList(row.dataset.opponentList!);
+      row.addEventListener('click', open);
+      row.addEventListener('keydown', (e) => e.key === 'Enter' && open());
+    });
+    el.querySelectorAll<HTMLElement>('[data-claim]').forEach((btn) =>
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        btn.setAttribute('disabled', '');
+        void this.claimChallenge(btn.dataset.claim!).then(() => this.alive && this.showChallenges());
+      }),
+    );
+    el.querySelectorAll<HTMLElement>('[data-opponent]').forEach((row) => {
+      const open = () => {
+        this.level = null;
+        this.challenge = opponentChallenge(row.dataset.opponent);
+        this.showPicker();
+      };
+      row.addEventListener('click', open);
+      row.addEventListener('keydown', (e) => e.key === 'Enter' && e.target === row && open());
     });
   }
 
@@ -631,7 +753,7 @@ export class BattleTableScreen implements Screen {
       ${parseProblems.length ? `<p class="bt3-warn">${parseProblems.length} card text problem(s): run npm run battle:test.</p>` : ''}
       <button class="btn small dk-back">‹ ${tx('battle.back')}</button>
       <div class="dk-start">
-        <section class="dk-who opp ${fixed ? 'fixed' : ''}"><h2>${this.challenge ? esc(tx('challenge.vs', { n: nth })) : tx('battle.opponent')}</h2>${deckTile(npc, nth || theirs.indexOf(npc) + 1)}</section>
+        <section class="dk-who opp ${fixed ? 'fixed' : ''}"><h2>${this.challenge ? esc(opponentTitle(this.challenge) ?? tx('challenge.vs', { n: nth })) : tx('battle.opponent')}</h2>${deckTile(npc, nth || theirs.indexOf(npc) + 1)}</section>
         <div class="dk-vs">VS</div>
         <section class="dk-who me"><h2>${tx('battle.yourDeck')}</h2>${deckTile(me, me ? mine.indexOf(me) + 1 : 0)}</section>
         <button class="btn primary bt3-start" ${me && !fixed?.problem ? '' : 'disabled'}>${tx('battle.start')}</button>
@@ -674,7 +796,7 @@ export class BattleTableScreen implements Screen {
       this.showPicker();
     });
     el.querySelector('.bt3-start')!.addEventListener('click', () => void this.start());
-    el.querySelector('.dk-back')!.addEventListener('click', () => (this.challenge ? this.showChallengeList(this.challenge.setId) : this.showLevels()));
+    el.querySelector('.dk-back')!.addEventListener('click', () => (this.challenge ? this.backToChallenge(this.challenge) : this.showLevels()));
   }
 
   private async start(tutorial = this.tutorialMode) {
@@ -705,6 +827,12 @@ export class BattleTableScreen implements Screen {
         this.battle = new Battle(battleRules, { seed: this.seed, players: buildPlayers(choice, npc, this.seed) });
         this.diceColors = diceColors(choice, npc);
         if (this.level) startStreakBattle(this.level);
+        // A character's challenge (opponents.ts): she says hello.
+        const opponent = opponentOf(this.challenge?.id);
+        if (opponent) {
+          loadOpponent(opponent);
+          opponentSay(opponent.lines.start);
+        }
       }
     } catch (e) {
       this.toast(e instanceof Error ? e.message : String(e));
@@ -758,6 +886,8 @@ export class BattleTableScreen implements Screen {
     if (this.tutorialMode) loadVoice(COACH_LINES);
     this.coachSaid = '';
     this.challenge = CHALLENGES.find((c) => c.id === saved.challenge) ?? null;
+    const opponent = opponentOf(this.challenge?.id);
+    if (opponent) loadOpponent(opponent);
     this.level = RANDOM_LEVELS.find((l) => l === saved.level) ?? null;
     this.auto = false;
     this.seed = saved.seed;
@@ -823,6 +953,8 @@ export class BattleTableScreen implements Screen {
     const el = this.el!;
     document.body.classList.add('battle-on');
     el.className = 'screen bt3 bt3-game';
+    // A character's challenge (opponents.ts): on a phone her hand fans tighter, leaving room for her head.
+    if (opponentOf(this.challenge?.id)) el.classList.add('vs-opponent');
     const slot = (id: string, cls = '') => `<div class="bt3-slot ${cls}" data-zone="${id}"><div class="bt3-hud"></div></div>`;
     // No counts on the piles: tap the deck for its count, the discard pile for its cards.
     const pile = (id: string) => `<div class="bt3-pile">${slot(id, 'pile')}</div>`;
@@ -843,7 +975,7 @@ export class BattleTableScreen implements Screen {
         <div class="bt3-vs-bar">
           <div class="bt3-vs-me"><b>${tx('battle.you')}</b><span class="bt3-pips" data-pips="${ME}"></span></div>
           <div class="bt3-vs-mid">VS</div>
-          <div class="bt3-vs-opp"><span class="bt3-pips" data-pips="${NPC}"></span><b>NPC</b></div>
+          <div class="bt3-vs-opp"><span class="bt3-pips" data-pips="${NPC}"></span><b>${esc(opponentOf(this.challenge?.id)?.name ?? 'NPC')}</b></div>
         </div>
       </div>
       <div class="bt3-opp-hand" data-zone="opp-hand"></div>
@@ -872,6 +1004,15 @@ export class BattleTableScreen implements Screen {
     back.innerHTML = '<div class="bt3-mat opp"></div><div class="bt3-mat me"></div>';
     back.style.setProperty('--bg-opp', cssUrl(ART.matOpp));
     back.style.setProperty('--bg-me', cssUrl(ART.matMe));
+    // A character's challenge (opponents.ts): she stands across the table, over her mat
+    // and under the 3D cards, waist up. Placed by placeOpponent().
+    const opponent = opponentOf(this.challenge?.id);
+    if (opponent) {
+      const standing = document.createElement('div');
+      standing.className = 'bt3-opponent';
+      standing.innerHTML = `<img alt="" src="${esc(assetUrl(opponent.art))}" />`;
+      back.append(standing);
+    }
     this.ctx.root.prepend(back);
     this.back = back;
     this.ro = new ResizeObserver(() => this.placeMats());
@@ -973,6 +1114,70 @@ export class BattleTableScreen implements Screen {
         this.back.querySelector<HTMLElement>(`.bt3-mat.${SIDE[s]}`)!.style.setProperty('--mat', el?.color ?? '#555');
       }
     }
+    this.placeOpponent();
+  }
+
+  /**
+   * A character's challenge (opponents.ts): she stands at the far end of her mat, in the
+   * room right of her cards (slots, piles, ki pool), from the waist up, cut off at the mat's bottom
+   * edge. Where there's no such room (phone portrait) she stands behind her mat instead, her head
+   * showing above it in the corner under her name on the VS bar (class "peek").
+   */
+  private placeOpponent() {
+    const standing = this.back?.querySelector<HTMLElement>('.bt3-opponent');
+    const side = this.el?.querySelector(`.bt3-side.${SIDE[NPC]}`);
+    const img = standing?.querySelector('img');
+    if (!standing || !side || !img) return;
+    const root = this.ctx.root.getBoundingClientRect();
+    const mat = side.getBoundingClientRect();
+    if (!mat.height) return;
+    let used = mat.left;
+    side.querySelectorAll('.bt3-slot, .bt3-pool').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width) used = Math.max(used, r.right);
+    });
+    const height = Math.min(mat.height * 1.3, mat.bottom - root.top);
+    const width = Math.min(height * 0.75, mat.right - used - 16);
+    if (width >= 120) {
+      standing.classList.remove('peek');
+      standing.style.visibility = '';
+      img.removeAttribute('style');
+      Object.assign(standing.style, { left: `${mat.right - root.left - width}px`, top: `${mat.bottom - root.top - height}px`, width: `${width}px`, height: `${height}px` });
+      return;
+    }
+    // Peeking: from just under the VS bar down past the mat's rounded corner (the mat hides the rest).
+    // Her art is 2:3 with the hair's top at the image's top and the chin about 0.3 of its width
+    // down, the face centred at 0.47 of its width: the chin sits on the mat's edge, the face under her name.
+    const bar = this.el!.querySelector('.bt3-vs-bar')?.getBoundingClientRect();
+    const name = this.el!.querySelector('.bt3-vs-opp b')?.getBoundingClientRect();
+    const top = (bar?.bottom ?? root.top) + 2;
+    const room = mat.top - top;
+    standing.classList.add('peek');
+    standing.style.visibility = room < 50 ? 'hidden' : '';
+    const art = room / 0.3;
+    const faceX = Math.min(name ? name.left + name.width / 2 : mat.right - 50, mat.right - 0.13 * art) - root.left;
+    Object.assign(standing.style, { left: '0px', top: `${top - root.top}px`, width: `${root.width}px`, height: `${room + 20}px` });
+    Object.assign(img.style, { left: `${faceX - 0.47 * art}px`, width: `${art}px` });
+  }
+
+  /** The end of a character's challenge: her line, and on the player's loss her taunt, across the table and on the banner. */
+  private opponentResult(banner: HTMLElement, won: boolean, drawn: boolean) {
+    const opponent = opponentOf(this.challenge?.id);
+    if (!opponent || drawn) return;
+    opponentSay(won ? opponent.lines.playerWon : opponent.lines.playerLost);
+    if (won) return;
+    const standing = this.back?.querySelector<HTMLElement>('.bt3-opponent');
+    const img = standing?.querySelector('img');
+    if (standing && img) {
+      img.src = assetUrl(opponent.tauntArt);
+      standing.classList.add('taunt');
+    }
+    const art = document.createElement('img');
+    art.className = 'bt3-opponent-result';
+    art.src = assetUrl(opponent.tauntArt);
+    art.alt = '';
+    banner.append(art);
+    banner.classList.add('with-opponent');
   }
 
   // ------------------------------------------------------------------ the Bench spots
@@ -1751,7 +1956,7 @@ export class BattleTableScreen implements Screen {
     const ov = this.el!.querySelector<HTMLElement>('.bt3-dice')!;
     if (this.diceTimer) clearTimeout(this.diceTimer);
     const fast = this.auto;
-    const name = (w: Side) => (w === ME ? tx('battle.you') : 'NPC');
+    const name = (w: Side) => (w === ME ? tx('battle.you') : (opponentOf(this.challenge?.id)?.name ?? 'NPC'));
     const rolls: RollShown[] = [...entry.rolls!].sort((x, y) => (entry.rolls!.length > 1 ? (x.who === NPC ? -1 : 1) - (y.who === NPC ? -1 : 1) : 0));
     const title = ov.querySelector<HTMLElement>('.bt3-dice-title')!;
     const rowsEl = ov.querySelector<HTMLElement>('.bt3-dice-rows')!;
@@ -3005,6 +3210,7 @@ export class BattleTableScreen implements Screen {
       <p class="bt3-win-tap">${tx('battle.tapContinue')}</p>`;
     this.el!.append(intro);
     if (s.winner !== null) sound(won ? 'win' : 'lose');
+    this.opponentResult(intro, won, s.winner === null);
     if (best) requestAnimationFrame(() => void drawFace(intro.querySelector('canvas')!, best).catch(() => undefined));
     let done = false;
     const next = () => {
@@ -3090,7 +3296,7 @@ export class BattleTableScreen implements Screen {
         void this.start();
       } else if (t.dataset.leave !== undefined) {
         if (this.tutorialMode) this.showModes();
-        else if (this.challenge) this.showChallengeList(this.challenge.setId);
+        else if (this.challenge) this.backToChallenge(this.challenge);
         else if (this.level) this.showLevels();
         else this.showPicker();
       } else if (t.dataset.home !== undefined) navigate('/');
@@ -3224,6 +3430,13 @@ function challengeRewardText(c: Challenge): string {
 }
 
 /** A set's picture on the challenge sets list: its festival (Jōmon's shrine), or the game's icon. */
+/** A character's challenge's title (opponents.ts): their name, and the set for any but Jōmon's ("Mari · Yayoi"). */
+function opponentTitle(c: Challenge): string | null {
+  const o = opponentChallenge(c.id);
+  if (!o) return null;
+  return o.unlockSet === CHALLENGE_SETS[0] ? o.opponent.name : `${o.opponent.name} · ${game.setNames[o.unlockSet] ?? o.unlockSet}`;
+}
+
 function challengeSetArt(setId: string): string {
   if (setId === CHALLENGE_SETS[0]) return 'assets/icons/festivals/icon_shrine_01jomon.png';
   return agesJson.find((a) => a.id === setId)?.festival ?? 'assets/brand/icon-512.png';

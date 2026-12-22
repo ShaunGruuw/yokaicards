@@ -3477,13 +3477,13 @@ body.battle-on .bottom-nav {
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
 }
 .bt3-ch-set.cleared .bt3-ch-text small {
-  color: var(--gold-light);
+  color: var(--gold-ink);
 }
 .bt3-ch-reward,
 .bt3-ch-done {
   font-size: 13px;
   font-weight: 700;
-  color: var(--gold-light);
+  color: var(--gold-ink);
 }
 .dk-who.fixed .dk-tile {
   cursor: default;
@@ -3505,7 +3505,7 @@ body.battle-on .bottom-nav {
   display: none;
 }
 .bt3-over-reward b {
-  color: var(--gold-light);
+  color: var(--gold-ink);
   font-size: 16px;
 }
 .bt3-over-reward .bt3-ok {
@@ -3538,4 +3538,97 @@ body.battle-on .bottom-nav {
     min-width: 120px;
     padding: 9px 18px;
   }
+}
+
+/* ---------- A character's challenge (opponents.ts, Mari) ---------- */
+
+/* Standing across the table: in .bt3-back after the mats (over them, under the 3D cards), placed
+   by placeOpponent() in tableScreen.ts, waist up. */
+.bt3-opponent {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bt3-opponent > img {
+  position: absolute;
+  top: 0;
+  left: -15%;
+  width: 130%;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+/* Phone portrait: behind her mat (under it in .bt3-back), only her head above it, under her name.
+   placeOpponent() sizes the box and the picture. */
+.bt3-opponent.peek {
+  z-index: -1;
+}
+.bt3-opponent.peek > img {
+  left: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+/* Her hand fans tighter and to the left, clear of her head. */
+.bt3-game.vs-opponent:not(.wide) .bt3-opp-hand {
+  width: 58%;
+  margin-right: 22%;
+}
+/* The player lost: she changes to her taunt with a little hop. */
+.bt3-opponent.taunt > img {
+  animation: bt3-opponent-taunt 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes bt3-opponent-taunt {
+  from {
+    transform: translateY(12%) scale(0.92);
+  }
+}
+
+/* Her taunt on the Defeat banner: at the side, behind the title and the card of the game. Portrait:
+   in the lower corner, behind the card. */
+.bt3-win > .bt3-opponent-result {
+  position: absolute;
+  right: max(2vw, calc(50% - 46vh - 300px));
+  bottom: 0;
+  z-index: 0;
+  height: min(88vh, 900px);
+  max-width: 40vw;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+  animation: bt3-opponent-result-in 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) 0.4s both;
+}
+/* Portrait: the title, card and "Tap to continue" move left and the card shrinks, and she stands in
+   the right half, behind the card's edge, not over it. */
+@media (max-aspect-ratio: 1/1) {
+  .bt3-win.with-opponent {
+    justify-items: start;
+    padding-left: 5vw;
+  }
+  .bt3-win.with-opponent .bt3-win-card {
+    width: min(50vw, 34vh, 300px);
+  }
+  .bt3-win.with-opponent .bt3-win-title {
+    font-size: clamp(40px, 12vw, 80px);
+  }
+  .bt3-win.with-opponent .bt3-win-tap {
+    width: min(50vw, 34vh, 300px);
+    text-align: center;
+  }
+  .bt3-win > .bt3-opponent-result {
+    right: -4vw;
+    height: min(64vh, 140vw);
+    max-width: 62vw;
+  }
+}
+@keyframes bt3-opponent-result-in {
+  from {
+    opacity: 0;
+    transform: translateX(30%);
+  }
+}
+
+/* A character's row on the Challenges screen (opponents.ts): her face and shoulders, not the whole figure. */
+.bt3-ch-opponent .bt3-ch-art {
+  object-fit: cover;
+  object-position: 50% 4%;
+  border-radius: 50%;
+  background: var(--border-soft);
 }

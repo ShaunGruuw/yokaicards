@@ -276,7 +276,22 @@ export const game: GameDef = {
   // Kappa, the tutorial coach (public/yokai/voice/, docs/yokai/ideas/tutorial-voices.md).
   voice: { languages: [{ id: 'ja', name: '日本語' }, { id: 'en', name: 'English' }] },
   // Played in order, each once (docs/yokai/ideas/music.md).
-  music: ['music/night-parade.mp3', 'music/taiko-drums.mp3'],
+  music: [
+    'music/night-parade.mp3',
+    'music/taiko-drums.mp3',
+    'music/dogu-dance.mp3',
+    'music/kome-kome-rock.mp3',
+    'music/shika-senbei-panic.mp3',
+    'music/onmyoji-rock.mp3',
+    'music/kamikaze.mp3',
+    'music/oni-taiji.mp3',
+    'music/raijin-to-fujin.mp3',
+    'music/dungeon-tanken.mp3',
+    'music/kitsune-no-yomeiri.mp3',
+    'music/shinnen-da-yo.mp3',
+    'music/akarui-2026.mp3',
+    'music/traditional-japanese-1.mp3',
+  ],
   // Pack, card and menu sounds: AI-made (ElevenLabs), in public/yokai/sfx/ai/.
   sounds: {
     tearTick: { file: 'sfx/ai/pack-tear-tick.mp3', gain: 0.5 },

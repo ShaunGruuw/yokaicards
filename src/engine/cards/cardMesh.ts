@@ -145,7 +145,7 @@ export function updateFoil(t: number) {
  * `edgeColor` tints the card's thickness to match its tier edge; omitted = silver.
  * `foil` (0–1) adds the rainbow foil sheen to the face; 0 = none.
  */
-export function createCardObject(front: HTMLCanvasElement, back: THREE.Texture, anisotropy: number, edgeColor?: string, foil = 0, opts: { sharp?: boolean; glass?: boolean; paper?: boolean } = {}): CardObject {
+export function createCardObject(front: HTMLCanvasElement, back: THREE.Texture, anisotropy: number, edgeColor?: string, foil = 0, opts: { sharp?: boolean; glass?: boolean; paper?: boolean; clearBack?: boolean } = {}): CardObject {
   const { face, back: backGeo, edge } = getShared();
   const edgeMat = opts.glass ? glassEdge() : edgeColor ? edgeMaterial(edgeColor) : getShared().edgeMat;
   const frontTex = new THREE.CanvasTexture(front);
@@ -153,7 +153,10 @@ export function createCardObject(front: HTMLCanvasElement, back: THREE.Texture, 
   frontTex.anisotropy = anisotropy;
 
   // A glass face (Clear cards) is mostly transparent: blend it, and don't hide what's behind.
-  const frontMat = new THREE.MeshBasicMaterial({ map: frontTex, toneMapped: false, transparent: !!opts.glass, depthWrite: !opts.glass });
+  // `clearBack`: no card back either; from behind you see the face mirrored through the plastic.
+  // Only where the card's back would give nothing away (the gallery's viewer), not face down in a pack or a battle.
+  const clearBack = !!opts.glass && !!opts.clearBack;
+  const frontMat = new THREE.MeshBasicMaterial({ map: frontTex, toneMapped: false, transparent: !!opts.glass, depthWrite: !opts.glass, side: clearBack ? THREE.DoubleSide : THREE.FrontSide });
   // `sharp`: sample one mip level finer than the GPU would pick, so a big face drawn small stays
   // crisp (text readable) instead of blending down to a soft copy.
   if (opts.sharp) {
@@ -168,7 +171,8 @@ export function createCardObject(front: HTMLCanvasElement, back: THREE.Texture, 
   const backMat = new THREE.MeshBasicMaterial({ map: back, toneMapped: false });
 
   const group = new THREE.Group();
-  group.add(new THREE.Mesh(edge, edgeMat), new THREE.Mesh(face, frontMat), new THREE.Mesh(backGeo, backMat));
+  group.add(new THREE.Mesh(edge, edgeMat), new THREE.Mesh(face, frontMat));
+  if (!clearBack) group.add(new THREE.Mesh(backGeo, backMat));
   if (foil > 0) group.add(new THREE.Mesh(face, foilMaterial(foil)));
   // `paper`: a glass face over near-white paper instead of whatever is behind the card.
   if (opts.glass && opts.paper) group.add(paperMesh());

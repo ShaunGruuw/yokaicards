@@ -229,7 +229,9 @@
 .gift-icon,
 .gift-reward,
 .gifts-result,
-:root[data-theme] .bt3-ch-set.cleared .bt3-ch-text small {
+:root[data-theme] .bt3-ch-set.cleared .bt3-ch-text small,
+:root[data-theme] .bt3-ch-reward,
+:root[data-theme] .bt3-ch-done {
   color: var(--gold-ink);
   text-shadow: var(--ink-shadow);
 }

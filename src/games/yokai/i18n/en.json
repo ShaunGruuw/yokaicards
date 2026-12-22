@@ -271,7 +271,8 @@
     "ch-a1-28": { "title": "Cinder Vanguard", "description": "Beat challenge 28" },
     "ch-a1-29": { "title": "Stormbound Serpent", "description": "Beat challenge 29" },
     "ch-a1-30": { "title": "Boulder Breakers", "description": "Beat challenge 30" },
-    "ch-a1-31": { "title": "Counterblow Crew", "description": "Beat challenge 31" }
+    "ch-a1-31": { "title": "Counterblow Crew", "description": "Beat challenge 31" },
+    "ch-mari": { "title": "Mari", "description": "Beat Mari" }
   },
   "email": "e.g. kappa@yokai.jp",
   "conditions": {
@@ -579,6 +580,8 @@
     "openPack": "Open pack",
     "locked": "Beat the previous challenge to unlock",
     "pickSet": "Pick a set. Each set's challenges unlock in order.",
+    "pickOpponent": "Play a set's challenges in order, or take on a challenger.",
+    "opponentHint": "A deck for each set you can play. Take them on in any order.",
     "xp": "{n} XP",
     "levels": {
       "beginner": "Beginner",
@@ -619,6 +622,7 @@
     "a1-28": { "name": "Cinder Vanguard", "blurb": "Fire ki fuels a fast roster of evolving yokai." },
     "a1-29": { "name": "Stormbound Serpent", "blurb": "A dragon line rises behind poison and switching tricks." },
     "a1-30": { "name": "Boulder Breakers", "blurb": "Rock fighters build a heavy, stubborn frontline." },
-    "a1-31": { "name": "Counterblow Crew", "blurb": "A brawler turns self-inflicted damage into a fast counterattack." }
+    "a1-31": { "name": "Counterblow Crew", "blurb": "A brawler turns self-inflicted damage into a fast counterattack." },
+    "mari": { "name": "Mari", "blurb": "Hienma wants a game. Loser pours the next round." }
   }
 }

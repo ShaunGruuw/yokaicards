@@ -63,7 +63,7 @@ export class CardInspector {
     const face = await getCardFace(def);
     if (token !== this.token) return;
 
-    const obj = createCardObject(face, this.ctx.cardBack, this.ctx.anisotropy, sideColor(def.rarity), foilStrength(def.rarity), { glass: faceIsGlass(def) });
+    const obj = createCardObject(face, this.ctx.cardBack, this.ctx.anisotropy, sideColor(def.rarity), foilStrength(def.rarity), { glass: faceIsGlass(def), clearBack: true });
     this.card = obj;
     this.rotY = -0.5;
     this.rotX = 0.15;

@@ -1,4 +1,5 @@
 import { game } from '@game';
+import { music, trackName } from '../audio/music';
 import { sfx, type Channel } from '../audio/sfx';
 import { setVoiceLanguage, voiceLanguage } from '../audio/voice';
 import { assetUrl } from '../cards/faceRenderer';
@@ -48,6 +49,37 @@ export function soundRow(ch: Channel = sfx.effects, label?: string): HTMLElement
   return row;
 }
 
+// Material "SkipPrevious" / "SkipNext", in the text colour.
+const PREV_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>`;
+const NEXT_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z"/></svg>`;
+
+/** Back a track, the track's name, forward a track (Settings, and in-play menus). */
+export function musicRow(): HTMLElement {
+  const row = document.createElement('div');
+  row.className = 'settings-row music-row';
+  const button = (icon: string, label: string, dir: 1 | -1) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn small icon-btn';
+    btn.innerHTML = icon;
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    btn.addEventListener('click', () => {
+      sfx.unlock();
+      music.skip(dir);
+    });
+    return btn;
+  };
+  const name = document.createElement('span');
+  name.className = 'music-track';
+  const show = () => (name.textContent = trackName(Math.max(0, music.current)));
+  row.append(button(PREV_ICON, t('sound.prevTrack'), -1), name, button(NEXT_ICON, t('sound.nextTrack'), 1));
+  // Follow the track as it changes; stop once the row is gone.
+  const off = music.onChange(() => (row.isConnected ? show() : off()));
+  show();
+  return row;
+}
+
 /**
  * Every sound row, for an in-play menu: sound effects, then music and voice if the game has them,
  * each labelled. A game with neither gets the one unlabelled row.
@@ -55,7 +87,7 @@ export function soundRow(ch: Channel = sfx.effects, label?: string): HTMLElement
 export function soundRows(): HTMLElement[] {
   if (!game.music?.length && !game.voice) return [soundRow()];
   const rows = [soundRow(sfx.effects, t('settings.effects'))];
-  if (game.music?.length) rows.push(soundRow(sfx.music, t('settings.music')));
+  if (game.music?.length) rows.push(soundRow(sfx.music, t('settings.music')), musicRow());
   if (game.voice) rows.push(soundRow(sfx.speech, t('settings.voice')));
   return rows;
 }
@@ -76,7 +108,7 @@ export function openSettings(backend: Backend) {
 
   // ---- Sound effects, music and voice: each an on/off button beside its volume slider
   section(body, game.music?.length || game.voice ? t('settings.effects') : t('settings.sound')).append(soundRow());
-  if (game.music?.length) section(body, t('settings.music')).append(soundRow(sfx.music));
+  if (game.music?.length) section(body, t('settings.music')).append(soundRow(sfx.music), musicRow());
   const voice = game.voice;
   if (voice) {
     const sec = section(body, t('settings.voice'));
