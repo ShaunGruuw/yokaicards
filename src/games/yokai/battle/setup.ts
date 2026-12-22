@@ -58,12 +58,7 @@ export const challengeXp = (id: string) => PLAYER_LEVELS?.xp[challengeMission(id
 
 /** A challenge's name in the player's language: its own text, or its star cards' names joined. */
 export function challengeName(c: Challenge): string {
-  // An "Admin …" stand-in's own name can be an earlier printing's; `name` has the one in the deck.
-  const english = c.name.split(' & ');
-  const names = c.stars?.map((id, i) => {
-    const name = CARDS.find((card) => card.id === id)?.name;
-    return id.startsWith('admin-') && (!name || name.startsWith('Admin ')) ? english[i] : name;
-  });
+  const names = c.stars?.map((id) => CARDS.find((card) => card.id === id)?.name);
   const joined = names?.every(Boolean) ? names.join(t('challenge.nameJoin')) : '';
   return local(`challenges.${c.id}.name`, joined || c.name);
 }

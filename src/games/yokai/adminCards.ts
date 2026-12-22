@@ -1,8 +1,8 @@
 /**
  * The admin test cards (adminCards.json, edited by hand) written as cards.json
  * writes ours, for the card list (index.ts) and the battles (battle/cards.ts). They do all that a real
- * card does. Those named after a card of ours have its picture too, and some others have a name and
- * picture of their own; the rest are still to be made.
+ * card does, and every one has a name. Those named after a card of ours have its picture too, and
+ * some others have a picture of their own; the rest are still to be drawn.
  */
 import adminCardsJson from './adminCards.json';
 import cardsJson from './cards.json';
@@ -19,7 +19,7 @@ interface AdminAttack {
 interface AdminCardRow {
   id: string;
   name: string;
-  /** What its name is made of: the card of ours it's named after (or the stand-in, "Admin Kofun-061"), and which version of it this is. */
+  /** What its name is made of: the card of ours it's named after (or the base name it shares with its other versions, "Long Rains"), and which version of it this is. */
   named?: { card?: string; base?: string; tier?: 'great' | 'ancient'; form?: string; suffix?: string };
   setId: string;
   kind: 'yokai' | 'clear' | 'admin';

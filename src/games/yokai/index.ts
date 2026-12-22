@@ -295,7 +295,7 @@ export const game: GameDef = {
   setNames: {
     set1: local('sets.set1', 'Jōmon'),
     ...Object.fromEntries(agesJson.map((a) => [a.id, local(`ages.${a.id}`, a.name)])),
-    ...Object.fromEntries([...ADMIN_SETS].filter((id) => id.startsWith('admin_set_')).map((id, i) => [id, local(`sets.${id}`, `Admin Set ${i + 1}`)])),
+    ...Object.fromEntries([...ADMIN_SETS].filter((id) => id.startsWith('admin_set_')).map((id, i) => [id, local(`sets.${id}`, `Set ${i + 1}`)])),
   },
   rarities: [
     { id: 'common', label: local('rarity.common', 'Common'), color: '#B4B4B4', stars: 1 },

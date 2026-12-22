@@ -831,7 +831,7 @@
   {
     "id": "a1a-02",
     "setId": "yayoi",
-    "name": "Admin Yayoi-014 & Festival Lantern",
+    "name": "Lantern Volley & Festival Lantern",
     "stars": [
       "admin-p-a-028",
       "festival-lantern"
@@ -1030,7 +1030,7 @@
   {
     "id": "a1a-09",
     "setId": "yayoi",
-    "name": "Great Blood Tree & Admin Yayoi-006",
+    "name": "Great Blood Tree & Thorn Crown",
     "stars": [
       "clear-wood-great-blood-tree",
       "admin-a1a-006"
@@ -1056,7 +1056,7 @@
   {
     "id": "a1a-10",
     "setId": "yayoi",
-    "name": "Great Kyuubi Kitsune & Admin Yayoi-006",
+    "name": "Great Kyuubi Kitsune & Thorn Crown",
     "stars": [
       "admin-a1a-003",
       "admin-a1a-006"
@@ -1083,7 +1083,7 @@
   {
     "id": "a1a-11",
     "setId": "yayoi",
-    "name": "Admin Yayoi-014 & Great Nekomata",
+    "name": "Lantern Volley & Great Nekomata",
     "stars": [
       "admin-p-a-028",
       "shadow-nekomata"
@@ -1245,7 +1245,7 @@
   {
     "id": "a2-01",
     "setId": "kofun",
-    "name": "Admin Kofun-012 & Hanamaru",
+    "name": "Bloodsap Elder & Hanamaru",
     "stars": [
       "admin-a2-012",
       "admin-p-a-116"
@@ -1279,7 +1279,7 @@
   {
     "id": "a2-02",
     "setId": "kofun",
-    "name": "Admin Kofun-024 & Chibi Momotaro",
+    "name": "Iron Club & Chibi Momotaro",
     "stars": [
       "admin-a2-024",
       "admin-p-a-115"
@@ -1311,7 +1311,7 @@
   {
     "id": "a2-03",
     "setId": "kofun",
-    "name": "Admin Kofun-046 & Admin Kofun-033",
+    "name": "Rainmaker Sun & Long Rains",
     "stars": [
       "admin-a2-046",
       "admin-a2-033"
@@ -1345,7 +1345,7 @@
   {
     "id": "a2-04",
     "setId": "kofun",
-    "name": "Admin Kofun-053 & Admin Kofun-057",
+    "name": "Shrine Thunder & Thunder Drum Call",
     "stars": [
       "admin-a2-053",
       "admin-p-a-036"
@@ -1377,7 +1377,7 @@
   {
     "id": "a2-05",
     "setId": "kofun",
-    "name": "Admin Kofun-065 & Chibi Noppera Bo",
+    "name": "Horned Fury & Chibi Noppera Bo",
     "stars": [
       "admin-a2-065",
       "admin-a2-078"
@@ -1409,7 +1409,7 @@
   {
     "id": "a2-06",
     "setId": "kofun",
-    "name": "Admin Kofun-089 & Admin Kofun-082",
+    "name": "Harvest Mask & Falling Bucket",
     "stars": [
       "admin-a2-089",
       "admin-a2-082"
@@ -1477,7 +1477,7 @@
   {
     "id": "a2-08",
     "setId": "kofun",
-    "name": "Admin Kofun-114 & Yuki Warashi",
+    "name": "Frozen Hatchet Mask & Yuki Warashi",
     "stars": [
       "admin-a2-114",
       "admin-a2-120"
@@ -1511,7 +1511,7 @@
   {
     "id": "a2-09",
     "setId": "kofun",
-    "name": "Great Admin Sengoku-019",
+    "name": "Great Faced Fruit",
     "stars": [
       "admin-a2-007"
     ],
@@ -1539,7 +1539,7 @@
   {
     "id": "a2-10",
     "setId": "kofun",
-    "name": "Great Admin Kofun-029",
+    "name": "Great Withering Sun",
     "stars": [
       "admin-a2-029"
     ],
@@ -1626,7 +1626,7 @@
   {
     "id": "a2-13",
     "setId": "kofun",
-    "name": "Great Admin Momoyama-033",
+    "name": "Great Spellcaster's Seal",
     "stars": [
       "admin-a2-067"
     ],
@@ -1654,7 +1654,7 @@
   {
     "id": "a2-14",
     "setId": "kofun",
-    "name": "Great Admin Promo 2-062",
+    "name": "Great Grave Ground",
     "stars": [
       "admin-a2-095"
     ],
@@ -1740,7 +1740,7 @@
   {
     "id": "a2-17",
     "setId": "kofun",
-    "name": "Great Admin Hakuhō-063",
+    "name": "Great Lapping Tongue",
     "stars": [
       "admin-a2-125"
     ],
@@ -1768,7 +1768,7 @@
   {
     "id": "a2-18",
     "setId": "kofun",
-    "name": "Great Admin Sengoku-019 & Great Harvest",
+    "name": "Great Faced Fruit & Great Harvest",
     "stars": [
       "admin-a2-007",
       "clear-wood-great-harvest"
@@ -1794,7 +1794,7 @@
   {
     "id": "a2-19",
     "setId": "kofun",
-    "name": "Great Admin Kofun-029 & Flame Dash",
+    "name": "Great Withering Sun & Flame Dash",
     "stars": [
       "admin-a2-029",
       "clear-fire-flame-dash"
@@ -1872,7 +1872,7 @@
   {
     "id": "a2-22",
     "setId": "kofun",
-    "name": "Great Admin Momoyama-033 & Mother's Wail",
+    "name": "Great Spellcaster's Seal & Mother's Wail",
     "stars": [
       "admin-a2-067",
       "clear-shadow-mothers-wail"
@@ -1898,7 +1898,7 @@
   {
     "id": "a2-23",
     "setId": "kofun",
-    "name": "Great Admin Promo 2-062 & Admin Kofun-092",
+    "name": "Great Grave Ground & Mountain Child",
     "stars": [
       "admin-a2-095",
       "admin-a2-092"
@@ -1924,7 +1924,7 @@
   {
     "id": "a2-24",
     "setId": "kofun",
-    "name": "Great Makura-kozō & Great Admin Promo-100",
+    "name": "Great Makura-kozō & Great Painted Grudge",
     "stars": [
       "admin-p-a-042",
       "admin-a2-099"
@@ -2008,7 +2008,7 @@
   {
     "id": "a2a-02",
     "setId": "asuka",
-    "name": "Admin Asuka-021",
+    "name": "Prophecy Wave",
     "stars": [
       "admin-a2a-021"
     ],
@@ -2040,7 +2040,7 @@
   {
     "id": "a2a-03",
     "setId": "asuka",
-    "name": "Admin Asuka-041",
+    "name": "Journey's End",
     "stars": [
       "admin-a2a-041"
     ],
@@ -2071,7 +2071,7 @@
   {
     "id": "a2a-04",
     "setId": "asuka",
-    "name": "Admin Asuka-055",
+    "name": "Shrine Thunder",
     "stars": [
       "admin-a2a-055"
     ],
@@ -2101,7 +2101,7 @@
   {
     "id": "a2a-05",
     "setId": "asuka",
-    "name": "Great Admin Kofun-020",
+    "name": "Great Sun-Scorched Grove",
     "stars": [
       "admin-a2a-010"
     ],
@@ -2159,7 +2159,7 @@
   {
     "id": "a2a-07",
     "setId": "asuka",
-    "name": "Great Admin Kofun-046",
+    "name": "Great Rainmaker Sun",
     "stars": [
       "admin-a2a-022"
     ],
@@ -2218,7 +2218,7 @@
   {
     "id": "a2a-09",
     "setId": "asuka",
-    "name": "Great Admin Kofun-123",
+    "name": "Great Smoke Dragon",
     "stars": [
       "admin-a2a-047"
     ],
@@ -2245,7 +2245,7 @@
   {
     "id": "a2a-10",
     "setId": "asuka",
-    "name": "Great Chibi Inugami Gyobu & Admin Asuka-050",
+    "name": "Great Chibi Inugami Gyobu & Fox Spirit Pact",
     "stars": [
       "admin-a2a-071",
       "admin-a2a-050"
@@ -2275,7 +2275,7 @@
   {
     "id": "a2a-11",
     "setId": "asuka",
-    "name": "Great Admin Kofun-118",
+    "name": "Great Wind Bag",
     "stars": [
       "admin-a2a-057"
     ],
@@ -2303,7 +2303,7 @@
   {
     "id": "a2a-12",
     "setId": "asuka",
-    "name": "Great Admin Kofun-020 & Great Admin Sengoku-019",
+    "name": "Great Sun-Scorched Grove & Great Faced Fruit",
     "stars": [
       "admin-a2a-010",
       "admin-a2-007"
@@ -2330,7 +2330,7 @@
   {
     "id": "a2a-13",
     "setId": "asuka",
-    "name": "Great Chibi Inugami Gyobu & Great Admin Kofun-029",
+    "name": "Great Chibi Inugami Gyobu & Great Withering Sun",
     "stars": [
       "admin-a2a-071",
       "admin-a2-029"
@@ -2356,7 +2356,7 @@
   {
     "id": "a2a-14",
     "setId": "asuka",
-    "name": "Great Admin Kofun-046 & Great Akkorokamui",
+    "name": "Great Rainmaker Sun & Great Akkorokamui",
     "stars": [
       "admin-a2a-022",
       "admin-a2-049"
@@ -2409,7 +2409,7 @@
   {
     "id": "a2a-16",
     "setId": "asuka",
-    "name": "Great Admin Kofun-123 & Shishi",
+    "name": "Great Smoke Dragon & Shishi",
     "stars": [
       "admin-a2a-047",
       "admin-a1a-047"
@@ -2435,7 +2435,7 @@
   {
     "id": "a2a-17",
     "setId": "asuka",
-    "name": "Great Chibi Inugami Gyobu & Great Admin Promo-100",
+    "name": "Great Chibi Inugami Gyobu & Great Painted Grudge",
     "stars": [
       "admin-a2a-071",
       "admin-a2-099"
@@ -2461,7 +2461,7 @@
   {
     "id": "a2a-18",
     "setId": "asuka",
-    "name": "Great Admin Kofun-118 & Great Kuraokami",
+    "name": "Great Wind Bag & Great Kuraokami",
     "stars": [
       "admin-a2a-057",
       "admin-a2-119"
@@ -2544,7 +2544,7 @@
   {
     "id": "a2b-03",
     "setId": "hakuho",
-    "name": "Great Admin Hōreki-026",
+    "name": "Great Fire Rain Spirit",
     "stars": [
       "admin-a2b-019"
     ],
@@ -2629,7 +2629,7 @@
   {
     "id": "a2b-06",
     "setId": "hakuho",
-    "name": "Great Admin Kofun-092",
+    "name": "Great Mountain Child",
     "stars": [
       "admin-a2b-043"
     ],
@@ -2658,7 +2658,7 @@
   {
     "id": "a2b-07",
     "setId": "hakuho",
-    "name": "Great Admin Promo 2-040",
+    "name": "Great Western Ink",
     "stars": [
       "admin-a2b-048"
     ],
@@ -2686,7 +2686,7 @@
   {
     "id": "a2b-08",
     "setId": "hakuho",
-    "name": "Great Admin Promo 2-038",
+    "name": "Great Frozen Screen",
     "stars": [
       "admin-a2b-054"
     ],
@@ -2714,7 +2714,7 @@
   {
     "id": "a2b-09",
     "setId": "hakuho",
-    "name": "Great Admin Kofun-136",
+    "name": "Great Crow Mountain",
     "stars": [
       "admin-a2b-065"
     ],
@@ -2742,7 +2742,7 @@
   {
     "id": "a2b-10",
     "setId": "hakuho",
-    "name": "Great Triple Sickle & Great Admin Kofun-020",
+    "name": "Great Triple Sickle & Great Sun-Scorched Grove",
     "stars": [
       "admin-a2b-003",
       "admin-a2a-010"
@@ -2795,7 +2795,7 @@
   {
     "id": "a2b-12",
     "setId": "hakuho",
-    "name": "Great Admin Hōreki-026 & Sunshower Form",
+    "name": "Great Fire Rain Spirit & Sunshower Form",
     "stars": [
       "admin-a2b-019",
       "admin-a1a-019"
@@ -2821,7 +2821,7 @@
   {
     "id": "a2b-13",
     "setId": "hakuho",
-    "name": "Great Raiko Oni & Admin Kofun-053",
+    "name": "Great Raiko Oni & Shrine Thunder",
     "stars": [
       "admin-a2b-022",
       "admin-a2-053"
@@ -2875,7 +2875,7 @@
   {
     "id": "a2b-15",
     "setId": "hakuho",
-    "name": "Great Admin Kofun-092 & Uwan",
+    "name": "Great Mountain Child & Uwan",
     "stars": [
       "admin-a2b-043",
       "uwan"
@@ -2902,7 +2902,7 @@
   {
     "id": "a2b-16",
     "setId": "hakuho",
-    "name": "Great Admin Promo 2-040 & Great Makura-kozō",
+    "name": "Great Western Ink & Great Makura-kozō",
     "stars": [
       "admin-a2b-048",
       "admin-p-a-042"
@@ -2929,7 +2929,7 @@
   {
     "id": "a2b-17",
     "setId": "hakuho",
-    "name": "Great Admin Promo 2-038 & Oshiroi Baba",
+    "name": "Great Frozen Screen & Oshiroi Baba",
     "stars": [
       "admin-a2b-054",
       "admin-p-a-039"
@@ -2956,7 +2956,7 @@
   {
     "id": "a2b-18",
     "setId": "hakuho",
-    "name": "Great Admin Kofun-136 & Great Kuraokami",
+    "name": "Great Crow Mountain & Great Kuraokami",
     "stars": [
       "admin-a2b-065",
       "admin-a2-119"
@@ -2982,7 +2982,7 @@
   {
     "id": "a3-01",
     "setId": "heian",
-    "name": "Admin Heian-011",
+    "name": "Little Thorn",
     "stars": [
       "admin-a3-011"
     ],
@@ -3009,7 +3009,7 @@
   {
     "id": "a3-02",
     "setId": "heian",
-    "name": "Admin Heian-032",
+    "name": "Brazier Cat",
     "stars": [
       "admin-a3-032"
     ],
@@ -3036,7 +3036,7 @@
   {
     "id": "a3-03",
     "setId": "heian",
-    "name": "Admin Heian-047",
+    "name": "Bubbling Ooze",
     "stars": [
       "admin-a3-047"
     ],
@@ -3224,7 +3224,7 @@
   {
     "id": "a3-09",
     "setId": "heian",
-    "name": "Admin Heian-100",
+    "name": "Answering Peak",
     "stars": [
       "admin-p-a-068"
     ],
@@ -3322,7 +3322,7 @@
   {
     "id": "a3-12",
     "setId": "heian",
-    "name": "Great Admin Kamakura-005",
+    "name": "Great Thorn Garden",
     "stars": [
       "admin-a3-012"
     ],
@@ -3352,7 +3352,7 @@
   {
     "id": "a3-13",
     "setId": "heian",
-    "name": "Great Admin Muromachi-013",
+    "name": "Great Hearth Cat",
     "stars": [
       "admin-a3-033"
     ],
@@ -3382,7 +3382,7 @@
   {
     "id": "a3-14",
     "setId": "heian",
-    "name": "Great Admin Kan'ei-140",
+    "name": "Great Lion Dance",
     "stars": [
       "admin-a3-049"
     ],
@@ -3439,7 +3439,7 @@
   {
     "id": "a3-16",
     "setId": "heian",
-    "name": "Great Admin Promo 3-008",
+    "name": "Great Toilet Monk",
     "stars": [
       "admin-a3-087"
     ],
@@ -3525,7 +3525,7 @@
   {
     "id": "a3-19",
     "setId": "heian",
-    "name": "Great Admin Ansei-095",
+    "name": "Great Frost Monk",
     "stars": [
       "admin-a3-122"
     ],
@@ -3554,7 +3554,7 @@
   {
     "id": "a3-20",
     "setId": "heian",
-    "name": "Great Admin Kamakura-005 & Admin Heian-015",
+    "name": "Great Thorn Garden & Leaf Ninja",
     "stars": [
       "admin-a3-012",
       "admin-a3-015"
@@ -3582,7 +3582,7 @@
   {
     "id": "a3-21",
     "setId": "heian",
-    "name": "Great Admin Muromachi-013 & Great Nekomata",
+    "name": "Great Hearth Cat & Great Nekomata",
     "stars": [
       "admin-a3-033",
       "shadow-nekomata"
@@ -3610,7 +3610,7 @@
   {
     "id": "a3-22",
     "setId": "heian",
-    "name": "Great Admin Kan'ei-140 & Admin Heian-048",
+    "name": "Great Lion Dance & Flowing Ooze",
     "stars": [
       "admin-a3-049",
       "admin-a3-048"
@@ -3667,7 +3667,7 @@
   {
     "id": "a3-24",
     "setId": "heian",
-    "name": "Great Admin Promo 3-008 & Great Chibi Noppera Bo",
+    "name": "Great Toilet Monk & Great Chibi Noppera Bo",
     "stars": [
       "admin-a3-087",
       "admin-a2b-035"
@@ -3695,7 +3695,7 @@
   {
     "id": "a3-25",
     "setId": "heian",
-    "name": "Great Chibi Chopirako & Great Admin Kofun-092",
+    "name": "Great Chibi Chopirako & Great Mountain Child",
     "stars": [
       "admin-a3-104",
       "admin-a2b-043"
@@ -3722,7 +3722,7 @@
   {
     "id": "a3-26",
     "setId": "heian",
-    "name": "Great Island Venom Web & Admin Heian-116",
+    "name": "Great Island Venom Web & Bride's Veil",
     "stars": [
       "admin-a3-111",
       "admin-a3-116"
@@ -3750,7 +3750,7 @@
   {
     "id": "a3-27",
     "setId": "heian",
-    "name": "Great Admin Ansei-095 & Admin Heian-119",
+    "name": "Great Frost Monk & Frozen Snail",
     "stars": [
       "admin-a3-122",
       "admin-a3-119"
@@ -3778,7 +3778,7 @@
   {
     "id": "a3a-01",
     "setId": "kamakura",
-    "name": "Admin Kamakura-014",
+    "name": "Mountain Wing",
     "stars": [
       "admin-a3a-014"
     ],
@@ -3805,7 +3805,7 @@
   {
     "id": "a3a-02",
     "setId": "kamakura",
-    "name": "Admin Kamakura-040",
+    "name": "Stone Fox",
     "stars": [
       "admin-a3a-040"
     ],
@@ -3832,7 +3832,7 @@
   {
     "id": "a3a-03",
     "setId": "kamakura",
-    "name": "Admin Kamakura-049",
+    "name": "Cold Mouth",
     "stars": [
       "admin-a3a-049"
     ],
@@ -3859,7 +3859,7 @@
   {
     "id": "a3a-04",
     "setId": "kamakura",
-    "name": "Admin Kamakura-005",
+    "name": "Thorn Garden",
     "stars": [
       "admin-a3a-005"
     ],
@@ -3917,7 +3917,7 @@
   {
     "id": "a3a-06",
     "setId": "kamakura",
-    "name": "Admin Kamakura-045",
+    "name": "Dark Blade Spirit",
     "stars": [
       "admin-a3a-045"
     ],
@@ -3974,7 +3974,7 @@
   {
     "id": "a3a-08",
     "setId": "kamakura",
-    "name": "Admin Kamakura-056",
+    "name": "Burning Wheel Lord",
     "stars": [
       "admin-a3a-056"
     ],
@@ -4059,7 +4059,7 @@
   {
     "id": "a3a-11",
     "setId": "kamakura",
-    "name": "Great Admin Promo-068",
+    "name": "Great Answering Peak",
     "stars": [
       "admin-a3a-033"
     ],
@@ -4197,7 +4197,7 @@
   {
     "id": "a3a-16",
     "setId": "kamakura",
-    "name": "Great Admin Promo-068 & Great Chibi Chopirako",
+    "name": "Great Answering Peak & Great Chibi Chopirako",
     "stars": [
       "admin-a3a-033",
       "admin-a3-104"
@@ -4225,7 +4225,7 @@
   {
     "id": "a3a-17",
     "setId": "kamakura",
-    "name": "Great Chibi Ungaikyō & Admin Kamakura-045",
+    "name": "Great Chibi Ungaikyō & Dark Blade Spirit",
     "stars": [
       "admin-a3a-043",
       "admin-a3a-045"
@@ -4278,7 +4278,7 @@
   {
     "id": "a3b-01",
     "setId": "muromachi",
-    "name": "Admin Muromachi-004",
+    "name": "Umbrella Hop",
     "stars": [
       "admin-a3b-004"
     ],
@@ -4304,7 +4304,7 @@
   {
     "id": "a3b-02",
     "setId": "muromachi",
-    "name": "Admin Muromachi-012",
+    "name": "Brazier Cat",
     "stars": [
       "admin-a3b-012"
     ],
@@ -4330,7 +4330,7 @@
   {
     "id": "a3b-03",
     "setId": "muromachi",
-    "name": "Admin Muromachi-023",
+    "name": "Bubbling Ooze",
     "stars": [
       "admin-a3b-023"
     ],
@@ -4356,7 +4356,7 @@
   {
     "id": "a3b-04",
     "setId": "muromachi",
-    "name": "Admin Muromachi-002",
+    "name": "Sun-Scorched Grove",
     "stars": [
       "admin-a3b-002"
     ],
@@ -4420,7 +4420,7 @@
   {
     "id": "a3b-06",
     "setId": "muromachi",
-    "name": "Sunshower Form & Admin Muromachi-017",
+    "name": "Sunshower Form & Rainmaker Sun",
     "stars": [
       "admin-a3b-016",
       "admin-a3b-017"
@@ -4483,7 +4483,7 @@
   {
     "id": "a3b-08",
     "setId": "muromachi",
-    "name": "Admin Muromachi-028 & Admin Muromachi-033",
+    "name": "Dark Sun & Sun Choir",
     "stars": [
       "admin-a3b-028",
       "admin-a3b-033"
@@ -4516,7 +4516,7 @@
   {
     "id": "a3b-09",
     "setId": "muromachi",
-    "name": "Admin Muromachi-043",
+    "name": "Sun Curse",
     "stars": [
       "admin-a3b-043"
     ],
@@ -4604,7 +4604,7 @@
   {
     "id": "a3b-12",
     "setId": "muromachi",
-    "name": "Great Admin Heian-048",
+    "name": "Great Flowing Ooze",
     "stars": [
       "admin-a3b-024"
     ],
@@ -4632,7 +4632,7 @@
   {
     "id": "a3b-13",
     "setId": "muromachi",
-    "name": "Great Admin Muromachi-033",
+    "name": "Great Sun Choir",
     "stars": [
       "admin-a3b-034"
     ],
@@ -4717,7 +4717,7 @@
   {
     "id": "a3b-16",
     "setId": "muromachi",
-    "name": "Admin Muromachi-005 & Great Chibi Hanamaru",
+    "name": "Umbrella Storm & Great Chibi Hanamaru",
     "stars": [
       "admin-a3b-005",
       "admin-a3a-006"
@@ -4772,7 +4772,7 @@
   {
     "id": "a3b-18",
     "setId": "muromachi",
-    "name": "Great Admin Heian-048 & Umibōzu",
+    "name": "Great Flowing Ooze & Umibōzu",
     "stars": [
       "admin-a3b-024",
       "admin-a3-054"
@@ -4801,7 +4801,7 @@
   {
     "id": "a3b-19",
     "setId": "muromachi",
-    "name": "Great Admin Muromachi-033 & Admin Muromachi-033",
+    "name": "Great Sun Choir & Sun Choir",
     "stars": [
       "admin-a3b-034",
       "admin-a3b-033"
@@ -4829,7 +4829,7 @@
   {
     "id": "a4-01",
     "setId": "admin_set_1",
-    "name": "Admin Sengoku-009",
+    "name": "Loose Cloth",
     "stars": [
       "admin-a4-009"
     ],
@@ -4855,7 +4855,7 @@
   {
     "id": "a4-02",
     "setId": "admin_set_1",
-    "name": "Admin Sengoku-028",
+    "name": "Ember Skull",
     "stars": [
       "admin-a4-028"
     ],
@@ -4881,7 +4881,7 @@
   {
     "id": "a4-03",
     "setId": "admin_set_1",
-    "name": "Admin Sengoku-047",
+    "name": "Old Teapot",
     "stars": [
       "admin-a4-047"
     ],
@@ -4907,7 +4907,7 @@
   {
     "id": "a4-04",
     "setId": "admin_set_1",
-    "name": "Admin Sengoku-010",
+    "name": "Night Cloth",
     "stars": [
       "admin-a4-010"
     ],
@@ -5030,7 +5030,7 @@
   {
     "id": "a4-08",
     "setId": "admin_set_1",
-    "name": "Admin Sengoku-080",
+    "name": "Horned Fury",
     "stars": [
       "admin-a4-080"
     ],
@@ -5060,7 +5060,7 @@
   {
     "id": "a4-09",
     "setId": "admin_set_1",
-    "name": "Admin Sengoku-098",
+    "name": "Long Rains",
     "stars": [
       "admin-a4-098"
     ],
@@ -5091,7 +5091,7 @@
   {
     "id": "a4-10",
     "setId": "admin_set_1",
-    "name": "Admin Sengoku-119",
+    "name": "Journey's End",
     "stars": [
       "admin-a4-119"
     ],
@@ -5122,7 +5122,7 @@
   {
     "id": "a4-11",
     "setId": "admin_set_1",
-    "name": "Admin Sengoku-123",
+    "name": "Ice Sickle",
     "stars": [
       "admin-a4-123"
     ],
@@ -5151,7 +5151,7 @@
   {
     "id": "a4-12",
     "setId": "admin_set_1",
-    "name": "Admin Sengoku-137",
+    "name": "White Sage",
     "stars": [
       "admin-a4-137"
     ],
@@ -5180,7 +5180,7 @@
   {
     "id": "a4-13",
     "setId": "admin_set_1",
-    "name": "Great Chibi Kijimuna & Admin Sengoku-010",
+    "name": "Great Chibi Kijimuna & Night Cloth",
     "stars": [
       "admin-a4-021",
       "admin-a4-010"
@@ -5239,7 +5239,7 @@
   {
     "id": "a4-15",
     "setId": "admin_set_1",
-    "name": "Great Admin Man'en-019",
+    "name": "Great Healing Scales",
     "stars": [
       "admin-a4-043"
     ],
@@ -5268,7 +5268,7 @@
   {
     "id": "a4-16",
     "setId": "admin_set_1",
-    "name": "Great Admin Tenmei-058",
+    "name": "Great Peach Hero",
     "stars": [
       "admin-a4-065"
     ],
@@ -5296,7 +5296,7 @@
   {
     "id": "a4-17",
     "setId": "admin_set_1",
-    "name": "Great Admin Muromachi-028",
+    "name": "Great Dark Sun",
     "stars": [
       "admin-a4-083"
     ],
@@ -5323,7 +5323,7 @@
   {
     "id": "a4-18",
     "setId": "admin_set_1",
-    "name": "Great Admin Asuka-038",
+    "name": "Great Red Demon Rage",
     "stars": [
       "admin-a4-100"
     ],
@@ -5350,7 +5350,7 @@
   {
     "id": "a4-19",
     "setId": "admin_set_1",
-    "name": "Great Admin Muromachi-043",
+    "name": "Great Sun Curse",
     "stars": [
       "admin-a4-112"
     ],
@@ -5379,7 +5379,7 @@
   {
     "id": "a4-20",
     "setId": "admin_set_1",
-    "name": "Great Oshiroi Baba & Admin Sengoku-123",
+    "name": "Great Oshiroi Baba & Ice Sickle",
     "stars": [
       "admin-a4-124",
       "admin-a4-123"
@@ -5498,7 +5498,7 @@
   {
     "id": "a4-24",
     "setId": "admin_set_1",
-    "name": "Great Admin Man'en-019",
+    "name": "Great Healing Scales",
     "stars": [
       "admin-a4-043"
     ],
@@ -5526,7 +5526,7 @@
   {
     "id": "a4-25",
     "setId": "admin_set_1",
-    "name": "Great Admin Tenmei-058",
+    "name": "Great Peach Hero",
     "stars": [
       "admin-a4-065"
     ],
@@ -5552,7 +5552,7 @@
   {
     "id": "a4-26",
     "setId": "admin_set_1",
-    "name": "Great Admin Muromachi-028 & Great Admin Muromachi-033",
+    "name": "Great Dark Sun & Great Sun Choir",
     "stars": [
       "admin-a4-083",
       "admin-a3b-034"
@@ -5580,7 +5580,7 @@
   {
     "id": "a4-27",
     "setId": "admin_set_1",
-    "name": "Great Admin Asuka-038 & Admin Kofun-092",
+    "name": "Great Red Demon Rage & Mountain Child",
     "stars": [
       "admin-a4-100",
       "admin-a2-092"
@@ -5609,7 +5609,7 @@
   {
     "id": "a4-28",
     "setId": "admin_set_1",
-    "name": "Great Admin Muromachi-043 & Great Makura-kozō",
+    "name": "Great Sun Curse & Great Makura-kozō",
     "stars": [
       "admin-a4-112",
       "admin-p-a-042"
@@ -5638,7 +5638,7 @@
   {
     "id": "a4-29",
     "setId": "admin_set_1",
-    "name": "Great Oshiroi Baba & Admin Sengoku-123",
+    "name": "Great Oshiroi Baba & Ice Sickle",
     "stars": [
       "admin-a4-124",
       "admin-a4-123"
@@ -5665,7 +5665,7 @@
   {
     "id": "a4a-01",
     "setId": "admin_set_2",
-    "name": "Admin Momoyama-011",
+    "name": "Ash Bones",
     "stars": [
       "admin-a4a-011"
     ],
@@ -5743,7 +5743,7 @@
   {
     "id": "a4a-04",
     "setId": "admin_set_2",
-    "name": "Admin Momoyama-005",
+    "name": "Field Cloth",
     "stars": [
       "admin-a4a-005"
     ],
@@ -5770,7 +5770,7 @@
   {
     "id": "a4a-05",
     "setId": "admin_set_2",
-    "name": "Admin Momoyama-012",
+    "name": "Skeleton Blaze",
     "stars": [
       "admin-a4a-012"
     ],
@@ -5797,7 +5797,7 @@
   {
     "id": "a4a-06",
     "setId": "admin_set_2",
-    "name": "Admin Momoyama-022",
+    "name": "Sea Raider",
     "stars": [
       "admin-p-a-104"
     ],
@@ -5885,7 +5885,7 @@
   {
     "id": "a4a-09",
     "setId": "admin_set_2",
-    "name": "Admin Momoyama-044",
+    "name": "Red Demon Rage",
     "stars": [
       "admin-a4a-044"
     ],
@@ -5912,7 +5912,7 @@
   {
     "id": "a4a-10",
     "setId": "admin_set_2",
-    "name": "Great Admin Sengoku-015",
+    "name": "Great River Bean",
     "stars": [
       "admin-a4a-003"
     ],
@@ -6074,7 +6074,7 @@
   {
     "id": "a4a-16",
     "setId": "admin_set_2",
-    "name": "Great Admin Sengoku-015 & Great Chibi Kijimuna",
+    "name": "Great River Bean & Great Chibi Kijimuna",
     "stars": [
       "admin-a4a-003",
       "admin-a4-021"
@@ -6131,7 +6131,7 @@
   {
     "id": "a4a-18",
     "setId": "admin_set_2",
-    "name": "Great Suiko & Admin Momoyama-022",
+    "name": "Great Suiko & Sea Raider",
     "stars": [
       "admin-a4a-020",
       "admin-p-a-104"
@@ -6216,7 +6216,7 @@
   {
     "id": "a4a-21",
     "setId": "admin_set_2",
-    "name": "Great Sumo Champion & Admin Sengoku-040",
+    "name": "Great Sumo Champion & Swift Swimmer",
     "stars": [
       "admin-a4a-042",
       "admin-a4-040"
@@ -6246,7 +6246,7 @@
   {
     "id": "a4b-01",
     "setId": "admin_set_3",
-    "name": "Admin Keichō-016",
+    "name": "Bean Washer",
     "stars": [
       "admin-a4-014"
     ],
@@ -6298,7 +6298,7 @@
   {
     "id": "a4b-03",
     "setId": "admin_set_3",
-    "name": "Admin Keichō-207",
+    "name": "Rising Smoke",
     "stars": [
       "admin-a2a-046"
     ],
@@ -6324,7 +6324,7 @@
   {
     "id": "a4b-04",
     "setId": "admin_set_3",
-    "name": "Admin Keichō-053",
+    "name": "Clog Giant",
     "stars": [
       "admin-a2b-007"
     ],
@@ -6423,7 +6423,7 @@
   {
     "id": "a4b-07",
     "setId": "admin_set_3",
-    "name": "Admin Keichō-137",
+    "name": "Shrine Thunder",
     "stars": [
       "admin-a2-053"
     ],
@@ -6489,7 +6489,7 @@
   {
     "id": "a4b-09",
     "setId": "admin_set_3",
-    "name": "Admin Keichō-212",
+    "name": "Mountain Child",
     "stars": [
       "admin-a2-092"
     ],
@@ -6522,7 +6522,7 @@
   {
     "id": "a4b-10",
     "setId": "admin_set_3",
-    "name": "Admin Keichō-239",
+    "name": "Sun Curse",
     "stars": [
       "admin-a3b-043"
     ],
@@ -6555,7 +6555,7 @@
   {
     "id": "a4b-11",
     "setId": "admin_set_3",
-    "name": "Admin Keichō-255",
+    "name": "Frozen Snail",
     "stars": [
       "admin-a3-119"
     ],
@@ -6588,7 +6588,7 @@
   {
     "id": "a4b-12",
     "setId": "admin_set_3",
-    "name": "Admin Keichō-302",
+    "name": "Three-Legged Crow",
     "stars": [
       "admin-a3a-061"
     ],
@@ -6764,7 +6764,7 @@
   {
     "id": "a4b-18",
     "setId": "admin_set_3",
-    "name": "Great Admin Kofun-092 & Great Admin Kofun-123",
+    "name": "Great Mountain Child & Great Smoke Dragon",
     "stars": [
       "admin-a2b-043",
       "admin-a2a-047"
@@ -6793,7 +6793,7 @@
   {
     "id": "a4b-19",
     "setId": "admin_set_3",
-    "name": "Great Chibi Ungaikyō & Great Admin Asuka-050",
+    "name": "Great Chibi Ungaikyō & Great Fox Spirit Pact",
     "stars": [
       "admin-a3a-043",
       "admin-a4-109"
@@ -6822,7 +6822,7 @@
   {
     "id": "a4b-20",
     "setId": "admin_set_3",
-    "name": "Great Admin Ansei-095 & Great Oshiroi Baba",
+    "name": "Great Frost Monk & Great Oshiroi Baba",
     "stars": [
       "admin-a3-122",
       "admin-a4-124"
@@ -6882,7 +6882,7 @@
   {
     "id": "a4b-22",
     "setId": "admin_set_3",
-    "name": "Great Chibi Hanamaru & Great Admin Kamakura-005",
+    "name": "Great Chibi Hanamaru & Great Thorn Garden",
     "stars": [
       "admin-a3a-006",
       "admin-a3-012"
@@ -7019,7 +7019,7 @@
   {
     "id": "a4b-27",
     "setId": "admin_set_3",
-    "name": "Great Admin Kofun-092 & Great Admin Asuka-038",
+    "name": "Great Mountain Child & Great Red Demon Rage",
     "stars": [
       "admin-a2b-043",
       "admin-a4-100"
@@ -7073,7 +7073,7 @@
   {
     "id": "a4b-29",
     "setId": "admin_set_3",
-    "name": "Great Admin Ansei-095 & Great Kuraokami",
+    "name": "Great Frost Monk & Great Kuraokami",
     "stars": [
       "admin-a3-122",
       "admin-a2-119"
@@ -7166,7 +7166,7 @@
   {
     "id": "b1-02",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-034",
+    "name": "Tumbling Fox",
     "stars": [
       "admin-b1-034"
     ],
@@ -7232,7 +7232,7 @@
   {
     "id": "b1-04",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-087",
+    "name": "Mountain Wing",
     "stars": [
       "admin-b1-087"
     ],
@@ -7265,7 +7265,7 @@
   {
     "id": "b1-05",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-113",
+    "name": "Fox Spark Jab",
     "stars": [
       "admin-b1-113"
     ],
@@ -7298,7 +7298,7 @@
   {
     "id": "b1-06",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-146",
+    "name": "One-Foot Forge",
     "stars": [
       "admin-b1-146"
     ],
@@ -7363,7 +7363,7 @@
   {
     "id": "b1-08",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-005 & Admin Kan'ei-007",
+    "name": "Face Grove & Cursed Face",
     "stars": [
       "admin-b1-005",
       "admin-b1-007"
@@ -7396,7 +7396,7 @@
   {
     "id": "b1-09",
     "setId": "admin_set_4",
-    "name": "Chibi Oni & Admin Kan'ei-035",
+    "name": "Chibi Oni & Red Fox Wildfire",
     "stars": [
       "admin-b1-032",
       "admin-b1-035"
@@ -7462,7 +7462,7 @@
   {
     "id": "b1-11",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-088 & Admin Kan'ei-084",
+    "name": "Thunder Spear Tengu & Nine-Tail Thunder",
     "stars": [
       "admin-p-b-004",
       "admin-b1-084"
@@ -7494,7 +7494,7 @@
   {
     "id": "b1-12",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-114 & Admin Kan'ei-197",
+    "name": "Fox Ki Trap & Rainbow Fox",
     "stars": [
       "admin-b1-114",
       "admin-b1-197"
@@ -7527,7 +7527,7 @@
   {
     "id": "b1-13",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-132 & Shadow Nurikabe",
+    "name": "Fox Puzzle & Shadow Nurikabe",
     "stars": [
       "admin-p-b-016",
       "admin-b1-137"
@@ -7560,7 +7560,7 @@
   {
     "id": "b1-14",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-157 & Admin Kan'ei-165",
+    "name": "Last Wisp & Bone Mountain",
     "stars": [
       "admin-b1-157",
       "admin-b1-165"
@@ -7592,7 +7592,7 @@
   {
     "id": "b1-15",
     "setId": "admin_set_4",
-    "name": "Admin Kan'ei-172 & Admin Kan'ei-175",
+    "name": "Icicle Bride & Fairy Shell",
     "stars": [
       "admin-b1-172",
       "admin-b1-175"
@@ -7652,7 +7652,7 @@
   {
     "id": "b1-17",
     "setId": "admin_set_4",
-    "name": "Ancient Admin Kan'ei-035",
+    "name": "Ancient Red Fox Wildfire",
     "stars": [
       "admin-b1-036"
     ],
@@ -7735,7 +7735,7 @@
   {
     "id": "b1-20",
     "setId": "admin_set_4",
-    "name": "Ancient Admin Momoyama-055",
+    "name": "Ancient Rainbow Fox",
     "stars": [
       "admin-b1-102"
     ],
@@ -7845,7 +7845,7 @@
   {
     "id": "b1-24",
     "setId": "admin_set_4",
-    "name": "Ancient Tesso & Great Admin Kofun-020",
+    "name": "Ancient Tesso & Great Sun-Scorched Grove",
     "stars": [
       "admin-b1-002",
       "admin-a2a-010"
@@ -7873,7 +7873,7 @@
   {
     "id": "b1-25",
     "setId": "admin_set_4",
-    "name": "Ancient Admin Kan'ei-035 & Great Chibi Nekomata",
+    "name": "Ancient Red Fox Wildfire & Great Chibi Nekomata",
     "stars": [
       "admin-b1-036",
       "admin-p-a-110"
@@ -7902,7 +7902,7 @@
   {
     "id": "b1-26",
     "setId": "admin_set_4",
-    "name": "Ancient Dragon Gate & Admin Kan'ei-069",
+    "name": "Ancient Dragon Gate & Following Shadow",
     "stars": [
       "admin-b1-052",
       "admin-b1-069"
@@ -7956,7 +7956,7 @@
   {
     "id": "b1-28",
     "setId": "admin_set_4",
-    "name": "Ancient Admin Momoyama-055 & Great Gambari Nyūdō",
+    "name": "Ancient Rainbow Fox & Great Gambari Nyūdō",
     "stars": [
       "admin-b1-102",
       "admin-b1-121"
@@ -7985,7 +7985,7 @@
   {
     "id": "b1-29",
     "setId": "admin_set_4",
-    "name": "Great Yamawaro & Great Admin Asuka-038",
+    "name": "Great Yamawaro & Great Red Demon Rage",
     "stars": [
       "admin-b1-124",
       "admin-a4-100"
@@ -8013,7 +8013,7 @@
   {
     "id": "b1-30",
     "setId": "admin_set_4",
-    "name": "Ancient Hashihime & Admin Kan'ei-157",
+    "name": "Ancient Hashihime & Last Wisp",
     "stars": [
       "admin-p-b-009",
       "admin-b1-157"
@@ -8238,7 +8238,7 @@
   {
     "id": "b1a-07",
     "setId": "admin_set_5",
-    "name": "Admin Genroku-040",
+    "name": "Weeping Old Man",
     "stars": [
       "admin-b1a-040"
     ],
@@ -8380,7 +8380,7 @@
   {
     "id": "b1a-12",
     "setId": "admin_set_5",
-    "name": "Ancient Admin Kofun-138",
+    "name": "Ancient Shrine Fox",
     "stars": [
       "admin-b1a-042"
     ],
@@ -8407,7 +8407,7 @@
   {
     "id": "b1a-13",
     "setId": "admin_set_5",
-    "name": "Ancient Admin Sengoku-122",
+    "name": "Ancient Ice Wall Spirit",
     "stars": [
       "admin-b1a-052"
     ],
@@ -8518,7 +8518,7 @@
   {
     "id": "b1a-17",
     "setId": "admin_set_5",
-    "name": "Ancient Admin Kofun-138 & Great Yamawaro",
+    "name": "Ancient Shrine Fox & Great Yamawaro",
     "stars": [
       "admin-b1a-042",
       "admin-b1-124"
@@ -8546,7 +8546,7 @@
   {
     "id": "b1a-18",
     "setId": "admin_set_5",
-    "name": "Ancient Admin Sengoku-122",
+    "name": "Ancient Ice Wall Spirit",
     "stars": [
       "admin-b1a-052"
     ],
@@ -8572,7 +8572,7 @@
   {
     "id": "b2-01",
     "setId": "admin_set_6",
-    "name": "Admin Kyōhō-009",
+    "name": "Banyan Sprite",
     "stars": [
       "admin-b2-009"
     ],
@@ -8598,7 +8598,7 @@
   {
     "id": "b2-02",
     "setId": "admin_set_6",
-    "name": "Admin Kyōhō-086",
+    "name": "Rope Bucket",
     "stars": [
       "admin-b2-086"
     ],
@@ -8624,7 +8624,7 @@
   {
     "id": "b2-03",
     "setId": "admin_set_6",
-    "name": "Highland Admin Kan'ei-189",
+    "name": "Highland Fox Spirit Kick",
     "stars": [
       "admin-b2-099"
     ],
@@ -8650,7 +8650,7 @@
   {
     "id": "b2-04",
     "setId": "admin_set_6",
-    "name": "Admin Kyōhō-005",
+    "name": "Bridal Spores",
     "stars": [
       "admin-b2-005"
     ],
@@ -8683,7 +8683,7 @@
   {
     "id": "b2-05",
     "setId": "admin_set_6",
-    "name": "Admin Kyōhō-026",
+    "name": "Paper Lantern Fire",
     "stars": [
       "admin-p-b-031"
     ],
@@ -8715,7 +8715,7 @@
   {
     "id": "b2-06",
     "setId": "admin_set_6",
-    "name": "Admin Kyōhō-035",
+    "name": "Bone Whale",
     "stars": [
       "admin-b2-035"
     ],
@@ -8841,7 +8841,7 @@
   {
     "id": "b2-10",
     "setId": "admin_set_6",
-    "name": "Admin Kyōhō-120",
+    "name": "Icicle Bride",
     "stars": [
       "admin-b2-120"
     ],
@@ -8962,7 +8962,7 @@
   {
     "id": "b2-14",
     "setId": "admin_set_6",
-    "name": "Ancient Admin Kyōhō-035",
+    "name": "Ancient Bone Whale",
     "stars": [
       "admin-b2-036"
     ],
@@ -8991,7 +8991,7 @@
   {
     "id": "b2-15",
     "setId": "admin_set_6",
-    "name": "Great Admin Tenmei-061",
+    "name": "Great Avenging Lightning",
     "stars": [
       "admin-b2-055"
     ],
@@ -9047,7 +9047,7 @@
   {
     "id": "b2-17",
     "setId": "admin_set_6",
-    "name": "Great Admin Kyōhō-087",
+    "name": "Great Deep Well Drop",
     "stars": [
       "admin-b2-087"
     ],
@@ -9131,7 +9131,7 @@
   {
     "id": "b2-20",
     "setId": "admin_set_6",
-    "name": "Great Green-Masked Chibi Azuki Arai & Great Admin Kofun-020",
+    "name": "Great Green-Masked Chibi Azuki Arai & Great Sun-Scorched Grove",
     "stars": [
       "admin-b2-017",
       "admin-a2a-010"
@@ -9160,7 +9160,7 @@
   {
     "id": "b2-21",
     "setId": "admin_set_6",
-    "name": "Great Chibi Bakecyochin & Ancient Admin Kan'ei-035",
+    "name": "Great Chibi Bakecyochin & Ancient Red Fox Wildfire",
     "stars": [
       "admin-b2-023",
       "admin-b1-036"
@@ -9187,7 +9187,7 @@
   {
     "id": "b2-22",
     "setId": "admin_set_6",
-    "name": "Ancient Admin Kyōhō-035 & Great Suiko",
+    "name": "Ancient Bone Whale & Great Suiko",
     "stars": [
       "admin-b2-036",
       "admin-a4a-020"
@@ -9217,7 +9217,7 @@
   {
     "id": "b2-23",
     "setId": "admin_set_6",
-    "name": "Great Admin Tenmei-061 & Great Spirit Raijin",
+    "name": "Great Avenging Lightning & Great Spirit Raijin",
     "stars": [
       "admin-b2-055",
       "admin-a4a-025"
@@ -9273,7 +9273,7 @@
   {
     "id": "b2-25",
     "setId": "admin_set_6",
-    "name": "Great Admin Kyōhō-087 & Great Chibi Chopirako",
+    "name": "Great Deep Well Drop & Great Chibi Chopirako",
     "stars": [
       "admin-b2-087",
       "admin-a3-104"
@@ -9357,7 +9357,7 @@
   {
     "id": "b2a-01",
     "setId": "admin_set_7",
-    "name": "Admin Hōreki-002",
+    "name": "Clog Run",
     "stars": [
       "admin-p-b-069"
     ],
@@ -9383,7 +9383,7 @@
   {
     "id": "b2a-02",
     "setId": "admin_set_7",
-    "name": "Admin Hōreki-039",
+    "name": "Moon Lightning",
     "stars": [
       "admin-b2a-039"
     ],
@@ -9409,7 +9409,7 @@
   {
     "id": "b2a-03",
     "setId": "admin_set_7",
-    "name": "Admin Hōreki-073",
+    "name": "Peeping Screen",
     "stars": [
       "admin-b2a-073"
     ],
@@ -9468,7 +9468,7 @@
   {
     "id": "b2a-05",
     "setId": "admin_set_7",
-    "name": "Admin Hōreki-018",
+    "name": "Demoness Queen",
     "stars": [
       "admin-b2a-018"
     ],
@@ -9496,7 +9496,7 @@
   {
     "id": "b2a-06",
     "setId": "admin_set_7",
-    "name": "Admin Hōreki-024",
+    "name": "Great Ink Cloud",
     "stars": [
       "admin-b2a-024"
     ],
@@ -9558,7 +9558,7 @@
   {
     "id": "b2a-08",
     "setId": "admin_set_7",
-    "name": "Admin Hōreki-074",
+    "name": "Frozen Screen",
     "stars": [
       "admin-p-b-038"
     ],
@@ -9588,7 +9588,7 @@
   {
     "id": "b2a-09",
     "setId": "admin_set_7",
-    "name": "Great Admin Hakuhō-007",
+    "name": "Great Clog Giant",
     "stars": [
       "admin-p-b-063"
     ],
@@ -9617,7 +9617,7 @@
   {
     "id": "b2a-10",
     "setId": "admin_set_7",
-    "name": "Admin Hōreki-018",
+    "name": "Demoness Queen",
     "stars": [
       "admin-b2a-018"
     ],
@@ -9674,7 +9674,7 @@
   {
     "id": "b2a-12",
     "setId": "admin_set_7",
-    "name": "Great Admin Kyōhō-057",
+    "name": "Great Crescent Moon Storm",
     "stars": [
       "admin-b2a-042"
     ],
@@ -9703,7 +9703,7 @@
   {
     "id": "b2a-13",
     "setId": "admin_set_7",
-    "name": "Great Admin Hakuhō-057",
+    "name": "Great Iron Rat Hail",
     "stars": [
       "admin-b2a-078"
     ],
@@ -9730,7 +9730,7 @@
   {
     "id": "b2a-14",
     "setId": "admin_set_7",
-    "name": "Great Admin Hakuhō-007 & Great Green-Masked Chibi Azuki Arai",
+    "name": "Great Clog Giant & Great Green-Masked Chibi Azuki Arai",
     "stars": [
       "admin-p-b-063",
       "admin-b2-017"
@@ -9761,7 +9761,7 @@
   {
     "id": "b2a-15",
     "setId": "admin_set_7",
-    "name": "Admin Hōreki-018",
+    "name": "Demoness Queen",
     "stars": [
       "admin-b2a-018"
     ],
@@ -9816,7 +9816,7 @@
   {
     "id": "b2a-17",
     "setId": "admin_set_7",
-    "name": "Great Admin Kyōhō-057 & Great Chibi Komainu Miko",
+    "name": "Great Crescent Moon Storm & Great Chibi Komainu Miko",
     "stars": [
       "admin-b2a-042",
       "admin-p-a-084"
@@ -9845,7 +9845,7 @@
   {
     "id": "b2a-18",
     "setId": "admin_set_7",
-    "name": "Great Admin Hakuhō-057 & Great Kuraokami",
+    "name": "Great Iron Rat Hail & Great Kuraokami",
     "stars": [
       "admin-b2a-078",
       "admin-a2-119"
@@ -9872,7 +9872,7 @@
   {
     "id": "b2b-01",
     "setId": "admin_set_8",
-    "name": "Admin An'ei-013",
+    "name": "Iron Club",
     "stars": [
       "admin-b2b-013"
     ],
@@ -9899,7 +9899,7 @@
   {
     "id": "b2b-02",
     "setId": "admin_set_8",
-    "name": "Admin An'ei-019",
+    "name": "Carp Ascent",
     "stars": [
       "admin-b2b-019"
     ],
@@ -9982,7 +9982,7 @@
   {
     "id": "b2b-05",
     "setId": "admin_set_8",
-    "name": "Admin An'ei-020",
+    "name": "Carp Falls",
     "stars": [
       "admin-b2b-020"
     ],
@@ -10040,7 +10040,7 @@
   {
     "id": "b2b-07",
     "setId": "admin_set_8",
-    "name": "Admin An'ei-044",
+    "name": "Cloud Mirror Gate",
     "stars": [
       "admin-b2b-044"
     ],
@@ -10071,7 +10071,7 @@
   {
     "id": "b2b-08",
     "setId": "admin_set_8",
-    "name": "Admin An'ei-050",
+    "name": "Hundred Frost Eyes",
     "stars": [
       "admin-b2b-050"
     ],
@@ -10155,7 +10155,7 @@
   {
     "id": "b2b-11",
     "setId": "admin_set_8",
-    "name": "Ancient Admin Asuka-028",
+    "name": "Ancient Demon Drummer",
     "stars": [
       "admin-b2b-027"
     ],
@@ -10210,7 +10210,7 @@
   {
     "id": "b2b-13",
     "setId": "admin_set_8",
-    "name": "Ancient Admin Sengoku-123",
+    "name": "Ancient Ice Sickle",
     "stars": [
       "admin-b2b-047"
     ],
@@ -10292,7 +10292,7 @@
   {
     "id": "b2b-16",
     "setId": "admin_set_8",
-    "name": "Ancient Admin Asuka-028 & Great Thunderbeast Form",
+    "name": "Ancient Demon Drummer & Great Thunderbeast Form",
     "stars": [
       "admin-b2b-027",
       "admin-b1-081"
@@ -10348,7 +10348,7 @@
   {
     "id": "b2b-18",
     "setId": "admin_set_8",
-    "name": "Ancient Admin Sengoku-123",
+    "name": "Ancient Ice Sickle",
     "stars": [
       "admin-b2b-047"
     ],
@@ -10375,7 +10375,7 @@
   {
     "id": "b3-01",
     "setId": "admin_set_9",
-    "name": "Admin Tenmei-010",
+    "name": "Blossom Seed",
     "stars": [
       "admin-b3-010"
     ],
@@ -10406,7 +10406,7 @@
   {
     "id": "b3-02",
     "setId": "admin_set_9",
-    "name": "Admin Tenmei-093",
+    "name": "One-Foot Forge",
     "stars": [
       "admin-b3-093"
     ],
@@ -10465,7 +10465,7 @@
   {
     "id": "b3-04",
     "setId": "admin_set_9",
-    "name": "Admin Tenmei-020",
+    "name": "Petal Pile",
     "stars": [
       "admin-b3-020"
     ],
@@ -10494,7 +10494,7 @@
   {
     "id": "b3-05",
     "setId": "admin_set_9",
-    "name": "Admin Tenmei-028",
+    "name": "Raging Demoness",
     "stars": [
       "admin-b3-028"
     ],
@@ -10523,7 +10523,7 @@
   {
     "id": "b3-06",
     "setId": "admin_set_9",
-    "name": "Admin Tenmei-035",
+    "name": "Swift Swimmer",
     "stars": [
       "admin-b3-035"
     ],
@@ -10609,7 +10609,7 @@
   {
     "id": "b3-09",
     "setId": "admin_set_9",
-    "name": "Admin Tenmei-100",
+    "name": "Fox Spirit Pact",
     "stars": [
       "admin-b3-100"
     ],
@@ -10668,7 +10668,7 @@
   {
     "id": "b3-11",
     "setId": "admin_set_9",
-    "name": "Admin Tenmei-128",
+    "name": "Sage of Judgement",
     "stars": [
       "admin-b3-128"
     ],
@@ -10696,7 +10696,7 @@
   {
     "id": "b3-12",
     "setId": "admin_set_9",
-    "name": "Ancient Admin Tenmei-007",
+    "name": "Ancient Poison Umbrella",
     "stars": [
       "admin-p-b-087"
     ],
@@ -10724,7 +10724,7 @@
   {
     "id": "b3-13",
     "setId": "admin_set_9",
-    "name": "Ancient Admin Tenmei-022",
+    "name": "Ancient Fox Fire Trail",
     "stars": [
       "admin-b3-023"
     ],
@@ -10781,7 +10781,7 @@
   {
     "id": "b3-15",
     "setId": "admin_set_9",
-    "name": "Great Admin Kofun-053",
+    "name": "Great Shrine Thunder",
     "stars": [
       "admin-b3-054"
     ],
@@ -10809,7 +10809,7 @@
   {
     "id": "b3-16",
     "setId": "admin_set_9",
-    "name": "Ancient Admin Kofun-092",
+    "name": "Ancient Mountain Child",
     "stars": [
       "admin-b3-081"
     ],
@@ -10838,7 +10838,7 @@
   {
     "id": "b3-17",
     "setId": "admin_set_9",
-    "name": "Great Admin Promo-106",
+    "name": "Great Cloud Mirror Gate",
     "stars": [
       "admin-b3-106"
     ],
@@ -10866,7 +10866,7 @@
   {
     "id": "b3-18",
     "setId": "admin_set_9",
-    "name": "Great Admin Kan'ei-175",
+    "name": "Great Fairy Shell",
     "stars": [
       "admin-b3-124"
     ],
@@ -10894,7 +10894,7 @@
   {
     "id": "b3-19",
     "setId": "admin_set_9",
-    "name": "Great Admin Tenmei-126",
+    "name": "Great Mud Storm",
     "stars": [
       "admin-b3-126"
     ],
@@ -10950,7 +10950,7 @@
   {
     "id": "b3-21",
     "setId": "admin_set_9",
-    "name": "Ancient Admin Tenmei-007",
+    "name": "Ancient Poison Umbrella",
     "stars": [
       "admin-p-b-087"
     ],
@@ -10977,7 +10977,7 @@
   {
     "id": "b3-22",
     "setId": "admin_set_9",
-    "name": "Ancient Admin Tenmei-022",
+    "name": "Ancient Fox Fire Trail",
     "stars": [
       "admin-b3-023"
     ],
@@ -11031,7 +11031,7 @@
   {
     "id": "b3-24",
     "setId": "admin_set_9",
-    "name": "Great Admin Kofun-053",
+    "name": "Great Shrine Thunder",
     "stars": [
       "admin-b3-054"
     ],
@@ -11058,7 +11058,7 @@
   {
     "id": "b3-25",
     "setId": "admin_set_9",
-    "name": "Ancient Admin Kofun-092",
+    "name": "Ancient Mountain Child",
     "stars": [
       "admin-b3-081"
     ],
@@ -11085,7 +11085,7 @@
   {
     "id": "b3-26",
     "setId": "admin_set_9",
-    "name": "Great Admin Promo-106",
+    "name": "Great Cloud Mirror Gate",
     "stars": [
       "admin-b3-106"
     ],
@@ -11113,7 +11113,7 @@
   {
     "id": "b3-27",
     "setId": "admin_set_9",
-    "name": "Great Admin Kan'ei-175",
+    "name": "Great Fairy Shell",
     "stars": [
       "admin-b3-124"
     ],
@@ -11140,7 +11140,7 @@
   {
     "id": "b3-28",
     "setId": "admin_set_9",
-    "name": "Great Admin Tenmei-126",
+    "name": "Great Mud Storm",
     "stars": [
       "admin-b3-126"
     ],
@@ -11219,7 +11219,7 @@
   {
     "id": "b3a-02",
     "setId": "admin_set_10",
-    "name": "Admin Kansei-024",
+    "name": "Counting Grudge",
     "stars": [
       "admin-b3a-024"
     ],
@@ -11247,7 +11247,7 @@
   {
     "id": "b3a-03",
     "setId": "admin_set_10",
-    "name": "Admin Kansei-058",
+    "name": "Jade Fortune",
     "stars": [
       "admin-b3a-058"
     ],
@@ -11302,7 +11302,7 @@
   {
     "id": "b3a-05",
     "setId": "admin_set_10",
-    "name": "Admin Kansei-022",
+    "name": "Looming Monk",
     "stars": [
       "admin-b3a-022"
     ],
@@ -11330,7 +11330,7 @@
   {
     "id": "b3a-06",
     "setId": "admin_set_10",
-    "name": "Admin Kansei-060",
+    "name": "Shadow Badger",
     "stars": [
       "admin-p-b-068"
     ],
@@ -11697,7 +11697,7 @@
   {
     "id": "b3b-03",
     "setId": "admin_set_11",
-    "name": "Admin Bunka-045",
+    "name": "Heron Glow",
     "stars": [
       "admin-b3b-045"
     ],
@@ -11725,7 +11725,7 @@
   {
     "id": "b3b-04",
     "setId": "admin_set_11",
-    "name": "Admin Bunka-017",
+    "name": "Plague Prophecy",
     "stars": [
       "admin-p-b-073"
     ],
@@ -11783,7 +11783,7 @@
   {
     "id": "b3b-06",
     "setId": "admin_set_11",
-    "name": "Admin Bunka-047",
+    "name": "Bride's Veil",
     "stars": [
       "admin-b3b-047"
     ],
@@ -11811,7 +11811,7 @@
   {
     "id": "b3b-07",
     "setId": "admin_set_11",
-    "name": "Great Admin Promo-104",
+    "name": "Great Sea Raider",
     "stars": [
       "admin-b3b-015"
     ],
@@ -11922,7 +11922,7 @@
   {
     "id": "b3b-11",
     "setId": "admin_set_11",
-    "name": "Great Snowfield Admin Promo-106",
+    "name": "Great Snowfield Cloud Mirror Gate",
     "stars": [
       "admin-b3b-060"
     ],
@@ -11950,7 +11950,7 @@
   {
     "id": "b3b-12",
     "setId": "admin_set_11",
-    "name": "Great Admin Promo-104",
+    "name": "Great Sea Raider",
     "stars": [
       "admin-b3b-015"
     ],
@@ -12056,7 +12056,7 @@
   {
     "id": "b3b-16",
     "setId": "admin_set_11",
-    "name": "Great Snowfield Admin Promo-106",
+    "name": "Great Snowfield Cloud Mirror Gate",
     "stars": [
       "admin-b3b-060"
     ],
@@ -12083,7 +12083,7 @@
   {
     "id": "b4-01",
     "setId": "admin_set_12",
-    "name": "Admin Bunsei-018",
+    "name": "Demoness Spirit",
     "stars": [
       "admin-b4-018"
     ],
@@ -12168,7 +12168,7 @@
   {
     "id": "b4-04",
     "setId": "admin_set_12",
-    "name": "Admin Bunsei-014",
+    "name": "Demoness Venom",
     "stars": [
       "admin-b4-014"
     ],
@@ -12228,7 +12228,7 @@
   {
     "id": "b4-06",
     "setId": "admin_set_12",
-    "name": "Admin Bunsei-044",
+    "name": "Frosted Otter",
     "stars": [
       "admin-b4-044"
     ],
@@ -12290,7 +12290,7 @@
   {
     "id": "b4-08",
     "setId": "admin_set_12",
-    "name": "Admin Bunsei-089",
+    "name": "Smoke Peak",
     "stars": [
       "admin-b4-089"
     ],
@@ -12321,7 +12321,7 @@
   {
     "id": "b4-09",
     "setId": "admin_set_12",
-    "name": "Admin Bunsei-097",
+    "name": "Highland Venom",
     "stars": [
       "admin-b4-097"
     ],
@@ -12352,7 +12352,7 @@
   {
     "id": "b4-10",
     "setId": "admin_set_12",
-    "name": "Admin Bunsei-108",
+    "name": "Snowball Child",
     "stars": [
       "admin-b4-108"
     ],
@@ -12382,7 +12382,7 @@
   {
     "id": "b4-11",
     "setId": "admin_set_12",
-    "name": "Admin Bunsei-139",
+    "name": "Blank Storm",
     "stars": [
       "admin-b4-139"
     ],
@@ -12412,7 +12412,7 @@
   {
     "id": "b4-12",
     "setId": "admin_set_12",
-    "name": "Great Admin Kofun-018",
+    "name": "Great Flying Cloth",
     "stars": [
       "admin-b4-011"
     ],
@@ -12441,7 +12441,7 @@
   {
     "id": "b4-13",
     "setId": "admin_set_12",
-    "name": "Great Admin Sengoku-029",
+    "name": "Great Burning Skull",
     "stars": [
       "admin-b4-026"
     ],
@@ -12469,7 +12469,7 @@
   {
     "id": "b4-14",
     "setId": "admin_set_12",
-    "name": "Ancient Admin Kamakura-012",
+    "name": "Ancient Amabie's Gift",
     "stars": [
       "admin-b4-035"
     ],
@@ -12523,7 +12523,7 @@
   {
     "id": "b4-16",
     "setId": "admin_set_12",
-    "name": "Ancient Admin Promo 2-062",
+    "name": "Ancient Grave Ground",
     "stars": [
       "admin-b4-084"
     ],
@@ -12578,7 +12578,7 @@
   {
     "id": "b4-18",
     "setId": "admin_set_12",
-    "name": "Ancient Admin Bunsei-108",
+    "name": "Ancient Snowball Child",
     "stars": [
       "admin-b4-109"
     ],
@@ -12662,7 +12662,7 @@
   {
     "id": "b4-21",
     "setId": "admin_set_12",
-    "name": "Great Admin Kofun-018",
+    "name": "Great Flying Cloth",
     "stars": [
       "admin-b4-011"
     ],
@@ -12690,7 +12690,7 @@
   {
     "id": "b4-22",
     "setId": "admin_set_12",
-    "name": "Great Admin Sengoku-029",
+    "name": "Great Burning Skull",
     "stars": [
       "admin-b4-026"
     ],
@@ -12719,7 +12719,7 @@
   {
     "id": "b4-23",
     "setId": "admin_set_12",
-    "name": "Ancient Admin Kamakura-012",
+    "name": "Ancient Amabie's Gift",
     "stars": [
       "admin-b4-035"
     ],
@@ -12746,7 +12746,7 @@
   {
     "id": "b4-24",
     "setId": "admin_set_12",
-    "name": "Great Admin Kan'ei-057",
+    "name": "Great Whale Bones",
     "stars": [
       "admin-b4-037"
     ],
@@ -12800,7 +12800,7 @@
   {
     "id": "b4-26",
     "setId": "admin_set_12",
-    "name": "Ancient Admin Promo 2-062",
+    "name": "Ancient Grave Ground",
     "stars": [
       "admin-b4-084"
     ],
@@ -12857,7 +12857,7 @@
   {
     "id": "b4-28",
     "setId": "admin_set_12",
-    "name": "Ancient Admin Bunsei-108",
+    "name": "Ancient Snowball Child",
     "stars": [
       "admin-b4-109"
     ],
@@ -13196,7 +13196,7 @@
   {
     "id": "b4a-10",
     "setId": "admin_set_13",
-    "name": "Great Kurokage Admin Sengoku-074",
+    "name": "Great Kurokage Hazy Eyes",
     "stars": [
       "admin-b4a-026"
     ],
@@ -13365,7 +13365,7 @@
   {
     "id": "b4a-16",
     "setId": "admin_set_13",
-    "name": "Great Kurokage Admin Sengoku-074",
+    "name": "Great Kurokage Hazy Eyes",
     "stars": [
       "admin-b4a-026"
     ],
@@ -13446,7 +13446,7 @@
   {
     "id": "b4b-01",
     "setId": "admin_set_14",
-    "name": "Admin Kaei-022",
+    "name": "Clog Run",
     "stars": [
       "admin-p-b-069"
     ],
@@ -13474,7 +13474,7 @@
   {
     "id": "b4b-02",
     "setId": "admin_set_14",
-    "name": "Admin Kaei-040",
+    "name": "Tumbling Fox",
     "stars": [
       "admin-b1-034"
     ],
@@ -13558,7 +13558,7 @@
   {
     "id": "b4b-05",
     "setId": "admin_set_14",
-    "name": "Admin Kaei-048",
+    "name": "Demoness Queen",
     "stars": [
       "admin-b2a-018"
     ],
@@ -13586,7 +13586,7 @@
   {
     "id": "b4b-06",
     "setId": "admin_set_14",
-    "name": "Admin Kaei-076",
+    "name": "River Plate",
     "stars": [
       "admin-b3-050"
     ],
@@ -13643,7 +13643,7 @@
   {
     "id": "b4b-08",
     "setId": "admin_set_14",
-    "name": "Admin Kaei-112",
+    "name": "Sun Choir",
     "stars": [
       "admin-b3b-030"
     ],
@@ -13698,7 +13698,7 @@
   {
     "id": "b4b-10",
     "setId": "admin_set_14",
-    "name": "Admin Kaei-164",
+    "name": "Icicle Bride",
     "stars": [
       "admin-b1-172"
     ],
@@ -13752,7 +13752,7 @@
   {
     "id": "b4b-12",
     "setId": "admin_set_14",
-    "name": "Ancient Admin Tenmei-007 & Great Admin Hakuhō-007",
+    "name": "Ancient Poison Umbrella & Great Clog Giant",
     "stars": [
       "admin-p-b-087",
       "admin-p-b-063"
@@ -13781,7 +13781,7 @@
   {
     "id": "b4b-13",
     "setId": "admin_set_14",
-    "name": "Ancient Admin Kan'ei-035 & Great Admin Sengoku-029",
+    "name": "Ancient Red Fox Wildfire & Great Burning Skull",
     "stars": [
       "admin-b1-036",
       "admin-b4-026"
@@ -13811,7 +13811,7 @@
   {
     "id": "b4b-14",
     "setId": "admin_set_14",
-    "name": "Ancient Tsunami & Great Admin Kan'ei-057",
+    "name": "Ancient Tsunami & Great Whale Bones",
     "stars": [
       "admin-b1a-020",
       "admin-b4-037"
@@ -13840,7 +13840,7 @@
   {
     "id": "b4b-15",
     "setId": "admin_set_14",
-    "name": "Ancient Admin Asuka-028 & Great Admin Kyōhō-057",
+    "name": "Ancient Demon Drummer & Great Crescent Moon Storm",
     "stars": [
       "admin-b2b-027",
       "admin-b2a-042"
@@ -13899,7 +13899,7 @@
   {
     "id": "b4b-17",
     "setId": "admin_set_14",
-    "name": "Ancient Admin Kofun-092 & Great Admin Momoyama-047",
+    "name": "Ancient Mountain Child & Great Miner's Luck",
     "stars": [
       "admin-b3-081",
       "admin-b3-088"
@@ -13929,7 +13929,7 @@
   {
     "id": "b4b-18",
     "setId": "admin_set_14",
-    "name": "Ancient Silencing Bite & Great Admin Momoyama-054",
+    "name": "Ancient Silencing Bite & Great Centipede Coil",
     "stars": [
       "admin-b2b-039",
       "admin-b1-160"
@@ -13959,7 +13959,7 @@
   {
     "id": "b4b-19",
     "setId": "admin_set_14",
-    "name": "Ancient Admin Sengoku-123 & Great Admin Hakuhō-057",
+    "name": "Ancient Ice Sickle & Great Iron Rat Hail",
     "stars": [
       "admin-b2b-047",
       "admin-b2a-078"
@@ -14125,7 +14125,7 @@
   {
     "id": "b4b-25",
     "setId": "admin_set_14",
-    "name": "Ancient Admin Kofun-092",
+    "name": "Ancient Mountain Child",
     "stars": [
       "admin-b3-081"
     ],
@@ -14153,7 +14153,7 @@
   {
     "id": "b4b-26",
     "setId": "admin_set_14",
-    "name": "Great Admin Promo-106",
+    "name": "Great Cloud Mirror Gate",
     "stars": [
       "admin-b3-106"
     ],
@@ -14295,7 +14295,7 @@
   {
     "id": "c1-03",
     "setId": "admin_set_15",
-    "name": "Admin Ansei-050",
+    "name": "Crescent Fox",
     "stars": [
       "admin-c1-050"
     ],
@@ -14515,7 +14515,7 @@
   {
     "id": "c1-11",
     "setId": "admin_set_15",
-    "name": "Ancient Admin Asuka-041",
+    "name": "Ancient Journey's End",
     "stars": [
       "admin-c1-085"
     ],
@@ -14568,7 +14568,7 @@
   {
     "id": "c2-01",
     "setId": "admin_set_16",
-    "name": "Admin Man'en-013",
+    "name": "Hell Cart Hook",
     "stars": [
       "admin-c2-013"
     ],
@@ -14595,7 +14595,7 @@
   {
     "id": "c2-02",
     "setId": "admin_set_16",
-    "name": "Admin Man'en-011",
+    "name": "Lantern Volley",
     "stars": [
       "admin-c2-011"
     ],
@@ -14621,7 +14621,7 @@
   {
     "id": "c2-03",
     "setId": "admin_set_16",
-    "name": "Admin Man'en-019",
+    "name": "Healing Scales",
     "stars": [
       "admin-c2-019"
     ],
@@ -14649,7 +14649,7 @@
   {
     "id": "c2-04",
     "setId": "admin_set_16",
-    "name": "Ancient Admin Tenpō-012",
+    "name": "Ancient Hell Cart Blaze",
     "stars": [
       "admin-c2-014"
     ],
@@ -14729,7 +14729,7 @@
   {
     "id": "c2-07",
     "setId": "admin_set_16",
-    "name": "Ancient Admin Tenpō-012 & Great Rasetsunyo",
+    "name": "Ancient Hell Cart Blaze & Great Rasetsunyo",
     "stars": [
       "admin-c2-014",
       "admin-c1-025"
@@ -14814,7 +14814,7 @@
   {
     "id": "c2-10",
     "setId": "admin_set_16",
-    "name": "Ancient Numbing Thunder & Admin Ansei-050",
+    "name": "Ancient Numbing Thunder & Crescent Fox",
     "stars": [
       "admin-c2-036",
       "admin-c1-050"
@@ -14842,7 +14842,7 @@
   {
     "id": "c2-11",
     "setId": "admin_set_16",
-    "name": "Great Admin Kyōhō-111 & Great Kurokage Gnawing Swarm",
+    "name": "Great Highland Wisp & Great Kurokage Gnawing Swarm",
     "stars": [
       "admin-c2-070",
       "admin-b4a-059"
