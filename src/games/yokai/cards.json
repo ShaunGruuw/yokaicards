@@ -2339,7 +2339,7 @@
     "kind": "yokai",
     "setId": "set1",
     "number": 67,
-    "name": "Swimsuit Hienma",
+    "name": "Fishing Outfit Hienma",
     "rarity": "common",
     "element": "Lightning",
     "packs": [
@@ -8081,7 +8081,7 @@
     "packs": [
       "set1-water"
     ],
-    "effect": "Move all Lightning ki from your Benched yokai to your Raiko Oni with Heaven's Drum, Swimsuit Hienma with Thunderclap or Raijin in the Active spot.",
+    "effect": "Move all Lightning ki from your Benched yokai to your Raiko Oni with Heaven's Drum, Fishing Outfit Hienma with Thunderclap or Raijin in the Active spot.",
     "artist": "Erdjie Bund",
     "art": "assets/icons/_ITEMS/Media_38_TenguFeather.png",
     "artFit": {

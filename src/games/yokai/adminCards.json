@@ -7456,7 +7456,7 @@
       "evolvesFromId": null,
       "baseId": null,
       "attacks": [],
-      "effect": "Move all Lightning ki from your Benched yokai to your Raiko Oni with Heaven's Drum, Swimsuit Hienma with Thunderclap or Raijin in the Active spot.",
+      "effect": "Move all Lightning ki from your Benched yokai to your Raiko Oni with Heaven's Drum, Fishing Outfit Hienma with Thunderclap or Raijin in the Active spot.",
       "setId": "set1",
       "artist": "Erdjie Bund"
     },
@@ -11915,7 +11915,7 @@
     },
     {
       "id": "admin-a2-054",
-      "name": "Swimsuit Hienma",
+      "name": "Fishing Outfit Hienma",
       "named": {
         "card": "spirit-raijin"
       },
@@ -19064,7 +19064,7 @@
     },
     {
       "id": "admin-a2b-023",
-      "name": "Swimsuit Hienma",
+      "name": "Fishing Outfit Hienma",
       "named": {
         "card": "spirit-raijin"
       },
@@ -66633,7 +66633,7 @@
     },
     {
       "id": "admin-b3-055",
-      "name": "Swimsuit Hienma",
+      "name": "Fishing Outfit Hienma",
       "named": {
         "card": "spirit-raijin"
       },
@@ -81479,7 +81479,7 @@
     },
     {
       "id": "admin-b4a-019",
-      "name": "Kurokage Swimsuit Hienma",
+      "name": "Kurokage Fishing Outfit Hienma",
       "named": {
         "card": "spirit-raijin",
         "form": "kurokage"
@@ -86875,7 +86875,7 @@
     },
     {
       "id": "admin-c1-044",
-      "name": "Swimsuit Hienma",
+      "name": "Fishing Outfit Hienma",
       "named": {
         "card": "spirit-raijin"
       },
