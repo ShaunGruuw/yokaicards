@@ -24,7 +24,7 @@ Phone portrait is the main target; desktop must also work. Stack: Vite + TypeScr
 
 - `src/engine/` never imports from `src/games/`. It reaches the game only through the `@game` alias (Vite `resolve.alias`, plus tsconfig `paths`, plus the config that `scripts/typecheck.mjs` generates).
 - `src/engine/data/game.ts` holds the `GameDef` contract: cards, packs, rarities (with `foil`, `reveal`, `inPacks`), economy, card-face hooks, card back, gallery filter, theme, PlayFab title (or null = offline), `storagePrefix`.
-- `src/games/yokai/`: `index.ts` (exports `game`), `meta.json` (title, theme colour, read by `vite.config.ts`), data JSON, `theme.css`. Art lives in `public/yokai/` (the build's `publicDir`).
+- `src/games/yokai/`: `index.ts` (exports `game`), `meta.json` (title, theme colour, read by `vite.config.ts`), data JSON, `theme.css`. The engine loads `theme.css` after its own CSS through the `@game-styles` alias: never import it from `index.ts`, or a build can load it before the engine's and lose (the buttons went red that way). Art lives in `public/yokai/` (the build's `publicDir`).
 - `art/yokai/` holds the source drawings. Nothing in it is bundled. Final drawings get exported into `public/yokai/`.
 - The game turns engine screens on or off (`GameDef.features`, e.g. decks) and can add its own (`GameDef.screens`: a route, an optional bottom-nav tab, and a lazy `load()`). Screens that move 3D cards around use `src/engine/cards/cardTable.ts`.
 - Theme colours: use CSS variables, never the gold or vermilion values directly. `theme.css` overrides the engine's; check day mode too.

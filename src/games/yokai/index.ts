@@ -8,7 +8,6 @@
 import type { GameDef } from '../../engine/data/game';
 import type { CardDef } from '../../engine/data/types';
 import type { DevGift } from '../../engine/services/gifts';
-import './theme.css';
 import meta from './meta.json';
 import cardsJson from './cards.json';
 import { ADMIN_CARDS, ADMIN_PACKS, ADMIN_SETS, localName } from './adminCards';

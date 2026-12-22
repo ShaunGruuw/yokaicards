@@ -16,6 +16,21 @@ function buildName(): string {
 }
 
 /**
+ * The game's stylesheet, for the `@game-styles` alias: `styles.css` when a game has several sheets (it
+ * imports them in order), else `theme.css`, else nothing. src/engine/main.ts imports it straight after
+ * the engine's style.css, so in a build too it loads last and its rules win. Never import a game's CSS
+ * from its index.ts: Vite may move the game into a shared chunk whose CSS loads before the engine's
+ * (that turned Yokai's green buttons red on 22 December 2026).
+ */
+function gameStyles(game: string): string {
+  for (const name of ['styles.css', 'theme.css']) {
+    const path = resolve('src/games', game, name);
+    if (existsSync(path)) return path;
+  }
+  return resolve('src/engine/no-game-styles.css');
+}
+
+/**
  * One engine, one app per game. The game is the Vite mode: `vite --mode yokai` (npm run dev)
  * builds src/games/yokai with public/yokai as its public folder, into dist/yokai.
  * The engine reaches the game only through the `@game` alias.
@@ -29,7 +44,7 @@ export default defineConfig(({ mode }) => {
     base: './',
     define: { 'import.meta.env.VITE_LOCAL_ADMIN': JSON.stringify(localAdmin), 'import.meta.env.VITE_BUILD': JSON.stringify(buildName()) },
     publicDir: `public/${game}`,
-    resolve: { alias: { '@game': resolve('src/games', game, 'index.ts') } },
+    resolve: { alias: { '@game': resolve('src/games', game, 'index.ts'), '@game-styles': gameStyles(game) } },
     build: { outDir: `dist/${game}`, emptyOutDir: true },
     // 3000 matches the Google sign-in origin already allowed for Yokai Idle.
     server: { port: 3000 },

@@ -5,6 +5,8 @@ import '@fontsource/m-plus-rounded-1c/700.css';
 import '@fontsource/m-plus-rounded-1c/800.css';
 import '@fontsource/yusei-magic/400.css';
 import './style.css';
+// The game's own CSS, after the engine's so its rules win (see gameStyles in vite.config.ts).
+import '@game-styles';
 import { game } from '@game';
 import { initTheme } from './ui/theme';
 import { startApp } from './app';
