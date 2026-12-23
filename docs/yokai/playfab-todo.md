@@ -1,8 +1,8 @@
 # PlayFab: what needs redoing
 
-Snapshot of 15 December 2026, updated 17 December 2026. This lists everything on the PlayFab side (`docs/yokai/current code/cloudscript.js`, title `139BC9`) that is wrong, missing or risky.
+Snapshot of 15 December 2026, updated 23 December 2026. This lists everything on the PlayFab side (`docs/yokai/current code/cloudscript.js`, title `139BC9`) that is wrong, missing or risky.
 
-Items marked done are in the repo. **CloudScript and title data were last deployed on 17 December 2026.** Signing in against them hasn't been played through yet.
+Items marked done are in the repo. **CloudScript and title data were last deployed on 23 December 2026.** Signing in against them hasn't been played through yet.
 
 ## Done and deployed 17 December 2026
 
@@ -12,6 +12,11 @@ Items marked done are in the repo. **CloudScript and title data were last deploy
 - **Admins** are players with read-only player data `admin` = `true`. The old check read the legacy inventory, which is disabled for this title. `devGrantCurrency` is for admins only.
 - **`npm run playfab:lock`** denies PlayFab's anonymous logins. Guests never call PlayFab, but the title ID is public and every account made that way counts towards the title's 1,000 players. **Live since 17 December 2026** with `--google-only`, which also stops email sign-up (a script can invent emails). Existing email accounts can still sign in. A new platform (Steam, Apple, Google Play) needs its login taken out of the script's list and its deny rule removed from the title.
 - `playfab:test` lists every failure.
+
+## Done and deployed 23 December 2026
+
+- **Status Dice and Ward Dice** (`status-dice`, `ward-dice`): two new Jōmon commons in all three packs. Only title data (`cardPool`, `packs`) changes; battles are local.
+- **Challenge tasks:** `addStats` counts `chTask-<challenge>-<task>` once each, only in a win, only once the challenge is beaten, one challenge a battle. Each task pays 3 Zeni once (`claimGift` with `ach:cht-<challenge>-<task>`). Title data doesn't list these missions: the CloudScript makes them from `battles.challenges` and `battles.taskReward` (`taskMissions`), so `achievements` stays at 5 KB however many sets open. Not worth guarding harder: the most a cheat gets is 3 Zeni a task. `importGuest` brings task stats over (once each), never their Zeni.
 
 ## Must be solved when we move players to PlayFab
 

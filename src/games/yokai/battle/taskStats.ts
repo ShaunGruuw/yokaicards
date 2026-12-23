@@ -1,8 +1,8 @@
 /**
  * Challenge tasks: extra goals on each challenge, each done once, for 3 Zeni. Only the names here,
  * so index.ts can add their missions without loading the challenges; what each asks is in setup.ts
- * (challengeTasks). scripts/playfab-build.mjs gives the server the same missions: keep TASK_IDS and
- * TASK_REWARD in step with it, and with chTask in docs/yokai/current code/cloudscript.js.
+ * (challengeTasks). The server makes the same missions itself: keep TASK_IDS in step with TASKS in
+ * docs/yokai/current code/cloudscript.js, and TASK_REWARD with scripts/playfab-build.mjs.
  */
 import type { AchievementDef, Reward } from '../../../engine/data/economy';
 

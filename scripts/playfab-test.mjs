@@ -910,6 +910,33 @@ test('battle reports: not too soon, so many a day, challenges in order and once'
   assert.equal(pf.battle('battlesWon').counted, true, 'a new day');
 });
 
+test('challenge tasks: only in a win, after the challenge is beaten, one challenge, each once and paid once', () => {
+  const pf = fakePlayFab();
+  const { minSeconds, challenges } = titleData.battles;
+  const report = (...stats) => {
+    pf.state.now += minSeconds * 1000;
+    return pf.call('addStats', { stats: ['battlesPlayed', ...stats] });
+  };
+  const [a, b] = challenges;
+  const task = (id, t) => `chTask-${id}-${t}`;
+  assert.ok(!titleData.achievements.some((m) => m.kind.startsWith('chTask-')), 'the server makes task missions; title data does not list them');
+  assert.deepEqual(titleData.battles.taskReward, { ZE: 3 });
+  assert.equal(report(task(a, 'weak')).stats[task(a, 'weak')], undefined, 'not beaten, no win');
+  assert.equal(report('battlesWon', 'challengesReplayed', task(a, 'weak')).stats[task(a, 'weak')], undefined, 'not beaten yet');
+  assert.equal(report(`challenge-${a}`, task(a, 'weak')).stats[task(a, 'weak')], undefined, 'lost');
+  let r = report('battlesWon', `challenge-${a}`, task(a, 'weak'), task(a, 'nope'));
+  assert.deepEqual([r.stats[`challenge-${a}`], r.stats[task(a, 'weak')], r.stats[task(a, 'nope')]], [1, 1, undefined], 'with the first win; unknown tasks dropped');
+  r = report('battlesWon', 'challengesReplayed', task(a, 'weak'), task(a, 'clean'), task(b, 'clean'));
+  assert.deepEqual([r.stats[task(a, 'weak')], r.stats[task(a, 'clean')], r.stats[task(b, 'clean')]], [1, 1, undefined], 'once each, and one challenge a battle');
+  assert.equal(report('battlesWon', `challenge-${b}`, task(b, 'clean')).stats[task(b, 'clean')], 1, 'the next challenge');
+  assert.equal(report('battlesWon', task(a, 'noRealm')).stats[task(a, 'noRealm')], undefined, 'not a challenge battle');
+  const ze = pf.call('getCollection').balances.ZE;
+  assert.equal(pf.call('claimGift', { id: `ach:cht-${a}-weak` }).success, true);
+  assert.equal(pf.call('getCollection').balances.ZE, ze + 3);
+  assert.equal(pf.call('claimGift', { id: `ach:cht-${a}-weak` }).error, 'AlreadyClaimed');
+  assert.equal(pf.call('claimGift', { id: `ach:cht-${a}-setCards` }).error, 'NotReached');
+});
+
 test('a guest moves in once: cards and record, never money, and nothing left to claim', () => {
   const guest = {
     cards: { ...Object.fromEntries(POOL.map((c) => [c.id, 99999])), 'not-a-card': 5, 'warm-broth': -3 },

@@ -28,7 +28,8 @@
 //   12-hour free packs, so the timer and saved free packs are untouched).
 //   Title data "duplicateShells" { rarity: n }                      the pack's points per duplicate pull
 //   Title data "repeatRewards" { stat: reward }                     paid each time addStats counts it after the first
-//   Title data "battles"    { minSeconds, perDay, pointsToWin, challenges: [id] }  what a battle report may be worth (addStats)
+//   Title data "battles"    { minSeconds, perDay, pointsToWin, challenges: [id], taskReward? }  what a battle report may be worth (addStats);
+//                each challenge's tasks are missions made here from challenges and taskReward (taskMissions), not listed in "achievements"
 //   Title data "shop"       [{ id, reward, prices: [{ currency, price, perMonth? }] }]  the shop: perMonth = most
 //                that can be bought with that currency in a calendar month (UTC); unset = no limit
 //   Title data "rules"      { pity: { packs, minRarity }, historySize }  bad-luck protection, history length
@@ -985,7 +986,7 @@ function giftLive(g, now) {
 handlers.claimGift = function (args) {
     args = args || {};
     var id = String(args.id || "");
-    var data = readTitleJson(["gifts", "achievements", "playerLevels", "currencies", "freePacks"]);
+    var data = readTitleJson(["gifts", "achievements", "battles", "playerLevels", "currencies", "freePacks"]);
     var player = readPlayer();
     if (player.giftsClaimed.indexOf(id) >= 0) return fail("AlreadyClaimed", "Already claimed");
     var now = Date.now();
@@ -1001,7 +1002,7 @@ handlers.claimGift = function (args) {
     } else if (kind === "mail") {
         for (i = 0; i < player.inbox.length; i++) if (player.inbox[i].id === key) reward = player.inbox[i].reward;
     } else if (kind === "ach") {
-        var achs = data.achievements || [];
+        var achs = missionsOf(data);
         for (i = 0; i < achs.length; i++) {
             var a = achs[i];
             if (a.id !== key) continue;
@@ -1055,13 +1056,30 @@ var TASK = "chTask-";
 var TASKS = ["weak", "noRealm", "setCards", "clean"];
 var DEFAULT_BATTLES = { minSeconds: 45, perDay: 30, pointsToWin: 3, challenges: [] };
 
+/**
+ * Every mission: title data "achievements", plus a task mission "cht-<challenge>-<task>" for each task of each open
+ * challenge, paying battles.taskReward (made here, so title data needn't list them all; same ids as taskStats.ts).
+ */
+function taskMissions(battles) {
+    var out = [];
+    if (!battles || !battles.taskReward) return out;
+    var ids = battles.challenges || [];
+    for (var i = 0; i < ids.length; i++) for (var j = 0; j < TASKS.length; j++) {
+        out.push({ id: "cht-" + ids[i] + "-" + TASKS[j], kind: TASK + ids[i] + "-" + TASKS[j], target: 1, reward: battles.taskReward });
+    }
+    return out;
+}
+function missionsOf(title) {
+    return (title.achievements || []).concat(taskMissions(title.battles));
+}
+
 /** The stats one battle may report that make sense together, as { stat: n }. Anything else is dropped. */
 function battleCounts(list, stats, title, rules) {
     var asked = {};
     for (var i = 0; i < list.length; i++) asked[list[i]] = (asked[list[i]] || 0) + 1;
     var known = {};
     var xp = (title.playerLevels && title.playerLevels.xp) || {};
-    var achs = title.achievements || [];
+    var achs = missionsOf(title);
     Object.keys(xp).concat(Object.keys(title.repeatRewards || {})).forEach(function (k) { known[k] = true; });
     achs.forEach(function (a) { known[a.kind] = true; });
 
@@ -1204,7 +1222,7 @@ handlers.importGuest = function (args) {
     var stats = {};
     var from = args.stats || {};
     var known = Object.keys((title.playerLevels && title.playerLevels.xp) || {}).concat(Object.keys(title.repeatRewards || {}));
-    var achs = title.achievements || [];
+    var achs = missionsOf(title);
     for (i = 0; i < achs.length; i++) known.push(achs[i].kind);
     for (i = 0; i < known.length; i++) {
         var once = ONCE.indexOf(known[i]) >= 0 || known[i].indexOf(CHALLENGE) === 0 || known[i].indexOf(TASK) === 0;
