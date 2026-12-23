@@ -6,7 +6,7 @@ import type { CardDef, PackDef, RarityId } from '../data/types';
 
 /**
  * Pack rolling rules, mirrored by docs/yokai/current code/cloudscript.js (keep the two in step):
- *  - a pack with a card list only drops those cards of its set;
+ *  - a pack with a card list only drops those cards of its set (and of its moreSets);
  *  - each slot rolls a rarity from its weights, then a random card of that rarity (from the slot's
  *    pool, if it names one);
  *  - a rarity the set has no cards of falls back to the nearest lower one;
@@ -27,14 +27,15 @@ export function packPool(setId: string): CardDef[] {
   return packableCards(setId);
 }
 
-/** Cards one slot of a pack can drop: the set's pool, narrowed to the pack's cards and the slot's card pool. */
+/** Cards one slot of a pack can drop: its sets' pools, narrowed to the pack's cards and the slot's card pool. */
 export function slotPool(pack: PackDef, slot: PackDef['slots'][number]): CardDef[] {
   const only = pack.cards && new Set(pack.cards);
+  const sets = [pack.setId, ...(pack.moreSets ?? [])].flatMap(packPool);
   const pool = pack.adminOnly && only
     ? CARDS.filter((c) => only.has(c.id) && RARITIES[c.rarity]?.inPacks !== false)
     : only
-      ? packPool(pack.setId).filter((c) => only.has(c.id))
-      : packPool(pack.setId);
+      ? sets.filter((c) => only.has(c.id))
+      : sets;
   return slot.pool ? pool.filter((c) => game.cardPool?.(c) === slot.pool) : pool;
 }
 

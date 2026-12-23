@@ -5,6 +5,7 @@
  * copies in public/yokai/. theme.css holds Yokai's button shapes and its colours: night is the engine's
  * shrine palette (src/engine/style.css), day a cool light one; only the colours differ between them.
  */
+import { EMBLEMS } from './emblems';
 import type { GameDef } from '../../engine/data/game';
 import type { CardDef } from '../../engine/data/types';
 import type { DevGift } from '../../engine/services/gifts';
@@ -119,7 +120,7 @@ const tintOf = (c: YokaiCard) =>
   : c.look === 'spirit' ? { color: '#faf8ff', glow: '#ffffff', detail: 0.3 }
   : undefined;
 const regularCards = (cardsJson as YokaiCard[]).map((c) => ({ ...localCard(c), artTint: tintOf(c) }));
-/** The full rates, for the admin packs. Jōmon's (packs.json) are the same without the tiers it has no cards of. */
+/** The full rates, for the admin packs. Jōmon's (packs.json) are the same. */
 const FULL_SLOTS: GameDef['packs'][number]['slots'] = [
   { count: 3, odds: { common: 100 } },
   { count: 1, odds: { normal: 90, rare: 5, epic: 1.666, legendary: 2.572, mythic: 0.762 } },
@@ -237,7 +238,7 @@ function cardStats(card: CardDef): CardStats | null {
 }
 
 /**
- * A pack drops the cards whose "packs" (cards.json) names it, plus the ones with no "packs".
+ * A pack drops the cards whose "packs" (cards.json) names it, plus the ones with no "packs", and every card of its moreSets.
  * playfab-build.mjs makes the same list for the server.
  */
 function localPack(p: GameDef['packs'][number]): GameDef['packs'][number] {
@@ -245,7 +246,8 @@ function localPack(p: GameDef['packs'][number]): GameDef['packs'][number] {
     ...p,
     name: local(`packs.${p.id}.name`, p.name),
     art: { ...p.art, title: local(`packs.${p.id}.title`, p.art.title), subtitle: local(`packs.${p.id}.subtitle`, p.art.subtitle) },
-    cards: cards.filter((c) => !c.packs || c.packs.includes(p.id)).map((c) => c.id),
+    // A pack with moreSets (the Level-up pack) drops every card of its sets, whatever their "packs" says.
+    cards: cards.filter((c) => (p.moreSets ? c.setId === p.setId || p.moreSets.includes(c.setId) : !c.packs || c.packs.includes(p.id))).map((c) => c.id),
   };
 }
 
@@ -412,6 +414,11 @@ export const game: GameDef = {
     value: (card) => elementsOf(yokai(card)),
   },
   searchNames: (card) => fitsNames(yokai(card)),
+  // Collection goals (economy.json milestones with a "group"): every card of an element, or of a kind. The server is given
+  // each goal's cards by groupCards in scripts/playfab-build.mjs, which must match this.
+  // Badges on the player page (emblems.ts).
+  emblems: EMBLEMS,
+  collectionGroups: (card) => [yokai(card).kind, ...elementsOf(yokai(card))],
 
   // Every 24 hours (Kitsune Treats shorten it): a pack's five cards, shuffled face down, and you keep one.
   dailyPick: { everyHours: 24, title: t('trick.title'), label: t('trick.label'), intro: t('trick.intro'), picture: 'assets/brand/kitsune-mask.png' },

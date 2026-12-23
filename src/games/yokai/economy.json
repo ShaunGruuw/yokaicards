@@ -43,19 +43,47 @@
       "icon": "assets/icons/_ITEMS/Media_Meat.png",
       "pickHours": 2,
       "note": "Only for Kitsune's Trick (the daily pick), never the free packs. Art by Erdjie Bund, also on the Yokai Bait card."
-    }
+    },
+    {"id": "sleeve-ember", "name": "Ember sleeve", "description": "Your deck's cards in battle wear red and gold, with the 火 of fire.", "icon": "assets/brand/kitsune-mask.png", "sleeve": {"colors": ["#c2421c", "#3a0d08"], "disc": "#1c0a06", "ring": "#ffc04b", "glyph": "火", "glyphColor": "#ffd27a", "image": "", "pattern": "waves"}},
+    {"id": "sleeve-river", "name": "River sleeve", "description": "Your deck's cards in battle wear deep blue waves, with the 水 of water.", "icon": "assets/brand/kitsune-mask.png", "sleeve": {"colors": ["#2a8ac8", "#06142e"], "disc": "#e8f4ff", "ring": "#5aa8e0", "glyph": "水", "glyphColor": "#123f7a", "image": "", "pattern": "waves"}},
+    {"id": "sleeve-forest", "name": "Forest sleeve", "description": "Your deck's cards in battle wear moss green, with the 木 of wood.", "icon": "assets/brand/kitsune-mask.png", "sleeve": {"colors": ["#7a9a3a", "#0c1f0e"], "disc": "#f6ffe0", "ring": "#c8e88a", "glyph": "木", "glyphColor": "#2f5a22", "image": "", "pattern": "waves"}},
+    {"id": "sleeve-night", "name": "Night sleeve", "description": "Your deck's cards in battle wear a starry night, with the kitsune mask.", "icon": "assets/brand/kitsune-mask.png", "sleeve": {"colors": ["#2b3a6e", "#05060f"], "disc": "#0e1430", "ring": "#d9e8ff", "pattern": "stars"}},
+    {"id": "sleeve-sakura", "name": "Sakura sleeve", "description": "Your deck's cards in battle wear cherry-blossom pink, with the 桜 of sakura.", "icon": "assets/brand/kitsune-mask.png", "sleeve": {"colors": ["#f2a7c3", "#5a1f3a"], "disc": "#fff0f6", "ring": "#ff8fb8", "glyph": "桜", "glyphColor": "#b0305e", "image": "", "pattern": "stars"}},
+    {"id": "sleeve-gold", "name": "Gold sleeve", "description": "Your deck's cards in battle wear shrine gold, with the kitsune mask.", "icon": "assets/brand/kitsune-mask.png", "sleeve": {"colors": ["#f2d48a", "#6b4a12"], "disc": "#8a1f12", "ring": "#fff4c8", "pattern": "waves"}},
+    {"id": "dice-tiger", "name": "Tiger dice", "description": "Your deck's dice in battle roll with amber stripes.", "icon": "assets/brand/kitsune-mask.png", "dice": {"color": "#ffe3b0", "accent": "#e07a1e", "pattern": "stripes"}},
+    {"id": "dice-moon", "name": "Moon dice", "description": "Your deck's dice in battle roll with silver stars on night blue.", "icon": "assets/brand/kitsune-mask.png", "dice": {"color": "#1e2a55", "accent": "#d9e8ff", "pattern": "stars"}},
+    {"id": "dice-koi", "name": "Koi dice", "description": "Your deck's dice in battle roll with red spots on white.", "icon": "assets/brand/kitsune-mask.png", "dice": {"color": "#fff6e6", "accent": "#c8463d", "pattern": "dots"}},
+    {"id": "dice-go", "name": "Go board dice", "description": "Your deck's dice in battle roll with jade checks.", "icon": "assets/brand/kitsune-mask.png", "dice": {"color": "#dff3d8", "accent": "#4f8f5a", "pattern": "checks"}}
   ],
   "battleReports": { "minSeconds": 45, "perDay": 30 },
   "repeatRewards": {
     "randomWins-beginner": { "ZE": 1 },
     "randomWins-intermediate": { "ZE": 2 },
     "randomWins-advanced": { "ZE": 3 },
-    "randomWins-expert": { "ZE": 4 }
+    "randomWins-expert": { "ZE": 4 },
+    "streak5-beginner": { "ZE": 1 },
+    "streak10-beginner": { "ZE": 3 },
+    "streak5-intermediate": { "ZE": 2 },
+    "streak10-intermediate": { "ZE": 5 },
+    "streak5-advanced": { "ZE": 3 },
+    "streak10-advanced": { "ZE": 8 },
+    "streak5-expert": { "ZE": 4 },
+    "streak10-expert": { "ZE": 10 }
   },
   "shop": [
     { "id": "lantern-1", "reward": { "items": { "toki-lantern": 1 } }, "prices": [{ "currency": "ZE", "price": 3, "perMonth": 10 }, { "currency": "KB", "price": 10 }] },
     { "id": "lantern-30", "reward": { "items": { "toki-lantern": 30 } }, "prices": [{ "currency": "ZE", "price": 90, "perMonth": 10 }, { "currency": "KB", "price": 250 }] },
-    { "id": "treat-1", "reward": { "items": { "kitsune-treat": 1 } }, "prices": [{ "currency": "ZE", "price": 2, "perMonth": 12 }] }
+    { "id": "treat-1", "reward": { "items": { "kitsune-treat": 1 } }, "prices": [{ "currency": "ZE", "price": 2, "perMonth": 12 }] },
+    { "id": "sleeve-ember", "once": true, "reward": { "items": { "sleeve-ember": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
+    { "id": "sleeve-river", "once": true, "reward": { "items": { "sleeve-river": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
+    { "id": "sleeve-forest", "once": true, "reward": { "items": { "sleeve-forest": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
+    { "id": "sleeve-night", "once": true, "reward": { "items": { "sleeve-night": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
+    { "id": "sleeve-sakura", "once": true, "reward": { "items": { "sleeve-sakura": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
+    { "id": "sleeve-gold", "once": true, "reward": { "items": { "sleeve-gold": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
+    { "id": "dice-tiger", "once": true, "reward": { "items": { "dice-tiger": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }] },
+    { "id": "dice-moon", "once": true, "reward": { "items": { "dice-moon": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }] },
+    { "id": "dice-koi", "once": true, "reward": { "items": { "dice-koi": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }] },
+    { "id": "dice-go", "once": true, "reward": { "items": { "dice-go": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }] }
   ],
   "exchange": {
     "tokensPerPack": 1,
@@ -594,6 +622,7 @@
     "next": 10,
     "step": 0,
     "reward": { "packs": 1 },
+    "packEvery": { "after": 10, "every": 3, "between": { "ZE": 2, "items": { "toki-lantern": 2 } } },
     "cardsAt": {
       "2": ["warm-broth"],
       "3": ["light-yukata"],
@@ -688,7 +717,7 @@
       "92": ["steel-needle"],
       "93": ["gold-needle"]
     },
-    "note": "XP per counted battle (a loss or giving up is 0). Level 2 costs `first` XP, level 3 `next`, and each level after `step` more than the last, with no top level: now 2 wins for level 2, then 1 win a level. Every level up puts `reward` in Gifts, plus one copy of each card `cardsAt` lists for that level. `cardsAt` goes one promo set at a time: a card a level until the player has 2 of each, then the next set. Promo-A is levels 2-15."
+    "note": "XP per counted battle (a loss or giving up is 0). Level 2 costs `first` XP, level 3 `next`, and each level after `step` more than the last, with no top level: now 2 wins for level 2, then 1 win a level. Every level up puts `reward` in Gifts up to level 10, then only every 3rd level (13, 16, 19…; `packEvery`, 23 December 2026: a pack every win made packs feel cheap by the second hour); the levels in between give 2 Zeni and 2 Toki Lanterns. Each level also gives one copy of each card `cardsAt` lists for that level. `cardsAt` goes one promo set at a time: a card a level until the player has 2 of each, then the next set. Promo-A is levels 2-15."
   },
   "dailyMissions": [
     { "id": "daily-open", "title": "Today's pack", "description": "Open a pack", "kind": "packsOpened", "target": 1, "reward": { "items": { "toki-lantern": 1 } } },
@@ -710,6 +739,28 @@
     { "id": "battle-25", "go": "/battle", "title": "Veteran", "description": "Play 25 battles", "kind": "battlesPlayed", "target": 25, "reward": { "items": { "toki-lantern": 40 } } },
     { "id": "open-50", "title": "Seasoned opener", "description": "Open 50 packs", "kind": "packsOpened", "target": 50, "reward": { "ZE": 100, "packs": 2 } },
     { "id": "open-100", "title": "Yokai scholar", "description": "Open 100 packs", "kind": "packsOpened", "target": 100, "reward": { "ZE": 200, "packs": 3, "items": { "toki-lantern": 6 } } },
+    { "id": "with-fire", "go": "/battle", "title": "Fire adept", "description": "Win 10 battles with Fire in your deck's ki", "kind": "wonWith-Fire", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "with-lightning", "go": "/battle", "title": "Lightning adept", "description": "Win 10 battles with Lightning in your deck's ki", "kind": "wonWith-Lightning", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "with-ice", "go": "/battle", "title": "Ice adept", "description": "Win 10 battles with Ice in your deck's ki", "kind": "wonWith-Ice", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "with-wood", "go": "/battle", "title": "Wood adept", "description": "Win 10 battles with Wood in your deck's ki", "kind": "wonWith-Wood", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "with-water", "go": "/battle", "title": "Water adept", "description": "Win 10 battles with Water in your deck's ki", "kind": "wonWith-Water", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "with-earth", "go": "/battle", "title": "Earth adept", "description": "Win 10 battles with Earth in your deck's ki", "kind": "wonWith-Earth", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "with-wind", "go": "/battle", "title": "Wind adept", "description": "Win 10 battles with Wind in your deck's ki", "kind": "wonWith-Wind", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "with-shadow", "go": "/battle", "title": "Shadow adept", "description": "Win 10 battles with Shadow in your deck's ki", "kind": "wonWith-Shadow", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "with-light", "go": "/battle", "title": "Light adept", "description": "Win 10 battles with Light in your deck's ki", "kind": "wonWith-Light", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "with-toxic", "go": "/battle", "title": "Toxic adept", "description": "Win 10 battles with Toxic in your deck's ki", "kind": "wonWith-Toxic", "target": 10, "reward": { "ZE": 5, "items": { "toki-lantern": 3 } } },
+    { "id": "rbs-beginner-3", "hidden": true, "title": "3 in a row", "description": "Win 3 beginner random battles in a row", "kind": "streak3-beginner", "target": 1, "reward": { "ZE": 1 } },
+    { "id": "rbs-beginner-5", "hidden": true, "title": "5 in a row", "description": "Win 5 beginner random battles in a row", "kind": "streak5-beginner", "target": 1, "reward": { "ZE": 2 } },
+    { "id": "rbs-beginner-10", "hidden": true, "title": "10 in a row", "description": "Win 10 beginner random battles in a row", "kind": "streak10-beginner", "target": 1, "reward": { "items": { "toki-lantern": 6 } } },
+    { "id": "rbs-intermediate-3", "hidden": true, "title": "3 in a row", "description": "Win 3 intermediate random battles in a row", "kind": "streak3-intermediate", "target": 1, "reward": { "ZE": 2 } },
+    { "id": "rbs-intermediate-5", "hidden": true, "title": "5 in a row", "description": "Win 5 intermediate random battles in a row", "kind": "streak5-intermediate", "target": 1, "reward": { "ZE": 4 } },
+    { "id": "rbs-intermediate-10", "hidden": true, "title": "10 in a row", "description": "Win 10 intermediate random battles in a row", "kind": "streak10-intermediate", "target": 1, "reward": { "packs": 1 } },
+    { "id": "rbs-advanced-3", "hidden": true, "title": "3 in a row", "description": "Win 3 advanced random battles in a row", "kind": "streak3-advanced", "target": 1, "reward": { "ZE": 3 } },
+    { "id": "rbs-advanced-5", "hidden": true, "title": "5 in a row", "description": "Win 5 advanced random battles in a row", "kind": "streak5-advanced", "target": 1, "reward": { "ZE": 6, "items": { "toki-lantern": 3 } } },
+    { "id": "rbs-advanced-10", "hidden": true, "title": "10 in a row", "description": "Win 10 advanced random battles in a row", "kind": "streak10-advanced", "target": 1, "reward": { "packs": 1, "ZE": 10 } },
+    { "id": "rbs-expert-3", "hidden": true, "title": "3 in a row", "description": "Win 3 expert random battles in a row", "kind": "streak3-expert", "target": 1, "reward": { "ZE": 4 } },
+    { "id": "rbs-expert-5", "hidden": true, "title": "5 in a row", "description": "Win 5 expert random battles in a row", "kind": "streak5-expert", "target": 1, "reward": { "packs": 1 } },
+    { "id": "rbs-expert-10", "hidden": true, "title": "10 in a row", "description": "Win 10 expert random battles in a row", "kind": "streak10-expert", "target": 1, "reward": { "packs": 2, "ZE": 20 } },
     { "id": "rb-beginner-win", "hidden": true, "title": "Random battle: Beginner", "description": "Win a random battle (Beginner)", "kind": "randomWins-beginner", "target": 1, "reward": { "items": { "toki-lantern": 12 } } },
     { "id": "rb-beginner-3", "hidden": true, "title": "Random battle: Beginner", "description": "Get 3 points in random battles (Beginner)", "kind": "randomPoints-beginner", "target": 3, "reward": { "items": { "toki-lantern": 1 } } },
     { "id": "rb-intermediate-win", "hidden": true, "title": "Random battle: Intermediate", "description": "Win a random battle (Intermediate)", "kind": "randomWins-intermediate", "target": 1, "reward": { "items": { "toki-lantern": 12 } } },
@@ -1314,7 +1365,20 @@
       "setId": "set1",
       "percent": 100,
       "reward": { "items": { "toki-lantern": 48 } }
-    }
+    },
+    { "id": "set1-fire", "setId": "set1", "group": "Fire", "percent": 100, "title": "Every Fire card", "icon": "assets/icons/elements/big/icon_elem_fire.png", "reward": { "packs": 1, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-lightning", "setId": "set1", "group": "Lightning", "percent": 100, "title": "Every Lightning card", "icon": "assets/icons/elements/big/icon_elem_lightning.png", "reward": { "packs": 1, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-ice", "setId": "set1", "group": "Ice", "percent": 100, "title": "Every Ice card", "icon": "assets/icons/elements/big/icon_elem_ice.png", "reward": { "packs": 1, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-wood", "setId": "set1", "group": "Wood", "percent": 100, "title": "Every Wood card", "icon": "assets/icons/elements/big/icon_elem_wood.png", "reward": { "packs": 2, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-water", "setId": "set1", "group": "Water", "percent": 100, "title": "Every Water card", "icon": "assets/icons/elements/big/icon_elem_water.png", "reward": { "packs": 2, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-earth", "setId": "set1", "group": "Earth", "percent": 100, "title": "Every Earth card", "icon": "assets/icons/elements/big/icon_elem_earth.png", "reward": { "packs": 2, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-wind", "setId": "set1", "group": "Wind", "percent": 100, "title": "Every Wind card", "icon": "assets/icons/elements/big/icon_elem_wind.png", "reward": { "packs": 1, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-shadow", "setId": "set1", "group": "Shadow", "percent": 100, "title": "Every Shadow card", "icon": "assets/icons/elements/big/icon_elem_shadow.png", "reward": { "packs": 2, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-light", "setId": "set1", "group": "Light", "percent": 100, "title": "Every Light card", "icon": "assets/icons/elements/big/icon_elem_light.png", "reward": { "packs": 2, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-toxic", "setId": "set1", "group": "Toxic", "percent": 100, "title": "Every Toxic card", "icon": "assets/icons/elements/big/icon_elem_toxic.png", "reward": { "packs": 1, "items": { "toki-lantern": 6 } } },
+    { "id": "set1-supply", "setId": "set1", "group": "supply", "percent": 100, "title": "Every Supply card", "icon": "assets/icons/_ITEMS/Media_124_Yukata.png", "reward": { "packs": 1, "ZE": 10 } },
+    { "id": "set1-item", "setId": "set1", "group": "item", "percent": 100, "title": "Every Item card", "icon": "assets/icons/_ITEMS/Media_115_Potions_Mortar_Pestle.png", "reward": { "packs": 1, "ZE": 10 } },
+    { "id": "set1-gear", "setId": "set1", "group": "gear", "percent": 100, "title": "Every Gear card", "icon": "assets/icons/EQUIPS/icon_equip_04weapon.png", "reward": { "packs": 1, "ZE": 10 } }
   ],
   "historySize": 50
 }

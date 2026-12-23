@@ -215,6 +215,8 @@ function wellOf(words: string, where: string): { n: number; element?: string; fr
   let m = words.match(/^a random ki from among (.+) ki$/i);
   if (m) return [{ n: 1, from: elements(m[1], where) }];
   if (/^a ki$/i.test(words)) return [{ n: 1 }];
+  // An Any ki pays only Any costs, never an element's.
+  if (/^an any ki$/i.test(words)) return [{ n: 1, element: ANY }];
   if ((m = words.match(/^(an?|\d+) (\w+) ki$/i))) return [{ n: count(m[1]), element: element(m[2], where) }];
   return elements(words.replace(/ ki$/, '').replace(/\ban? /gi, ''), where).map((el) => ({ n: 1, element: el }));
 }
@@ -399,6 +401,14 @@ const PHRASES: Phrase[] = [
   [/^your opponent's active yokai gets a random condition it doesn't have: (.+)$/i, (m, w) => [{ k: 'randomCondition', from: conditions(m[1], w) }]],
   [/^this yokai recovers from all conditions$/i, () => [{ k: 'cureSelf' }]],
   [/^if your opponent's active yokai has any conditions, this attack does (\d+) more damage$/i, (m) => [bonusIf({ ...DEFENDER, condition: true }, m[1])]],
+  [/^if your opponent's active yokai can't be affected by a condition, this attack does (\d+) more damage$/i, (m) => [bonusIf({ ...DEFENDER, immune: true }, m[1])]],
+  [/^move all of this yokai's conditions to your opponent's active yokai$/i, () => [{ k: 'passConditions' }]],
+  [/^if this attack knocks out an? (\w+) yokai, your opponent's new active yokai is now (\w+)$/i, (m, w) => {
+    const [c] = conditions(m[1], w);
+    if (m[2].toLowerCase() !== c) problems.push(`${w}: the condition that spreads should be the same in both halves.`);
+    return [{ k: 'spread', c }];
+  }],
+  [new RegExp(`^put a doom ${DICE} on your opponent's active yokai: it counts down at each checkup, and after 1, that yokai takes (\\d+) damage$`, 'i'), (m) => [{ k: 'doom', die: m[1].toLowerCase() as Die, n: Number(m[2]) }]],
   [/^this attack does (\d+) more damage for each condition affecting your opponent's active yokai$/i, (m) => [{ k: 'per', count: { of: 'conditions', group: DEFENDER }, then: [{ k: 'bonus', n: Number(m[1]) }] }]],
   [/^if your opponent's active yokai is (\w+), heal (\d+) damage from this yokai$/i, (m, w) => [{ k: 'if', test: { count: { of: 'yokai', group: { ...DEFENDER, condition: conditions(m[1], w)[0] } } }, then: [{ k: 'healSelf', n: Number(m[2]) }] }]],
   // ---- for a while: this yokai
@@ -473,6 +483,8 @@ const PHRASES: Phrase[] = [
   [new RegExp(`^put 1 random (?:(${ELEMENT_IDS.join('|')}) )?yokai( or clear card)? from your deck into your hand$`, 'i'), (m, w) => [{ k: 'drawYokai', ...(m[1] ? { element: element(m[1], w) } : {}), ...(m[2] ? { clears: true } : {}) }]],
   [/^put 1 random yokai from your deck onto your bench$/i, () => [takeCards({ zone: 'deck', is: { kinds: ['yokai'] }, random: true }, { k: 'moveCards', to: 'bench' })]],
   [/^put 1 random (.+) from your deck onto your bench$/i, (m, w) => [{ k: 'benchFromDeck', names: names(m[1], w) }]],
+  // An Any ki, which pays only Any costs (see wellOf).
+  [/^take an any ki from your ki well and attach it to this yokai$/i, () => [{ k: 'wellKi', self: true, n: 1, element: ANY }]],
   [/^take an? (\w+) ki from your ki well and attach it to this yokai$/i, (m, w) => [{ k: 'attachKiSelf', element: element(m[1], w) }]],
   [/^during your opponent's next turn, attacks used by the defending yokai do -(\d+) damage$/i, (m) => [{ k: 'weakenNextTurn', n: Number(m[1]) }]],
   [/^heal from this yokai the same amount of damage you did to your opponent's active yokai$/i, () => [{ k: 'drain' }]],
@@ -667,7 +679,38 @@ function parseAttackText(text: string | null, where: string): Effect[] {
     let m: RegExpMatchArray | null;
     const before = last;
     last = out.length;
-    if (/^if this yokai doesn't have the necessary ki to use that attack, this attack does nothing$/i.test(s)) {
+    if ((m = s.match(/^Remove (\w+) from your opponent's Active yokai$/i))) {
+      // "Remove Burned from your opponent's Active yokai. If you did, this attack does 50 more damage."
+      const [c] = conditions(m[1], where);
+      const more = list[i + 1]?.match(/^If you did, this attack does (\d+) more damage$/i);
+      if (more) i++;
+      out.push(more ? { k: 'if', test: { count: { of: 'yokai', group: { ...DEFENDER, condition: c } } }, then: [{ k: 'bonus', n: Number(more[1]) }, { k: 'cureFoe', c }] } : { k: 'cureFoe', c });
+    } else if ((m = s.match(new RegExp(`^Each player rolls an? ${DICE}$`, 'i')))) {
+      // "Each player rolls a d6. If yours is higher, X. If theirs is, Y." A tie does nothing.
+      const win = list[i + 1]?.match(/^If yours is higher, (.+)$/i);
+      const lose = win && list[i + 2]?.match(/^If theirs is(?: higher)?, (.+)$/i);
+      if (!win) problems.push(`${where}: "${s}." needs "If yours is higher, …" after it.`);
+      i += lose ? 2 : win ? 1 : 0;
+      out.push({ k: 'contest', die: m[1].toLowerCase() as Die, then: win ? phrase(win[1], where) : [], ...(lose ? { else: phrase(lose[1], where) } : {}) });
+    } else if ((m = s.match(/^Choose an? ((?:d\d+, )*d\d+,? or d\d+) and roll it$/i))) {
+      // "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+      // Chosen before the damage; every die is worth the same on average, the big ones are long shots.
+      const dice = m[1].split(/,? or |, /).map((d) => d.toLowerCase() as Die);
+      const times = list[i + 1]?.match(/^If it lands on its highest number, this attack does (\d+) times that number more damage$/i);
+      if (!times) problems.push(`${where}: "${s}." needs "If it lands on its highest number, …" after it.`);
+      else i++;
+      for (const d of dice) if (!DIE_RANGE[d] || d === '2d6') problems.push(`${where}: "${d}" isn't a die.`);
+      const n = Number(times?.[1] ?? 0);
+      out.push({ k: 'first', then: [{ k: 'chooseOne', options: dice.map((d) => {
+        const top = DIE_RANGE[d]?.[1] ?? 6;
+        return { label: d, then: [{ k: 'onRoll', roll: { die: d, min: top, max: top }, then: [{ k: 'boostAll', n: n * top }] }] };
+      }) }] });
+    } else if (/^nothing can stop this attack's conditions$/i.test(s)) {
+      // Every condition the sentences before give lands even on a yokai that can't be affected by it.
+      const given = within(out).filter((e) => e.k === 'condition');
+      if (!given.length) problems.push(`${where}: "${s}." needs a condition before it.`);
+      for (const e of given) if (e.k === 'condition') e.through = true;
+    } else if (/^if this yokai doesn't have the necessary ki to use that attack, this attack does nothing$/i.test(s)) {
       for (const e of out) for (const x of e.k === 'onRoll' ? e.then : [e]) if (x.k === 'copyAttack') delete x.free;
     } else if ((m = s.match(/^If you can't(?: discard \d+ cards)?, this attack does nothing$/i))) {
       // "Discard 2 cards from your hand. If you can't, this attack does nothing."
@@ -1000,7 +1043,7 @@ function cardText(text: string, where: string): Effect[] {
   const together = find(CARD_DEEDS, text, where) ?? find(DEEDS, text, where);
   if (together) return together;
   // Dice take the sentences after them.
-  if (/^roll /i.test(text)) return parseAttackText(`${text}.`, where);
+  if (/^(?:roll |each player rolls )/i.test(text)) return parseAttackText(`${text}.`, where);
   return sentences(text).flatMap((s) => find(CARD_DEEDS, s, where) ?? deeds(s, where));
 }
 
@@ -1032,6 +1075,8 @@ const GEAR: [RegExp, (m: RegExpMatchArray, where: string) => Pick<TrainerDef, 'e
   [/^The yokai this is on can use any attack from its previous Evolutions\. \(You still need the necessary ki to use each attack\.\)$/i, () => ({ effects: [] })],
   [/^The yokai this is on gets \+(\d+) HP\.$/, (m) => ({ effects: [{ k: 'hpUp', n: Number(m[1]) }] })],
   [/^While the yokai this is on has a Clear I and no Clear II, it gets \+(\d+) HP\.$/, (m) => ({ effects: [{ k: 'hpUp', n: Number(m[1]) }], needs: { clears: 1 } })],
+  [/^The yokai this is on can't be (\w+(?: or \w+)*)\.$/, (m, w) => ({ effects: [{ k: 'immune', to: conditions(m[1], w) }] })],
+  [new RegExp(`^When a condition would affect the yokai this is on, roll an? ${DICE}\\. On (\\d+)(?:${DASH}(\\d+))?, it doesn't\\.$`), (m) => ({ effects: [{ k: 'resist', roll: range(m[1] as Die, m[2], m[3]) }] })],
   [/^The (\w+) yokai this is on takes -(\d+) damage from attacks, and no condition can affect it\.$/, (m, w) => ({ effects: [{ k: 'armor', n: Number(m[2]) }, { k: 'immune' }], needs: { element: element(m[1], w) } })],
   [/^When an attack by the yokai this is on knocks out an enemy yokai, draw a card\.$/, () => ({ effects: [{ k: 'when', on: 'knocksOut', then: [{ k: 'draw', n: 1 }] }] })],
   [/^In the Active spot, when an attack damages the yokai this is on, the attacker is now Poisoned\.$/, () => ({ effects: [{ k: 'when', on: 'damaged', then: [{ k: 'condition', c: 'poisoned' }] }] })],
@@ -1219,6 +1264,9 @@ const give = (words: string, where: string, ...then: Effect[]): Effect[] => (/^(
 /** Abilities that are always on, without where ("In the Active spot,") and without the last full stop. */
 const PASSIVES: Phrase[] = [
   [/^each of your yokai with a clear card can use any attack from its previous evolutions\. \(you still need the necessary ki to use each attack\.\)$/i, () => []],
+  [new RegExp(`^when a condition would affect this yokai, roll an? ${DICE}\\. on (\\d+)(?:${DASH}(\\d+))?, it doesn't$`, 'i'), (m) => [{ k: 'resist', roll: range(m[1].toLowerCase() as Die, m[2], m[3]) }]],
+  // "On the Bench, your Ice yokai can't be Frozen.": the whole side, while this one is there.
+  [/^(your (?:.+ )?yokai) can't be (?:affected by any conditions|(\w+(?: or \w+)*))$/i, (m, w) => give(m[1], w, m[2] ? { k: 'immune', to: conditions(m[2], w) } : { k: 'immune' })],
   // ---- damage
   [/^(this yokai|it|all of (?:your .+?)) takes? -(\d+) damage from attacks(?: from (.+?))?$/i, (m, w) =>
     give(m[1].replace(/^all of /i, ''), w, { k: 'armor', n: Number(m[2]), ...(m[3] ? { from: which(m[3].replace(/^your opponent's /i, ''), w) } : {}) })],
@@ -1450,8 +1498,9 @@ function convert(c: RawCard): BattleCardDef | null {
       };
     case 'clear': {
       const attacks = c.attacks ?? (c.attack ? [c.attack] : []);
-      if (!attacks.length || !c.element || (c.attacks && c.attacks.length !== 2)) {
-        problems.push(`${where}: a Clear card needs an element, and one "attack" or two "attacks".`);
+      // No element: only on one that fits any yokai, which then keeps its own.
+      if (!attacks.length || (!c.element && c.fits !== 'any') || (c.attacks && c.attacks.length !== 2)) {
+        problems.push(`${where}: a Clear card needs an element (or "fits": "any"), and one "attack" or two "attacks".`);
         return null;
       }
       return {
@@ -1645,4 +1694,20 @@ export const battleRules: BattleRules = {
   // The turn limit for solo battles.
   turnLimit: 50,
   statusDie: STATUS_DIE,
+  // Element reactions. Fire melts ice, water puts out a burn (which helps the defender), ice quenches
+  // it hard, and shadow feeds on fear. Since the second batch, every element has one: lightning strikes
+  // the stunned, wood's roots take the slow, earth shakes a sleeper awake with the blow, wind fans a
+  // burn, poison gets into an open wound, and light smites a curse and lifts it.
+  reactions: [
+    { element: 'Fire', condition: 'frozen', bonus: 30, cures: true },
+    { element: 'Water', condition: 'burned', cures: true },
+    { element: 'Ice', condition: 'burned', bonus: 20, cures: true },
+    { element: 'Shadow', condition: 'afraid', bonus: 20 },
+    { element: 'Lightning', condition: 'paralyzed', bonus: 20 },
+    { element: 'Wood', condition: 'slowed', bonus: 20 },
+    { element: 'Earth', condition: 'asleep', bonus: 20, cures: true },
+    { element: 'Wind', condition: 'burned', bonus: 20 },
+    { element: 'Toxic', condition: 'bleeding', bonus: 20 },
+    { element: 'Light', condition: 'afflicted', bonus: 20, cures: true },
+  ],
 };

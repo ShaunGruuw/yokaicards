@@ -14,10 +14,10 @@ interface Persistence {
   write(decks: DeckDef[]): Promise<void>;
 }
 
-/** Compact form for storage: { i, n, u, c: [[cardId, copies], …], v: cover ids, p: picks, o: box colour, d: dice colour }. */
-type Stored = { i: string; n: string; u: number; c: [string, number][]; v?: string[]; p?: Record<string, string[]>; o?: string; d?: string };
+/** Compact form for storage: { i, n, u, c: [[cardId, copies], …], v: cover ids, p: picks, o: box colour, d: dice colour, s: sleeve, l: dice look }. */
+type Stored = { i: string; n: string; u: number; c: [string, number][]; v?: string[]; p?: Record<string, string[]>; o?: string; d?: string; s?: string; l?: string };
 const pack = (d: DeckDef[]): Stored[] =>
-  d.map((x) => ({ i: x.id, n: x.name, u: x.updated, c: Object.entries(x.cards), ...(x.cover?.length ? { v: x.cover } : {}), ...(x.picks ? { p: x.picks } : {}), ...(x.color ? { o: x.color } : {}), ...(x.dice ? { d: x.dice } : {}) }));
+  d.map((x) => ({ i: x.id, n: x.name, u: x.updated, c: Object.entries(x.cards), ...(x.cover?.length ? { v: x.cover } : {}), ...(x.picks ? { p: x.picks } : {}), ...(x.color ? { o: x.color } : {}), ...(x.dice ? { d: x.dice } : {}), ...(x.sleeve ? { s: x.sleeve } : {}), ...(x.diceLook ? { l: x.diceLook } : {}) }));
 const strings = (a: unknown): string[] => (Array.isArray(a) ? a.filter((v): v is string => typeof v === 'string') : []);
 const unpack = (s: unknown): DeckDef[] =>
   Array.isArray(s)
@@ -32,6 +32,8 @@ const unpack = (s: unknown): DeckDef[] =>
           picks: x.p && typeof x.p === 'object' ? Object.fromEntries(Object.entries(x.p).map(([k, v]) => [k, strings(v)])) : {},
           ...(typeof x.o === 'string' ? { color: x.o } : {}),
           ...(typeof x.d === 'string' ? { dice: x.d } : {}),
+          ...(typeof x.s === 'string' ? { sleeve: x.s } : {}),
+          ...(typeof x.l === 'string' ? { diceLook: x.l } : {}),
         }))
     : [];
 
@@ -124,6 +126,8 @@ export class DeckStore {
     deck.picks = Object.fromEntries(Object.entries(src.picks ?? {}).map(([k, v]) => [k, [...v]]));
     if (src.color) deck.color = src.color;
     if (src.dice) deck.dice = src.dice;
+    if (src.sleeve) deck.sleeve = src.sleeve;
+    if (src.diceLook) deck.diceLook = src.diceLook;
     this.changed();
     return deck;
   }
@@ -175,6 +179,16 @@ export class DeckStore {
     if (!d) return;
     if (color) d.dice = color;
     else delete d.dice;
+    d.updated = Date.now();
+    this.changed();
+  }
+
+  /** The deck's card sleeve or dice look (an item id the player owns, ItemDef.sleeve / .dice), or undefined for none. */
+  setLook(id: string, which: 'sleeve' | 'diceLook', item: string | undefined) {
+    const d = this.get(id);
+    if (!d) return;
+    if (item) d[which] = item;
+    else delete d[which];
     d.updated = Date.now();
     this.changed();
   }

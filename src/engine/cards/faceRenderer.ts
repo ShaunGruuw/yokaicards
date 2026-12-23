@@ -1,6 +1,6 @@
 import { game } from '@game';
 import { RARITIES } from '../data/rarities';
-import type { CardBadge, CardStatRow, CardStats } from '../data/game';
+import type { CardBackStyle, CardBadge, CardStatRow, CardStats } from '../data/game';
 import type { ArtTint, CardDef } from '../data/types';
 import { mixColor } from './color';
 import { t } from '../text';
@@ -997,7 +997,22 @@ function drawDiamond(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: n
 /** Shared card back. */
 let backCanvas: HTMLCanvasElement | null = null;
 export async function getCardBack(): Promise<HTMLCanvasElement> {
-  if (backCanvas) return backCanvas;
+  backCanvas ??= await drawCardBack(game.cardBack);
+  return backCanvas;
+}
+
+/** Card sleeves (ItemDef.sleeve): the game's back with the sleeve's changes, drawn once each. */
+const sleeveCanvases = new Map<string, Promise<HTMLCanvasElement>>();
+export function getSleeveBack(id: string, sleeve: Partial<CardBackStyle>): Promise<HTMLCanvasElement> {
+  let c = sleeveCanvases.get(id);
+  if (!c) {
+    c = drawCardBack({ ...game.cardBack, ...sleeve });
+    sleeveCanvases.set(id, c);
+  }
+  return c;
+}
+
+async function drawCardBack(back: CardBackStyle): Promise<HTMLCanvasElement> {
   const canvas = document.createElement('canvas');
   canvas.width = FACE_W;
   canvas.height = FACE_H;
@@ -1006,7 +1021,6 @@ export async function getCardBack(): Promise<HTMLCanvasElement> {
   ctx.save();
   roundRect(ctx, EDGE, EDGE, FACE_W - EDGE * 2, FACE_H - EDGE * 2, INNER_R);
   ctx.clip();
-  const back = game.cardBack;
   const g = ctx.createRadialGradient(FACE_W / 2, FACE_H / 2, 50, FACE_W / 2, FACE_H / 2, FACE_H * 0.7);
   g.addColorStop(0, back.colors[0]);
   g.addColorStop(1, back.colors[1]);
@@ -1041,7 +1055,6 @@ export async function getCardBack(): Promise<HTMLCanvasElement> {
     ctx.textBaseline = 'middle';
     ctx.fillText(back.glyph, FACE_W / 2, FACE_H / 2 + 10);
   }
-  backCanvas = canvas;
   return canvas;
 }
 

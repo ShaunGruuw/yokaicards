@@ -23,6 +23,10 @@ export interface DeckDef {
   color?: string;
   /** The colour of the dice this deck rolls (one of DeckRules.diceColors), or none for the game's default. */
   dice?: string;
+  /** Its card sleeve: an item id (ItemDef.sleeve) the player owns, or none for the game's card back. */
+  sleeve?: string;
+  /** Its dice look: an item id (ItemDef.dice), or none for plain dice of its colour. */
+  diceLook?: string;
 }
 
 /** Something a player picks for each deck besides its cards, e.g. Yokai's ki types (1–3 elements). */

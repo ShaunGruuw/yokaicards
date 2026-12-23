@@ -21,7 +21,17 @@ export interface DieFace {
   text?: string;
 }
 
-interface Die {
+/**
+ * A patterned die (a cosmetic, ItemDef.dice): `color` faces with `accent` in a pattern behind the number. Where a die
+ * is given only a colour, it's plain.
+ */
+export interface DiceLook {
+  color: string;
+  accent: string;
+  pattern: 'stripes' | 'dots' | 'stars' | 'checks';
+}
+
+export interface Die {
   mesh: THREE.Mesh;
   /** Local normal of each face, by the number on it. */
   normals: Map<number, THREE.Vector3>;
@@ -58,12 +68,14 @@ function pictureTexture(face: DieFace, triangle: boolean): THREE.CanvasTexture {
 }
 
 /** One face's texture: the number in the middle of a light face (triangle faces: at its centroid; `small`: a kite or pentagon). */
-function faceTexture(n: number, triangle: boolean, color: string, small = false): THREE.CanvasTexture {
+function faceTexture(n: number, triangle: boolean, look: DieColor, small = false): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d')!;
+  const color = baseOf(look);
   g.fillStyle = color;
   g.fillRect(0, 0, 128, 128);
+  if (typeof look !== 'string') paintPattern(g, look);
   g.fillStyle = ink(color);
   g.textAlign = 'center';
   g.textBaseline = 'middle';
@@ -78,6 +90,55 @@ function faceTexture(n: number, triangle: boolean, color: string, small = false)
   return tex;
 }
 
+/** A die's faces: a plain colour, or a patterned look. */
+export type DieColor = string | DiceLook;
+
+const baseOf = (look: DieColor) => (typeof look === 'string' ? look : look.color);
+
+/** A look's pattern in its accent colour, soft enough that the number stays easy to read. */
+function paintPattern(g: CanvasRenderingContext2D, look: DiceLook) {
+  g.save();
+  g.globalAlpha = 0.55;
+  g.fillStyle = g.strokeStyle = look.accent;
+  if (look.pattern === 'stripes') {
+    g.lineWidth = 12;
+    for (let x = -128; x < 256; x += 32) {
+      g.beginPath();
+      g.moveTo(x, 128);
+      g.lineTo(x + 128, 0);
+      g.stroke();
+    }
+  } else if (look.pattern === 'checks') {
+    for (let y = 0; y < 128; y += 32) for (let x = (y / 32) % 2 ? 32 : 0; x < 128; x += 64) g.fillRect(x, y, 32, 32);
+  } else if (look.pattern === 'dots') {
+    for (let y = 12; y < 128; y += 26) for (let x = (y / 26) % 2 ? 25 : 12; x < 128; x += 26) {
+      g.beginPath();
+      g.arc(x, y, 5, 0, Math.PI * 2);
+      g.fill();
+    }
+  } else {
+    // Stars: four-point twinkles, the same on every face.
+    for (const [x, y, r] of [[22, 24, 11], [104, 30, 8], [30, 104, 8], [100, 98, 12], [64, 14, 6], [64, 116, 6]]) {
+      g.beginPath();
+      g.moveTo(x, y - r);
+      g.quadraticCurveTo(x, y, x + r, y);
+      g.quadraticCurveTo(x, y, x, y + r);
+      g.quadraticCurveTo(x, y, x - r, y);
+      g.quadraticCurveTo(x, y, x, y - r);
+      g.fill();
+    }
+  }
+  g.restore();
+}
+
+/** A face of a die in this look, as a picture (e.g. for a choice in the deck builder). */
+export function dieFacePicture(look: DieColor, n = 6): HTMLCanvasElement {
+  const tex = faceTexture(n, false, look);
+  const canvas = tex.image as HTMLCanvasElement;
+  tex.dispose();
+  return canvas;
+}
+
 const COLORS: Record<DieKind, string> = { d4: '#ffe3b0', d6: '#fff6e6', d8: '#dff3d8', d10: '#ffd9d2', d12: '#ead9ff', d20: '#d9e8ff' };
 
 /** The number's colour on a face of this colour: dark on light faces, light on dark ones. */
@@ -86,7 +147,7 @@ function ink(color: string): string {
   return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b > 0.22 ? '#1b1426' : '#fff8ea';
 }
 
-function material(n: number, kind: DieKind, color: string, faces?: DieFace[], small = false): THREE.MeshStandardMaterial {
+function material(n: number, kind: DieKind, color: DieColor, faces?: DieFace[], small = false): THREE.MeshStandardMaterial {
   const face = faces?.[n - 1];
   const triangle = kind !== 'd6' && kind !== 'd10' && kind !== 'd12';
   const map = face ? pictureTexture(face, triangle) : faceTexture(n, triangle, color, small);
@@ -94,7 +155,7 @@ function material(n: number, kind: DieKind, color: string, faces?: DieFace[], sm
 }
 
 /** A polyhedron with one material (and number) per triangle. */
-function polyDie(geo: THREE.BufferGeometry, kind: DieKind, color: string, pictures?: DieFace[]): Die {
+function polyDie(geo: THREE.BufferGeometry, kind: DieKind, color: DieColor, pictures?: DieFace[]): Die {
   const g = geo.toNonIndexed();
   const pos = g.getAttribute('position');
   const faces = pos.count / 3;
@@ -123,7 +184,7 @@ function polyDie(geo: THREE.BufferGeometry, kind: DieKind, color: string, pictur
  * A polyhedron whose faces are more than one triangle (the d10's kites, the d12's pentagons):
  * triangles that lie in one plane share a number, drawn at the middle of the face.
  */
-function flatFaceDie(geo: THREE.BufferGeometry, kind: DieKind, color: string, pictures?: DieFace[]): Die {
+function flatFaceDie(geo: THREE.BufferGeometry, kind: DieKind, color: DieColor, pictures?: DieFace[]): Die {
   const g = geo.index ? geo.toNonIndexed() : geo;
   const pos = g.getAttribute('position');
   const point = (i: number) => new THREE.Vector3().fromBufferAttribute(pos, i);
@@ -184,7 +245,7 @@ function d10Geometry(size: number): THREE.BufferGeometry {
   return g;
 }
 
-function cubeDie(color: string, pictures?: DieFace[]): Die {
+function cubeDie(color: DieColor, pictures?: DieFace[]): Die {
   // Opposite faces add up to 7: +x 1, −x 6, +y 2, −y 5, +z 3, −z 4 (BoxGeometry's material order).
   const order = [1, 6, 2, 5, 3, 4];
   const dirs = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -1)];
@@ -213,13 +274,23 @@ class RoundedBox extends THREE.BoxGeometry {
 }
 
 /** `color`: the faces' colour (e.g. the attack's element); left out, each kind of die has its own. `faces`: a picture on each face instead of numbers. */
-function makeDie(kind: DieKind, color = COLORS[kind], faces?: DieFace[]): Die {
+export function makeDie(kind: DieKind, color: DieColor = COLORS[kind], faces?: DieFace[]): Die {
   if (kind === 'd6') return cubeDie(color, faces);
   if (kind === 'd4') return polyDie(new THREE.TetrahedronGeometry(0.75), 'd4', color, faces);
   if (kind === 'd8') return polyDie(new THREE.OctahedronGeometry(0.72), 'd8', color, faces);
   if (kind === 'd10') return flatFaceDie(d10Geometry(0.68), 'd10', color, faces);
   if (kind === 'd12') return flatFaceDie(new THREE.DodecahedronGeometry(0.64), 'd12', color, faces);
   return polyDie(new THREE.IcosahedronGeometry(0.62), 'd20', color, faces);
+}
+
+/** Takes a die off its scene and frees its geometry and textures. */
+export function disposeDie(die: Die) {
+  die.mesh.removeFromParent();
+  die.mesh.geometry.dispose();
+  for (const m of die.mesh.material as THREE.MeshStandardMaterial[]) {
+    m.map?.dispose();
+    m.dispose();
+  }
 }
 
 interface Rolling {
@@ -282,7 +353,7 @@ export class DiceRoller {
   }
 
   /** Throws the rows of dice in; resolves when they have all landed. They stay until clear(). A die's `color` is its faces' colour; `faces`, a picture on each face. */
-  roll(rows: { kind: DieKind; value: number; color?: string; faces?: DieFace[] }[][], fast = false): Promise<void> {
+  roll(rows: { kind: DieKind; value: number; color?: DieColor; faces?: DieFace[] }[][], fast = false): Promise<void> {
     this.clear();
     const { vw, vh } = this.viewSize();
     const most = Math.max(1, ...rows.map((r) => r.length));
@@ -321,14 +392,7 @@ export class DiceRoller {
   }
 
   clear() {
-    for (const r of this.rolling) {
-      r.die.mesh.removeFromParent();
-      r.die.mesh.geometry.dispose();
-      for (const m of r.die.mesh.material as THREE.MeshStandardMaterial[]) {
-        m.map?.dispose();
-        m.dispose();
-      }
-    }
+    for (const r of this.rolling) disposeDie(r.die);
     this.rolling = [];
     cancelAnimationFrame(this.raf);
     this.renderer.clear();

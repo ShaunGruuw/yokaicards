@@ -1,4 +1,5 @@
 import { giftWaitingBar } from './ui/giftFlow';
+import { startCelebrations } from './ui/celebrate';
 import { Stage } from './scene/stage';
 import { createSparkles } from './scene/sparkles';
 import { PackAssets } from './pack/packMesh';
@@ -121,6 +122,8 @@ export async function startApp(root: HTMLElement, opts: { reset: boolean }) {
   for (const def of game.screens ?? []) routes[def.route] = new LazyScreen(ctx, def);
   startRouter(routes, '/');
   giftWaitingBar(ctx.backend);
+  // Collection rewards claim themselves once reached, and new emblems are announced.
+  startCelebrations(ctx.backend);
   void game.started?.(ctx);
 }
 

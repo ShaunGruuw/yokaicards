@@ -1,3 +1,4 @@
+import { game } from '@game';
 import type { Reward } from '../data/economy';
 import type { DailyState } from './daily';
 import type { PickState } from './pick';
@@ -272,6 +273,9 @@ export function exchangeCards(pack: PackDef): CardDef[] {
 
 export interface MilestoneState {
   def: MilestoneDef;
+  /** Distinct cards of its pool owned, and in it. */
+  have: number;
+  total: number;
   /** Distinct cards needed. */
   required: number;
   reached: boolean;
@@ -283,20 +287,43 @@ export interface SetProgress {
   /** Distinct pullable cards owned / in the set (unique cards don't count). */
   have: number;
   total: number;
+  /** The set-wide ones (25/50/75/100%), in order; the group goals are groupMilestones. */
   milestones: MilestoneState[];
 }
 
-export function setProgress(state: PlayerState, setId: string): SetProgress {
-  const pool = packPool(setId);
+/**
+ * The cards collection rewards count in a set: its pullable cards, without the admin-only test cards an admin's
+ * catalog also shows (the server never counts those, so neither do admins here).
+ */
+function collectionPool(setId: string): CardDef[] {
+  return packPool(setId).filter((c) => !c.adminOnly);
+}
+
+/** The cards a milestone counts: its set's pullable cards, or only its group's. */
+export function milestonePool(def: MilestoneDef): CardDef[] {
+  const pool = collectionPool(def.setId);
+  return def.group ? pool.filter((c) => game.collectionGroups?.(c).includes(def.group!)) : pool;
+}
+
+export function milestoneState(state: PlayerState, def: MilestoneDef): MilestoneState {
+  const pool = milestonePool(def);
   const have = pool.filter((c) => (state.owned[c.id] ?? 0) > 0).length;
-  const total = pool.length;
-  const milestones = MILESTONES.filter((m) => m.setId === setId)
+  const required = Math.ceil((pool.length * def.percent) / 100);
+  return { def, have, total: pool.length, required, reached: pool.length > 0 && have >= required, claimed: state.claimed.includes(def.id) };
+}
+
+export function setProgress(state: PlayerState, setId: string): SetProgress {
+  const pool = collectionPool(setId);
+  const have = pool.filter((c) => (state.owned[c.id] ?? 0) > 0).length;
+  const milestones = MILESTONES.filter((m) => m.setId === setId && !m.group)
     .sort((a, b) => a.percent - b.percent)
-    .map((def) => {
-      const required = Math.ceil((total * def.percent) / 100);
-      return { def, required, reached: have >= required, claimed: state.claimed.includes(def.id) };
-    });
-  return { setId, have, total, milestones };
+    .map((def) => milestoneState(state, def));
+  return { setId, have, total: pool.length, milestones };
+}
+
+/** A set's group goals (every Fire card, every Supply…), in the game's order. */
+export function groupMilestones(state: PlayerState, setId: string): MilestoneState[] {
+  return MILESTONES.filter((m) => m.setId === setId && m.group).map((def) => milestoneState(state, def));
 }
 
 /** Every set that has milestones. */
@@ -304,10 +331,17 @@ export function milestoneSets(): string[] {
   return [...new Set(MILESTONES.map((m) => m.setId))].filter((s) => CARDS.some((c) => c.setId === s));
 }
 
+/** Every collection reward reached and not claimed yet, set-wide ones first. */
+export function milestonesToClaim(state: PlayerState): MilestoneState[] {
+  const sets = new Set(milestoneSets());
+  return MILESTONES.filter((m) => sets.has(m.setId))
+    .sort((a, b) => Number(!!a.group) - Number(!!b.group))
+    .map((def) => milestoneState(state, def))
+    .filter((m) => m.reached && !m.claimed);
+}
+
 export function claimableCount(state: PlayerState): number {
-  return milestoneSets()
-    .flatMap((s) => setProgress(state, s).milestones)
-    .filter((m) => m.reached && !m.claimed).length;
+  return milestonesToClaim(state).length;
 }
 
 /** "100 Koban + 5 …": currencies only (giftRewardText in gifts.ts: everything a reward gives). */

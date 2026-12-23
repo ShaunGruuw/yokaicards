@@ -12,7 +12,7 @@
 //
 // Data it relies on (all generated from src/data by `npm run playfab:build`):
 //   Title data "cardPool"   { sets: { setId: { rarity: [cardId] } } }  every card of the open sets
-//   Title data "packs"      { [packId]: { setId, slots, prices } }  odds and prices per pack
+//   Title data "packs"      { [packId]: { setId, moreSets?, slots, prices } }  odds and prices per pack (moreSets: other sets it drops cards of)
 //   Title data "currencies" { [code]: { initial } }                KB (Koban, paid), ZE (Zeni, spent in the shop)
 //   Title data "freePacks"  { everyHours, max, initial }            free pack timer
 //   Title data "items"      { [itemId]: { freePackHours? } }        inventory items (not cards): freePackHours =
@@ -22,7 +22,8 @@
 //   Title data "gifts"      [{ id, title, message, reward, from?, until? }]  gifts for every player
 //   Title data "achievements" [{ id, title, description, kind, target, reward, beginner? }]  missions:
 //                kind "packsOpened", or a stat the client counts with addStats (e.g. "battlesWon")
-//   Title data "playerLevels" { xp: { stat: n }, first, next?, step, reward, cardsAt?: { level: [cardId] } }  player levels (cardsAt: cards on top of reward, a copy of each); same as playerLevel in src/engine/data/economy.ts
+//   Title data "playerLevels" { xp: { stat: n }, first, next?, step, reward, packEvery?: { after, every, between }, cardsAt?: { level: [cardId] } }  player levels (cardsAt: cards on top of reward, a copy of each;
+//                packEvery: past level `after`, `reward` only every `every` levels and `between` on the others); same as playerLevel and levelBaseReward in src/engine/data/economy.ts
 //   A reward is { KB?, packs? (gift packs, any pack), packsOf?: { packId: n } (gift packs of one
 //   pack), pts?: { packId: n }, items?: { itemId: n } }. Gift packs are opened right away with currency "gift" (never the
 //   12-hour free packs, so the timer and saved free packs are untouched).
@@ -30,10 +31,12 @@
 //   Title data "repeatRewards" { stat: reward }                     paid each time addStats counts it after the first
 //   Title data "battles"    { minSeconds, perDay, pointsToWin, challenges: [id], taskReward? }  what a battle report may be worth (addStats);
 //                each challenge's tasks are missions made here from challenges and taskReward (taskMissions), not listed in "achievements"
-//   Title data "shop"       [{ id, reward, prices: [{ currency, price, perMonth? }] }]  the shop: perMonth = most
-//                that can be bought with that currency in a calendar month (UTC); unset = no limit
+//   Title data "shop"       [{ id, reward, prices: [{ currency, price, perMonth? }], once? }]  the shop: perMonth = most
+//                that can be bought with that currency in a calendar month (UTC); unset = no limit; once = a cosmetic,
+//                bought one at a time and never while the player has one of its items
 //   Title data "rules"      { pity: { packs, minRarity }, historySize }  bad-luck protection, history length
-//   Title data "milestones" [{ id, setId, percent, reward }]  collection rewards
+//   Title data "milestones" [{ id, setId, percent, reward, cards? }]  collection rewards; cards: a group goal's cards (every Fire
+//                card of the set, every Supply…), counted in place of the whole set's
 //
 // Title internal data (never visible to clients):
 //   sharedKoban  { titleId, secretKey }  Koban (KB) is shared with Yokai Idle. For players who also
@@ -207,7 +210,7 @@ function hasAtLeast(cards, minRarity) {
     return false;
 }
 
-/** The cards a pack can drop, by rarity: its set's, or only those in pack.cards when it lists them. */
+/** The cards a pack can drop, by rarity: its set's (and its moreSets'), or only those in pack.cards when it lists them. */
 function poolForPack(pool, pack) {
     var only = null;
     if (pack.cards) {
@@ -217,7 +220,8 @@ function poolForPack(pool, pack) {
     var by = {};
     for (var i = 0; i < pool.cards.length; i++) {
         var c = pool.cards[i];
-        if (c.setId !== pack.setId || c.rarity === "unique" || (only && !only[c.id])) continue;
+        var inSets = c.setId === pack.setId || (pack.moreSets && pack.moreSets.indexOf(c.setId) >= 0);
+        if (!inSets || c.rarity === "unique" || (only && !only[c.id])) continue;
         (by[c.rarity] = by[c.rarity] || []).push(c);
     }
     return by;
@@ -234,6 +238,13 @@ function setProgress(pool, owned, setId) {
         if (owned[c.id]) have++;
     }
     return { have: have, total: total };
+}
+
+/** How many of these cards (a group goal's, title data milestones[].cards) the player owns, of how many. */
+function cardsOwned(ids, owned) {
+    var have = 0;
+    for (var i = 0; i < ids.length; i++) if (owned[ids[i]]) have++;
+    return { have: have, total: ids.length };
 }
 
 // ------------------------------------------------------------------ player data
@@ -835,6 +846,12 @@ handlers.buyOffer = function (args) {
     var key = offer.id + ":" + cost.currency;
     var before = bought.n[key] || 0;
     if (cost.perMonth && before + count > cost.perMonth) return fail("LimitReached", "Only " + cost.perMonth + " a month");
+    // A cosmetic (sleeve, dice look) is bought once: never while the player has one of its items.
+    if (offer.once) {
+        if (count !== 1) return fail("BadCount", "Only one of " + offer.id);
+        var onceItems = Object.keys((offer.reward && offer.reward.items) || {});
+        for (i = 0; i < onceItems.length; i++) if ((wallet.i || {})[onceItems[i]] > 0) return fail("AlreadyOwned", "You already have it");
+    }
     var price = cost.price * count;
     var money = checkMoney(wallet, cost.currency, price);
     if (money.failed) return money.failed;
@@ -881,9 +898,9 @@ handlers.claimMilestone = function (args) {
     var player = readPlayer();
     if (player.milestones.indexOf(m.id) >= 0) return fail("AlreadyClaimed", "Already claimed");
 
-    var progress = setProgress(data.cardPool, player.cards, m.setId);
+    var progress = m.cards ? cardsOwned(m.cards, player.cards) : setProgress(data.cardPool, player.cards, m.setId);
     var need = Math.ceil((progress.total * m.percent) / 100);
-    if (progress.have < need) {
+    if (!progress.total || progress.have < need) {
         return fail("NotReached", "Collect " + need + " different cards first (you have " + progress.have + ")");
     }
 
@@ -969,6 +986,15 @@ function playerLevel(def, stats) {
     return level;
 }
 
+/**
+ * What reaching level n gives besides its cards: `reward`, or packEvery.between on the levels it skips (past `after`, only
+ * every `every` levels get `reward`). Same as levelBaseReward in src/engine/data/economy.ts.
+ */
+function levelBaseReward(def, n) {
+    var spaced = def.packEvery;
+    return spaced && n > spaced.after && (n - spaced.after) % spaced.every !== 0 ? spaced.between : def.reward;
+}
+
 /** Is a gift for everyone available now (inside its optional from/until window)? */
 function giftLive(g, now) {
     if (g.from && Date.parse(g.from) > now) return false;
@@ -1018,7 +1044,7 @@ handlers.claimGift = function (args) {
             if (lvl > playerLevel(data.playerLevels, player.stats)) return fail("NotReached", "Not level " + lvl + " yet");
             var levelCards = (data.playerLevels.cardsAt || {})[lvlKey] || [];
             if (kind === "lvl") {
-                reward = data.playerLevels.reward;
+                reward = levelBaseReward(data.playerLevels, lvl);
                 cardIds = levelCards;
                 for (i = 0; i < cardIds.length; i++) if (claims.indexOf("lvlc:" + key + ":" + cardIds[i]) < 0) claims.push("lvlc:" + key + ":" + cardIds[i]);
             } else if (player.giftsClaimed.indexOf("lvl:" + lvlKey) >= 0) {
@@ -1054,6 +1080,9 @@ var CHALLENGE = "challenge-";
 /** A challenge task's stat is "chTask-<challenge id>-<task>", counted once (src/games/yokai/battle/taskStats.ts). */
 var TASK = "chTask-";
 var TASKS = ["weak", "noRealm", "setCards", "clean"];
+/** A win with an element in the deck's ki is "wonWith-<element>"; a deck makes ki from up to 3 elements. */
+var WON_WITH = "wonWith-";
+var MAX_KI_TYPES = 3;
 var DEFAULT_BATTLES = { minSeconds: 45, perDay: 30, pointsToWin: 3, challenges: [] };
 
 /**
@@ -1116,6 +1145,22 @@ function battleCounts(list, stats, title, rules) {
         if (won) out["randomWins-" + level] = 1;
         var points = Math.min(rules.pointsToWin, asked["randomPoints-" + level] || 0);
         if (points) out["randomPoints-" + level] = points;
+        // A win that brings the level's streak to 3, 5 or 10 (or another 10): one length a battle, this level's only.
+        for (j = 0; j < names.length && won; j++) {
+            var st = /^streak(\d+)-(.+)$/.exec(names[j]);
+            if (st && st[2] === level) {
+                out[names[j]] = 1;
+                break;
+            }
+        }
+    }
+    // A win, for each element the deck made ki from: at most MAX_KI_TYPES of them (src/games/yokai/emblems.ts).
+    var elements = 0;
+    for (j = 0; j < names.length && won && elements < MAX_KI_TYPES; j++) {
+        if (names[j].indexOf(WON_WITH) === 0) {
+            out[names[j]] = 1;
+            elements++;
+        }
     }
     Object.keys(out).forEach(function (k) { if (!known.hasOwnProperty(k)) delete out[k]; });
     return out;
@@ -1245,8 +1290,8 @@ handlers.importGuest = function (args) {
     var milestones = [];
     var list = title.milestones || [];
     for (i = 0; i < list.length; i++) {
-        var progress = setProgress(title.cardPool, cards, list[i].setId);
-        if (progress.have >= Math.ceil((progress.total * list[i].percent) / 100)) milestones.push(list[i].id);
+        var progress = list[i].cards ? cardsOwned(list[i].cards, cards) : setProgress(title.cardPool, cards, list[i].setId);
+        if (progress.total && progress.have >= Math.ceil((progress.total * list[i].percent) / 100)) milestones.push(list[i].id);
     }
     savePlayer({
         cards: JSON.stringify(cards),

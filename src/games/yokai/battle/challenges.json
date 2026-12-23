@@ -6642,7 +6642,7 @@
       "yokai-bait": 2,
       "admin-a4b-324": 1,
       "travel-sack": 2,
-      "admin-a1-266": 1,
+      "herb-mortar": 1,
       "admin-a3a-069": 1
     }
   },
@@ -6758,7 +6758,7 @@
       "yokai-bait": 2,
       "admin-a3-144": 1,
       "travel-sack": 2,
-      "admin-a1-272": 1
+      "harpoon": 1
     }
   },
   {
@@ -6901,7 +6901,7 @@
       "admin-a3-144": 2,
       "admin-a4b-324": 2,
       "travel-sack": 2,
-      "admin-a1-266": 1,
+      "herb-mortar": 1,
       "admin-a1a-068": 1,
       "admin-a3a-069": 2
     }
@@ -7011,7 +7011,7 @@
       "admin-a2-146": 1,
       "admin-a3-144": 2,
       "travel-sack": 2,
-      "admin-a1-270": 1,
+      "kusanagi": 1,
       "admin-a1a-066": 1,
       "admin-a2-150": 1
     }
@@ -7125,7 +7125,7 @@
       "admin-a4b-310": 1,
       "admin-a4b-320": 2,
       "travel-sack": 2,
-      "admin-a1-272": 1,
+      "harpoon": 1,
       "admin-a1a-068": 2,
       "admin-a2a-072": 1
     }
@@ -14143,7 +14143,7 @@
       "yokai-bait": 2,
       "admin-a4b-320": 1,
       "admin-a2-150": 1,
-      "admin-a1-272": 1,
+      "harpoon": 1,
       "travel-sack": 2,
       "admin-b3-149": 1,
       "admin-b1-225": 2,
@@ -14174,7 +14174,7 @@
       "yokai-bait": 2,
       "admin-b4b-204": 2,
       "admin-a2-150": 1,
-      "admin-a1-272": 1,
+      "harpoon": 1,
       "travel-sack": 2,
       "admin-b1-225": 2
     }

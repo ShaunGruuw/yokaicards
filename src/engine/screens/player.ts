@@ -9,6 +9,8 @@ import { openGifts } from '../ui/giftsModal';
 import { ICONS } from '../ui/icons';
 import { levelRing } from '../ui/levelRing';
 import { openPortraits } from '../ui/portraitModal';
+import { EMBLEMS, emblemProgress } from '../services/emblems';
+import { assetUrl } from '../cards/faceRenderer';
 import { backButton, muteButton, themeToggle } from '../ui/widgets';
 
 /** The player page (#/player): their picture, level and XP, battle record and collection. */
@@ -34,6 +36,11 @@ export class PlayerScreen implements Screen {
       <section class="player-panel">
         <h3>${html('player.record')}</h3>
         <dl class="player-stats"></dl>
+      </section>
+      <section class="player-panel player-emblems" ${EMBLEMS.length ? '' : 'hidden'}>
+        <h3>${html('player.emblems')} <small class="player-emblems-n"></small></h3>
+        <ul class="emblem-grid"></ul>
+        <p class="emblem-about" aria-live="polite"></p>
       </section>
     `;
     const topbar = el.querySelector('.topbar')!;
@@ -94,9 +101,48 @@ export class PlayerScreen implements Screen {
         }),
       );
     };
+    // Emblems: earned ones in colour, the rest dim with their progress; tap one to read how it's earned.
+    const about = el.querySelector<HTMLElement>('.emblem-about')!;
+    const grid = el.querySelector('.emblem-grid')!;
+    const emblemButtons = EMBLEMS.map((def) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `emblem${def.tier ? ` tier-${def.tier}` : ''}`;
+      const img = document.createElement('img');
+      img.src = assetUrl(def.icon);
+      img.alt = '';
+      const bar = document.createElement('span');
+      bar.className = 'emblem-bar';
+      b.append(img, bar);
+      b.addEventListener('click', () => {
+        const p = emblemProgress(def, backend.state);
+        const got = p.have >= p.need;
+        about.textContent = `${def.title}: ${def.description}${got ? '' : ` (${t('player.emblemLocked')}${p.need > 1 ? ` · ${p.have} / ${p.need}` : ''})`}`;
+        for (const x of grid.children) x.classList.toggle('picked', x === b);
+      });
+      grid.append(b);
+      return { def, b, bar };
+    });
+    const renderEmblems = () => {
+      if (backend.status !== 'ready') return;
+      let have = 0;
+      for (const { def, b, bar } of emblemButtons) {
+        const p = emblemProgress(def, backend.state);
+        const got = p.need > 0 && p.have >= p.need;
+        if (got) have++;
+        b.classList.toggle('earned', got);
+        b.title = def.title;
+        b.setAttribute('aria-label', `${def.title}${got ? '' : `, ${t('player.emblemLocked')}`}`);
+        bar.style.setProperty('--p', String(p.need ? p.have / p.need : 0));
+        bar.hidden = got || p.have === 0;
+      }
+      el.querySelector('.player-emblems-n')!.textContent = t('player.emblemsCount', { have, total: EMBLEMS.length });
+    };
+
     this.ctx.root.append(el);
     this.el = el;
-    this.cleanups.push(backend.onChange(render), profile.onChange(render));
+    this.cleanups.push(backend.onChange(render), profile.onChange(render), backend.onChange(renderEmblems));
+    renderEmblems();
     render();
   }
 

@@ -806,7 +806,8 @@ test('player levels: cards on top of the pack, and for levels claimed before the
   const copies = {};
   for (const list of Object.values(cardsAt)) for (const id of list) {
     assert.ok(ids.has(id), `${id} is a card`);
-    for (const [packId, p] of Object.entries(titleData.packs)) assert.ok(!p.cards.includes(id), `${id} isn't in ${packId}`);
+    // Only the shop's Level-up pack sells them; no normal pack drops them.
+    for (const [packId, p] of Object.entries(titleData.packs)) if (!p.shopOnly) assert.ok(!p.cards.includes(id), `${id} isn't in ${packId}`);
     copies[id] = (copies[id] ?? 0) + 1;
   }
   assert.ok(Object.values(copies).every((n) => n === 2), 'two copies of each in all');
@@ -885,6 +886,97 @@ test('title data: small keys, and only the sets that are open', () => {
   assert.ok(titleData.battles.challenges.length > 0);
   assert.equal(titleData.achievements.filter((a) => a.kind.startsWith('challenge-')).length, titleData.battles.challenges.length);
   for (const p of Object.values(titleData.packs)) for (const id of p.cards) assert.ok(rarityOf[id], `${id} is in the card pool`);
+});
+
+test('player levels: past packEvery.after, a pack only every few levels; "between" on the others', () => {
+  const pf = fakePlayFab();
+  const { xp, first, step, next = first + step, reward, packEvery } = titleData.playerLevels;
+  assert.ok(packEvery, 'Yokai spaces its level packs out');
+  // XP to reach level n (step 0 or not).
+  const xpFor = (n) => {
+    let total = 0;
+    for (let l = 2; l <= n; l++) total += l === 2 ? first : next + step * (l - 3);
+    return total;
+  };
+  const last = packEvery.after + packEvery.every * 2;
+  pf.state.readOnly.stats = JSON.stringify({ battlesWon: Math.ceil(xpFor(last) / xp.battlesWon) });
+  let packs = 0;
+  for (let n = 2; n <= last; n++) {
+    const r = pf.call('claimGift', { id: `lvl:${n}` });
+    assert.equal(r.success, true, `level ${n}`);
+    const paysPack = n <= packEvery.after || (n - packEvery.after) % packEvery.every === 0;
+    if (paysPack) packs += reward.packs;
+    else packs += packEvery.between.packs ?? 0;
+    assert.equal(r.free.gift, packs, `level ${n}: ${paysPack ? 'a pack' : 'between'}`);
+  }
+  const between = packEvery.between;
+  const skipped = packEvery.every - 1;
+  assert.equal(JSON.parse(pf.state.readOnly.wallet).b.ZE, (between.ZE ?? 0) * skipped * 2, 'Zeni from the levels in between');
+});
+
+test('collection goals: a group goal counts only its own cards', () => {
+  const pf = fakePlayFab();
+  const goals = titleData.milestones.filter((m) => m.cards);
+  assert.ok(goals.length >= 13, 'ten elements and three kinds');
+  const ids = new Set(POOL.map((c) => c.id));
+  for (const g of goals) for (const id of g.cards) assert.ok(ids.has(id), `${g.id}: ${id} is in the pool`);
+  const fire = goals.find((g) => g.id === 'set1-fire');
+  pf.setCards(Object.fromEntries(fire.cards.slice(1).map((id) => [id, 1])));
+  assert.equal(pf.call('claimMilestone', { id: fire.id }).error, 'NotReached');
+  pf.setCards({ ...pf.cards(), [fire.cards[0]]: 1 });
+  const r = pf.call('claimMilestone', { id: fire.id });
+  assert.equal(r.success, true);
+  assert.equal(JSON.parse(pf.state.readOnly.wallet).gift, fire.reward.packs);
+  assert.equal(pf.call('claimMilestone', { id: fire.id }).error, 'AlreadyClaimed');
+  assert.equal(pf.call('claimMilestone', { id: 'set1-water' }).error, 'NotReached', 'another element');
+});
+
+test('cosmetics: bought once, never while owned', () => {
+  const pf = fakePlayFab({ balances: { ZE: 500 } });
+  const offer = titleData.shop.find((o) => o.once);
+  assert.ok(offer, 'a once-only offer');
+  const price = offer.prices[0];
+  assert.equal(pf.call('buyOffer', { id: offer.id, currency: price.currency, count: 2 }).error, 'BadCount');
+  const r = pf.call('buyOffer', { id: offer.id, currency: price.currency, count: 1 });
+  assert.equal(r.success, true);
+  assert.equal(r.items[offer.id], 1);
+  assert.equal(r.balances.ZE, 500 - price.price);
+  assert.equal(pf.call('buyOffer', { id: offer.id, currency: price.currency, count: 1 }).error, 'AlreadyOwned');
+});
+
+test('battle reports: element wins and win streaks, only with a win', () => {
+  const pf = fakePlayFab();
+  let r = pf.battle('wonWith-Fire', 'randomPoints-expert', 'streak3-expert');
+  assert.deepEqual([r.stats['wonWith-Fire'], r.stats['streak3-expert']], [undefined, undefined], 'lost');
+  r = pf.battle('battlesWon', 'wonWith-Fire', 'wonWith-Water', 'wonWith-Wood', 'wonWith-Ice', 'randomWins-expert', 'streak3-expert', 'streak5-beginner');
+  assert.deepEqual([r.stats['wonWith-Fire'], r.stats['wonWith-Wood'], r.stats['wonWith-Ice']], [1, 1, undefined], 'three elements at most');
+  assert.equal(r.stats['streak3-expert'], 1);
+  assert.equal(r.stats['streak5-beginner'], undefined, "another level's streak");
+  r = pf.battle('battlesWon', 'streak5-expert');
+  assert.equal(r.stats['streak5-expert'], undefined, 'only in a random battle');
+  r = pf.battle('battlesWon', 'randomWins-expert', 'streak5-expert');
+  assert.equal(r.stats['streak5-expert'], 1);
+  r = pf.battle('battlesWon', 'randomWins-expert', 'streak5-expert');
+  assert.deepEqual(r.paid['streak5-expert'], titleData.repeatRewards['streak5-expert'], 'Zeni each time after the first');
+  const ach = titleData.achievements.find((a) => a.kind === 'streak3-expert');
+  assert.equal(pf.call('claimGift', { id: `ach:${ach.id}` }).success, true);
+});
+
+test('the Level-up pack: sold in the shop, drops only level and promo cards, no points or bad-luck count', () => {
+  const pack = titleData.packs['level-up'];
+  assert.ok(pack?.shopOnly, 'a shop pack');
+  const levelCards = new Set(Object.values(titleData.playerLevels.cardsAt).flat());
+  assert.deepEqual(new Set(pack.cards), levelCards, 'exactly the cards levels give');
+  const pf = fakePlayFab({ balances: { ZE: 100 } });
+  assert.equal(pf.call('openPacks', { packId: 'level-up', count: 1, currency: 'free' }).success, false, 'never a free pack');
+  for (let i = 0; i < 3; i++) {
+    const r = pf.call('openPacks', { packId: 'level-up', count: 1, currency: 'ZE' });
+    assert.equal(r.success, true);
+    for (const c of r.packs[0].cards) assert.ok(levelCards.has(c.cardId), `${c.cardId} is a level card`);
+  }
+  assert.equal(pf.call('openPacks', { packId: 'level-up', count: 1, currency: 'ZE' }).error, 'InsufficientFunds');
+  const col = pf.call('getCollection');
+  assert.deepEqual([col.balances.ZE ?? 0, col.pity, col.tokens['level-up'] ?? 0, col.tokens.JS ?? 0], [100 - 90, 0, 0, 0]);
 });
 
 test('battle reports: not too soon, so many a day, challenges in order and once', () => {

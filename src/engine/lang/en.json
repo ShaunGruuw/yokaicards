@@ -87,6 +87,8 @@
     }
   },
   "shop": {
+    "once": "Yours to keep",
+    "owned": "Owned",
     "title": "Shop",
     "resets": "Monthly limits start over on the 1st.",
     "left": "{n} of {max} left this month",
@@ -126,6 +128,8 @@
     "price": "Price per pack:"
   },
   "progress": {
+    "goals": "Collection goals",
+    "goalDone": "Done",
     "label": "{set} · {have} / {total} ({pct}%)",
     "claimed": " (claimed)",
     "claim": "Claim {pct}%: {reward}",
@@ -205,10 +209,21 @@
     "surprise": "A surprise",
     "milestoneFrom": "Collection reward",
     "milestoneTitle": "{pct}% of the set collected",
+    "milestoneAll": "You own all {n} of them.",
     "milestoneMessage": "You own {n}+ different cards.",
     "devFrom": "From the dev",
     "packWaiting": "A gift pack is waiting for you.",
     "openNow": "Open"
+  },
+  "celebrate": {
+    "title": { "one": "Reward earned!", "other": "{n} rewards earned!" },
+    "titleEmblem": { "one": "New emblem!", "other": "{n} new emblems!" },
+    "collection": "Collection reward",
+    "emblem": "Emblem",
+    "reward": "You got {reward}",
+    "total": "In all: {reward}",
+    "ok": "Great!",
+    "openPack": "Open your pack"
   },
   "news": {
     "title": "News"
@@ -365,6 +380,10 @@
     "saveFailed": "Couldn't save your decks: {error}"
   },
   "builder": {
+    "sleeve": "Card sleeve",
+    "diceLook": "Dice pattern",
+    "lookNone": "None",
+    "lookShop": "Buy one in the shop",
     "name": "Deck name",
     "rulesAria": "Deck rules and problems",
     "search": "Search",
@@ -441,6 +460,7 @@
     "altArt": "ALT ART"
   },
   "errors": {
+    "shopOwned": "You already have it.",
     "offline": "Can't connect. Check your internet connection and try again.",
     "signInFailed": "Sign-in failed. Please try again.",
     "wrongLogin": "Wrong email or password.",
@@ -476,6 +496,9 @@
     "notEarnable": "{currency} can’t be earned by playing."
   },
   "player": {
+    "emblems": "Emblems",
+    "emblemsCount": "{have} / {total}",
+    "emblemLocked": "Not earned yet",
     "title": "Player",
     "levelUp": "Level up",
     "reached": "You reached level {n}!",

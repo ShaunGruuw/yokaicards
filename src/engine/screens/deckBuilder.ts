@@ -3,7 +3,9 @@ import { CardTable, type Outcome, type TableItem } from '../cards/cardTable';
 import { CARDS } from '../data/catalog';
 import { cantAddReason, COVER_CARDS, DECK_RULES, deckSize, rulesSummary, validateDeck } from '../data/decks';
 import { cardSearch } from '../data/search';
-import { assetUrl, getCardThumb } from '../cards/faceRenderer';
+import { assetUrl, canvasToUrl, getCardThumb, getSleeveBack, scaleCanvas } from '../cards/faceRenderer';
+import { ITEMS } from '../data/economy';
+import { dieFacePicture } from '../scene/dice';
 import { RARITIES, RARITY_LADDER } from '../data/rarities';
 import type { AppContext } from '../context';
 import { navigate, type Screen } from '../router';
@@ -308,6 +310,49 @@ export class DeckBuilderScreen implements Screen {
     };
     swatches(DECK_RULES.boxColors, t('builder.boxColor'), t('builder.boxColorAuto'), deck.color, (c) => store.setColor(deck.id, c));
     swatches(DECK_RULES.diceColors, t('builder.diceColor'), t('builder.diceColorAuto'), deck.dice, (c) => store.setDice(deck.id, c));
+
+    // Card sleeves and dice looks the player owns (shop cosmetics): none, or one of them.
+    const looks = (which: 'sleeve' | 'diceLook', label: string) => {
+      const all = ITEMS.filter((i) => (which === 'sleeve' ? i.sleeve : i.dice));
+      if (!all.length) return;
+      const owned = all.filter((i) => (this.ctx.backend.state.items[i.id] ?? 0) > 0);
+      const group = document.createElement('div');
+      group.className = 'deck-choice deck-looks';
+      const lbl = document.createElement('span');
+      lbl.className = 'deck-choice-lbl';
+      lbl.textContent = label;
+      group.append(lbl);
+      const now = deck[which];
+      for (const item of [null, ...owned]) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `deck-look ${which === 'sleeve' ? 'sleeve' : 'dice'}${(now ?? null) === (item?.id ?? null) ? ' on' : ''}`;
+        b.title = item ? item.name : t('builder.lookNone');
+        b.setAttribute('aria-label', `${label}: ${b.title}`);
+        if (item) {
+          const img = document.createElement('img');
+          img.alt = '';
+          b.append(img);
+          if (item.sleeve) void getSleeveBack(item.id, item.sleeve).then((c) => canvasToUrl(scaleCanvas(c, 72))).then((url) => (img.src = url));
+          else if (item.dice) void canvasToUrl(dieFacePicture(item.dice)).then((url) => (img.src = url));
+        } else b.textContent = '–';
+        b.addEventListener('click', () => {
+          store.setLook(deck.id, which, item?.id);
+          this.renderPanel();
+        });
+        group.append(b);
+      }
+      if (!owned.length) {
+        const shop = document.createElement('a');
+        shop.className = 'deck-look-shop';
+        shop.href = `#/shop?from=${encodeURIComponent(`/deck?id=${deck.id}`)}`;
+        shop.textContent = t('builder.lookShop');
+        group.append(shop);
+      }
+      panel.append(group);
+    };
+    looks('sleeve', t('builder.sleeve'));
+    looks('diceLook', t('builder.diceLook'));
 
     const cover = this.cover();
     const slots = document.createElement('div');

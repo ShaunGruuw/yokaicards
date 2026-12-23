@@ -1,5 +1,7 @@
 import { game } from '@game';
 import type { CurrencyCode, PackDef, RarityId } from './types';
+import type { CardBackStyle } from './game';
+import type { DiceLook } from '../scene/dice';
 
 export interface CurrencyDef {
   code: CurrencyCode;
@@ -106,9 +108,15 @@ export function achievementProgress(a: AchievementDef, state: { packsOpened: num
   return a.kind === 'packsOpened' ? state.packsOpened : state.stats[a.kind] ?? 0;
 }
 
-/** The stats worth counting: some mission (daily ones too), the player's XP or a repeat reward uses them. Others aren't recorded. */
+/** The stats worth counting: some mission (daily ones too), the player's XP, a repeat reward or an emblem uses them. Others aren't recorded. */
 export function countedStats(): Set<string> {
-  return new Set([...[...ACHIEVEMENTS, ...DAILY_MISSIONS].map((a) => a.kind).filter((k) => k !== 'packsOpened'), ...Object.keys(PLAYER_LEVELS?.xp ?? {}), ...Object.keys(REPEAT_REWARDS)]);
+  return new Set([
+    ...[...ACHIEVEMENTS, ...DAILY_MISSIONS].map((a) => a.kind).filter((k) => k !== 'packsOpened'),
+    ...Object.keys(PLAYER_LEVELS?.xp ?? {}),
+    ...Object.keys(REPEAT_REWARDS),
+    // Emblems' (services/emblems.ts; read here from the game, as that module needs this one).
+    ...(game.emblems ?? []).flatMap((e) => e.stats ?? []),
+  ]);
 }
 
 /** Player levels: no top level (see playerLevel). */
@@ -122,8 +130,14 @@ export interface PlayerLevelsDef {
   /** XP from level 2 to 3 (default: first + step); every level after costs `step` more than the one before. */
   next?: number;
   step: number;
-  /** In Gifts at every level up. */
+  /** In Gifts at every level up (but see packEvery). */
   reward: Reward;
+  /**
+   * Spaces `reward` out once levels come quickly: past level `after`, only every `every` levels get it
+   * (after 10, every 3: 13, 16, 19…); the levels in between give `between`. Unset: every level gets `reward`.
+   * The server works it out the same way (levelBaseReward in docs/yokai/current code/cloudscript.js).
+   */
+  packEvery?: { after: number; every: number; between: Reward };
   /** Cards (ids) that reaching a level gives on top of `reward`, one copy of each: { "2": [...] }. */
   cardsAt?: Record<string, string[]>;
 }
@@ -135,10 +149,18 @@ export function levelCards(n: number): Record<string, number> {
   return cards;
 }
 
+/** What reaching level `n` gives besides its cards: `reward`, or `between` on a level packEvery skips. */
+export function levelBaseReward(n: number): Reward {
+  const def = PLAYER_LEVELS!;
+  const spaced = def.packEvery;
+  return spaced && n > spaced.after && (n - spaced.after) % spaced.every !== 0 ? spaced.between : def.reward;
+}
+
 /** Everything reaching level `n` gives. */
 export function levelReward(n: number): Reward {
   const cards = levelCards(n);
-  return Object.keys(cards).length ? { ...PLAYER_LEVELS!.reward, cards } : PLAYER_LEVELS!.reward;
+  const base = levelBaseReward(n);
+  return Object.keys(cards).length ? { ...base, cards } : base;
 }
 
 export interface PlayerLevel {
@@ -195,7 +217,18 @@ export interface ItemDef {
   freePackHours?: number;
   /** Using one brings the next daily pick (services/pick.ts) this many hours sooner. */
   pickHours?: number;
+  /**
+   * A card sleeve: the back of a deck's cards in battle, picked per deck in the deck builder once owned. The game's
+   * card back with these changes (drawn in code, so a sleeve needs no art). Cosmetics are kept, never used up,
+   * and aren't listed in the inventory; the shop sells them once (ShopOffer.once).
+   */
+  sleeve?: Partial<CardBackStyle>;
+  /** A dice look: a deck's dice in battle get this pattern, picked per deck like a sleeve. */
+  dice?: DiceLook;
 }
+
+/** A cosmetic (sleeve or dice look): owned once, picked per deck. */
+export const isCosmetic = (item: ItemDef) => !!(item.sleeve || item.dice);
 
 /** Something the shop sells (GameDef economy.shop). */
 export interface ShopOffer {
@@ -204,6 +237,8 @@ export interface ShopOffer {
   reward: Reward;
   /** Ways to pay. `perMonth`: the most that can be bought that way in a calendar month; unset: no limit. */
   prices: ShopPrice[];
+  /** Bought once: sold out while the player has its items (a cosmetic). The server checks the same. */
+  once?: boolean;
 }
 
 export interface ShopPrice {
@@ -212,12 +247,21 @@ export interface ShopPrice {
   perMonth?: number;
 }
 
-/** A collection reward: own `percent`% of a set's pullable cards to claim `reward`. */
+/**
+ * A collection reward: own `percent`% of a set's pullable cards to get `reward`. With `group`, only that group's cards
+ * count (GameDef.collectionGroups, e.g. Yokai's elements and card kinds): a goal of its own, beside the set's bar.
+ * Rewards are claimed by themselves once reached (ui/celebrate.ts), with a window that says why.
+ */
 export interface MilestoneDef {
   id: string;
   setId: string;
   percent: number;
   reward: Reward;
+  group?: string;
+  /** Its name, e.g. "Every Fire card" (default: "{percent}% of the set"). */
+  title?: string;
+  /** A picture for it, under public/<game>/ (e.g. the element's icon). */
+  icon?: string;
 }
 
 const economy = game.economy;

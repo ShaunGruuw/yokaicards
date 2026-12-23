@@ -25,6 +25,8 @@ export interface SavedBattle {
   /** The coach's step, in the tutorial. */
   tut: number | null;
   diceColors: [string, string] | null;
+  /** The player's deck's sleeve and dice look (missing in battles saved before them). */
+  looks?: { sleeve?: string; diceLook?: string };
   benchView: [(number | null)[], (number | null)[]];
   damageDone: number;
   mvp: [string, number][];

@@ -32,6 +32,23 @@ export const FREE_PACKS = {
 /** Keep in step with TASK_REWARD in src/games/yokai/battle/taskStats.ts (the task names are TASKS in the CloudScript). */
 const CHALLENGE_TASK_REWARD = { ZE: 3 };
 
+/**
+ * A set's pullable cards in a collection group: its element, or its kind (yokai, clear, item, gear, supply). Keep in step
+ * with collectionGroups in src/games/yokai/index.ts and packPool in src/engine/services/roll.ts.
+ */
+export function groupCards(cards, setId, group) {
+  const ids = cards.filter((c) => c.setId === setId && !c.adminOnly && c.rarity !== 'unique' && (c.element === group || c.element2 === group || c.kind === group)).map((c) => c.id);
+  if (!ids.length) throw new Error(`Collection group ${group} has no cards in ${setId}`);
+  return ids;
+}
+
+/** Does this pack drop this card? Same as localPack in src/games/yokai/index.ts. */
+function packHas(p, c) {
+  // A pack with moreSets (the Level-up pack) drops every card of its sets, whatever their "packs" says.
+  if (p.moreSets) return c.setId === p.setId || p.moreSets.includes(c.setId);
+  return c.setId === p.setId && (!c.packs || c.packs.includes(p.id));
+}
+
 export async function build() {
   const cards = await readJson('src/games/yokai/cards.json');
   const packs = await readJson('src/games/yokai/packs.json');
@@ -73,19 +90,20 @@ export async function build() {
     gifts: (await readJson('src/games/yokai/gifts.json')).map(({ id, title, message, reward, from, until }) => ({ id, title, message, reward, from, until })),
     // Without the texts and links: only the client shows them.
     achievements: economy.achievements.filter((a) => !closed.has(a.kind)).map(({ id, kind, target, reward }) => ({ id, kind, target, reward })),
-    playerLevels: { xp: Object.fromEntries(Object.entries(economy.playerLevels.xp).filter(([stat]) => !closed.has(stat))), first: economy.playerLevels.first, next: economy.playerLevels.next, step: economy.playerLevels.step, reward: economy.playerLevels.reward, cardsAt: economy.playerLevels.cardsAt },
+    playerLevels: { xp: Object.fromEntries(Object.entries(economy.playerLevels.xp).filter(([stat]) => !closed.has(stat))), first: economy.playerLevels.first, next: economy.playerLevels.next, step: economy.playerLevels.step, reward: economy.playerLevels.reward, packEvery: economy.playerLevels.packEvery, cardsAt: economy.playerLevels.cardsAt },
     duplicateShells: economy.duplicatePayout,
     rules: {
       pity: { packs: economy.pity.packs, minRarity: economy.pity.minRarity },
       historySize: economy.historySize,
     },
-    milestones: economy.milestones,
+    // A group goal names its cards, so the CloudScript needn't know the groups (collectionGroups in src/games/yokai/index.ts).
+    milestones: economy.milestones.map(({ id, setId, percent, reward, group }) => ({ id, setId, percent, reward, ...(group ? { cards: groupCards(cards, setId, group) } : {}) })),
     packs: Object.fromEntries(
-      // A pack drops the cards whose "packs" names it, plus the ones with no "packs"
-      // (the same rule as localPack in src/games/yokai/index.ts).
+      // A pack drops its set's cards whose "packs" names it, plus the ones with no "packs"; a pack with moreSets also drops
+      // every card of those sets (the same rule as localPack in src/games/yokai/index.ts).
       packs.map((p) => [
         p.id,
-        { setId: p.setId, name: p.name, ...(p.shopOnly ? { shopOnly: true } : {}), prices: p.prices, slots: p.slots, cards: cards.filter((c) => c.setId === p.setId && !c.adminOnly && (!c.packs || c.packs.includes(p.id))).map((c) => c.id) },
+        { setId: p.setId, ...(p.moreSets ? { moreSets: p.moreSets } : {}), name: p.name, ...(p.shopOnly ? { shopOnly: true } : {}), prices: p.prices, slots: p.slots, cards: cards.filter((c) => !c.adminOnly && packHas(p, c)).map((c) => c.id) },
       ]),
     ),
   };

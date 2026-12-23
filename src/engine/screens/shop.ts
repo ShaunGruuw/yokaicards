@@ -1,4 +1,5 @@
-import { assetUrl } from '../cards/faceRenderer';
+import { assetUrl, canvasToUrl, getSleeveBack, scaleCanvas } from '../cards/faceRenderer';
+import { dieFacePicture } from '../scene/dice';
 import type { AppContext } from '../context';
 import { formatAmount, getCurrency, getItem, PAY_ORDER, PICK_ITEM, SHOP, type Reward, type ShopOffer, type ShopPrice } from '../data/economy';
 import { PACKS } from '../data/catalog';
@@ -60,7 +61,7 @@ export class ShopScreen implements Screen {
       const li = document.createElement('li');
       li.className = 'player-panel shop-offer';
       const name = document.createElement('h3');
-      name.textContent = giftRewardText(offer.reward);
+      name.textContent = offerName(offer);
       const ways = document.createElement('div');
       ways.className = 'shop-ways';
       for (const price of offer.prices) {
@@ -80,10 +81,11 @@ export class ShopScreen implements Screen {
         ways.append(way);
         updates.push(() => {
           const ready = backend.status === 'ready';
-          const left = shopLeft(backend.state.shop, offer, price, Date.now());
+          const left = shopLeft(backend.state.shop, offer, price, Date.now(), backend.state.items);
           b.disabled = !ready || left < 1;
           let text = t('shop.left', { n: left, max: price.perMonth ?? 0 });
           if (!ready) text = '…';
+          else if (offer.once) text = left < 1 ? t('shop.owned') : t('shop.once');
           else if (left === Infinity) text = t('shop.noLimit');
           else if (left < 1) text = t('shop.soldOut');
           if (limit.textContent !== text) limit.textContent = text;
@@ -185,7 +187,7 @@ export class ShopScreen implements Screen {
   private openBuy(offer: ShopOffer, price: ShopPrice) {
     const { backend } = this.ctx;
     const currency = getCurrency(price.currency).name;
-    const what = giftRewardText(offer.reward);
+    const what = offerName(offer);
     const num = (x: number) => x.toLocaleString(lang());
     let n = 1;
     let busy = false;
@@ -229,7 +231,7 @@ export class ShopScreen implements Screen {
 
     const render = () => {
       const have = backend.state.balances[price.currency] ?? 0;
-      const left = shopLeft(backend.state.shop, offer, price, Date.now());
+      const left = shopLeft(backend.state.shop, offer, price, Date.now(), backend.state.items);
       const max = Math.min(MAX_AT_ONCE, left, Math.floor(have / price.price));
       n = Math.max(1, Math.min(n, max));
       count.textContent = num(n);
@@ -239,7 +241,7 @@ export class ShopScreen implements Screen {
       go.disabled = busy || backend.status !== 'ready' || max < 1;
       const youHave = t('shop.have', { amount: formatAmount(price.currency, have) });
       if (message) note.textContent = message;
-      else if (left < 1) note.textContent = t('shop.soldOut');
+      else if (left < 1) note.textContent = offer.once ? t('shop.owned') : t('shop.soldOut');
       else if (max < 1) note.textContent = `${t('shop.short', { currency })} · ${youHave}`;
       else note.textContent = youHave;
     };
@@ -273,13 +275,22 @@ function timesReward(reward: Reward, n: number): Reward {
   return Object.fromEntries(Object.entries(reward).map(([k, v]) => [k, times(v)]));
 }
 
-/** The offer's picture: the first item it gives. */
+/** The offer's picture: the first item it gives (a sleeve or dice look: drawn as it looks). */
 function offerIcon(offer: ShopOffer): HTMLElement[] {
   const id = Object.keys(offer.reward.items ?? {})[0];
   if (!id) return [];
+  const item = getItem(id);
   const img = document.createElement('img');
-  img.className = 'shop-icon';
-  img.src = assetUrl(getItem(id).icon);
+  img.className = `shop-icon${item.sleeve ? ' sleeve' : item.dice ? ' dice' : ''}`;
   img.alt = '';
+  if (item.sleeve) void getSleeveBack(item.id, item.sleeve).then((c) => canvasToUrl(scaleCanvas(c, 120))).then((url) => (img.src = url));
+  else if (item.dice) void canvasToUrl(dieFacePicture(item.dice)).then((url) => (img.src = url));
+  else img.src = assetUrl(item.icon);
   return [img];
+}
+
+/** A cosmetic's own name ("Fox Fire sleeve"); anything else, what it gives ("30 Toki Lantern"). */
+function offerName(offer: ShopOffer): string {
+  const id = Object.keys(offer.reward.items ?? {})[0];
+  return offer.once && id ? getItem(id).name : giftRewardText(offer.reward);
 }

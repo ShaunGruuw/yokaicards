@@ -1,8 +1,8 @@
 import { game } from '@game';
-import { achievementProgress, ACHIEVEMENTS, currentReward, DAILY_MISSIONS, formatAmount, levelCards, levelReward, packPoints, playerLevel, PLAYER_LEVELS, rewardCurrencies, type AchievementDef, type Reward } from '../data/economy';
+import { achievementProgress, ACHIEVEMENTS, type MilestoneDef, currentReward, DAILY_MISSIONS, formatAmount, levelCards, levelReward, packPoints, playerLevel, PLAYER_LEVELS, rewardCurrencies, type AchievementDef, type Reward } from '../data/economy';
 import { getCard, getPack } from '../data/catalog';
 import { getCurrency, ITEMS } from '../data/economy';
-import { milestoneSets, rewardText, setProgress, type PlayerState } from './Backend';
+import { milestonesToClaim, rewardText, type MilestoneState, type PlayerState } from './Backend';
 import { lang, t } from '../text';
 
 /** A gift for every player (src/games/<game>/gifts.json; also title data "gifts" on the server). */
@@ -65,12 +65,8 @@ export function giftsToClaim(state: PlayerState, now = Date.now()): GiftItem[] {
       items.push({ id: `mail:${g.id}`, kind: 'mail', from: t('gifts.devFrom'), title: g.title, message: g.message ?? '', reward: g.reward, at: g.sentAt });
     }
   }
-  for (const setId of milestoneSets()) {
-    for (const m of setProgress(state, setId).milestones) {
-      if (m.reached && !m.claimed) {
-        items.push({ id: m.def.id, kind: 'milestone', from: t('gifts.milestoneFrom'), title: t('gifts.milestoneTitle', { pct: m.def.percent }), message: t('gifts.milestoneMessage', { n: m.required }), reward: m.def.reward, at: 1 });
-      }
-    }
+  for (const m of milestonesToClaim(state)) {
+    items.push({ id: m.def.id, kind: 'milestone', from: t('gifts.milestoneFrom'), title: milestoneTitle(m.def), message: milestoneWhy(m), reward: m.def.reward, at: 1 });
   }
   if (PLAYER_LEVELS) {
     // A level-up gift for every level reached.
@@ -87,6 +83,16 @@ export function giftsToClaim(state: PlayerState, now = Date.now()): GiftItem[] {
     }
   }
   return items.sort((a, b) => b.at - a.at);
+}
+
+/** A collection reward's name: its own, or "25% of the set collected". */
+export function milestoneTitle(def: MilestoneDef): string {
+  return def.title ?? t('gifts.milestoneTitle', { pct: def.percent });
+}
+
+/** Why it was earned: "You own all 26 cards." / "You own 77+ different cards." */
+export function milestoneWhy(m: MilestoneState): string {
+  return m.def.percent >= 100 ? t('gifts.milestoneAll', { n: m.total }) : t('gifts.milestoneMessage', { n: m.required });
 }
 
 /** A mission and how far the player is. */

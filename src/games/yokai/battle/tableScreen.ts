@@ -23,7 +23,7 @@ import { giftRewardParts, giftRewardText } from '../../../engine/services/gifts'
 import { ICONS } from '../../../engine/ui/icons';
 import { openPendingGift } from '../../../engine/ui/giftFlow';
 import { askYesNo } from '../../../engine/ui/modal';
-import { ACHIEVEMENTS, addRewards, playerLevel, type Reward } from '../../../engine/data/economy';
+import { ACHIEVEMENTS, addRewards, ITEMS, playerLevel, type Reward } from '../../../engine/data/economy';
 import './battle.css';
 import { whoActs } from '../../../engine/battle/ai';
 import { thinkAlong } from '../../../engine/battle/think';
@@ -31,21 +31,26 @@ import { Battle, copying } from '../../../engine/battle/rules';
 import { rememberMessages } from '../../../engine/battle/words';
 import { ANY, type Action, type AttackDef, type BattleState, type ClearDef, type Condition, type Die, type InPlay, type LogEntry, type RollShown, type Side } from '../../../engine/battle/types';
 import { CardTable, type Outcome, type Sticker, type TableItem } from '../../../engine/cards/cardTable';
-import { assetUrl, getCardFace, statFootBox, statRowBox } from '../../../engine/cards/faceRenderer';
+import { assetUrl, FACE_H, FACE_W, getCardFace, getSleeveBack, statFootBox, statRowBox } from '../../../engine/cards/faceRenderer';
+import { createBackTexture } from '../../../engine/cards/cardMesh';
+import type * as THREE from 'three';
 import { getCard, PACKS } from '../../../engine/data/catalog';
 import { isAdmin } from '../../../engine/services/mode';
 import { game } from '@game';
 import agesJson from '../ages.json';
 import type { AppContext } from '../../../engine/context';
 import { navigate, type Screen } from '../../../engine/router';
-import { DiceRoller, type DieFace, type DieKind } from '../../../engine/scene/dice';
+import { DiceRoller, type DieColor, type DieFace, type DieKind } from '../../../engine/scene/dice';
+import { MatDice, type MatDie } from '../../../engine/scene/matDice';
 import { DIE_RANGE } from '../../../engine/battle/dice';
 import { getElement } from '../elements';
 import { faceRows, underAttack } from '../faceRows';
 import { battleRules, parseProblems } from './cards';
 import { buildPlayers, CHALLENGES, diceColors, challengeChoice, challengeName, challengeMission, CHALLENGE_SETS, challengesOf, challengeTasks, challengeXp, deckChoices, deckMeets, npcChoices, tasksMet, type Challenge, type ChallengeTask } from './setup';
 import { TASK_REWARD, taskMission, taskStat } from './taskStats';
-import { endStreakBattle, levelChoice, levelDecks, levelName, levelStats, levelTasks, RANDOM_LEVELS, startStreakBattle, streakOf, winReward, type RandomLevel } from './randomBattle';
+import { endStreakBattle, levelChoice, levelDecks, levelName, levelStats, levelTasks, RANDOM_LEVELS, startStreakBattle, streakOf, streakStatsAt, streakTasks, winReward, type RandomLevel } from './randomBattle';
+import { wonWithStat } from '../emblems';
+import { holdCelebrations } from '../../../engine/ui/celebrate';
 import { deckTile, openDeckSheet, paintTiles } from './deckPicker';
 import { storageKey } from '../../../engine/services/storage';
 import { BattleFx } from './fx';
@@ -89,6 +94,8 @@ interface Fact {
   name: string;
   /** What it does, in full. */
   text: string;
+  /** false: not on the card's side on the mat, only on its chip (a 3D die on the mat shows it there instead). */
+  onMat?: false;
 }
 
 function factsOf(b: Battle, ip: InPlay): Fact[] {
@@ -121,6 +128,8 @@ function factsOf(b: Battle, ip: InPlay): Fact[] {
     const t = Math.max(1, Math.ceil((r.turn - s.turn) / 2));
     out.push({ icon: `<span class="bt3-status heal">${statusArt(HEAL_ART)}<b>${t}</b></span>`, name: tx('battle.healLater'), text: t === 1 ? tx('battle.healNext', { n: r.n }) : tx('battle.healIn', { n: r.n, t }) });
   }
+  // A Doom die: the number it shows now; it runs out after 1. On the mat it's a 3D die (syncMatDice), so only its chip shows it.
+  if (ip.doom) out.push({ icon: `<span class="bt3-status doom"><i>${ip.doom.left}</i></span>`, name: tx('battle.doom'), text: tx('battle.doomInfo', { left: ip.doom.left, n: ip.doom.n }), onMat: false });
   if (ip.protectedUntil >= s.turn && s.turn) out.push({ icon: '<span>🛡</span>', name: tx('battle.protected'), text: tx('battle.protectedInfo') });
   const lasting = b.lastingText(ip).map(says);
   if (lasting.length) out.push({ icon: '<span class="bt3-lasting">⏳</span>', name: tx('battle.lasting'), text: lasting.map((x) => x[0].toUpperCase() + x.slice(1)).join('\n') });
@@ -183,7 +192,7 @@ const gearIcon = (id: string) => `<img class="bt3-gear" src="${assetUrl(getCard(
 
 /** Down a card's side: its Gear, conditions, what can't affect it, healing on its way, and a sign for protection and for effects that last a while. */
 function tokensHtml(b: Battle, ip: InPlay): string {
-  return `<div class="bt3-tokens">${factsOf(b, ip).map((f) => `<span class="bt3-token" title="${esc(`${f.name}: ${f.text}`)}">${f.icon}</span>`).join('')}</div>`;
+  return `<div class="bt3-tokens">${factsOf(b, ip).filter((f) => f.onMat !== false).map((f) => `<span class="bt3-token" title="${esc(`${f.name}: ${f.text}`)}">${f.icon}</span>`).join('')}</div>`;
 }
 
 async function drawFace(canvas: HTMLCanvasElement, id: string) {
@@ -212,6 +221,9 @@ async function drawFace(canvas: HTMLCanvasElement, id: string) {
 const activeZone = (side: Side) => `${SIDE[side]}-active`;
 const benchZone = (side: Side, i: number) => `${SIDE[side]}-bench-${i}`;
 const yKey = (uid: number) => `y${uid}`;
+/** The mat dice's colours: the Doom die dark and ominous, Ward Dice's d4 shrine green. */
+const DOOM_DIE = '#4b2a6e';
+const WARD_DIE = '#2f8f7f';
 
 type Mode =
   | { k: 'idle' }
@@ -235,6 +247,9 @@ export class BattleTableScreen implements Screen {
   private back: HTMLElement | null = null;
   private table: CardTable | null = null;
   private dice: DiceRoller | null = null;
+  /** Dice that stay on the mat beside an Active yokai (its Doom die, a ward's turns left), and the cards they're on now. */
+  private matDice: MatDice | null = null;
+  private matKeys = new Set<string>();
   private battle: Battle | null = null;
   /** When the turn ribbon is gone (performance.now()): nobody moves before then. */
   private bannerUntil = 0;
@@ -289,6 +304,10 @@ export class BattleTableScreen implements Screen {
   private diceTimer: ReturnType<typeof setTimeout> | null = null;
   /** Each side's dice colour (its deck's), by side; null: the dice's own colours (the tutorial). */
   private diceColors: [string, string] | null = null;
+  /** The player's deck's card sleeve and dice look (item ids; shop cosmetics), used only while the player owns them. */
+  private looks: { sleeve?: string; diceLook?: string } = {};
+  /** The sleeve's back texture, drawn once it loads. */
+  private sleeveTex: { id: string; tex: THREE.Texture } | null = null;
   /** The recorded beat being drawn (a checkup's damage sounds like its condition, not a blow). */
   private beat: 'hit' | 'checkup' | 'ko' | null = null;
   private ro: ResizeObserver | null = null;
@@ -371,6 +390,11 @@ export class BattleTableScreen implements Screen {
     this.table = null;
     this.dice?.dispose();
     this.dice = null;
+    this.matDice?.dispose();
+    this.matDice = null;
+    this.sleeveTex?.tex.dispose();
+    this.sleeveTex = null;
+    this.matKeys.clear();
     this.fx?.dispose();
     this.fx = null;
     this.ro?.disconnect();
@@ -378,6 +402,7 @@ export class BattleTableScreen implements Screen {
     this.back?.remove();
     this.back = null;
     document.body.classList.remove('battle-on');
+    holdCelebrations('battle', false);
     this.battle = null;
     this.busy = false;
   }
@@ -474,7 +499,7 @@ export class BattleTableScreen implements Screen {
   /** Claims every reward reached at a level; gives what they were. */
   private async claimLevel(level: RandomLevel): Promise<Reward[]> {
     const got: Reward[] = [];
-    for (const task of levelTasks(this.ctx, level)) {
+    for (const task of [...levelTasks(this.ctx, level), ...streakTasks(this.ctx, level)]) {
       if (!task.claimable) continue;
       if (!(await this.claim(task.id))) break;
       got.push(task.reward);
@@ -847,6 +872,7 @@ export class BattleTableScreen implements Screen {
         loadVoice(COACH_LINES);
         this.auto = false;
         this.diceColors = null;
+        this.looks = {};
       } else {
         const choices = deckChoices(this.ctx);
         const choice = choices.find((c) => c.id === this.settings.deck && !c.problem) ?? choices.find((c) => !c.problem);
@@ -859,6 +885,7 @@ export class BattleTableScreen implements Screen {
         this.myDeck = [...players[ME].deck];
         this.battle = new Battle(battleRules, { seed: this.seed, players });
         this.diceColors = diceColors(choice, npc);
+        this.looks = { sleeve: choice.sleeve, diceLook: choice.diceLook };
         if (this.level) startStreakBattle(this.level);
         // A character's challenge (opponents.ts): she says hello.
         const opponent = opponentOf(this.challenge?.id);
@@ -890,6 +917,37 @@ export class BattleTableScreen implements Screen {
     this.buildBoard();
   }
 
+  /** One of the player's cosmetics by id, if they still own it. */
+  private ownedLook(id: string | undefined) {
+    const item = id ? ITEMS.find((i) => i.id === id) : undefined;
+    return item && (this.ctx.backend.state.items[item.id] ?? 0) > 0 ? item : null;
+  }
+
+  /** The player's card sleeve as a texture (drawn into it once it loads), or null for the game's back. */
+  private sleeveBack(): THREE.Texture | null {
+    const item = this.ownedLook(this.looks.sleeve);
+    if (!item?.sleeve) return null;
+    if (this.sleeveTex?.id !== item.id) {
+      this.sleeveTex?.tex.dispose();
+      const canvas = document.createElement('canvas');
+      canvas.width = FACE_W;
+      canvas.height = FACE_H;
+      const tex = createBackTexture(canvas, this.ctx.anisotropy);
+      this.sleeveTex = { id: item.id, tex };
+      void getSleeveBack(item.id, item.sleeve).then((back) => {
+        canvas.getContext('2d')!.drawImage(back, 0, 0, FACE_W, FACE_H);
+        tex.needsUpdate = true;
+      });
+    }
+    return this.sleeveTex.tex;
+  }
+
+  /** A side's dice: the player's dice look if they have one, else the side's colour. */
+  private dieColor(who: Side): DieColor | undefined {
+    const look = who === ME ? this.ownedLook(this.looks.diceLook)?.dice : undefined;
+    return look ?? this.diceColors?.[who];
+  }
+
   // ------------------------------------------------------------------ leaving and coming back
 
   /** Keeps the battle on this device as it is now (saved.ts). */
@@ -901,6 +959,7 @@ export class BattleTableScreen implements Screen {
       level: this.level,
       tut: this.tut,
       diceColors: this.diceColors,
+      looks: this.looks,
       benchView: this.benchView,
       damageDone: this.damageDone,
       mvp: [...this.mvp],
@@ -926,6 +985,7 @@ export class BattleTableScreen implements Screen {
     this.auto = false;
     this.seed = saved.seed;
     this.diceColors = saved.diceColors;
+    this.looks = saved.looks ?? {};
     this.benchView = saved.benchView;
     this.damageDone = saved.damageDone;
     this.mvp = new Map(saved.mvp);
@@ -987,6 +1047,8 @@ export class BattleTableScreen implements Screen {
   private buildBoard() {
     const el = this.el!;
     document.body.classList.add('battle-on');
+    // Reward windows (collection rewards, emblems) wait until the battle is left.
+    holdCelebrations('battle', true);
     el.className = 'screen bt3 bt3-game';
     // A character's challenge (opponents.ts): on a phone her hand fans tighter, leaving room for her head.
     if (opponentOf(this.challenge?.id)) el.classList.add('vs-opponent');
@@ -1054,6 +1116,8 @@ export class BattleTableScreen implements Screen {
     this.ro.observe(el);
 
     const table = new CardTable(this.ctx, {
+      // The player's side wears their deck's sleeve; the NPC's keeps the game's back, so the two can be told apart.
+      backFor: (zone) => (zone && !zone.startsWith(`${SIDE[NPC]}-`) && zone !== 'realm' ? this.sleeveBack() : null),
       canLift: (zone) => this.canLift(zone),
       lifted: (zone, item) => {
         this.highlightDrops(zone, item);
@@ -1083,6 +1147,7 @@ export class BattleTableScreen implements Screen {
     table.addZone('play', el.querySelector<HTMLElement>('.bt3-side.me')!, { kind: 'target' });
     this.table = table;
     this.dice = new DiceRoller(el.querySelector<HTMLElement>('.bt3-dice')!);
+    this.matDice = new MatDice(this.ctx.stage);
     // The Status Die's pictures, so they're there by the first roll.
     for (const art of Object.values(STATUS_ART)) statusImage(art);
 
@@ -1379,6 +1444,38 @@ export class BattleTableScreen implements Screen {
     this.drawMid();
     if (this.focusUid !== null) this.openFocus(this.focusUid);
     this.placeMats();
+    this.syncMatDice();
+  }
+
+  /** The dice on the mat beside each Active yokai: its Doom die on the number it shows, and Ward Dice's d4 on the turns it has left. */
+  private syncMatDice() {
+    const b = this.battle;
+    const table = this.table;
+    const mat = this.matDice;
+    if (!b || !table || !mat) return;
+    const s = b.state;
+    const seen = new Set<string>();
+    for (const side of [ME, NPC]) {
+      const ip = s.players[side].active;
+      if (!ip) continue;
+      const key = yKey(ip.uid);
+      seen.add(key);
+      const dice: MatDie[] = [];
+      const shape = (d: Die | undefined): DieKind | null => (d && d !== '2d6' ? d : null);
+      const fits = (k: DieKind, n: number) => Math.min(Math.max(1, n), DIE_RANGE[k][1]);
+      if (ip.doom) {
+        const k = shape(ip.doom.die) ?? 'd6';
+        dice.push({ kind: k, value: fits(k, ip.doom.left), color: DOOM_DIE });
+      }
+      for (const l of ip.lasting ?? []) {
+        const k = shape(l.die);
+        // The opponent's turns left, this one included while it's theirs.
+        if (k && l.until !== null && l.until >= s.turn) dice.push({ kind: k, value: fits(k, Math.ceil((l.until - s.turn + 1) / 2)), color: WARD_DIE });
+      }
+      mat.set(key, dice, () => table.rectOf(activeZone(side), key));
+    }
+    for (const key of this.matKeys) if (!seen.has(key)) mat.set(key, []);
+    this.matKeys = seen;
   }
 
   /** Cards the player didn't drag fly to where they went: NPC plays, draws, knock-outs, moves. */
@@ -2001,7 +2098,8 @@ export class BattleTableScreen implements Screen {
     const need = (r: RollShown) => (r.min === undefined ? '' : r.min === r.max ? `${r.min}` : r.max! >= dieMax(r.die) ? `${r.min}+` : `${r.min}–${r.max}`);
     const total = (r: RollShown) => r.faces.reduce((x, y) => x + y, 0);
     const r0 = rolls[0];
-    if (rolls.length > 1) title.innerHTML = `<b>${tx('battle.whoFirst')}</b><small>${tx('battle.whoFirstHint')}</small>`;
+    if (rolls.length > 1 && r0.contest) title.innerHTML = `<b>${tx('battle.duel', { die: r0.die.toUpperCase() })}</b><small>${tx('battle.duelHint')}</small>`;
+    else if (rolls.length > 1) title.innerHTML = `<b>${tx('battle.whoFirst')}</b><small>${tx('battle.whoFirstHint')}</small>`;
     else if (r0.conditions) title.innerHTML = `<b>${r0.with ? tx('battle.rollsStatusAnd', { who: name(r0.who), die: r0.with.die.toUpperCase() }) : tx('battle.rollsStatus', { who: name(r0.who) })}</b>`;
     else if (r0.each && !r0.checkup) title.innerHTML = `<b>${tx('battle.rollsMany', { who: name(r0.who), n: r0.faces.length, die: r0.die.toUpperCase() })}</b><small>${tx('battle.eachHit', { need: need(r0) })}</small>`;
     else if (r0.checkup) {
@@ -2026,11 +2124,11 @@ export class BattleTableScreen implements Screen {
     if (rolls.length === 1 && r0.who === NPC) ov.insertAdjacentHTML('beforeend', `<div class="bt3-dice-wait">${tx('battle.npcRolling')}</div>`);
     ov.classList.add('on');
     // Each side rolls dice of its deck's colour.
-    const rows: { kind: DieKind; value: number; color?: string; faces?: DieFace[] }[][] = rolls.map((r) => r.faces.map((value) => ({ kind: (r.die === '2d6' ? 'd6' : r.die) as DieKind, value: Math.min(value, dieMax(r.die === '2d6' ? 'd6' : r.die)), color: this.diceColors?.[r.who] })));
+    const rows: { kind: DieKind; value: number; color?: DieColor; faces?: DieFace[] }[][] = rolls.map((r) => r.faces.map((value) => ({ kind: (r.die === '2d6' ? 'd6' : r.die) as DieKind, value: Math.min(value, dieMax(r.die === '2d6' ? 'd6' : r.die)), color: this.dieColor(r.who) })));
     // The Status Die has a condition on each face; a die rolled with it lands beside it.
     if (r0.conditions) {
       rows[0][0].faces = this.statusFaces(r0.conditions);
-      if (r0.with) rows[0].push(...r0.with.faces.map((value) => ({ kind: r0.with!.die as DieKind, value, color: this.diceColors?.[r0.who] })));
+      if (r0.with) rows[0].push(...r0.with.faces.map((value) => ({ kind: r0.with!.die as DieKind, value, color: this.dieColor(r0.who) })));
     }
     rollSound(rows.flat().map((d) => d.kind));
     await this.dice!.roll(rows, fast);
@@ -2042,7 +2140,8 @@ export class BattleTableScreen implements Screen {
     } else if (rolls.length > 1) {
       rolls.forEach((r, i) => (rowsEl.children[i].querySelector('span')!.textContent = String(total(r))));
       const [a, c] = rolls.map(total);
-      result.textContent = tx(a === c ? 'battle.tie' : rolls[a > c ? 0 : 1].who === ME ? 'battle.youFirst' : 'battle.npcFirst');
+      const won = a === c ? null : rolls[a > c ? 0 : 1].who;
+      result.textContent = r0.contest ? tx(won === null ? 'battle.duelTie' : won === ME ? 'battle.duelYou' : 'battle.duelNpc') : tx(won === null ? 'battle.tie' : won === ME ? 'battle.youFirst' : 'battle.npcFirst');
     } else if (r0.each && r0.checkup) {
       // Every die has to succeed.
       result.textContent = tx(r0.ok ? 'battle.success' : 'battle.miss', { n: r0.faces.join(' · ') });
@@ -3230,6 +3329,8 @@ export class BattleTableScreen implements Screen {
       void backend.addStat('battlesPlayed');
       if (won) void backend.addStat('battlesWon');
       else if (s.winner === null) void backend.addStat('battlesDrawn');
+      // Each element the deck made ki from, for its mission and emblem (emblems.ts).
+      if (won && !this.tutorialMode) for (const e of new Set(s.players[ME].kiTypes)) void backend.addStat(wonWithStat(e));
     }
     // A challenge beaten for the first time: counted once (its stat gives its XP), and its reward
     // claimed now (shown on the result panel). Beaten again: a flat bonus (economy.json
@@ -3261,9 +3362,11 @@ export class BattleTableScreen implements Screen {
       const counts = Array.from({ length: s.players[ME].points }, () => backend.addStat(stat.points));
       // The first win has its own reward (claimed below); later ones pay as they're counted.
       const win = won ? backend.addStat(stat.wins) : Promise.resolve(null);
-      this.levelWin = Promise.all(counts)
-        .then(() => win)
-        .then(async (paid) => [...(paid ? [paid] : []), ...(await this.claimLevel(level))]);
+      // A streak reaching 3, 5 or 10 (and every 10 after): a reward the first time, Zeni after (economy.json "rbs-…").
+      const streaks = won ? streakStatsAt(level, streakOf(level).now).map((n) => backend.addStat(n)) : [];
+      this.levelWin = Promise.all([...counts, ...streaks])
+        .then(async (paidStreaks) => [await win, ...paidStreaks.slice(counts.length)])
+        .then(async (paid) => [...paid.filter((r): r is Reward => !!r), ...(await this.claimLevel(level))]);
     }
     const after = playerLevel(backend.state.stats);
     this.xpGot = { n: after.xp - before.xp, level: after.level, up: after.level > before.level };

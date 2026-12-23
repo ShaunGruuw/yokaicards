@@ -9,7 +9,7 @@ import {
   exchangeCards,
   exchangeCost,
   Listeners,
-  setProgress,
+  milestoneState,
   type Backend,
   type BuyResult,
   type OpenResult,
@@ -174,7 +174,7 @@ export class LocalBackend implements Backend {
   async claimMilestone(id: string) {
     const def = MILESTONES.find((m) => m.id === id);
     if (!def) throw new Error(`Unknown reward ${id}`);
-    const m = setProgress(this.state, def.setId).milestones.find((x) => x.def.id === id)!;
+    const m = milestoneState(this.state, def);
     if (m.claimed) throw new Error(t('errors.claimed'));
     if (!m.reached) throw new Error(t('errors.collectFirst', { n: m.required }));
     const data = this.store.load();
@@ -248,7 +248,7 @@ export class LocalBackend implements Backend {
     if (!offer || !price || !(Number.isInteger(count) && count >= 1 && count <= 999)) throw new Error(t('errors.wrong'));
     const data = this.store.load();
     const now = Date.now();
-    if (count > shopLeft(data.shop, offer, price, now)) throw new Error(t('errors.shopLimit'));
+    if (count > shopLeft(data.shop, offer, price, now, data.items)) throw new Error(t(offer.once ? 'errors.shopOwned' : 'errors.shopLimit'));
     const have = data.balances[currency] ?? 0;
     if (have < price.price * count) throw new Error(t('shop.short', { currency: getCurrency(currency).name }));
     data.balances[currency] = have - price.price * count;

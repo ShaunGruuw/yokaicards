@@ -82,6 +82,11 @@ A 50% chance is **the upper half of a die** (4–6 on a d6, 5–8 on a d8, 11–
 
 Attack text can also use d4, d8, d10, d12, d20 and 2d6, with any range ("On 2–4", "On 20"), so a new card can have odds other than 50%. One roll can also have several ranges, each with its own effect ("Roll a d20. On 11–15, X. On 16–20, Y."); the faces no range names do nothing. Two ranges that share the whole die between them are a plain success or not. The element Clear cards (below) use all six dice.
 
+The rules also know these dice, though no card of ours uses them yet (23 December 2026):
+
+- **Both players roll:** "Each player rolls a d6. If yours is higher, X. If theirs is, Y." A tie does nothing; the second sentence can be left out. Both dice show on the dice screen.
+- **You pick the die:** "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage." The pick comes before the damage. Every die is worth the same on average (a d4 hits 1 in 4 for 40, a d20 1 in 20 for 200), so it's a choice between safe and a long shot.
+
 ### Conditions
 
 | Condition | What it does |
@@ -100,6 +105,12 @@ The rules also know these, though no card of ours uses them yet:
 - **Deep sleep:** several d6, and all of them must be 4–6 to wake up.
 - A condition on yourself or on both Actives, a random one it doesn't have, or your choice of two.
 - A yokai that can't be affected, by any condition or by one of them. It loses the ones it has at once.
+- **The whole side:** "On the Bench, your Ice yokai can't be Frozen." (or "can't be affected by any conditions"), for every yokai of yours of that element (or all of them) while this one is on the Bench.
+- **Answers to immunities:** "Nothing can stop this attack's conditions." after a condition: it lands on a yokai that can't be affected by it, and stays until it ends the usual ways (`through`). "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage." (the filter `immune`).
+- **Rolling to resist:** "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't." On Gear: "When a condition would affect the yokai this is on, roll a d6. On 4–6, it doesn't." Not for a condition it already has, nor one from "Nothing can stop…".
+- **Using up a condition:** "Remove Burned from your opponent's Active yokai. If you did, this attack does 50 more damage." (any condition; the second sentence can be left out).
+- **Spreading:** "If this attack knocks out a Poisoned yokai, your opponent's new Active yokai is now Poisoned." It lands once the new Active is in.
+- **Moving them:** "Move all of this yokai's conditions to your opponent's Active yokai." The ones it can't have are lost; a strong poison stays strong.
 
 #### More conditions (since 15 December 2026)
 
@@ -126,6 +137,29 @@ Where they are in Jōmon:
 
 Frozen joins Asleep, Paralyzed and Confused: one of the four at a time. The others stack with anything. "The usual ways" are the ones every condition has: moving to the Bench, a Clear card, or a card that cures conditions.
 
+#### Resistance after recovering (since 23 December 2026)
+
+When Asleep, Paralyzed or Frozen ends on its own (it wakes, the paralysis wears off, it thaws at the checkup or an attack breaks the ice), the yokai can't get that condition again for one of the opponent's turns: their next turn, or the current one if their attack broke the ice. It's an immunity that lasts (a chip with the immunity icon). A card that cures it gives none, and the other conditions give none. Why: no yokai stays locked for the whole battle (`shakeOff` in `rules.ts`; `docs/yokai/patch-notes/2026-12-23.md`).
+
+#### Element reactions (since 23 December 2026)
+
+An attack whose attacker is of an element can react with a condition on the Active it hits. The bonus counts like weakness, and the attack button's preview shows it. Only attacks that do damage to the Active react.
+
+| Attacker | Defender | What happens |
+|---|---|---|
+| Fire | Frozen | 30 more damage, and it thaws |
+| Water | Burned | The burn is put out (which helps the defender) |
+| Ice | Burned | 20 more damage, and the burn is put out |
+| Shadow | Afraid | 20 more damage |
+| Lightning | Paralyzed | 20 more damage |
+| Wood | Slowed | 20 more damage |
+| Earth | Asleep | 20 more damage, and it wakes up |
+| Wind | Burned | 20 more damage (the burn stays) |
+| Toxic | Bleeding | 20 more damage |
+| Light | Afflicted | 20 more damage, and the curse lifts |
+
+Every element has one; Burned has three (Water and Ice put it out, Wind fans it). The bonus comes after weakness and before armor, and a reaction that ends the condition does it after the damage, so Light still gets Afflicted's 10. Waking up or a lifted curse from a reaction gives no resistance ("Resistance after recovering"). A dual yokai reacts as both of its elements. The list is Yokai's (`reactions` in `battleRules`, `src/games/yokai/battle/cards.ts`); the engine reads it as `BattleRules.reactions`.
+
 #### The Status Die (since 23 December 2026)
 
 A d12 with a condition on each face instead of numbers: Poisoned, Burned, Asleep, Paralyzed, Frozen, Bleeding, Envenomed, Afraid, Slowed, Drowsy, Afflicted and Frostburned (`STATUS_DIE` in `src/games/yokai/battle/cards.ts`, given to the engine as `battleRules.statusDie`). Each face is the condition's status icon on its badge colour. Confused has no icon, so it isn't on the die. The die has no success or miss, so a sure roll doesn't change it.
@@ -136,10 +170,15 @@ A d12 with a condition on each face instead of numbers: Poisoned, Burned, Asleep
 | Ward Dice (Item, 1053) | Roll the Status Die and a d4. For as many of your opponent's turns as the d4 shows, your Active yokai can't be affected by the condition the Status Die lands on. |
 
 - Status Dice goes through the usual rules: a yokai that can't be affected isn't, Envenomed keeps out Poisoned, and so on.
-- Ward Dice is an immunity that lasts (an `immune` effect on the yokai, like "during your opponent's next turn" ones): it starts at once, so the yokai loses that condition if it has it, and it ends after the opponent's last turn it covers, or when the yokai leaves the Active spot. The chip under the card says how many of their turns are left.
+- Ward Dice is an immunity that lasts (an `immune` effect on the yokai, like "during your opponent's next turn" ones): it starts at once, so the yokai loses that condition if it has it, and it ends after the opponent's last turn it covers, or when the yokai leaves the Active spot. The chip under the card says how many of their turns are left, and the d4 stays on the mat on the card's left edge showing them (the lasting effect keeps its `die`; see the Doom die below).
 - The NPC plays Status Dice only when its Active can't attack this turn anyway (or can't be affected by conditions), and Ward Dice whenever it can.
 - The dice screen shows the Status Die (and the d4 beside it) and names the result: "Frozen", or "Frozen · 3 turns".
 - Code: the effects `statusDice` and `wardDice` (`src/engine/battle/types.ts`); the roll is `RollShown.conditions` (the face → condition list) and `RollShown.with` (a second die rolled at the same time). The 3D dice take a picture per face (`DieFace` in `src/engine/scene/dice.ts`).
+
+**A Doom die** (Tide Doom, Hex Scroll and the later sets' Doom cards): "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 60 damage." The die is rolled at once; it goes down by 1 at each checkup, and the checkup after it shows 1 does the damage. It's gone if the yokai leaves the Active spot.
+
+- **On the mat** it's a small 3D die in dark purple, on the card's left edge a little below the middle, showing the number it's on now. At each checkup it hops and tumbles onto the next number; it drops in when it's put there and shrinks away when it runs out or the yokai leaves. Ward Dice's d4 (shrine green) sits the same way, above it if both are there. Its chip under the big card explains it; the card's side on the mat has no Doom token, since the die is there.
+- Code: `MatDice` (`src/engine/scene/matDice.ts`) puts dice on the shared 3D stage in front of a card and follows it each frame through `CardTable.rectOf`; the battle screen's `syncMatDice()` sets them after every sync. The state keeps which die it was (`InPlay.doom.die`, a d6 in saves from before 23 December 2026) and Ward Dice's (`Lasting.die`).
 
 **Healing later:** "At the end of your next turn, heal 30 damage from this yokai." and "In 3 turns, heal 50 damage from this yokai." (your own turns). It arrives wherever the yokai is by then, Bench included, and is lost if the yokai is knocked out or Afflicted when it lands.
 
@@ -209,6 +248,7 @@ All 1,051 are in `src/games/yokai/cards.json`, which is hand-edited: 107 yokai, 
 
 - **One yokai, one name, in every set,** reprinted Items, Supplies, Gear and Realms too: every Raiko Oni is Raiko Oni, and its stronger version Great Raiko Oni, so a card that names a yokai works with all its printings. A Great version is "Great" and an Ancient one "Ancient" plus the ordinary card's name; a Clear card follows the same rule, unless Jōmon has that card already (Crimson Hellfire is the same everywhere). Other forms put a word of ours first, and stay names of their own: "Island" (Island Heaven's Drum), "Highland", "Snowfield", "Western", "Kurokage" (`formName` in i18n). Some ids still have the older names (`shadow-raijin` is Raiko Oni, `raiko-oni` is Great Raiko Oni): never change an id, because saves use it.
 - **Cards with a name of their own** (not one of ours; `baseJa` holds its Japanese) have the same name on every printing, so texts and the deck limit count them together. Its other versions join that name: "Great Long Rains". The same attack or ability has the same name on every card. A new name must not be any other card's name.
+- **New printings of our own yokai** (`{old id}-{mechanic}`, e.g. `kappa-resolve`; 23 December 2026) share the old yokai's name, art and flavour, but have one new attack (or an ability and a weaker copy of the old attack). They have no `sameAs`, so the old yokai's own Clear cards don't go on them: only element Clear cards (`"fits": "any"`) fill their 0–2 Clear rows, never more rows than the old yokai has. The name counts for the deck limit, so a deck holds at most two of either printing together.
 - **Clear cards** go on every printing of their yokai, in every set (`fits`, `after`). Jōmon's Clear cards also go on the admin cards for the same yokai (`sameAs`).
 - **Masks:** the later masks of ours (Farming Mask and so on) take the Clear cards made for them and no others (`ownClears`). Nothing else about them changes.
 - **New cards:** one ability puts a new copy of a card into your hand (`makeCard`).
@@ -256,13 +296,15 @@ A wrong id or element fails `npm run battle:test`.
 
 ### Element Clear cards
 
-Every set has a Clear I and a Clear II for each of the ten elements, plus a second batch built on ranged rolls and handfuls of dice: 40 in Jōmon and 30 in each later set, 760 in all, plus ten more in Jōmon for our own conditions (see "Our own conditions"). An element can have two of the same stage in a set. They show off Clear cards and dice, and they belong to no yokai.
+Every set has a Clear I and a Clear II for each of the ten elements, plus a second batch built on ranged rolls and handfuls of dice: 40 in Jōmon and 30 in each later set, 760 in all, plus ten more in Jōmon for our own conditions (see "Our own conditions"), and, since 23 December 2026, ten more in Jōmon and three in each later set for the new mechanics (below). An element can have two of the same stage in a set. They show off Clear cards and dice, and they belong to no yokai.
 
 - **They go on any yokai** with the matching blank row (`"fits": "any"`). The Clear II has no `after`, so it goes over any Clear I.
 - **Their picture is their element's icon**, for good. It is not a stand-in. No yokai is faded behind it on the face.
 - **Every attack rolls dice**, and each set uses all six: d4, d6, d8, d10, d12 and d20. The first ki of the cost is the card's element, so it still wants that element's ki.
-- **Clear I is common, Clear II is normal.** Jōmon's 50 drop from its three boosters. The other 720 are `adminOnly` and name their set's packs (`packs`); remove `adminOnly` when the set opens.
+- **Clear I is common, Clear II is normal.** Not in Jōmon since 23 December 2026: its Clear II are Mythic, and its condition and new-mechanic Clear I are Legendary. Jōmon's 50 drop from its three boosters. The other 720 are `adminOnly` and name their set's packs (`packs`); remove `adminOnly` when the set opens.
 - **Random NPC decks** take at most two of them, after the yokai's own Clear cards (`randomDeck` in `src/engine/battle/ai.ts`), and only cards the player can see.
+- **The new mechanics, in every set** (23 December 2026): nine more in Jōmon and three in each later set show the rules below (conditions that get past immunity, more damage against an immune Active, using up a condition, spreading, the Doom die, duels, choosing a die, throwing conditions back, rolling to resist, a Bench immunity for the side). Named after their element and mechanic: Ember Breakthrough, Frost Reaping, Shade Doom, Dawn Ward… Each copies the cost, stage and HP of a plain-damage element Clear card of its set, with its damage lowered by what the effect is worth. With them come an Item (a coin Wager: both roll a d6, the winner draws 2), a Gear (rolling to resist, or one condition kept off) or a Supply (a Doom die) in each set, three in Jōmon.
+- **One has no element** (23 December 2026): **Curse Reversal** (1061, Clear I, +30 HP), `[Any]` 20: "Move all of this yokai's conditions to your opponent's Active yokai." Its picture is the curse icon (呪). A Clear card with `"element": null` must fit any yokai; it costs only Any ki, and the yokai keeps its own element (a decoy it brings to life has none). It suits every deck, so random NPC decks can take it whatever their elements.
 
 The first batch (20 a set) has eight kinds of attack, 60 cards of each, spread so that an element meets every die and every kind:
 
@@ -313,6 +355,17 @@ The bonus is +20 to +40 HP on a Clear I and +30 to +50 on a Clear II. The cards 
 - **"Only if …"** on an Item or Supply must be true to play it, and the game says why when it isn't. A card that would do nothing can't be played either.
 - **Decoys** are Items played to the Bench as a yokai with HP but no element and no attacks. They can't retreat, and you can discard them during your turn. Straw Decoy, Fishing Mask and Mining Mask take Clear cards, which turn them into a normal yokai with the Clear card's element, weakness and retreat cost. The eight level-reward masks only take the Clear cards made for them (`ownClears`), which are all admin stand-ins so far.
 - Discarded ki is kept too (`kiPile`), so a card such as Hot Tongs can take it back.
+- **Gear against conditions** (Jōmon, Mythic, 1054–1060, since 23 December 2026). Each one's picture is a Yokai Idle equipment icon, for good, as an element Clear card's is its icon. Between them they cover all thirteen conditions once:
+
+| Gear | The yokai this is on can't be |
+|---|---|
+| Kabuto (helmet) | Paralyzed |
+| Dō Armour | Bleeding or Afflicted |
+| Tekkō Gloves | Burned or Frostburned |
+| Straw Boots | Frozen or Slowed |
+| Mino Cape | Afraid or Confused |
+| Charm Ring | Asleep or Drowsy |
+| Remedy Flask | Poisoned or Envenomed |
 
 The rules also know these, though no card of ours uses them yet:
 
@@ -385,7 +438,7 @@ A first win counts the stat `challenge-<id>` and claims the hidden mission `ch-<
 
 #### Mari
 
-There is also a character challenge, **Mari** (Hienma, Yokai Idle's partner who plays you from its inn), with a deck for each set. Her decks are in `battle/opponents.json` (the fields of `challenges.json` plus `opponent` and `unlockSet`; set `opponents`; ids `mari` for Jōmon, then `mari_<set id>`, e.g. `mari_yayoi`), and her art and voice in `battle/opponents.ts`, so no script rebuilds them. A deck opens when the player can play its set's challenges (Jōmon's from the start), in any order, never admin-only. On the Challenges screen she is one row under the sets, with her picture: with one deck open the row is that challenge and goes straight to the deck pick; with more it says how many are cleared and opens her list (each deck with its set's festival art, star cards and reward; the deck pick says "Mari · Yayoi"). `setup.ts` adds her decks to `CHALLENGES` but not to `CHALLENGE_SETS`, and random battles leave them out. The decks were picked by the user and turned into our card ids by hand-run setup work, with a removed reprint replaced by the card it repeats (the game data holds only our card ids); ki is what their attacks cost, as `build-challenges.mjs` does. Jōmon's: Great Oonamazu, Blue Kokuko, Dragon God, Yokai Bait, Warm Broth, Light Yukata, Fishing Net, Travel Sack and Harpoon ×2 each; Purifying Salt and Kusanagi Sword ×1. Each deck's first win pays its mission `ch-<id>` in `economy.json`: Jōmon's 1 Zeni, 2 packs and 6 Toki Lanterns (as Counterblow Crew), each later one the reward and XP of its set's last challenge; later wins give the usual `challengesReplayed` XP. `playfab-build.mjs` adds the decks of open sets to title data `battles.challenges` after every set's; their ids have no set prefix, so the CloudScript doesn't make them wait for anyone. Signed-in players' wins against her count once that is deployed. During her battle her name is on the VS bar and the who-goes-first roll, and she stands across the table on her mat, right of her cards. Where there's no room there (phone portrait) she stands behind her mat with only her head above it, in the corner under her name, and her face-down hand fans tighter to the left to make room. She says a line when the battle starts and when it ends (Yokai Idle's clips, `public/yokai/voice/mari_cards_*.<en|ja>.mp3`, in the voice language from Settings; nothing on a draw). When you lose she changes to her taunt, which also shows on the Defeat banner (in portrait the title and card move left and the card shrinks, so she stands beside it) (`public/yokai/assets/opponents/`, from `art/yokai/ai/idle/Hienma.png` and `art/yokai/ai/new/hienma-taunt.png`).
+There is also a character challenge, **Mari** (Hienma, Yokai Idle's partner who plays you from its inn), with a deck for each set. Her decks are in `battle/opponents.json` (the fields of `challenges.json` plus `opponent` and `unlockSet`; set `opponents`; ids `mari` for Jōmon, then `mari_<set id>`, e.g. `mari_yayoi`), and her art and voice in `battle/opponents.ts`, so no script rebuilds them. A deck opens when the player can play its set's challenges (Jōmon's from the start), in any order, never admin-only. On the Challenges screen she is one row under the sets, with her picture: with one deck open the row is that challenge and goes straight to the deck pick; with more it says how many are cleared and opens her list (each deck with its set's festival art, star cards and reward; the deck pick says "Mari · Yayoi"). `setup.ts` adds her decks to `CHALLENGES` but not to `CHALLENGE_SETS`, and random battles leave them out. The decks were picked by the user and turned into our card ids by hand-run setup work, with a removed reprint replaced by the card it repeats (the game data holds only our card ids); ki is what their attacks cost, as `build-challenges.mjs` does. Jōmon's: Great Oonamazu, Blue Kokuko, Dragon God, Yokai Bait, Warm Broth, Light Yukata, Fishing Net, Travel Sack and Harpoon ×2 each; Purifying Salt and Kusanagi Sword ×1. Her `admin_set_9` deck differs from the list it came from, which had four Yama-warashi (2 of each printing), more than the 2 of one name a deck may hold. It keeps the Small Giant Slayer pair and has 2 Chibi Nurikabe and 2 Mountain Child instead of 1 each (23 December 2026). Each deck's first win pays its mission `ch-<id>` in `economy.json`: Jōmon's 1 Zeni, 2 packs and 6 Toki Lanterns (as Counterblow Crew), each later one the reward and XP of its set's last challenge; later wins give the usual `challengesReplayed` XP. `playfab-build.mjs` adds the decks of open sets to title data `battles.challenges` after every set's; their ids have no set prefix, so the CloudScript doesn't make them wait for anyone. Signed-in players' wins against her count once that is deployed. During her battle her name is on the VS bar and the who-goes-first roll, and she stands across the table on her mat, right of her cards. Where there's no room there (phone portrait) she stands behind her mat with only her head above it, in the corner under her name, and her face-down hand fans tighter to the left to make room. She says a line when the battle starts and when it ends (Yokai Idle's clips, `public/yokai/voice/mari_cards_*.<en|ja>.mp3`, in the voice language from Settings; nothing on a draw). When you lose she changes to her taunt, which also shows on the Defeat banner (in portrait the title and card move left and the card shrinks, so she stands beside it) (`public/yokai/assets/opponents/`, from `art/yokai/ai/idle/Hienma.png` and `art/yokai/ai/new/hienma-taunt.png`).
 
 #### Later sets
 

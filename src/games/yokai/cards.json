@@ -7797,6 +7797,152 @@
     }
   },
   {
+    "id": "kabuto",
+    "kind": "gear",
+    "setId": "set1",
+    "number": 1054,
+    "name": "Kabuto",
+    "rarity": "mythic",
+    "element": null,
+    "effect": "The yokai this is on can't be Paralyzed.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/EQUIPS/icon_equip_02helmet.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "do-armour",
+    "kind": "gear",
+    "setId": "set1",
+    "number": 1055,
+    "name": "Dō Armour",
+    "rarity": "mythic",
+    "element": null,
+    "effect": "The yokai this is on can't be Bleeding or Afflicted.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/EQUIPS/icon_equip03_cuirass.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "tekko-gloves",
+    "kind": "gear",
+    "setId": "set1",
+    "number": 1056,
+    "name": "Tekkō Gloves",
+    "rarity": "mythic",
+    "element": null,
+    "effect": "The yokai this is on can't be Burned or Frostburned.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/EQUIPS/icon_equip_07gloves.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "straw-boots",
+    "kind": "gear",
+    "setId": "set1",
+    "number": 1057,
+    "name": "Straw Boots",
+    "rarity": "mythic",
+    "element": null,
+    "effect": "The yokai this is on can't be Frozen or Slowed.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/EQUIPS/icon_equip_08boots.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "mino-cape",
+    "kind": "gear",
+    "setId": "set1",
+    "number": 1058,
+    "name": "Mino Cape",
+    "rarity": "mythic",
+    "element": null,
+    "effect": "The yokai this is on can't be Afraid or Confused.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/EQUIPS/icon_equip_09cape.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "charm-ring",
+    "kind": "gear",
+    "setId": "set1",
+    "number": 1059,
+    "name": "Charm Ring",
+    "rarity": "mythic",
+    "element": null,
+    "effect": "The yokai this is on can't be Asleep or Drowsy.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/EQUIPS/icon_equip_10accessories.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "remedy-flask",
+    "kind": "gear",
+    "setId": "set1",
+    "number": 1060,
+    "name": "Remedy Flask",
+    "rarity": "mythic",
+    "element": null,
+    "effect": "The yokai this is on can't be Poisoned or Envenomed.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/EQUIPS/icon_equip_11potion.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-curse-reversal",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1061,
+    "name": "Curse Reversal",
+    "rarity": "legendary",
+    "element": null,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Curse Reversal",
+      "cost": [
+        "Any"
+      ],
+      "damage": "20",
+      "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/icon_elem_curse.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
     "id": "warm-broth",
     "kind": "item",
     "setId": "promo-a",
@@ -9278,7 +9424,7 @@
     "setId": "set1",
     "number": 292,
     "name": "Blazing Pillar",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Fire",
     "clearStage": 2,
     "hpBonus": 30,
@@ -9307,7 +9453,7 @@
     "setId": "set1",
     "number": 293,
     "name": "Thunder God's Drum",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Lightning",
     "clearStage": 2,
     "hpBonus": 30,
@@ -9337,7 +9483,7 @@
     "setId": "set1",
     "number": 294,
     "name": "Blizzard",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Ice",
     "clearStage": 2,
     "hpBonus": 30,
@@ -9366,7 +9512,7 @@
     "setId": "set1",
     "number": 295,
     "name": "Great Cedar",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Wood",
     "clearStage": 2,
     "hpBonus": 30,
@@ -9396,7 +9542,7 @@
     "setId": "set1",
     "number": 296,
     "name": "Towering Wave",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Water",
     "clearStage": 2,
     "hpBonus": 30,
@@ -9425,7 +9571,7 @@
     "setId": "set1",
     "number": 297,
     "name": "Great Tremor",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Earth",
     "clearStage": 2,
     "hpBonus": 30,
@@ -9455,7 +9601,7 @@
     "setId": "set1",
     "number": 298,
     "name": "Typhoon",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Wind",
     "clearStage": 2,
     "hpBonus": 30,
@@ -9484,7 +9630,7 @@
     "setId": "set1",
     "number": 299,
     "name": "Midnight March",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Shadow",
     "clearStage": 2,
     "hpBonus": 30,
@@ -9514,7 +9660,7 @@
     "setId": "set1",
     "number": 300,
     "name": "Radiance",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Light",
     "clearStage": 2,
     "hpBonus": 40,
@@ -9543,7 +9689,7 @@
     "setId": "set1",
     "number": 301,
     "name": "Miasma",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Toxic",
     "clearStage": 2,
     "hpBonus": 30,
@@ -24651,7 +24797,7 @@
     "setId": "set1",
     "number": 763,
     "name": "Three Torches",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Fire",
     "clearStage": 2,
     "hpBonus": 30,
@@ -24709,7 +24855,7 @@
     "setId": "set1",
     "number": 765,
     "name": "Four Drums",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Lightning",
     "clearStage": 2,
     "hpBonus": 30,
@@ -24765,7 +24911,7 @@
     "setId": "set1",
     "number": 767,
     "name": "Snow Dice",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Ice",
     "clearStage": 2,
     "hpBonus": 30,
@@ -24823,7 +24969,7 @@
     "setId": "set1",
     "number": 769,
     "name": "Seed Dice",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Wood",
     "clearStage": 2,
     "hpBonus": 40,
@@ -24878,7 +25024,7 @@
     "setId": "set1",
     "number": 771,
     "name": "Rain Dice",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Water",
     "clearStage": 2,
     "hpBonus": 30,
@@ -24936,7 +25082,7 @@
     "setId": "set1",
     "number": 773,
     "name": "Clay Dice",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Earth",
     "clearStage": 2,
     "hpBonus": 30,
@@ -24992,7 +25138,7 @@
     "setId": "set1",
     "number": 775,
     "name": "Wind Dice",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Wind",
     "clearStage": 2,
     "hpBonus": 40,
@@ -25050,7 +25196,7 @@
     "setId": "set1",
     "number": 777,
     "name": "Bone Dice",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Shadow",
     "clearStage": 2,
     "hpBonus": 30,
@@ -25105,7 +25251,7 @@
     "setId": "set1",
     "number": 779,
     "name": "Star Dice",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Light",
     "clearStage": 2,
     "hpBonus": 30,
@@ -25159,7 +25305,7 @@
     "setId": "set1",
     "number": 781,
     "name": "Venom Dice",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Toxic",
     "clearStage": 2,
     "hpBonus": 40,
@@ -25187,7 +25333,7 @@
     "setId": "set1",
     "number": 1012,
     "name": "Ice Grip",
-    "rarity": "common",
+    "rarity": "legendary",
     "element": "Ice",
     "clearStage": 1,
     "hpBonus": 30,
@@ -25215,7 +25361,7 @@
     "setId": "set1",
     "number": 1013,
     "name": "Frost Scald",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Ice",
     "clearStage": 2,
     "hpBonus": 30,
@@ -25244,7 +25390,7 @@
     "setId": "set1",
     "number": 1014,
     "name": "Creeping Venom",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Toxic",
     "clearStage": 2,
     "hpBonus": 30,
@@ -25273,7 +25419,7 @@
     "setId": "set1",
     "number": 1015,
     "name": "Dread Whisper",
-    "rarity": "common",
+    "rarity": "legendary",
     "element": "Shadow",
     "clearStage": 1,
     "hpBonus": 40,
@@ -25300,7 +25446,7 @@
     "setId": "set1",
     "number": 1016,
     "name": "Curse Mark",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Shadow",
     "clearStage": 2,
     "hpBonus": 30,
@@ -25329,7 +25475,7 @@
     "setId": "set1",
     "number": 1017,
     "name": "Bramble Lash",
-    "rarity": "common",
+    "rarity": "legendary",
     "element": "Wood",
     "clearStage": 1,
     "hpBonus": 30,
@@ -25357,7 +25503,7 @@
     "setId": "set1",
     "number": 1018,
     "name": "Slow Sap",
-    "rarity": "normal",
+    "rarity": "mythic",
     "element": "Wood",
     "clearStage": 2,
     "hpBonus": 30,
@@ -25386,7 +25532,7 @@
     "setId": "set1",
     "number": 1019,
     "name": "Bog Step",
-    "rarity": "common",
+    "rarity": "legendary",
     "element": "Earth",
     "clearStage": 1,
     "hpBonus": 30,
@@ -25414,7 +25560,7 @@
     "setId": "set1",
     "number": 1020,
     "name": "Lullaby Glow",
-    "rarity": "common",
+    "rarity": "legendary",
     "element": "Light",
     "clearStage": 1,
     "hpBonus": 40,
@@ -25441,7 +25587,7 @@
     "setId": "set1",
     "number": 1021,
     "name": "Spring Rain",
-    "rarity": "common",
+    "rarity": "legendary",
     "element": "Water",
     "clearStage": 1,
     "hpBonus": 30,
@@ -33888,5 +34034,5419 @@
       "x": 0.5,
       "y": 0.5
     }
+  },
+  {
+    "id": "clear-fire-breakthrough",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1062,
+    "name": "Ember Breakthrough",
+    "rarity": "legendary",
+    "element": "Fire",
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Ember Breakthrough",
+      "cost": [
+        "Fire"
+      ],
+      "damage": "20",
+      "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Burned. Nothing can stop this attack's conditions."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_fire.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-lightning-wardbreaker",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1063,
+    "name": "Thunder Wardbreaker",
+    "rarity": "mythic",
+    "element": "Lightning",
+    "clearStage": 2,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Thunder Wardbreaker",
+      "cost": [
+        "Lightning",
+        "Lightning",
+        "Any",
+        "Any"
+      ],
+      "damage": "80+",
+      "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 60 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_lightning.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-ice-reaping",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1064,
+    "name": "Frost Reaping",
+    "rarity": "legendary",
+    "element": "Ice",
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Frost Reaping",
+      "cost": [
+        "Ice"
+      ],
+      "damage": "30+",
+      "text": "Remove Frozen from your opponent's Active yokai. If you did, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_ice.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wood-contagion",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1065,
+    "name": "Bramble Contagion",
+    "rarity": "mythic",
+    "element": "Wood",
+    "clearStage": 2,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Bramble Contagion",
+      "cost": [
+        "Wood",
+        "Wood",
+        "Any",
+        "Any"
+      ],
+      "damage": "80",
+      "text": "Your opponent's Active yokai is now Poisoned. If this attack knocks out a Poisoned yokai, your opponent's new Active yokai is now Poisoned."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wood.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-water-doom",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1066,
+    "name": "Tide Doom",
+    "rarity": "legendary",
+    "element": "Water",
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Tide Doom",
+      "cost": [
+        "Water"
+      ],
+      "damage": "20",
+      "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 30 damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_water.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-earth-duel",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1067,
+    "name": "Stone Duel",
+    "rarity": "mythic",
+    "element": "Earth",
+    "clearStage": 2,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Stone Duel",
+      "cost": [
+        "Earth",
+        "Earth",
+        "Any",
+        "Any"
+      ],
+      "damage": "80+",
+      "text": "Each player rolls a d6. If yours is higher, this attack does 60 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_earth.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wind-long-shot",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1068,
+    "name": "Gale Long Shot",
+    "rarity": "legendary",
+    "element": "Wind",
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Gale Long Shot",
+      "cost": [
+        "Wind"
+      ],
+      "damage": "20+",
+      "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wind.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-resolve",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1069,
+    "name": "Shade Resolve",
+    "rarity": "legendary",
+    "element": "Shadow",
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attack": {
+      "name": "Shade Resolve",
+      "cost": [
+        "Shadow",
+        "Any"
+      ],
+      "damage": "30",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-ward",
+    "kind": "clear",
+    "setId": "set1",
+    "number": 1070,
+    "name": "Dawn Ward",
+    "rarity": "legendary",
+    "element": "Light",
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Light yokai can't be Afflicted."
+    },
+    "attack": {
+      "name": "Dawn Ward",
+      "cost": [
+        "Light"
+      ],
+      "damage": "20",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "shell-wager",
+    "kind": "item",
+    "setId": "set1",
+    "number": 1071,
+    "name": "Shell Wager",
+    "rarity": "common",
+    "element": null,
+    "effect": "Each player rolls a d6. If yours is higher, draw 2 cards.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/coins/icon_coin_06JomonShell.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "spirit-thread",
+    "kind": "gear",
+    "setId": "set1",
+    "number": 1072,
+    "name": "Spirit Thread",
+    "rarity": "mythic",
+    "element": null,
+    "effect": "When a condition would affect the yokai this is on, roll a d6. On 4–6, it doesn't.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/ui/icon_skill_12textile.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "hex-scroll",
+    "kind": "supply",
+    "setId": "set1",
+    "number": 1073,
+    "name": "Hex Scroll",
+    "rarity": "legendary",
+    "element": null,
+    "effect": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 30 damage.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/ui/icon_skill_14magic.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-lightning-breakthrough",
+    "kind": "clear",
+    "setId": "yayoi",
+    "number": 1074,
+    "name": "Thunder Breakthrough",
+    "rarity": "normal",
+    "element": "Lightning",
+    "packs": [
+      "admin-a1a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Thunder Breakthrough",
+      "cost": [
+        "Lightning",
+        "Any"
+      ],
+      "damage": "50",
+      "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Paralyzed. Nothing can stop this attack's conditions."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_lightning.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-ice-wardbreaker",
+    "kind": "clear",
+    "setId": "yayoi",
+    "number": 1075,
+    "name": "Frost Wardbreaker",
+    "rarity": "common",
+    "element": "Ice",
+    "packs": [
+      "admin-a1a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Frost Wardbreaker",
+      "cost": [
+        "Ice",
+        "Any"
+      ],
+      "damage": "30+",
+      "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_ice.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wood-reaping",
+    "kind": "clear",
+    "setId": "yayoi",
+    "number": 1076,
+    "name": "Bramble Reaping",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-a1a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 20,
+    "fits": "any",
+    "attack": {
+      "name": "Bramble Reaping",
+      "cost": [
+        "Wood",
+        "Wood",
+        "Any"
+      ],
+      "damage": "50+",
+      "text": "Remove Bleeding from your opponent's Active yokai. If you did, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wood.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "antidote-pot",
+    "kind": "gear",
+    "setId": "yayoi",
+    "number": 1077,
+    "name": "Antidote Pot",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a1a-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "The yokai this is on can't be Poisoned.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/ui/icon_skill_08cooking.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-water-contagion",
+    "kind": "clear",
+    "setId": "kofun",
+    "number": 1078,
+    "name": "Tide Contagion",
+    "rarity": "normal",
+    "element": "Water",
+    "packs": [
+      "admin-a2-pack-1",
+      "admin-a2-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 50,
+    "fits": "any",
+    "attack": {
+      "name": "Tide Contagion",
+      "cost": [
+        "Water",
+        "Water",
+        "Any",
+        "Any"
+      ],
+      "damage": "80",
+      "text": "Your opponent's Active yokai is now Poisoned. If this attack knocks out a Poisoned yokai, your opponent's new Active yokai is now Poisoned."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_water.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-earth-doom",
+    "kind": "clear",
+    "setId": "kofun",
+    "number": 1079,
+    "name": "Stone Doom",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-a2-pack-1",
+      "admin-a2-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Stone Doom",
+      "cost": [
+        "Earth",
+        "Any"
+      ],
+      "damage": "30",
+      "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 40 damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_earth.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wind-duel",
+    "kind": "clear",
+    "setId": "kofun",
+    "number": 1080,
+    "name": "Gale Duel",
+    "rarity": "common",
+    "element": "Wind",
+    "packs": [
+      "admin-a2-pack-1",
+      "admin-a2-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Gale Duel",
+      "cost": [
+        "Wind",
+        "Any"
+      ],
+      "damage": "30+",
+      "text": "Each player rolls a d6. If yours is higher, this attack does 30 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wind.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "bronze-wager",
+    "kind": "item",
+    "setId": "kofun",
+    "number": 1081,
+    "name": "Bronze Wager",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a2-pack-1",
+      "admin-a2-pack-2"
+    ],
+    "adminOnly": true,
+    "effect": "Each player rolls a d6. If yours is higher, draw 2 cards.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/coins/icon_coin_06Kofun_Bronze.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-long-shot",
+    "kind": "clear",
+    "setId": "asuka",
+    "number": 1082,
+    "name": "Shade Long Shot",
+    "rarity": "normal",
+    "element": "Shadow",
+    "packs": [
+      "admin-a2a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 50,
+    "fits": "any",
+    "attack": {
+      "name": "Shade Long Shot",
+      "cost": [
+        "Shadow",
+        "Shadow",
+        "Any"
+      ],
+      "damage": "60+",
+      "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 20 times that number more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-reversal",
+    "kind": "clear",
+    "setId": "asuka",
+    "number": 1083,
+    "name": "Shade Reversal",
+    "rarity": "common",
+    "element": "Shadow",
+    "packs": [
+      "admin-a2a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Shade Reversal",
+      "cost": [
+        "Shadow",
+        "Any"
+      ],
+      "damage": "30",
+      "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-resolve",
+    "kind": "clear",
+    "setId": "asuka",
+    "number": 1084,
+    "name": "Dawn Resolve",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-a2a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attack": {
+      "name": "Dawn Resolve",
+      "cost": [
+        "Light",
+        "Light",
+        "Any"
+      ],
+      "damage": "50",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "vitality-charm",
+    "kind": "gear",
+    "setId": "asuka",
+    "number": 1085,
+    "name": "Vitality Charm",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a2a-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "When a condition would affect the yokai this is on, roll a d6. On 4–6, it doesn't.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/stats/icon_stats_01vitality.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-toxic-ward",
+    "kind": "clear",
+    "setId": "hakuho",
+    "number": 1086,
+    "name": "Venom Ward",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-a2b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Toxic yokai can't be Poisoned."
+    },
+    "attack": {
+      "name": "Venom Ward",
+      "cost": [
+        "Toxic",
+        "Any"
+      ],
+      "damage": "20",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_toxic.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-ice-breakthrough",
+    "kind": "clear",
+    "setId": "hakuho",
+    "number": 1087,
+    "name": "Frost Breakthrough",
+    "rarity": "normal",
+    "element": "Ice",
+    "packs": [
+      "admin-a2b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Frost Breakthrough",
+      "cost": [
+        "Ice",
+        "Ice",
+        "Any"
+      ],
+      "damage": "60",
+      "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Frozen. Nothing can stop this attack's conditions."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_ice.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wood-wardbreaker",
+    "kind": "clear",
+    "setId": "hakuho",
+    "number": 1088,
+    "name": "Bramble Wardbreaker",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-a2b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Bramble Wardbreaker",
+      "cost": [
+        "Wood",
+        "Any"
+      ],
+      "damage": "30+",
+      "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wood.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "blood-oath",
+    "kind": "supply",
+    "setId": "hakuho",
+    "number": 1089,
+    "name": "Blood Oath",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a2b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 40 damage.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/icon_elem_blood.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-water-reaping",
+    "kind": "clear",
+    "setId": "nara",
+    "number": 1090,
+    "name": "Tide Reaping",
+    "rarity": "normal",
+    "element": "Water",
+    "packs": [
+      "admin-a3-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 50,
+    "fits": "any",
+    "attack": {
+      "name": "Tide Reaping",
+      "cost": [
+        "Water",
+        "Water",
+        "Any"
+      ],
+      "damage": "80+",
+      "text": "Remove Drowsy from your opponent's Active yokai. If you did, this attack does 60 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_water.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-earth-contagion",
+    "kind": "clear",
+    "setId": "nara",
+    "number": 1091,
+    "name": "Stone Contagion",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-a3-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Stone Contagion",
+      "cost": [
+        "Earth",
+        "Earth",
+        "Any"
+      ],
+      "damage": "40",
+      "text": "Your opponent's Active yokai is now Poisoned. If this attack knocks out a Poisoned yokai, your opponent's new Active yokai is now Poisoned."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_earth.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wind-doom",
+    "kind": "clear",
+    "setId": "nara",
+    "number": 1092,
+    "name": "Gale Doom",
+    "rarity": "common",
+    "element": "Wind",
+    "packs": [
+      "admin-a3-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Gale Doom",
+      "cost": [
+        "Wind",
+        "Any"
+      ],
+      "damage": "30",
+      "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 40 damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wind.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "watchful-eye",
+    "kind": "gear",
+    "setId": "nara",
+    "number": 1093,
+    "name": "Watchful Eye",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a3-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "The yokai this is on can't be Asleep.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/stats/icon_stats_07Sense.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-duel",
+    "kind": "clear",
+    "setId": "heian",
+    "number": 1094,
+    "name": "Shade Duel",
+    "rarity": "normal",
+    "element": "Shadow",
+    "packs": [
+      "admin-a3-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Shade Duel",
+      "cost": [
+        "Shadow",
+        "Shadow",
+        "Any"
+      ],
+      "damage": "70+",
+      "text": "Each player rolls a d6. If yours is higher, this attack does 50 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-long-shot",
+    "kind": "clear",
+    "setId": "heian",
+    "number": 1095,
+    "name": "Dawn Long Shot",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-a3-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Dawn Long Shot",
+      "cost": [
+        "Light",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-reversal",
+    "kind": "clear",
+    "setId": "heian",
+    "number": 1096,
+    "name": "Dawn Reversal",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-a3-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Dawn Reversal",
+      "cost": [
+        "Light",
+        "Any"
+      ],
+      "damage": "40",
+      "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "fuhonsen-wager",
+    "kind": "item",
+    "setId": "heian",
+    "number": 1097,
+    "name": "Fuhonsen Wager",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a3-pack-2"
+    ],
+    "adminOnly": true,
+    "effect": "Each player rolls a d6. If yours is higher, draw 2 cards.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/coins/icon_coin_07Fuhonsen.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-toxic-resolve",
+    "kind": "clear",
+    "setId": "kamakura",
+    "number": 1098,
+    "name": "Venom Resolve",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-a3a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attack": {
+      "name": "Venom Resolve",
+      "cost": [
+        "Toxic",
+        "Any"
+      ],
+      "damage": "40",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_toxic.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-fire-ward",
+    "kind": "clear",
+    "setId": "kamakura",
+    "number": 1099,
+    "name": "Ember Ward",
+    "rarity": "common",
+    "element": "Fire",
+    "packs": [
+      "admin-a3a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 20,
+    "fits": "any",
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Fire yokai can't be Burned."
+    },
+    "attack": {
+      "name": "Ember Ward",
+      "cost": [
+        "Fire",
+        "Fire",
+        "Any"
+      ],
+      "damage": "50",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_fire.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wood-breakthrough",
+    "kind": "clear",
+    "setId": "kamakura",
+    "number": 1100,
+    "name": "Bramble Breakthrough",
+    "rarity": "normal",
+    "element": "Wood",
+    "packs": [
+      "admin-a3a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Bramble Breakthrough",
+      "cost": [
+        "Wood",
+        "Wood",
+        "Any"
+      ],
+      "damage": "80",
+      "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Bleeding. Nothing can stop this attack's conditions."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wood.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "strength-band",
+    "kind": "gear",
+    "setId": "kamakura",
+    "number": 1101,
+    "name": "Strength Band",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a3a-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "When a condition would affect the yokai this is on, roll a d6. On 4–6, it doesn't.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/stats/icon_stats_02strength.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-water-wardbreaker",
+    "kind": "clear",
+    "setId": "muromachi",
+    "number": 1102,
+    "name": "Tide Wardbreaker",
+    "rarity": "normal",
+    "element": "Water",
+    "packs": [
+      "admin-a3b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Tide Wardbreaker",
+      "cost": [
+        "Water",
+        "Water",
+        "Any"
+      ],
+      "damage": "60+",
+      "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 60 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_water.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-earth-reaping",
+    "kind": "clear",
+    "setId": "muromachi",
+    "number": 1103,
+    "name": "Stone Reaping",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-a3b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Stone Reaping",
+      "cost": [
+        "Earth",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "Remove Slowed from your opponent's Active yokai. If you did, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_earth.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wind-contagion",
+    "kind": "clear",
+    "setId": "muromachi",
+    "number": 1104,
+    "name": "Gale Contagion",
+    "rarity": "common",
+    "element": "Wind",
+    "packs": [
+      "admin-a3b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Gale Contagion",
+      "cost": [
+        "Wind"
+      ],
+      "damage": "10",
+      "text": "Your opponent's Active yokai is now Bleeding. If this attack knocks out a Bleeding yokai, your opponent's new Active yokai is now Bleeding."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wind.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "dark-omen",
+    "kind": "supply",
+    "setId": "muromachi",
+    "number": 1105,
+    "name": "Dark Omen",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a3b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 40 damage.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/damage/magic.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-doom",
+    "kind": "clear",
+    "setId": "admin_set_1",
+    "number": 1106,
+    "name": "Shade Doom",
+    "rarity": "normal",
+    "element": "Shadow",
+    "packs": [
+      "admin-a4-pack-1",
+      "admin-a4-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 50,
+    "fits": "any",
+    "attack": {
+      "name": "Shade Doom",
+      "cost": [
+        "Shadow",
+        "Any"
+      ],
+      "damage": "50",
+      "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 50 damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-duel",
+    "kind": "clear",
+    "setId": "admin_set_1",
+    "number": 1107,
+    "name": "Dawn Duel",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-a4-pack-1",
+      "admin-a4-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Dawn Duel",
+      "cost": [
+        "Light",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "Each player rolls a d6. If yours is higher, this attack does 30 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-toxic-long-shot",
+    "kind": "clear",
+    "setId": "admin_set_1",
+    "number": 1108,
+    "name": "Venom Long Shot",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-a4-pack-1",
+      "admin-a4-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Venom Long Shot",
+      "cost": [
+        "Toxic",
+        "Toxic",
+        "Any"
+      ],
+      "damage": "50+",
+      "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_toxic.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "ash-greaves",
+    "kind": "gear",
+    "setId": "admin_set_1",
+    "number": 1109,
+    "name": "Ash Greaves",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a4-pack-1",
+      "admin-a4-pack-2"
+    ],
+    "adminOnly": true,
+    "effect": "The yokai this is on can't be Burned.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/EQUIPS/icon_equip_05greaves.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-toxic-reversal",
+    "kind": "clear",
+    "setId": "admin_set_2",
+    "number": 1110,
+    "name": "Venom Reversal",
+    "rarity": "normal",
+    "element": "Toxic",
+    "packs": [
+      "admin-a4a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Venom Reversal",
+      "cost": [
+        "Toxic",
+        "Toxic",
+        "Any",
+        "Any"
+      ],
+      "damage": "90",
+      "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_toxic.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-fire-resolve",
+    "kind": "clear",
+    "setId": "admin_set_2",
+    "number": 1111,
+    "name": "Ember Resolve",
+    "rarity": "common",
+    "element": "Fire",
+    "packs": [
+      "admin-a4a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attack": {
+      "name": "Ember Resolve",
+      "cost": [
+        "Fire",
+        "Any"
+      ],
+      "damage": "40",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_fire.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-lightning-ward",
+    "kind": "clear",
+    "setId": "admin_set_2",
+    "number": 1112,
+    "name": "Thunder Ward",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-a4a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Lightning yokai can't be Paralyzed."
+    },
+    "attack": {
+      "name": "Thunder Ward",
+      "cost": [
+        "Lightning"
+      ],
+      "damage": "10",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_lightning.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "wado-wager",
+    "kind": "item",
+    "setId": "admin_set_2",
+    "number": 1113,
+    "name": "Wadō Wager",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a4a-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Each player rolls a d6. If yours is higher, draw 2 cards.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/coins/icon_coin_02Wadokaichin.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-water-breakthrough",
+    "kind": "clear",
+    "setId": "admin_set_3",
+    "number": 1114,
+    "name": "Tide Breakthrough",
+    "rarity": "normal",
+    "element": "Water",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Tide Breakthrough",
+      "cost": [
+        "Water",
+        "Any"
+      ],
+      "damage": "60",
+      "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Drowsy. Nothing can stop this attack's conditions."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_water.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-earth-wardbreaker",
+    "kind": "clear",
+    "setId": "admin_set_3",
+    "number": 1115,
+    "name": "Stone Wardbreaker",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Stone Wardbreaker",
+      "cost": [
+        "Earth",
+        "Any"
+      ],
+      "damage": "30+",
+      "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_earth.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wind-reaping",
+    "kind": "clear",
+    "setId": "admin_set_3",
+    "number": 1116,
+    "name": "Gale Reaping",
+    "rarity": "common",
+    "element": "Wind",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 20,
+    "fits": "any",
+    "attack": {
+      "name": "Gale Reaping",
+      "cost": [
+        "Wind",
+        "Wind",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "Remove Confused from your opponent's Active yokai. If you did, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wind.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "endurance-sash",
+    "kind": "gear",
+    "setId": "admin_set_3",
+    "number": 1117,
+    "name": "Endurance Sash",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "When a condition would affect the yokai this is on, roll a d6. On 4–6, it doesn't.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/stats/icon_stats_03endurance.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-contagion",
+    "kind": "clear",
+    "setId": "admin_set_4",
+    "number": 1118,
+    "name": "Shade Contagion",
+    "rarity": "normal",
+    "element": "Shadow",
+    "packs": [
+      "admin-b1-pack-1",
+      "admin-b1-pack-2",
+      "admin-b1-pack-3"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 50,
+    "fits": "any",
+    "attack": {
+      "name": "Shade Contagion",
+      "cost": [
+        "Shadow",
+        "Shadow",
+        "Any",
+        "Any"
+      ],
+      "damage": "70",
+      "text": "Your opponent's Active yokai is now Afflicted. If this attack knocks out an Afflicted yokai, your opponent's new Active yokai is now Afflicted."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-doom",
+    "kind": "clear",
+    "setId": "admin_set_4",
+    "number": 1119,
+    "name": "Dawn Doom",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-b1-pack-1",
+      "admin-b1-pack-2",
+      "admin-b1-pack-3"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Dawn Doom",
+      "cost": [
+        "Light"
+      ],
+      "damage": "20",
+      "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 20 damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-toxic-duel",
+    "kind": "clear",
+    "setId": "admin_set_4",
+    "number": 1120,
+    "name": "Venom Duel",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-b1-pack-1",
+      "admin-b1-pack-2",
+      "admin-b1-pack-3"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Venom Duel",
+      "cost": [
+        "Toxic",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "Each player rolls a d6. If yours is higher, this attack does 30 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_toxic.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "challenge-letter",
+    "kind": "supply",
+    "setId": "admin_set_4",
+    "number": 1121,
+    "name": "Challenge Letter",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b1-pack-1",
+      "admin-b1-pack-2",
+      "admin-b1-pack-3"
+    ],
+    "adminOnly": true,
+    "effect": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 50 damage.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/ui/icon_skill_02combat.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-fire-long-shot",
+    "kind": "clear",
+    "setId": "admin_set_5",
+    "number": 1122,
+    "name": "Ember Long Shot",
+    "rarity": "normal",
+    "element": "Fire",
+    "packs": [
+      "admin-b1a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Ember Long Shot",
+      "cost": [
+        "Fire",
+        "Fire",
+        "Any"
+      ],
+      "damage": "70+",
+      "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 20 times that number more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_fire.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-fire-reversal",
+    "kind": "clear",
+    "setId": "admin_set_5",
+    "number": 1123,
+    "name": "Ember Reversal",
+    "rarity": "common",
+    "element": "Fire",
+    "packs": [
+      "admin-b1a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Ember Reversal",
+      "cost": [
+        "Fire",
+        "Fire",
+        "Any"
+      ],
+      "damage": "50",
+      "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_fire.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-lightning-resolve",
+    "kind": "clear",
+    "setId": "admin_set_5",
+    "number": 1124,
+    "name": "Thunder Resolve",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-b1a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attack": {
+      "name": "Thunder Resolve",
+      "cost": [
+        "Lightning",
+        "Lightning",
+        "Any"
+      ],
+      "damage": "50",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_lightning.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "iron-buckler",
+    "kind": "gear",
+    "setId": "admin_set_5",
+    "number": 1125,
+    "name": "Iron Buckler",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b1a-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "The yokai this is on can't be Paralyzed.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/EQUIPS/icon_equip_06offhand.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-ice-ward",
+    "kind": "clear",
+    "setId": "admin_set_6",
+    "number": 1126,
+    "name": "Frost Ward",
+    "rarity": "common",
+    "element": "Ice",
+    "packs": [
+      "admin-b2-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Ice yokai can't be Frozen."
+    },
+    "attack": {
+      "name": "Frost Ward",
+      "cost": [
+        "Ice",
+        "Any"
+      ],
+      "damage": "30",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_ice.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-earth-breakthrough",
+    "kind": "clear",
+    "setId": "admin_set_6",
+    "number": 1127,
+    "name": "Stone Breakthrough",
+    "rarity": "normal",
+    "element": "Earth",
+    "packs": [
+      "admin-b2-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Stone Breakthrough",
+      "cost": [
+        "Earth",
+        "Earth",
+        "Any"
+      ],
+      "damage": "70",
+      "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Slowed. Nothing can stop this attack's conditions."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_earth.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wind-wardbreaker",
+    "kind": "clear",
+    "setId": "admin_set_6",
+    "number": 1128,
+    "name": "Gale Wardbreaker",
+    "rarity": "common",
+    "element": "Wind",
+    "packs": [
+      "admin-b2-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Gale Wardbreaker",
+      "cost": [
+        "Wind",
+        "Any"
+      ],
+      "damage": "30+",
+      "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wind.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "kochosen-wager",
+    "kind": "item",
+    "setId": "admin_set_6",
+    "number": 1129,
+    "name": "Kōchōsen Wager",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b2-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Each player rolls a d6. If yours is higher, draw 2 cards.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/coins/icon_coin_03Kochosen.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-reaping",
+    "kind": "clear",
+    "setId": "admin_set_7",
+    "number": 1130,
+    "name": "Shade Reaping",
+    "rarity": "normal",
+    "element": "Shadow",
+    "packs": [
+      "admin-b2a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 50,
+    "fits": "any",
+    "attack": {
+      "name": "Shade Reaping",
+      "cost": [
+        "Shadow",
+        "Shadow",
+        "Any"
+      ],
+      "damage": "80+",
+      "text": "Remove Afraid from your opponent's Active yokai. If you did, this attack does 60 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-contagion",
+    "kind": "clear",
+    "setId": "admin_set_7",
+    "number": 1131,
+    "name": "Dawn Contagion",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-b2a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Dawn Contagion",
+      "cost": [
+        "Light",
+        "Light",
+        "Any"
+      ],
+      "damage": "40",
+      "text": "Your opponent's Active yokai is now Afflicted. If this attack knocks out an Afflicted yokai, your opponent's new Active yokai is now Afflicted."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-toxic-doom",
+    "kind": "clear",
+    "setId": "admin_set_7",
+    "number": 1132,
+    "name": "Venom Doom",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-b2a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Venom Doom",
+      "cost": [
+        "Toxic",
+        "Any"
+      ],
+      "damage": "30",
+      "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 40 damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_toxic.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "willpower-seal",
+    "kind": "gear",
+    "setId": "admin_set_7",
+    "number": 1133,
+    "name": "Willpower Seal",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b2a-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "When a condition would affect the yokai this is on, roll a d6. On 4–6, it doesn't.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/stats/icon_stats_05willpower.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-fire-duel",
+    "kind": "clear",
+    "setId": "admin_set_8",
+    "number": 1134,
+    "name": "Ember Duel",
+    "rarity": "normal",
+    "element": "Fire",
+    "packs": [
+      "admin-b2b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Ember Duel",
+      "cost": [
+        "Fire",
+        "Fire",
+        "Any"
+      ],
+      "damage": "70+",
+      "text": "Each player rolls a d6. If yours is higher, this attack does 50 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_fire.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-lightning-long-shot",
+    "kind": "clear",
+    "setId": "admin_set_8",
+    "number": 1135,
+    "name": "Thunder Long Shot",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-b2b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Thunder Long Shot",
+      "cost": [
+        "Lightning",
+        "Any"
+      ],
+      "damage": "30+",
+      "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_lightning.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-lightning-reversal",
+    "kind": "clear",
+    "setId": "admin_set_8",
+    "number": 1136,
+    "name": "Thunder Reversal",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-b2b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Thunder Reversal",
+      "cost": [
+        "Lightning",
+        "Any"
+      ],
+      "damage": "30",
+      "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_lightning.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "iron-fist-vow",
+    "kind": "supply",
+    "setId": "admin_set_8",
+    "number": 1137,
+    "name": "Iron Fist Vow",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b2b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 50 damage.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/damage/physical.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-ice-resolve",
+    "kind": "clear",
+    "setId": "admin_set_9",
+    "number": 1138,
+    "name": "Frost Resolve",
+    "rarity": "common",
+    "element": "Ice",
+    "packs": [
+      "admin-b3-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attack": {
+      "name": "Frost Resolve",
+      "cost": [
+        "Ice",
+        "Any"
+      ],
+      "damage": "40",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_ice.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wood-ward",
+    "kind": "clear",
+    "setId": "admin_set_9",
+    "number": 1139,
+    "name": "Bramble Ward",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-b3-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Wood yokai can't be Bleeding."
+    },
+    "attack": {
+      "name": "Bramble Ward",
+      "cost": [
+        "Wood",
+        "Wood",
+        "Any"
+      ],
+      "damage": "50",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wood.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wind-breakthrough",
+    "kind": "clear",
+    "setId": "admin_set_9",
+    "number": 1140,
+    "name": "Gale Breakthrough",
+    "rarity": "normal",
+    "element": "Wind",
+    "packs": [
+      "admin-b3-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 50,
+    "fits": "any",
+    "attack": {
+      "name": "Gale Breakthrough",
+      "cost": [
+        "Wind",
+        "Wind",
+        "Any"
+      ],
+      "damage": "60",
+      "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Confused. Nothing can stop this attack's conditions."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wind.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "focus-charm",
+    "kind": "gear",
+    "setId": "admin_set_9",
+    "number": 1141,
+    "name": "Focus Charm",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b3-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "The yokai this is on can't be Confused.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/stats/icon_stats_04magic.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-wardbreaker",
+    "kind": "clear",
+    "setId": "admin_set_10",
+    "number": 1142,
+    "name": "Shade Wardbreaker",
+    "rarity": "normal",
+    "element": "Shadow",
+    "packs": [
+      "admin-b3a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Shade Wardbreaker",
+      "cost": [
+        "Shadow",
+        "Shadow",
+        "Any"
+      ],
+      "damage": "70+",
+      "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 60 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-reaping",
+    "kind": "clear",
+    "setId": "admin_set_10",
+    "number": 1143,
+    "name": "Dawn Reaping",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-b3a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Dawn Reaping",
+      "cost": [
+        "Light",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "Remove Afflicted from your opponent's Active yokai. If you did, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-toxic-contagion",
+    "kind": "clear",
+    "setId": "admin_set_10",
+    "number": 1144,
+    "name": "Venom Contagion",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-b3a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Venom Contagion",
+      "cost": [
+        "Toxic"
+      ],
+      "damage": "10",
+      "text": "Your opponent's Active yokai is now Envenomed. If this attack knocks out an Envenomed yokai, your opponent's new Active yokai is now Envenomed."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_toxic.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "eirakusen-wager",
+    "kind": "item",
+    "setId": "admin_set_10",
+    "number": 1145,
+    "name": "Eirakusen Wager",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b3a-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Each player rolls a d6. If yours is higher, draw 2 cards.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/coins/icon_coin_04Eirakusen.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-fire-doom",
+    "kind": "clear",
+    "setId": "admin_set_11",
+    "number": 1146,
+    "name": "Ember Doom",
+    "rarity": "normal",
+    "element": "Fire",
+    "packs": [
+      "admin-b3b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 50,
+    "fits": "any",
+    "attack": {
+      "name": "Ember Doom",
+      "cost": [
+        "Fire",
+        "Any"
+      ],
+      "damage": "50",
+      "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 60 damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_fire.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-lightning-duel",
+    "kind": "clear",
+    "setId": "admin_set_11",
+    "number": 1147,
+    "name": "Thunder Duel",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-b3b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Thunder Duel",
+      "cost": [
+        "Lightning",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "Each player rolls a d6. If yours is higher, this attack does 30 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_lightning.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-ice-long-shot",
+    "kind": "clear",
+    "setId": "admin_set_11",
+    "number": 1148,
+    "name": "Frost Long Shot",
+    "rarity": "common",
+    "element": "Ice",
+    "packs": [
+      "admin-b3b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Frost Long Shot",
+      "cost": [
+        "Ice",
+        "Ice",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_ice.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "nimble-hand",
+    "kind": "gear",
+    "setId": "admin_set_11",
+    "number": 1149,
+    "name": "Nimble Hand",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b3b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "When a condition would affect the yokai this is on, roll a d6. On 4–6, it doesn't.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/stats/icon_stats_06dexterity.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-ice-reversal",
+    "kind": "clear",
+    "setId": "admin_set_12",
+    "number": 1150,
+    "name": "Frost Reversal",
+    "rarity": "normal",
+    "element": "Ice",
+    "packs": [
+      "admin-b4-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Frost Reversal",
+      "cost": [
+        "Ice",
+        "Ice",
+        "Any"
+      ],
+      "damage": "80",
+      "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_ice.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wood-resolve",
+    "kind": "clear",
+    "setId": "admin_set_12",
+    "number": 1151,
+    "name": "Bramble Resolve",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-b4-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attack": {
+      "name": "Bramble Resolve",
+      "cost": [
+        "Wood",
+        "Any"
+      ],
+      "damage": "40",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wood.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-water-ward",
+    "kind": "clear",
+    "setId": "admin_set_12",
+    "number": 1152,
+    "name": "Tide Ward",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-b4-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Water yokai can't be Drowsy."
+    },
+    "attack": {
+      "name": "Tide Ward",
+      "cost": [
+        "Water"
+      ],
+      "damage": "10",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_water.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "broken-blade",
+    "kind": "supply",
+    "setId": "admin_set_12",
+    "number": 1153,
+    "name": "Broken Blade",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b4-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 60 damage.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/icon_elem_physical.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-breakthrough",
+    "kind": "clear",
+    "setId": "admin_set_13",
+    "number": 1154,
+    "name": "Shade Breakthrough",
+    "rarity": "normal",
+    "element": "Shadow",
+    "packs": [
+      "admin-b4a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Shade Breakthrough",
+      "cost": [
+        "Shadow",
+        "Any"
+      ],
+      "damage": "50",
+      "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Afraid. Nothing can stop this attack's conditions."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-wardbreaker",
+    "kind": "clear",
+    "setId": "admin_set_13",
+    "number": 1155,
+    "name": "Dawn Wardbreaker",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-b4a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Dawn Wardbreaker",
+      "cost": [
+        "Light",
+        "Light",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-toxic-reaping",
+    "kind": "clear",
+    "setId": "admin_set_13",
+    "number": 1156,
+    "name": "Venom Reaping",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-b4a-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Venom Reaping",
+      "cost": [
+        "Toxic",
+        "Toxic",
+        "Any"
+      ],
+      "damage": "40+",
+      "text": "Remove Poisoned from your opponent's Active yokai. If you did, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_toxic.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "warm-rice-sack",
+    "kind": "gear",
+    "setId": "admin_set_13",
+    "number": 1157,
+    "name": "Warm Rice Sack",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b4a-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "The yokai this is on can't be Frozen.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/coins/icon_rice_yayoi_rice.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-fire-contagion",
+    "kind": "clear",
+    "setId": "admin_set_14",
+    "number": 1158,
+    "name": "Ember Contagion",
+    "rarity": "normal",
+    "element": "Fire",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 50,
+    "fits": "any",
+    "attack": {
+      "name": "Ember Contagion",
+      "cost": [
+        "Fire",
+        "Fire",
+        "Any",
+        "Any"
+      ],
+      "damage": "70",
+      "text": "Your opponent's Active yokai is now Burned. If this attack knocks out a Burned yokai, your opponent's new Active yokai is now Burned."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_fire.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-lightning-doom",
+    "kind": "clear",
+    "setId": "admin_set_14",
+    "number": 1159,
+    "name": "Thunder Doom",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 20,
+    "fits": "any",
+    "attack": {
+      "name": "Thunder Doom",
+      "cost": [
+        "Lightning",
+        "Any"
+      ],
+      "damage": "20",
+      "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 30 damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_lightning.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-ice-duel",
+    "kind": "clear",
+    "setId": "admin_set_14",
+    "number": 1160,
+    "name": "Frost Duel",
+    "rarity": "common",
+    "element": "Ice",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 20,
+    "fits": "any",
+    "attack": {
+      "name": "Frost Duel",
+      "cost": [
+        "Ice",
+        "Any"
+      ],
+      "damage": "30+",
+      "text": "Each player rolls a d6. If yours is higher, this attack does 20 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_ice.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "kosh-sen-wager",
+    "kind": "item",
+    "setId": "admin_set_14",
+    "number": 1161,
+    "name": "Kōshūsen Wager",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Each player rolls a d6. If yours is higher, draw 2 cards.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/coins/icon_coin_05Koshusen.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wood-long-shot",
+    "kind": "clear",
+    "setId": "admin_set_15",
+    "number": 1162,
+    "name": "Bramble Long Shot",
+    "rarity": "normal",
+    "element": "Wood",
+    "packs": [
+      "admin-c1-pack-1",
+      "admin-c1-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Bramble Long Shot",
+      "cost": [
+        "Wood",
+        "Wood",
+        "Any"
+      ],
+      "damage": "70+",
+      "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 20 times that number more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wood.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-wood-reversal",
+    "kind": "clear",
+    "setId": "admin_set_15",
+    "number": 1163,
+    "name": "Bramble Reversal",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-c1-pack-1",
+      "admin-c1-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Bramble Reversal",
+      "cost": [
+        "Wood",
+        "Any"
+      ],
+      "damage": "30",
+      "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_wood.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-water-resolve",
+    "kind": "clear",
+    "setId": "admin_set_15",
+    "number": 1164,
+    "name": "Tide Resolve",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-c1-pack-1",
+      "admin-c1-pack-2"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attack": {
+      "name": "Tide Resolve",
+      "cost": [
+        "Water",
+        "Water",
+        "Any"
+      ],
+      "damage": "50",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_water.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "grace-talisman",
+    "kind": "gear",
+    "setId": "admin_set_15",
+    "number": 1165,
+    "name": "Grace Talisman",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-c1-pack-1",
+      "admin-c1-pack-2"
+    ],
+    "adminOnly": true,
+    "effect": "When a condition would affect the yokai this is on, roll a d6. On 4–6, it doesn't.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/stats/icon_stats_08charm.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-earth-ward",
+    "kind": "clear",
+    "setId": "admin_set_16",
+    "number": 1166,
+    "name": "Stone Ward",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-c2-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Earth yokai can't be Slowed."
+    },
+    "attack": {
+      "name": "Stone Ward",
+      "cost": [
+        "Earth",
+        "Earth",
+        "Any"
+      ],
+      "damage": "40",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_earth.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-breakthrough",
+    "kind": "clear",
+    "setId": "admin_set_16",
+    "number": 1167,
+    "name": "Dawn Breakthrough",
+    "rarity": "normal",
+    "element": "Light",
+    "packs": [
+      "admin-c2-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Dawn Breakthrough",
+      "cost": [
+        "Light",
+        "Light",
+        "Any"
+      ],
+      "damage": "70",
+      "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Afflicted. Nothing can stop this attack's conditions."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-toxic-wardbreaker",
+    "kind": "clear",
+    "setId": "admin_set_16",
+    "number": 1168,
+    "name": "Venom Wardbreaker",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-c2-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Venom Wardbreaker",
+      "cost": [
+        "Toxic",
+        "Toxic",
+        "Any"
+      ],
+      "damage": "50+",
+      "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_toxic.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "death-lantern",
+    "kind": "supply",
+    "setId": "admin_set_16",
+    "number": 1169,
+    "name": "Death Lantern",
+    "rarity": "common",
+    "element": null,
+    "packs": [
+      "admin-c2-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 60 damage.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/festivals/icon_festival_hakuho.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "oni-through",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1170,
+    "name": "Oni",
+    "rarity": "legendary",
+    "element": "Fire",
+    "packs": [
+      "set1-fire"
+    ],
+    "hp": 80,
+    "weakness": "Earth",
+    "retreat": 2,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Oni's Breakthrough",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "40",
+        "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Burned. Nothing can stop this attack's conditions."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/oni.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Oni are powerful ogre-like beings, famous for iron clubs, wild strength, and a taste for chaos."
+  },
+  {
+    "id": "tesso-wardbreak",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1171,
+    "name": "Tesso",
+    "rarity": "legendary",
+    "element": "Wood",
+    "packs": null,
+    "hp": 90,
+    "weakness": "Toxic",
+    "retreat": 2,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Tesso's Wardbreaker",
+        "cost": [
+          "Wood",
+          "Wood"
+        ],
+        "damage": "40+",
+        "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/tesso.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Tesso is the iron rat spirit, born from revenge in stories about a wronged monk."
+  },
+  {
+    "id": "shadow-ryu-reap",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1172,
+    "name": "Yamata no Orochi",
+    "rarity": "legendary",
+    "element": "Wind",
+    "packs": [
+      "set1-wood"
+    ],
+    "hp": 70,
+    "weakness": "Ice",
+    "retreat": 1,
+    "clearSlots": 2,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Yamata no Orochi's Reaping",
+        "cost": [
+          "Any",
+          "Any"
+        ],
+        "damage": "20+",
+        "text": "Remove Confused from your opponent's Active yokai. If you did, this attack does 40 more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/yamata-no-orochi.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Yamata no Orochi is the eight-headed serpent defeated by the storm god Susanoo."
+  },
+  {
+    "id": "rokurokubi-spread",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1173,
+    "name": "Rokurokubi",
+    "rarity": "legendary",
+    "element": "Toxic",
+    "packs": null,
+    "hp": 70,
+    "weakness": "Light",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Rokurokubi's Contagion",
+        "cost": [
+          "Toxic"
+        ],
+        "damage": "10",
+        "text": "Your opponent's Active yokai is now Envenomed. If this attack knocks out an Envenomed yokai, your opponent's new Active yokai is now Envenomed."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/rokurokubi.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Rokurokubi appear human by day, but at night their necks stretch to impossible lengths."
+  },
+  {
+    "id": "shadow-makuragaeshi-doom",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1174,
+    "name": "Byobu-nozoki",
+    "rarity": "legendary",
+    "element": "Ice",
+    "packs": null,
+    "hp": 50,
+    "weakness": "Fire",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Byobu-nozoki's Doom",
+        "cost": [
+          "Ice"
+        ],
+        "damage": "20",
+        "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 20 damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/byobu-nozoki.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Byobu-nozoki leans over a folding screen to watch the people behind it."
+  },
+  {
+    "id": "nurikabe-duel",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1175,
+    "name": "Nurikabe",
+    "rarity": "legendary",
+    "element": "Earth",
+    "packs": [
+      "set1-water"
+    ],
+    "hp": 110,
+    "weakness": "Water",
+    "retreat": 4,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Nurikabe's Duel",
+        "cost": [
+          "Earth",
+          "Earth",
+          "Earth"
+        ],
+        "damage": "50+",
+        "text": "Each player rolls a d6. If yours is higher, this attack does 40 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/nurikabe.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Nurikabe is an invisible wall yokai that blocks travelers and makes paths feel impossible to pass."
+  },
+  {
+    "id": "gozu-gamble",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1176,
+    "name": "Gozu",
+    "rarity": "legendary",
+    "element": "Light",
+    "packs": [
+      "set1-fire"
+    ],
+    "hp": 100,
+    "weakness": "Shadow",
+    "retreat": 2,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Gozu's Long Shot",
+        "cost": [
+          "Any",
+          "Any"
+        ],
+        "damage": "40+",
+        "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/gozu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Gozu is an ox-headed guardian of the underworld, often paired with Mezu in Buddhist lore."
+  },
+  {
+    "id": "tengu-reversal",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1177,
+    "name": "Tengu",
+    "rarity": "legendary",
+    "element": "Lightning",
+    "packs": null,
+    "hp": 60,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Tengu's Reversal",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "10",
+        "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/tengu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Bird-like mountain yōkai with superhuman strength and agility, often depicted as protectors of forests. They are skilled in physical tasks and have a deep connection to wooded areas."
+  },
+  {
+    "id": "kappa-resolve",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1178,
+    "name": "Kappa",
+    "rarity": "legendary",
+    "element": "Water",
+    "packs": [
+      "set1-water"
+    ],
+    "hp": 60,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 2,
+    "great": false,
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attacks": [
+      {
+        "name": "Water Jet",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": null
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/kappa.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Kappa are water yokai with bowl-like heads, fond of cucumbers and dangerous river games."
+  },
+  {
+    "id": "shadow-uwan-ward",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1179,
+    "name": "Yamauba",
+    "rarity": "legendary",
+    "element": "Shadow",
+    "packs": null,
+    "hp": 90,
+    "weakness": "Lightning",
+    "retreat": 3,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Shadow yokai can't be Afraid."
+    },
+    "attacks": [
+      {
+        "name": "Heavy Knock",
+        "cost": [
+          "Shadow"
+        ],
+        "damage": "10",
+        "text": null
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/yamauba.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Yamauba are mountain crones from folklore, sometimes terrifying, sometimes wise, and always unpredictable."
+  },
+  {
+    "id": "oni-miner-through",
+    "kind": "yokai",
+    "setId": "yayoi",
+    "number": 1180,
+    "name": "Oni Miner",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-a1a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 90,
+    "weakness": "Water",
+    "retreat": 2,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Oni Miner's Breakthrough",
+        "cost": [
+          "Earth"
+        ],
+        "damage": "10",
+        "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Slowed. Nothing can stop this attack's conditions."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/oni-miner.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "A sturdy, industrious yōkai resembling an oni, known for its prowess in mining and metalwork. Oni Miners are said to dwell in mountain caves, extracting rare ores with their immense strength and forging them into durable tools or weapons. Legends claim they guard hidden veins of precious metals, sharing their bounty only with respectful artisans."
+  },
+  {
+    "id": "gashadokuro-wardbreak",
+    "kind": "yokai",
+    "setId": "yayoi",
+    "number": 1181,
+    "name": "Gashadokuro",
+    "rarity": "common",
+    "element": "Fire",
+    "packs": [
+      "admin-a1a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Earth",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Gashadokuro's Wardbreaker",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "20+",
+        "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/gashadokuro.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Gashadokuro are giant skeletons said to form from the bones of people who died angry or unburied."
+  },
+  {
+    "id": "nekomata-reap",
+    "kind": "yokai",
+    "setId": "kofun",
+    "number": 1182,
+    "name": "Nekomata",
+    "rarity": "rare",
+    "element": "Fire",
+    "packs": [
+      "admin-a2-pack-1",
+      "admin-a2-pack-2"
+    ],
+    "adminOnly": true,
+    "hp": 100,
+    "weakness": "Water",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Nekomata's Reaping",
+        "cost": [
+          "Fire",
+          "Any",
+          "Any"
+        ],
+        "damage": "60+",
+        "text": "Remove Burned from your opponent's Active yokai. If you did, this attack does 40 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/nekomata.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Nekomata are elder cat yokai with split tails and a reputation for necromancy and revenge."
+  },
+  {
+    "id": "uwan-spread",
+    "kind": "yokai",
+    "setId": "kofun",
+    "number": 1183,
+    "name": "Uwan",
+    "rarity": "rare",
+    "element": "Light",
+    "packs": [
+      "admin-a2-pack-1",
+      "admin-a2-pack-2"
+    ],
+    "adminOnly": true,
+    "hp": 100,
+    "weakness": "Shadow",
+    "retreat": 3,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Uwan's Contagion",
+        "cost": [
+          "Any"
+        ],
+        "damage": "10",
+        "text": "Your opponent's Active yokai is now Afflicted. If this attack knocks out an Afflicted yokai, your opponent's new Active yokai is now Afflicted."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/uwan.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Uwan is a voice-like yokai that shouts its own name from old houses and dark places."
+  },
+  {
+    "id": "shadow-akaname-doom",
+    "kind": "yokai",
+    "setId": "asuka",
+    "number": 1184,
+    "name": "Oomukade",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-a2a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Light",
+    "retreat": 1,
+    "clearSlots": 2,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Oomukade's Doom",
+        "cost": [
+          "Toxic"
+        ],
+        "damage": "10",
+        "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 20 damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/oomukade.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Oomukade is a giant centipede yokai, so fearsome that even dragons are said to fear it."
+  },
+  {
+    "id": "oni-festival-spirit-duel",
+    "kind": "yokai",
+    "setId": "asuka",
+    "number": 1185,
+    "name": "Oni Festival Spirit",
+    "rarity": "common",
+    "element": "Fire",
+    "packs": [
+      "admin-a2a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Earth",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Oni Festival Spirit's Duel",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "10+",
+        "text": "Each player rolls a d6. If yours is higher, this attack does 20 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/oni-festival-spirit.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "A jubilant oni spirit who lives for festivals: pounding drums, stamping dancers, and above all, festival food. It carries each age's celebration forward and welcomes anyone willing to join the noise."
+  },
+  {
+    "id": "raijin-gamble",
+    "kind": "yokai",
+    "setId": "hakuho",
+    "number": 1186,
+    "name": "Raijin",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-a2b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Earth",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Raijin's Long Shot",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "40+",
+        "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/raijin.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Raijin is the thunder deity, beating drums to make the sky roar."
+  },
+  {
+    "id": "oogoi-reversal",
+    "kind": "yokai",
+    "setId": "hakuho",
+    "number": 1187,
+    "name": "Oogoi",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-a2b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 50,
+    "weakness": "Toxic",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Oogoi's Reversal",
+        "cost": [
+          "Water"
+        ],
+        "damage": "20",
+        "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/oogoi.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Oogoi means great appetite; this yokai is built around hunger that never quite ends."
+  },
+  {
+    "id": "tanuki-resolve",
+    "kind": "yokai",
+    "setId": "nara",
+    "number": 1188,
+    "name": "Tanuki",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-a3-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Fire",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attacks": [
+      {
+        "name": "Leaf Disguise",
+        "cost": [
+          "Any"
+        ],
+        "damage": "10",
+        "text": null
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/tanuki.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Tanuki are shapeshifting tricksters whose folklore often mixes mischief, cheer, and improbable disguises."
+  },
+  {
+    "id": "umibozu-ward",
+    "kind": "yokai",
+    "setId": "nara",
+    "number": 1189,
+    "name": "Umibōzu",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-a3-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Water yokai can't be Drowsy."
+    },
+    "attacks": [
+      {
+        "name": "Rising Wave",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": null
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/umibozu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Umibozu is a giant sea spirit that rises from calm waters and can sink ships without warning."
+  },
+  {
+    "id": "spirit-dorotabo-through",
+    "kind": "yokai",
+    "setId": "heian",
+    "number": 1190,
+    "name": "Konaki Jiji",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-a3-pack-2"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Water",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Konaki Jiji's Breakthrough",
+        "cost": [
+          "Earth"
+        ],
+        "damage": "10",
+        "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Slowed. Nothing can stop this attack's conditions."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/konaki-jiji.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Konaki Jiji appears as a crying old man or infant, then grows impossibly heavy when carried."
+  },
+  {
+    "id": "akaname-wardbreak",
+    "kind": "yokai",
+    "setId": "heian",
+    "number": 1191,
+    "name": "Akaname",
+    "rarity": "normal",
+    "element": "Light",
+    "packs": [
+      "admin-a3-pack-2"
+    ],
+    "adminOnly": true,
+    "hp": 90,
+    "weakness": "Wind",
+    "retreat": 3,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Akaname's Wardbreaker",
+        "cost": [
+          "Any",
+          "Any",
+          "Any"
+        ],
+        "damage": "60+",
+        "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/akaname.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Akaname is said to lick grime from filthy bathrooms, making it a strange warning to keep things clean."
+  },
+  {
+    "id": "kamaitachi-reap",
+    "kind": "yokai",
+    "setId": "kamakura",
+    "number": 1192,
+    "name": "Kamaitachi",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-a3a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Fire",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Kamaitachi's Reaping",
+        "cost": [
+          "Wood"
+        ],
+        "damage": "20+",
+        "text": "Remove Bleeding from your opponent's Active yokai. If you did, this attack does 40 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/kamaitachi.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Kamaitachi are swift sickle-weasel yokai said to ride whirlwinds and leave sudden cuts."
+  },
+  {
+    "id": "karasu-tengu-spread",
+    "kind": "yokai",
+    "setId": "kamakura",
+    "number": 1193,
+    "name": "Karasu Tengu",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-a3a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Shadow",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Karasu Tengu's Contagion",
+        "cost": [
+          "Any"
+        ],
+        "damage": "20",
+        "text": "Your opponent's Active yokai is now Afflicted. If this attack knocks out an Afflicted yokai, your opponent's new Active yokai is now Afflicted."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/karasu-tengu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Karasu Tengu are crow-like tengu, swift mountain beings associated with swordsmanship and discipline."
+  },
+  {
+    "id": "hakutaku-doom",
+    "kind": "yokai",
+    "setId": "muromachi",
+    "number": 1194,
+    "name": "Hakutaku",
+    "rarity": "normal",
+    "element": "Light",
+    "packs": [
+      "admin-a3b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 50,
+    "weakness": "Wind",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Hakutaku's Doom",
+        "cost": [
+          "Any"
+        ],
+        "damage": "10",
+        "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 20 damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/hakutaku.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Hakutaku is a wise beast said to know the names and habits of countless spirits."
+  },
+  {
+    "id": "shadow-oni-festival-spirit-duel",
+    "kind": "yokai",
+    "setId": "muromachi",
+    "number": 1195,
+    "name": "Kasha",
+    "rarity": "common",
+    "element": "Fire",
+    "packs": [
+      "admin-a3b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Earth",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Kasha's Duel",
+        "cost": [
+          "Any",
+          "Any"
+        ],
+        "damage": "20+",
+        "text": "Each player rolls a d6. If yours is higher, this attack does 20 more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/kasha.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Kasha are corpse-stealing yokai that appear at funerals and graveyards amid black clouds, thunder, and flames."
+  },
+  {
+    "id": "spirit-tengu-gamble",
+    "kind": "yokai",
+    "setId": "admin_set_1",
+    "number": 1196,
+    "name": "Komainu Miko",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-a4-pack-1",
+      "admin-a4-pack-2"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Earth",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Komainu Miko's Long Shot",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "10+",
+        "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/komainu-miko.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "A shrine maiden who serves beside the stone guardians, and has come to look a little like them."
+  },
+  {
+    "id": "shadow-jubokko-reversal",
+    "kind": "yokai",
+    "setId": "admin_set_1",
+    "number": 1197,
+    "name": "Jinmenju",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-a4-pack-1",
+      "admin-a4-pack-2"
+    ],
+    "adminOnly": true,
+    "hp": 90,
+    "weakness": "Fire",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Jinmenju's Reversal",
+        "cost": [
+          "Wood",
+          "Any"
+        ],
+        "damage": "30",
+        "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/jinmenju.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Jinmenju is a strange tree whose fruit have human faces and may laugh when they see people."
+  },
+  {
+    "id": "spirit-tofu-kozo-resolve",
+    "kind": "yokai",
+    "setId": "admin_set_2",
+    "number": 1198,
+    "name": "Kijimuna",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-a4a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Fire",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attacks": [
+      {
+        "name": "Tray Bump",
+        "cost": [
+          "Wood"
+        ],
+        "damage": "10",
+        "text": null
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/kijimuna.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Kijimuna are Okinawan yokai that live in banyan trees. Playful by nature, they are said to help fishermen and farmers."
+  },
+  {
+    "id": "shadow-umibozu-ward",
+    "kind": "yokai",
+    "setId": "admin_set_2",
+    "number": 1199,
+    "name": "Sazaeoni",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-a4a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Water yokai can't be Drowsy."
+    },
+    "attacks": [
+      {
+        "name": "Black Swell",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": null
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/sazaeoni.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Sazaeoni are turban shell yokai, sea creatures that become strange and cunning with age."
+  },
+  {
+    "id": "shadow-oni-miner-through",
+    "kind": "yokai",
+    "setId": "admin_set_3",
+    "number": 1200,
+    "name": "Komainu",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Water",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Komainu's Breakthrough",
+        "cost": [
+          "Earth"
+        ],
+        "damage": "10",
+        "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Slowed. Nothing can stop this attack's conditions."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/komainu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Komainu are lion-dog guardians of sacred places, found in pairs at the gates of shrines and temples."
+  },
+  {
+    "id": "spirit-tanuki-wardbreak",
+    "kind": "yokai",
+    "setId": "admin_set_3",
+    "number": 1201,
+    "name": "Kenmun",
+    "rarity": "common",
+    "element": "Wood",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Toxic",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Kenmun's Wardbreaker",
+        "cost": [
+          "Wood",
+          "Any"
+        ],
+        "damage": "20+",
+        "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/kenmun.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Kenmun are island yokai from Amami folklore, often linked to banyan trees, water, and sumo wrestling."
+  },
+  {
+    "id": "spirit-umibozu-reap",
+    "kind": "yokai",
+    "setId": "admin_set_4",
+    "number": 1202,
+    "name": "Spirit Umibōzu",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-b1-pack-1",
+      "admin-b1-pack-2",
+      "admin-b1-pack-3"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Toxic",
+    "retreat": 2,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Spirit Umibōzu's Reaping",
+        "cost": [
+          "Any",
+          "Any"
+        ],
+        "damage": "20+",
+        "text": "Remove Drowsy from your opponent's Active yokai. If you did, this attack does 40 more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/spirit-umibozu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "The pale spirit of Umibōzu, half here and half in the other world."
+  },
+  {
+    "id": "shadow-karasu-tengu-spread",
+    "kind": "yokai",
+    "setId": "admin_set_4",
+    "number": 1203,
+    "name": "Tenko",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-b1-pack-1",
+      "admin-b1-pack-2",
+      "admin-b1-pack-3"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Wind",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Tenko's Contagion",
+        "cost": [
+          "Any"
+        ],
+        "damage": "10",
+        "text": "Your opponent's Active yokai is now Afflicted. If this attack knocks out an Afflicted yokai, your opponent's new Active yokai is now Afflicted."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/tenko.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Tenko are heavenly foxes. After a thousand years, a fox is said to rise to the sky and become one."
+  },
+  {
+    "id": "spirit-oonamazu-doom",
+    "kind": "yokai",
+    "setId": "admin_set_5",
+    "number": 1204,
+    "name": "Ushioni",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-b1a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Wood",
+    "retreat": 2,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Ushioni's Doom",
+        "cost": [
+          "Water",
+          "Any"
+        ],
+        "damage": "30",
+        "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 30 damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/ushioni.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Ushioni are ox-headed yokai from western Japan, often linked to coasts, curses, and raw power."
+  },
+  {
+    "id": "spirit-oogoi-duel",
+    "kind": "yokai",
+    "setId": "admin_set_5",
+    "number": 1205,
+    "name": "Amabie",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-b1a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Amabie's Duel",
+        "cost": [
+          "Water"
+        ],
+        "damage": "20+",
+        "text": "Each player rolls a d6. If yours is higher, this attack does 20 more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/amabie.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Amabie is a prophetic sea yokai said to ward off disease when its image is shared."
+  },
+  {
+    "id": "spirit-raijin-gamble",
+    "kind": "yokai",
+    "setId": "admin_set_6",
+    "number": 1206,
+    "name": "Fishing Outfit Hienma",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-b2-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Fishing Outfit Hienma's Long Shot",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "10+",
+        "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/swimsuit-hienma.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Hienma on a summer day at the beach. She is no less dangerous out of her usual clothes."
+  },
+  {
+    "id": "spirit-ame-onna-reversal",
+    "kind": "yokai",
+    "setId": "admin_set_6",
+    "number": 1207,
+    "name": "Tsukumogami",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-b2-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 50,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Tsukumogami's Reversal",
+        "cost": [
+          "Any",
+          "Any"
+        ],
+        "damage": "20",
+        "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/tsukumogami.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Tsukumogami are treasured old tools and belongings that awaken as yokai after many years of use."
+  },
+  {
+    "id": "spirit-yuki-onna-resolve",
+    "kind": "yokai",
+    "setId": "admin_set_7",
+    "number": 1208,
+    "name": "Yukinba",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-b2a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 50,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attacks": [
+      {
+        "name": "Lone Snowflake",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": null
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/yukinba.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Yukinba is a snowy crone from winter mountain folklore, tied to the danger of blizzards."
+  },
+  {
+    "id": "spirit-oni-miner-ward",
+    "kind": "yokai",
+    "setId": "admin_set_7",
+    "number": 1209,
+    "name": "Yamawaro",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-b2a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Ice",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Earth yokai can't be Slowed."
+    },
+    "attacks": [
+      {
+        "name": "Hammer Jab",
+        "cost": [
+          "Earth"
+        ],
+        "damage": "10",
+        "text": null
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/yamawaro.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Yamawaro are mountain yokai sometimes described as seasonal cousins of river-dwelling kappa."
+  },
+  {
+    "id": "shadow-nurikabe-through",
+    "kind": "yokai",
+    "setId": "admin_set_8",
+    "number": 1210,
+    "name": "Tsurube-otoshi",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-b2b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 90,
+    "weakness": "Water",
+    "retreat": 3,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Tsurube-otoshi's Breakthrough",
+        "cost": [
+          "Earth",
+          "Any"
+        ],
+        "damage": "20",
+        "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Slowed. Nothing can stop this attack's conditions."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/tsurube-otoshi.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Tsurube-otoshi drop from trees or wells like falling buckets, surprising anyone passing below."
+  },
+  {
+    "id": "spirit-nurikabe-wardbreak",
+    "kind": "yokai",
+    "setId": "admin_set_8",
+    "number": 1211,
+    "name": "Chopirako",
+    "rarity": "common",
+    "element": "Earth",
+    "packs": [
+      "admin-b2b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Ice",
+    "retreat": 2,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Chopirako's Wardbreaker",
+        "cost": [
+          "Earth",
+          "Any"
+        ],
+        "damage": "20+",
+        "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/chopirako.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Chopirako is the fairest of the zashiki warashi. The house where one lives prospers."
+  },
+  {
+    "id": "shadow-ittan-momen-reap",
+    "kind": "yokai",
+    "setId": "admin_set_9",
+    "number": 1212,
+    "name": "Yosei",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-b3-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Wind",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Yosei's Reaping",
+        "cost": [
+          "Any"
+        ],
+        "damage": "20+",
+        "text": "Remove Afflicted from your opponent's Active yokai. If you did, this attack does 40 more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/yosei.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "A small winged spirit that visits gardens at night. The flowers it touches open early."
+  },
+  {
+    "id": "shadow-hakutaku-spread",
+    "kind": "yokai",
+    "setId": "admin_set_9",
+    "number": 1213,
+    "name": "Enmadaiou",
+    "rarity": "normal",
+    "element": "Light",
+    "packs": [
+      "admin-b3-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 120,
+    "weakness": "Wind",
+    "retreat": 3,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Enmadaiou's Contagion",
+        "cost": [
+          "Any",
+          "Any",
+          "Any"
+        ],
+        "damage": "40",
+        "text": "Your opponent's Active yokai is now Afflicted. If this attack knocks out an Afflicted yokai, your opponent's new Active yokai is now Afflicted."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/enmadaiou.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Enmadaiou is the judge of the dead, weighing souls and their deeds after death."
+  },
+  {
+    "id": "shadow-kitsune-doom",
+    "kind": "yokai",
+    "setId": "admin_set_10",
+    "number": 1214,
+    "name": "Hiderigami",
+    "rarity": "common",
+    "element": "Light",
+    "packs": [
+      "admin-b3a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Shadow",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Hiderigami's Doom",
+        "cost": [
+          "Any"
+        ],
+        "damage": "20",
+        "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 20 damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/hiderigami.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Hiderigami is a drought spirit whose presence brings fierce heat and withered land."
+  },
+  {
+    "id": "oni-duel",
+    "kind": "yokai",
+    "setId": "admin_set_10",
+    "number": 1215,
+    "name": "Oni",
+    "rarity": "common",
+    "element": "Fire",
+    "packs": [
+      "admin-b3a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Earth",
+    "retreat": 2,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Oni's Duel",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "40+",
+        "text": "Each player rolls a d6. If yours is higher, this attack does 30 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/oni.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Oni are powerful ogre-like beings, famous for iron clubs, wild strength, and a taste for chaos."
+  },
+  {
+    "id": "tengu-gamble",
+    "kind": "yokai",
+    "setId": "admin_set_11",
+    "number": 1216,
+    "name": "Tengu",
+    "rarity": "common",
+    "element": "Lightning",
+    "packs": [
+      "admin-b3b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Tengu's Long Shot",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "10+",
+        "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/tengu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Bird-like mountain yōkai with superhuman strength and agility, often depicted as protectors of forests. They are skilled in physical tasks and have a deep connection to wooded areas."
+  },
+  {
+    "id": "shadow-makuragaeshi-reversal",
+    "kind": "yokai",
+    "setId": "admin_set_11",
+    "number": 1217,
+    "name": "Byobu-nozoki",
+    "rarity": "common",
+    "element": "Ice",
+    "packs": [
+      "admin-b3b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 50,
+    "weakness": "Fire",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Byobu-nozoki's Reversal",
+        "cost": [
+          "Ice"
+        ],
+        "damage": "20",
+        "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/byobu-nozoki.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Byobu-nozoki leans over a folding screen to watch the people behind it."
+  },
+  {
+    "id": "tesso-resolve",
+    "kind": "yokai",
+    "setId": "admin_set_12",
+    "number": 1218,
+    "name": "Tesso",
+    "rarity": "normal",
+    "element": "Wood",
+    "packs": [
+      "admin-b4-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 90,
+    "weakness": "Toxic",
+    "retreat": 2,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Steadfast",
+      "text": "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't."
+    },
+    "attacks": [
+      {
+        "name": "Iron Gnaw",
+        "cost": [
+          "Wood",
+          "Wood"
+        ],
+        "damage": "40",
+        "text": null
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/tesso.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Tesso is the iron rat spirit, born from revenge in stories about a wronged monk."
+  },
+  {
+    "id": "kappa-ward",
+    "kind": "yokai",
+    "setId": "admin_set_12",
+    "number": 1219,
+    "name": "Kappa",
+    "rarity": "common",
+    "element": "Water",
+    "packs": [
+      "admin-b4-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Wood",
+    "retreat": 1,
+    "clearSlots": 2,
+    "great": false,
+    "ability": {
+      "name": "Shelter",
+      "text": "On the Bench, your Water yokai can't be Drowsy."
+    },
+    "attacks": [
+      {
+        "name": "Water Jet",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": null
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/kappa.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Kappa are water yokai with bowl-like heads, fond of cucumbers and dangerous river games."
+  },
+  {
+    "id": "nurikabe-through",
+    "kind": "yokai",
+    "setId": "admin_set_13",
+    "number": 1220,
+    "name": "Nurikabe",
+    "rarity": "normal",
+    "element": "Earth",
+    "packs": [
+      "admin-b4a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 110,
+    "weakness": "Water",
+    "retreat": 4,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Nurikabe's Breakthrough",
+        "cost": [
+          "Earth",
+          "Earth",
+          "Earth"
+        ],
+        "damage": "50",
+        "text": "Roll a d8. On 5–8, your opponent's Active yokai is now Slowed. Nothing can stop this attack's conditions."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/nurikabe.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Nurikabe is an invisible wall yokai that blocks travelers and makes paths feel impossible to pass."
+  },
+  {
+    "id": "shadow-ryu-wardbreak",
+    "kind": "yokai",
+    "setId": "admin_set_13",
+    "number": 1221,
+    "name": "Yamata no Orochi",
+    "rarity": "common",
+    "element": "Wind",
+    "packs": [
+      "admin-b4a-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 90,
+    "weakness": "Ice",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Yamata no Orochi's Wardbreaker",
+        "cost": [
+          "Any",
+          "Any"
+        ],
+        "damage": "20+",
+        "text": "If your opponent's Active yokai can't be affected by a condition, this attack does 40 more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/yamata-no-orochi.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Yamata no Orochi is the eight-headed serpent defeated by the storm god Susanoo."
+  },
+  {
+    "id": "shadow-uwan-reap",
+    "kind": "yokai",
+    "setId": "admin_set_14",
+    "number": 1222,
+    "name": "Yamauba",
+    "rarity": "common",
+    "element": "Shadow",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 90,
+    "weakness": "Lightning",
+    "retreat": 3,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Yamauba's Reaping",
+        "cost": [
+          "Shadow"
+        ],
+        "damage": "10+",
+        "text": "Remove Afraid from your opponent's Active yokai. If you did, this attack does 40 more damage."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/yamauba.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Yamauba are mountain crones from folklore, sometimes terrifying, sometimes wise, and always unpredictable."
+  },
+  {
+    "id": "gozu-spread",
+    "kind": "yokai",
+    "setId": "admin_set_14",
+    "number": 1223,
+    "name": "Gozu",
+    "rarity": "normal",
+    "element": "Light",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 100,
+    "weakness": "Shadow",
+    "retreat": 2,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Gozu's Contagion",
+        "cost": [
+          "Any",
+          "Any"
+        ],
+        "damage": "30",
+        "text": "Your opponent's Active yokai is now Afflicted. If this attack knocks out an Afflicted yokai, your opponent's new Active yokai is now Afflicted."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/gozu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Gozu is an ox-headed guardian of the underworld, often paired with Mezu in Buddhist lore."
+  },
+  {
+    "id": "rokurokubi-doom",
+    "kind": "yokai",
+    "setId": "admin_set_15",
+    "number": 1224,
+    "name": "Rokurokubi",
+    "rarity": "common",
+    "element": "Toxic",
+    "packs": [
+      "admin-c1-pack-1",
+      "admin-c1-pack-2"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Light",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Rokurokubi's Doom",
+        "cost": [
+          "Toxic"
+        ],
+        "damage": "10",
+        "text": "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 20 damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/rokurokubi.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Rokurokubi appear human by day, but at night their necks stretch to impossible lengths."
+  },
+  {
+    "id": "gashadokuro-duel",
+    "kind": "yokai",
+    "setId": "admin_set_15",
+    "number": 1225,
+    "name": "Gashadokuro",
+    "rarity": "common",
+    "element": "Fire",
+    "packs": [
+      "admin-c1-pack-1",
+      "admin-c1-pack-2"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Earth",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Gashadokuro's Duel",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "20+",
+        "text": "Each player rolls a d6. If yours is higher, this attack does 20 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/gashadokuro.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Gashadokuro are giant skeletons said to form from the bones of people who died angry or unburied."
+  },
+  {
+    "id": "nekomata-gamble",
+    "kind": "yokai",
+    "setId": "admin_set_16",
+    "number": 1226,
+    "name": "Nekomata",
+    "rarity": "rare",
+    "element": "Fire",
+    "packs": [
+      "admin-c2-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 100,
+    "weakness": "Water",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Nekomata's Long Shot",
+        "cost": [
+          "Fire",
+          "Any",
+          "Any"
+        ],
+        "damage": "50+",
+        "text": "Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/nekomata.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Nekomata are elder cat yokai with split tails and a reputation for necromancy and revenge."
+  },
+  {
+    "id": "oni-festival-spirit-reversal",
+    "kind": "yokai",
+    "setId": "admin_set_16",
+    "number": 1227,
+    "name": "Oni Festival Spirit",
+    "rarity": "common",
+    "element": "Fire",
+    "packs": [
+      "admin-c2-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Earth",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Oni Festival Spirit's Reversal",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "10",
+        "text": "Move all of this yokai's conditions to your opponent's Active yokai."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/ai/oni-festival-spirit.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "A jubilant oni spirit who lives for festivals: pounding drums, stamping dancers, and above all, festival food. It carries each age's celebration forward and welcomes anyone willing to join the noise."
+  },
+  {
+    "id": "spirit-ryu-peek",
+    "kind": "yokai",
+    "setId": "set1",
+    "number": 1228,
+    "name": "Spirit Ryu",
+    "rarity": "mythic",
+    "element": "Shadow",
+    "packs": [
+      "set1-fire",
+      "set1-water",
+      "set1-wood"
+    ],
+    "hp": 60,
+    "weakness": "Light",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Peek",
+        "cost": [
+          "Shadow"
+        ],
+        "damage": "20",
+        "text": "Your opponent reveals their hand."
+      }
+    ],
+    "artist": "OttoTsuma (AI)",
+    "art": "assets/characters/ai/spirit-ryu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "The pale spirit of a ryu. Nothing held in the hand or the heart stays hidden from it."
   }
 ]

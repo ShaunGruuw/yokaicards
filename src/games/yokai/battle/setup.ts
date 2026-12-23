@@ -162,6 +162,9 @@ export interface DeckChoice {
   color?: string;
   /** The dice colour the player picked, if any. */
   dice?: string;
+  /** The deck's card sleeve and dice look (item ids), if any. */
+  sleeve?: string;
+  diceLook?: string;
 }
 
 /** A deck box's colour: the player's pick, else its main element's. */
@@ -211,7 +214,7 @@ export function deckChoices(ctx: AppContext): DeckChoice[] {
     const ki = d.picks?.ki ?? [];
     // The player's cover cards first, then the deck's best to fill the box.
     const cover = [...new Set([...(d.cover ?? []).filter((id) => d.cards[id]), ...coverOf(cards)])].slice(0, 3);
-    list.push({ id: d.id, label: d.name, group: 'mine', cards, ki, problem, cover, element: ki[0] ?? autoKi(cards)[0] ?? null, color: d.color, dice: d.dice });
+    list.push({ id: d.id, label: d.name, group: 'mine', cards, ki, problem, cover, element: ki[0] ?? autoKi(cards)[0] ?? null, color: d.color, dice: d.dice, sleeve: d.sleeve, diceLook: d.diceLook });
   }
   // Rentals are borrowed: the cards don't need to be owned.
   for (const d of RENTAL_DECKS) {

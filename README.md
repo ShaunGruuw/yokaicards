@@ -6,6 +6,8 @@
 
 **Next PlayFab pass — player statistics.** Record more of what players do, for a statistics page and achievements. PlayFab side only; nothing is built yet. Plan: [Player statistics (planned)](#player-statistics-planned).
 
+**Needs a PlayFab deploy (once merged to `main`):** collection goals, emblem stats (element wins, streaks), spaced level packs, the once-only cosmetics and the Level-up Pack (23 December 2026). Until then signed-in players get the old level rewards, their group goals fail quietly (`celebrate.ts` tries again next session), and element wins and streaks aren't counted for them.
+
 **Next PlayFab pass — everything else.** The server was brought up to date on 17 December 2026. Next: install the Google add-on and play through signed in on localhost, then daily missions and Kitsune's Trick for signed-in players. The full list, in order: `docs/yokai/playfab-todo.md`.
 
 ## Art still to draw: 334 pictures
@@ -229,7 +231,7 @@ Yokai Cards is a battle card game now (see [Battles](#battles)). It has 281 card
 
 ### Rarity
 
-Adapted from Yokai Idle; defined in `rarities` in `src/games/yokai/index.ts`. Stars give a colour-blind-safe cue alongside the colour. Every Great yokai is Epic. Jōmon stops at Epic, and no card is Unique now.
+Adapted from Yokai Idle; defined in `rarities` in `src/games/yokai/index.ts`. Stars give a colour-blind-safe cue alongside the colour. Every Great yokai is Epic. Jōmon has 24 Legendary and 36 Mythic cards: its element Clear II and Gear against conditions are Mythic, and its condition and new-mechanic Clear I, the new printings of old yokai and Hex Scroll are Legendary. No card is Unique now.
 
 | Tier      | Stars                        | Colour    | Notes                                                                                                                                                           |
 | --------- | ---------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -268,10 +270,10 @@ Set 1 is split between three packs, **Fire**, **Water** and **Wood**: each card'
   },
   "slots": [
     { "count": 3, "odds": { "common": 100 } },
-    { "count": 1, "odds": { "normal": 90, "rare": 5, "epic": 1.666 } },
+    { "count": 1, "odds": { "normal": 90, "rare": 5, "epic": 1.666, "legendary": 2.572, "mythic": 0.762 } },
     {
       "count": 1,
-      "odds": { "normal": 60, "rare": 20, "epic": 6.664 }
+      "odds": { "normal": 60, "rare": 20, "epic": 6.664, "legendary": 10.288, "mythic": 3.048 }
     }
   ]
 }
@@ -281,7 +283,7 @@ Set 1 is split between three packs, **Fire**, **Water** and **Wood**: each card'
 
 ### How a pack is rolled
 
-Each slot rolls a tier using its weights, then picks one of the pack's cards of that tier uniformly at random (unique cards are never in packs). If a tier has no cards, it falls back to the nearest lower tier. The weights leave out the tiers Jōmon has no cards of, so about 9% of packs hold an Epic (a Great). The admin packs have every tier (`FULL_SLOTS`). The results are then sorted lowest tier first, so the best card is revealed last.
+Each slot rolls a tier using its weights, then picks one of the pack's cards of that tier uniformly at random (unique cards are never in packs). If a tier has no cards, it falls back to the nearest lower tier. About 8% of packs hold an Epic (a Great), 1 in 8 a Legendary and 1 in 26 a Mythic. The admin packs have the same weights (`FULL_SLOTS` in `src/games/yokai/index.ts`). The results are then sorted lowest tier first, so the best card is revealed last.
 
 **Bad-luck protection** (`pity` in `src/games/yokai/economy.json`): the player's counter counts packs in a row with nothing Epic or better. When 9 have missed, the 10th pack's last card is rolled only from that slot's Epic-or-better odds (renormalised), among the tiers the pack really has (never falling back below Epic); a pack with nothing Epic or better gives its best tier. Any Epic+ resets the counter.
 
@@ -328,7 +330,18 @@ Defined in `milestones` in `src/games/yokai/economy.json`. Progress counts **dis
 | `set1-75`  | 75%         | 24 Toki Lanterns |
 | `set1-100` | 100%        | 48 Toki Lanterns |
 
-Claimed from the gallery; the server checks the collection and saves the claim and the reward together (so a retry can't pay twice).
+**Collection goals** (23 December 2026): a milestone with a `group` counts only that group's cards (`GameDef.collectionGroups`; Yokai's are each card's kind and elements). Jōmon has one for each element (`set1-fire` … `set1-toxic`: 1 pack and 6 Toki Lanterns, 2 packs for the big elements of 30+ cards) and for every Supply, Item and Gear card (`set1-supply`, `set1-item`, `set1-gear`: 1 pack and 10 Zeni). They're listed under the set's bar in the gallery ("Collection goals"). The server never learns the groups: `scripts/playfab-build.mjs` writes each goal's card ids into its title data (`groupCards`, which must match `collectionGroups` in `src/games/yokai/index.ts`). Admin-only test cards never count, also for admins.
+
+**They claim themselves** (`src/engine/ui/celebrate.ts`): once the cards are in the collection, the reward is claimed and a window says what it gave and why ("Every Fire card · You own all 26 of them"), with Open your pack when it gave one. The window waits while a pack is being opened, while another window is open, and during a battle (`holdCelebrations`). The gallery's Claim buttons stay for a claim that failed. The server checks the collection and saves the claim and the reward together (so a retry can't pay twice).
+
+### Emblems
+
+Badges on the player page (`GameDef.emblems`, `src/engine/services/emblems.ts`; Yokai's in `src/games/yokai/emblems.ts`). Nothing is saved for them: each is worked out from stats, the player level or a claimed collection reward, so signed-in players keep them on every device. A new one is announced once per device in the same window as the collection rewards. Yokai's 23: all of a set's challenges, the full collection, Expert wins (1 and 10), win streaks (3, 5, 10 in a row), battles won (25, 100, 250), levels 10 and 25, 10 wins with each element in the deck's ki, and all ten elements. The pictures are icons the game already had (`docs/yokai/ideas/missing-from-pocket.md`, "Emblems").
+
+An emblem's stats must be counted by the server (a mission, XP or a repeat reward), so element wins and streaks are missions:
+
+- **Element wins:** `wonWith-<element>`, counted on a win for each element the deck makes ki from (at most 3). Visible missions "Fire adept" etc.: 10 wins, 5 Zeni and 3 Toki Lanterns.
+- **Win streaks** in random battles: `streak<3|5|10>-<level>`, counted when a win brings the level's streak to 3, 5 or 10, and every 10 after. Hidden missions `rbs-<level>-<n>` pay the first time (Expert: 4 Zeni, 1 pack, 2 packs + 20 Zeni), shown on the battle's result; `repeatRewards` pays Zeni each time after for 5 and 10. The streak itself is still kept on the device, so the server only checks that the stat comes with a win at that level.
 
 ## Battles
 
@@ -454,6 +467,11 @@ Items are `items` in a game's `economy.json` (`ItemDef`: `id`, `name`, `descript
 | 1 Toki Lantern | 3, up to 10 times a month | 10, no limit |
 | 30 Toki Lanterns | 90, up to 10 times a month | 250, no limit |
 | 1 Kitsune Treat | 2, up to 12 times a month | – |
+| Level-up Pack (5 promo and level cards: 3 Common, then 2 that are Normal 60% of the time) | 30, no limit | 100, no limit |
+| A card sleeve (6) | 40, once | – |
+| A dice pattern (4) | 25, once | – |
+
+**Cosmetics** (23 December 2026): sleeves and dice patterns are inventory items with `sleeve` (changes to the game's `cardBack`, drawn in code, so no art) or `dice` (`DiceLook`: colour, accent, pattern), sold by offers with `once: true` (one at a time, never while owned; the server checks the same). They're kept, not used, and left out of the Inventory screen. Each deck picks one of each it owns in the deck builder (`DeckDef.sleeve`, `diceLook`); in battle the player's side wears the sleeve (the NPC keeps the normal back, so the sides look different) and the player's dice roll in the pattern. Packs always show the normal back.
 
 The offers are `shop` in `economy.json` (`ShopOffer`: a `reward`, and `prices` with an optional `perMonth` limit for each currency); a game without `shop` has no shop. Months are calendar months in UTC, so the limits start over on the 1st at 00:00 UTC (09:00 in Japan). The month's purchases are saved with the wallet (`wallet.s` on PlayFab, `shop` in a guest's save), and only for offers with a limit. The rule exists twice: `LocalBackend.buyOffer` with `src/engine/services/shop.ts`, and `buyOffer` in `docs/yokai/current code/cloudscript.js`.
 
@@ -471,7 +489,7 @@ The offers are `shop` in `economy.json` (`ShopOffer`: a `reward`, and `prices` w
 **Gifts** is one inbox for everything claimable, each claimed once (checked by the server):
 
 - **From the dev, for everyone:** `src/games/yokai/gifts.json` (`id`, `title`, `message`, `reward`, optional `from` / `until` dates). Redeploy title data after editing.
-- **Player levels:** Home's round button opens the player page (`#/player`). XP comes from battles (`playerLevels` in `economy.json`: 10 a win, 5 a draw, 0 for a loss or giving up), worked out from the counted stats. Level 2 costs 20 XP (`first`: 2 wins) and each level after 10 (`next`, 1 win; `step` makes each cost more than the last), with no top level; each level up puts a pack in Gifts (claim id `lvl:<n>`), and `cardsAt` adds one card a level, up to level 93. **Promo cards are only given away** (levels, gifts, rewards); packs never drop them. Levels go one promo set at a time, until the player has 2 of each card, then the next set: **Promo-A** (set `promo-a`, 7 cards) is levels 2–15, and the next 39 (set `level`) are levels 16–93. Those 39 come from later packs that aren't made yet, so they break the rule for now. If a level's card changes, players already past that level get the new card in Gifts by themselves (`lvlc:<n>:<card>`). Replaying the tutorial counts for nothing.
+- **Player levels:** Home's round button opens the player page (`#/player`). XP comes from battles (`playerLevels` in `economy.json`: 10 a win, 5 a draw, 0 for a loss or giving up), worked out from the counted stats. Level 2 costs 20 XP (`first`: 2 wins) and each level after 10 (`next`, 1 win; `step` makes each cost more than the last), with no top level; each level up puts a pack in Gifts (claim id `lvl:<n>`) up to level 10, then only every 3rd level (13, 16, 19…; `packEvery`, 23 December 2026, so packs keep their worth in long sessions) and 2 Zeni and 2 Toki Lanterns on the others, and `cardsAt` adds one card a level, up to level 93. **Promo cards are given away** (levels, gifts, rewards), and no normal pack drops them; the shop's **Level-up Pack** (`level-up` in `packs.json`, 30 Zeni or 100 Koban, 23 December 2026) sells every card levels give (Promo-A and the level set, through `moreSets`), so players can have more than the 2 copies levels hand out. It's a shop pack: no pack points, no bad-luck count, never a free pack. Levels go one promo set at a time, until the player has 2 of each card, then the next set: **Promo-A** (set `promo-a`, 7 cards) is levels 2–15, and the next 39 (set `level`) are levels 16–93. Those 39 come from later packs that aren't made yet, so they break the rule for now. If a level's card changes, players already past that level get the new card in Gifts by themselves (`lvlc:<n>:<card>`). Replaying the tutorial counts for nothing.
 - **From the dev, to one player:** `npm run playfab:gift -- --player <PlayFabId> --title "…" [--message "…"] [--packs N] [--lanterns N] [--zeni N] [--shells N] [--koban N] [--pts packId=N]` (add `--dry-run` to preview).
 - **Collection rewards** (25 / 50 / 75 / 100% of a set) show up here too.
 
@@ -599,7 +617,7 @@ What players of card and gacha games expect around the pack opening, and where e
 | Big pulls feel big                                  | First pass: coloured burst tell before the reveal, flare + flash on reveal, foil on Epic+. Still to come: per-card foil masks, tilt from gyro, tier-specific reveal animations, real sounds. |
 | Published odds                                      | Done: Odds window (rates after fallback, guarantee, prices). Decide regions / loot-box rules before launch.                                                                                       |
 | Bad-luck protection                                 | Done: Epic or better within 10 packs, counter shown in Odds.                                                                                                                                      |
-| Collection goals                                    | Done: rewards at 25/50/75/100% of Set 1.                                                                                                                                                          |
+| Collection goals                                    | Done: rewards at 25/50/75/100% of Set 1, and for every card of each element, Supply, Item and Gear; they claim themselves with a window. Emblems on the player page.                                                                                                                                                          |
 | Pull history                                        | Done: last 50 cards.                                                                                                                                                                              |
 | Volume control                                      | Done: Settings slider (plus the on/off button on every screen).                                                                                                                                   |
 | Collection kept safe                                | Done for signed-in players (Google / email, on PlayFab). Guests are local to the device.                                                                                                          |

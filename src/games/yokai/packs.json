@@ -44,7 +44,9 @@
         "odds": {
           "normal": 90,
           "rare": 5,
-          "epic": 1.666
+          "epic": 1.666,
+          "legendary": 2.572,
+          "mythic": 0.762
         }
       },
       {
@@ -52,7 +54,9 @@
         "odds": {
           "normal": 60,
           "rare": 20,
-          "epic": 6.664
+          "epic": 6.664,
+          "legendary": 10.288,
+          "mythic": 3.048
         }
       }
     ]
@@ -102,7 +106,9 @@
         "odds": {
           "normal": 90,
           "rare": 5,
-          "epic": 1.666
+          "epic": 1.666,
+          "legendary": 2.572,
+          "mythic": 0.762
         }
       },
       {
@@ -110,7 +116,9 @@
         "odds": {
           "normal": 60,
           "rare": 20,
-          "epic": 6.664
+          "epic": 6.664,
+          "legendary": 10.288,
+          "mythic": 3.048
         }
       }
     ]
@@ -160,7 +168,9 @@
         "odds": {
           "normal": 90,
           "rare": 5,
-          "epic": 1.666
+          "epic": 1.666,
+          "legendary": 2.572,
+          "mythic": 0.762
         }
       },
       {
@@ -168,9 +178,34 @@
         "odds": {
           "normal": 60,
           "rare": 20,
-          "epic": 6.664
+          "epic": 6.664,
+          "legendary": 10.288,
+          "mythic": 3.048
         }
       }
     ]
-  }
+  },
+ {
+  "id": "level-up",
+  "setId": "promo-a",
+  "moreSets": ["level"],
+  "shopOnly": true,
+  "name": "Level-up Pack",
+  "prices": { "ZE": 30, "KB": 100 },
+  "art": {
+   "cover": ["festival-mask", "gold-chrysanthemum", "woodcutters-axe"],
+   "title": "LEVEL UP",
+   "subtitle": "SPECIAL PACK  ·  PROMO CARDS",
+   "colors": ["#2a1c05", "#7a5a12", "#e9b949"],
+   "glow": "rgba(255,230,160,0.55)",
+   "rays": "rgba(255,220,140,0.10)",
+   "titleColors": ["#fffbe8", "#f2d48a", "#d9a441"],
+   "backColors": ["#1e1404", "#3a2a08"],
+   "crimp": "#2a1c05"
+  },
+  "slots": [
+   { "count": 3, "odds": { "common": 100 } },
+   { "count": 2, "odds": { "common": 40, "normal": 60 } }
+  ]
+ }
 ]

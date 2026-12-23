@@ -103,6 +103,8 @@ export interface PackDef {
    */
   shopOnly?: boolean;
   setId: string;
+  /** More sets whose cards it drops besides its own (Yokai's Level-up pack: the promo and level cards). The server has the same rule. */
+  moreSets?: string[];
   name: string;
   /** Price per pack by currency code. Charged on the server. Free packs open any pack. */
   prices: Partial<Record<CurrencyCode, number>>;

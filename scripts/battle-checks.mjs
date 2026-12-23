@@ -485,7 +485,39 @@ check('condition: frozen until 4–6, and it replaces confused', { attack: "Your
 check('condition: an attack\'s damage thaws a frozen yokai', { attack: null }, (t) => {
   t.D.conditions = ['frozen'];
   t.attack();
-  t.eq([t.D.conditions, t.D.damage], [[], 30], 'after the attack');
+  t.eq([t.D.conditions, t.D.damage], [[], 60], 'after the attack (the Fire tester melts it: +30)');
+});
+// Asleep, Paralyzed and Frozen ending on their own: one of the opponent's turns without that one.
+check('resist: paralysis that wears off can\'t come back on the opponent\'s next turn', { attack: "Your opponent's Active yokai is now Paralyzed." }, (t) => {
+  t.attack();
+  t.end();
+  t.eq([t.D.conditions, t.b.immunities(t.D)], [[], ['paralyzed']], 'it moves again');
+  t.attack();
+  t.eq(t.D.conditions, [], 'not Paralyzed again');
+  t.foe.attack();
+  t.attack();
+  t.eq(t.D.conditions, ['paralyzed'], 'a turn later it can be');
+});
+check('resist: waking up keeps sleep off for the opponent\'s next turn only', { attack: "Your opponent's Active yokai is now Asleep." }, (t) => {
+  t.dice(5);
+  t.attack();
+  t.eq(t.D.conditions, [], 'woke at the checkup');
+  t.foe.attack();
+  t.attack();
+  t.eq(t.D.conditions, [], 'not Asleep again');
+  t.foe.attack();
+  t.dice(1);
+  t.attack();
+  t.eq(t.D.conditions, ['asleep'], 'a turn later it can be');
+});
+check('resist: an attack that breaks the ice can\'t freeze it again', { attack: "Your opponent's Active yokai is now Frozen." }, (t) => {
+  t.D.conditions = ['frozen'];
+  t.attack();
+  t.eq([t.D.conditions, t.D.damage], [[], 60], 'thawed (Fire: +30), and not frozen again');
+  t.foe.attack();
+  t.dice(1);
+  t.attack();
+  t.eq(t.D.conditions, ['frozen'], 'next time it can be');
 });
 check('condition: afraid does 20 less', { attack: "Your opponent's Active yokai is now Afraid." }, (t) => {
   t.dice(3, 6);
@@ -1524,6 +1556,169 @@ check('immune to one condition', { ability: "This yokai can't be Asleep." }, (t)
   t.eq(t.A.conditions, [], 'it wakes at once');
   t.foe.attack();
   t.eq(t.A.conditions, ['poisoned'], 'only poison');
+});
+check('Gear: immune to two conditions', { gear: "The yokai this is on can't be Frozen or Slowed." }, (t) => {
+  t.A.conditions = ['frozen', 'poisoned'];
+  t.play(t.A.uid);
+  t.eq(t.A.conditions, ['poisoned'], 'it thaws at once');
+  t.eq(t.b.immunities(t.A), ['frozen', 'slowed'], 'the chips');
+  theirAttack(t, { k: 'condition', c: 'frozen' }, { k: 'condition', c: 'slowed' }, { k: 'condition', c: 'afraid' });
+  t.end();
+  t.foe.attack();
+  t.eq(t.A.conditions, ['poisoned', 'afraid'], 'only Afraid lands');
+});
+check('passConditions: the attacker\'s conditions move to their Active', { attack: "Move all of this yokai's conditions to your opponent's Active yokai." }, (t) => {
+  t.A.conditions = ['poisoned', 'afraid', 'bleeding'];
+  t.A.poison = 20;
+  t.b.rules.cards.other.ability = { id: 'Ward', name: 'Ward', text: "This yokai can't be Afraid.", effects: [{ k: 'immune', to: ['afraid'] }], passive: true };
+  t.attack();
+  t.eq([t.A.conditions, t.D.conditions, t.D.poison], [[], ['poisoned', 'bleeding'], 20], 'moved; Afraid is lost, the strong poison stays strong');
+});
+check('through: nothing can stop this attack\'s conditions', { attack: "Your opponent's Active yokai is now Frozen. Nothing can stop this attack's conditions." }, (t) => {
+  t.b.rules.cards.other.ability = { id: 'Ward', name: 'Ward', text: "This yokai can't be Frozen.", effects: [{ k: 'immune', to: ['frozen'] }], passive: true };
+  t.dice(1);
+  t.attack();
+  t.eq([t.D.conditions, t.D.through], [['frozen'], ['frozen']], 'Frozen anyway, and it stays');
+  t.D.conditions = [];
+  t.b.rules.cards.test.attacks[0].effects = [{ k: 'condition', c: 'frozen' }];
+  t.foe.attack();
+  t.attack();
+  t.eq(t.D.conditions, [], 'a plain freeze is stopped again');
+});
+check('immune filter: more damage to a yokai that can\'t be affected', { attack: "If your opponent's Active yokai can't be affected by a condition, this attack does 30 more damage." }, (t) => {
+  t.attack();
+  t.eq(t.D.damage, 30, 'no immunity, no bonus');
+  t.foe.attack();
+  t.b.rules.cards.other.ability = { id: 'Ward', name: 'Ward', text: "This yokai can't be Asleep.", effects: [{ k: 'immune', to: ['asleep'] }], passive: true };
+  t.attack();
+  t.eq(t.D.damage, 90, 'bonus');
+});
+check('immune for the side, from the Bench', { ability: "On the Bench, your Fire yokai can't be Frozen." }, (t) => {
+  t.swap();
+  const F = t.me.active;
+  F.conditions = ['frozen'];
+  t.act({ t: 'endTurn' });
+  t.eq(F.conditions, [], 'its Fire Active thaws at once');
+  t.me.bench[0] = t.me.bench[1];
+  t.me.bench[1] = t.A;
+  t.eq(t.b.immunities(F), ['frozen'], 'still, from another Bench spot');
+});
+// Element reactions (battleRules.reactions): the test yokai is Fire.
+check('reaction: Fire on a Frozen yokai does 30 more, and thaws it', { attack: null }, (t) => {
+  const atk = t.b.attacksOf(t.A)[0];
+  const plain = t.b.previewDamage(0, atk);
+  t.D.conditions = ['frozen'];
+  t.eq(t.b.previewDamage(0, atk), plain + 30, 'the preview counts it');
+  t.attack();
+  t.eq([t.D.damage, t.D.conditions], [plain + 30, []], 'hit and thawed');
+});
+check('reaction: Water puts out a burn, Shadow feeds on fear', { attack: null }, (t) => {
+  t.b.rules.cards.test.element = 'Water';
+  const atk = t.b.attacksOf(t.A)[0];
+  const plain = t.b.previewDamage(0, atk);
+  t.D.conditions = ['burned'];
+  t.eq(t.b.previewDamage(0, atk), plain, 'no more damage');
+  t.attack();
+  t.eq([t.D.damage, t.D.conditions], [plain, []], 'the burn is out before the checkup');
+  t.b.rules.cards.test.element = 'Shadow';
+  t.foe.attack();
+  const shadow = t.b.previewDamage(0, atk);
+  t.D.conditions = ['afraid'];
+  t.eq(t.b.previewDamage(0, atk), shadow + 20, 'Shadow on Afraid: 20 more');
+});
+check('reaction: the second batch, one for every other element', { attack: null }, (t) => {
+  const atk = t.b.attacksOf(t.A)[0];
+  // [element, condition, stays on after the hit]
+  for (const [element, condition, stays] of [['Lightning', 'paralyzed', true], ['Wood', 'slowed', true], ['Earth', 'asleep', false], ['Wind', 'burned', true], ['Toxic', 'bleeding', true], ['Light', 'afflicted', false]]) {
+    const u = t.again();
+    u.b.rules.cards.test.element = element;
+    const plain = u.b.previewDamage(0, atk);
+    u.D.conditions = [condition];
+    // Afflicted adds its own 10 on top of the reaction's 20.
+    const extra = condition === 'afflicted' ? 30 : 20;
+    u.eq(u.b.previewDamage(0, atk), plain + extra, `${element} on ${condition}: the preview counts it`);
+    // A burn also does 20 at the checkup after the attack; its d6 shows 1, so it stays.
+    const burn = condition === 'burned' ? 20 : 0;
+    if (burn) u.dice(1);
+    u.attack();
+    u.eq([u.D.damage, u.D.conditions.includes(condition)], [plain + extra + burn, stays], `${element} on ${condition}: hit${stays ? '' : ', and it ends'}`);
+  }
+});
+check('cureFoe: use up their burn for 50 more', { attack: "Remove Burned from your opponent's Active yokai. If you did, this attack does 50 more damage." }, (t) => {
+  t.D.conditions = ['burned', 'poisoned'];
+  t.attack();
+  t.eq([t.D.conditions, t.D.damage], [['poisoned'], 90], 'used up, and the bonus (then 10 poison)');
+  const u = t.again();
+  u.attack();
+  u.eq(u.D.damage, 30, 'no burn, no bonus');
+});
+check('spread: knocking out a Poisoned yokai poisons the new Active', { attack: "If this attack knocks out a Poisoned yokai, your opponent's new Active yokai is now Poisoned." }, (t) => {
+  t.D.conditions = ['poisoned'];
+  t.D.damage = t.b.maxHp(t.D) - 10;
+  const next = t.opp.bench[0];
+  t.attack();
+  t.act({ t: 'promote', player: 1, to: next.uid });
+  t.eq(next.conditions, ['poisoned'], 'the new Active is Poisoned');
+});
+check('doom: a die that counts down, then hits', { attack: "Put a Doom d4 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 60 damage." }, (t) => {
+  t.diceOf('d4', 2);
+  t.attack();
+  t.eq([t.D.doom, t.D.damage], [{ left: 1, n: 60, die: 'd4' }, 30], 'rolled 2, down to 1 at the first checkup');
+  t.end();
+  t.eq([t.D.doom, t.D.damage], [undefined, 90], 'runs out at the next one');
+});
+check('contest: both roll, the higher one wins', { attack: 'Each player rolls a d6. If yours is higher, this attack does 40 more damage. If theirs is, this yokai is now Confused.' }, (t) => {
+  t.diceOf('d6', 5, 2);
+  t.attack();
+  t.eq([t.D.damage, t.A.conditions], [70, []], 'won');
+  t.foe.attack();
+  t.diceOf('d6', 1, 6);
+  const before = t.D.damage;
+  t.attack();
+  t.eq([t.D.damage - before, t.A.conditions], [30, ['confused']], 'lost');
+});
+check('resist: an ability rolls to shake off a condition', { ability: "When a condition would affect this yokai, roll a d6. On 4–6, it doesn't." }, (t) => {
+  theirAttack(t, { k: 'condition', c: 'asleep' });
+  t.end();
+  t.dice(5);
+  t.foe.attack();
+  t.eq(t.A.conditions, [], 'shaken off');
+  t.end();
+  t.dice(2, 1);
+  t.foe.attack();
+  t.eq(t.A.conditions, ['asleep'], 'not this time');
+});
+check('resist: Gear does it too', { gear: "When a condition would affect the yokai this is on, roll a d6. On 4–6, it doesn't." }, (t) => {
+  t.play(t.A.uid);
+  theirAttack(t, { k: 'condition', c: 'poisoned' });
+  t.end();
+  t.dice(6);
+  t.foe.attack();
+  t.eq(t.A.conditions, [], 'shaken off');
+});
+check('pick a die: the big one is a long shot for more', { attack: 'Choose a d4, d6 or d20 and roll it. If it lands on its highest number, this attack does 10 times that number more damage.' }, (t) => {
+  t.attack();
+  t.eq([t.b.state.choose.player, t.b.state.choose.options], [0, ['d4', 'd6', 'd20']], 'the question');
+  t.diceOf('d20', 20);
+  t.pick(2);
+  t.eq(t.D.damage, 230, '30 + 200');
+});
+check('contest on an Item: draw if you win; the NPC plays it', { item: 'Each player rolls a d6. If yours is higher, draw 2 cards.' }, (t) => {
+  const n = t.me.hand.length;
+  t.diceOf('d6', 6, 1);
+  t.play();
+  t.eq(t.me.hand.length, n - 1 + 2, 'played, drew 2');
+  const u = t.again();
+  u.npc();
+  u.eq(u.me.hand.includes('test'), false, 'the NPC played it');
+});
+check('doom on a Supply; the NPC plays it once', { supply: "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 40 damage." }, (t) => {
+  t.diceOf('d6', 3);
+  t.play();
+  t.eq(t.D.doom, { left: 3, n: 40, die: 'd6' }, 'the die');
+  const u = t.again();
+  u.npc();
+  u.eq([u.me.hand.includes('test'), !!u.D.doom], [false, true], 'the NPC played it');
 });
 check('immune for everyone with ki', { ability: "Each of your yokai that has any Water ki attached recovers from all conditions and can't be affected by any conditions." }, (t) => {
   t.swap();

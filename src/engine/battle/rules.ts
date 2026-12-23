@@ -380,7 +380,8 @@ export class Battle {
       (f.movedIn === undefined || f.movedIn === (ip.movedTurn === this.state.turn)) &&
       (f.struck === undefined || f.struck === (ip.struckTurn === this.state.turn - 1)) &&
       (f.firstAttack === undefined || f.firstAttack === (ip.attacks ?? 0) <= 1) &&
-      has(f.condition, ip.conditions)
+      has(f.condition, ip.conditions) &&
+      (f.immune === undefined || f.immune === (this.immunities(ip) === 'all' || this.immunities(ip).length > 0))
     );
   }
 
@@ -1821,6 +1822,16 @@ export class Battle {
         ip.damage += n;
         this.log(en`Checkup: ${name} takes ${n} frostburn damage.`);
       }
+      if (ip.doom) {
+        if (ip.doom.left <= 1) {
+          ip.damage += ip.doom.n;
+          this.log(en`Checkup: the Doom die runs out. ${name} takes ${ip.doom.n} damage.`);
+          delete ip.doom;
+        } else {
+          ip.doom.left--;
+          this.log(en`Checkup: ${name}'s Doom die goes down to ${ip.doom.left}.`);
+        }
+      }
     }
     if (this.damageInPlay() !== hurt) this.beat('checkup');
     for (const side of sides) {
@@ -1829,17 +1840,17 @@ export class Battle {
       const name = this.yokaiOf(ip).name;
       if (ip.conditions.includes('burned') && this.roll({ die: 'd6', min: 4, max: 6 }, en`${name} shakes off the burn`, side, 'burned')) this.cure(ip, 'burned');
       if (ip.conditions.includes('frostburned') && this.roll(SHAKE_OFF, en`${name} warms up`, side, 'frostburned')) this.cure(ip, 'frostburned');
-      if (ip.conditions.includes('frozen') && this.roll(SHAKE_OFF, en`${name} thaws`, side, 'frozen')) this.cure(ip, 'frozen');
+      if (ip.conditions.includes('frozen') && this.roll(SHAKE_OFF, en`${name} thaws`, side, 'frozen')) this.shakeOff(ip, 'frozen');
       if (ip.conditions.includes('afraid') && this.roll(SHAKE_OFF, en`${name} finds its courage`, side, 'afraid')) this.cure(ip, 'afraid');
       if (ip.conditions.includes('asleep')) {
         const r: Roll = { die: 'd6', min: 4, max: 6 };
         const wakes = en`${name} wakes up`;
         const dice = ip.wake ?? 1;
-        if (dice > 1 ? this.rollAll(r, dice, wakes, side, 'asleep') : this.roll(r, wakes, side, 'asleep')) this.cure(ip, 'asleep');
+        if (dice > 1 ? this.rollAll(r, dice, wakes, side, 'asleep') : this.roll(r, wakes, side, 'asleep')) this.shakeOff(ip, 'asleep');
       }
       if (ip.conditions.includes('paralyzed') && side === ending) {
-        this.cure(ip, 'paralyzed');
         this.log(en`Checkup: ${name} can move again.`);
+        this.shakeOff(ip, 'paralyzed');
       }
       if (ip.conditions.includes('slowed') && side === ending && (ip.slowUntil ?? 0) <= s.turn) {
         this.cure(ip, 'slowed');
@@ -2000,6 +2011,11 @@ export class Battle {
           case 'eachRoll':
             run(this.rollEach(e, side, A.uid, atk.id));
             break;
+          case 'contest': {
+            const won = this.contest(side, e.die);
+            run(won > 0 ? e.then : won < 0 ? (e.else ?? []) : []);
+            break;
+          }
           case 'pierce':
             ctx.pierce.weakness ||= !!e.weakness;
             ctx.pierce.effects ||= !!e.effects;
@@ -2093,13 +2109,20 @@ export class Battle {
     if (A.weaken && A.weaken.until >= s.turn) dmg -= A.weaken.n;
     if (A.conditions.includes('afraid')) dmg -= FEAR;
     if (dmg > 0 && D.conditions.includes('afflicted')) dmg += AFFLICTION;
+    const reactions = this.reactions(A, D);
+    for (const r of reactions) dmg += r.bonus ?? 0;
     if (!pierce.effects) {
       if (D.reduce && D.reduce.until >= s.turn) dmg -= D.reduce.n;
       dmg -= this.armor(D, A);
     }
     dmg = Math.max(0, dmg);
     const none = dmg > 0 && !pierce.effects && this.untouched(D, A, dmg);
-    return { A, D, defender, dmg: none ? 0 : dmg, none, weak, weaknessBonus: baseWeakness * (doubled ? 2 : 1) };
+    return { A, D, defender, dmg: none ? 0 : dmg, none, weak, weaknessBonus: baseWeakness * (doubled ? 2 : 1), reactions };
+  }
+
+  /** The element reactions (BattleRules.reactions) this attacker sets off on this defender. */
+  private reactions(A: InPlay, D: InPlay) {
+    return (this.rules.reactions ?? []).filter((r) => D.conditions.includes(r.condition) && this.is(A, r.element));
   }
 
   /**
@@ -2116,12 +2139,16 @@ export class Battle {
   /** An attack's damage to the opponent's Active, with boosts, weakness and armor. Returns what it did. */
   private hitActive(side: Side, atk: { id: string }, damage: number, pierce: { weakness?: boolean; effects?: boolean } = {}): number {
     const s = this.state;
-    const { D, defender, none, weak, weaknessBonus, dmg: struck } = this.struck(side, atk, damage, pierce);
+    const { D, defender, none, weak, weaknessBonus, dmg: struck, reactions } = this.struck(side, atk, damage, pierce);
+    for (const r of none ? [] : reactions) {
+      this.log(r.bonus ? en`${r.element} meets ${title(r.condition)}: +${r.bonus} damage.` : en`${r.element} meets ${title(r.condition)}.`);
+    }
     let dmg = struck;
     if (!none && !pierce.effects) dmg = this.warded(D, dmg);
     D.damage += dmg;
     if (dmg) D.struckTurn = s.turn;
     if (dmg) this.thaw(D);
+    for (const r of none ? [] : reactions) if (r.cures && D.conditions.includes(r.condition)) this.recoverFrom(D, r.condition);
     this.log(none ? en`The attack does no damage to ${defender.name}.` : weak ? en`${defender.name} takes ${dmg} damage (weak to ${defender.weakness}: +${weaknessBonus}).` : en`${defender.name} takes ${dmg} damage.`);
     if (!pierce.effects) this.endure(D, dmg);
     return dmg;
@@ -2229,6 +2256,34 @@ export class Battle {
         const ip = opp.active;
         const left = e.from.filter((c) => !ip?.conditions.includes(c));
         if (ip && left.length) this.inflict(ip, left[randInt(this.state, left.length)]);
+        break;
+      }
+      case 'cureFoe':
+        if (opp.active?.conditions.includes(e.c)) this.recoverFrom(opp.active, e.c);
+        break;
+      case 'doom': {
+        const foe = opp.active;
+        if (!foe) break;
+        const face = rollFaces(this.state, e.die).reduce((a, b) => a + b, 0);
+        this.state.log.push({ text: en`🎲 Doom ${e.die}: ${face}.`, rolls: [{ who: side, die: e.die, faces: [face], what: en`Doom` }] });
+        foe.doom = { left: face, n: e.n, die: e.die };
+        this.log(en`A Doom die showing ${face} sits on ${this.yokaiOf(foe).name}.`);
+        break;
+      }
+      case 'contest': {
+        const won = this.contest(side, e.die);
+        const then = won > 0 ? e.then : won < 0 ? (e.else ?? []) : [];
+        if (then.length) this.queue({ t: 'effects', effects: then, ctx });
+        break;
+      }
+      case 'passConditions': {
+        const foe = opp.active;
+        if (!own || !foe || !own.conditions.length) break;
+        const list = [...own.conditions];
+        const how = { poison: own.poison, wake: own.wake };
+        this.log(en`${this.yokaiOf(own).name} throws its conditions onto ${this.yokaiOf(foe).name}.`);
+        for (const c of list) this.cure(own, c);
+        for (const c of list) this.inflict(foe, c, c === 'poisoned' && how.poison ? { poison: how.poison } : c === 'asleep' && how.wake && how.wake > 1 ? { wake: how.wake } : {});
         break;
       }
       case 'cureSelf':
@@ -2375,7 +2430,7 @@ export class Battle {
         const ip = e.self ? own : this.anyone(ctx.target);
         if (!ip || !e.n) break;
         const element = e.element ?? (e.from ? e.from[randInt(this.state, e.from.length)] : this.randomKi(me));
-        if (this.fromWell(ip, element, e.n)) this.log(e.n === 1 ? en`${this.yokaiOf(ip).name} gets a ${element} ki.` : en`${this.yokaiOf(ip).name} gets ${e.n} ${element} ki.`);
+        if (this.fromWell(ip, element, e.n)) this.log(e.n === 1 && element === ANY ? en`${this.yokaiOf(ip).name} gets an Any ki.` : e.n === 1 ? en`${this.yokaiOf(ip).name} gets a ${element} ki.` : en`${this.yokaiOf(ip).name} gets ${e.n} ${element} ki.`);
         break;
       }
       case 'giveKi': {
@@ -2584,6 +2639,13 @@ export class Battle {
       }
       case 'hitGroup':
         for (const ip of this.group(side, e.on, ctx.self, target)) this.hitOff(ip, e.n, ctx.attack);
+        break;
+      case 'spread':
+        // After the knock-out, once the new Active is in.
+        if (D && D.uid === ctx.foe && dealt && D.damage >= this.maxHp(D) && D.conditions.includes(e.c)) {
+          const at = s.todo.findIndex((job) => job.t === 'knockOuts');
+          s.todo.splice(at < 0 ? s.todo.length : at + 1, 0, { t: 'effects', effects: [{ k: 'condition', c: e.c }], ctx: { side, as: 'ability' } });
+        }
         break;
       case 'ifKnockedOut':
         if (D && D.uid === ctx.foe && dealt && D.damage >= this.maxHp(D)) this.queue({ t: 'effects', effects: e.then, ctx });
@@ -3191,7 +3253,7 @@ export class Battle {
         const ip = me.active;
         if (!ip) break;
         // The opponent's next n turns: the first is the next turn, then every other one.
-        const l: Lasting = { effects: [{ k: 'immune', to: [c] }], from: s.turn, until: this.nextTurnOf(other(side)) + 2 * (n - 1), card: ctx.from ?? ip.card };
+        const l: Lasting = { effects: [{ k: 'immune', to: [c] }], from: s.turn, until: this.nextTurnOf(other(side)) + 2 * (n - 1), card: ctx.from ?? ip.card, die: e.die };
         (ip.lasting ??= []).push(l);
         this.log(en`${this.yokaiOf(ip).name}: ${this.describe(l, ip)}.`);
         if (ip.conditions.includes(c)) this.recoverFrom(ip, c);
@@ -3426,14 +3488,35 @@ export class Battle {
   /** Damage from an attack breaks the ice. */
   private thaw(ip: InPlay) {
     if (!ip.conditions.includes('frozen')) return;
-    this.cure(ip, 'frozen');
     this.log(en`The blow breaks the ice: ${this.yokaiOf(ip).name} is no longer Frozen.`);
+    this.shakeOff(ip, 'frozen', true);
+  }
+
+  /**
+   * A condition that stopped it attacking (Asleep, Paralyzed, Frozen) ends on its own: it can't
+   * get that one again for one of the opponent's turns, so no yokai stays locked for good. That's
+   * the opponent's next turn, or this one if an attack of theirs broke it (`midTurn`). Not when a
+   * card cures it.
+   */
+  private shakeOff(ip: InPlay, c: Condition, midTurn = false) {
+    this.cure(ip, c);
+    if (!STUCK.includes(c)) return;
+    const foe = other(this.sideOf(ip));
+    const turn = midTurn && this.state.current === foe ? this.state.turn : this.nextTurnOf(foe);
+    const l: Lasting = { effects: [{ k: 'immune', to: [c] }], from: turn, until: turn, card: ip.card };
+    (ip.lasting ??= []).push(l);
+    this.log(en`${this.yokaiOf(ip).name}: ${this.describe(l, ip)}.`);
   }
 
   /** `how`: a stronger poison, or a deeper sleep. A weaker one doesn't replace it. */
-  private inflict(ip: InPlay, c: Condition, how: { poison?: number; wake?: number } = {}) {
+  private inflict(ip: InPlay, c: Condition, how: { poison?: number; wake?: number; through?: true } = {}) {
     const name = this.yokaiOf(ip).name;
-    if (this.immuneTo(ip, c)) return this.log(this.alwaysOn(ip, 'immune').some(({ e }) => e.k === 'immune' && !e.to) ? en`${name} can't be affected by conditions.` : en`${name} can't be ${title(c)}.`);
+    if (how.through && this.immuneTo(ip, c)) {
+      if (!ip.through?.includes(c)) (ip.through ??= []).push(c);
+    } else if (this.immuneTo(ip, c)) return this.log(this.alwaysOn(ip, 'immune').some(({ e }) => e.k === 'immune' && !e.to) ? en`${name} can't be affected by conditions.` : en`${name} can't be ${title(c)}.`);
+    if (!how.through && !ip.conditions.includes(c)) {
+      for (const { e } of this.alwaysOn(ip, 'resist')) if (e.k === 'resist' && this.roll(e.roll, en`${name} shakes off ${title(c)}`, this.sideOf(ip))) return;
+    }
     const had = ip.conditions.includes(c);
     // The stronger poison stays; it takes a plain one's place.
     if (c === 'poisoned' && ip.conditions.includes('envenomed')) return this.log(en`${name} is Envenomed already.`);
@@ -3456,7 +3539,11 @@ export class Battle {
   /** Yokai that can't be affected by a condition lose it, however they came to be so. */
   private recover() {
     for (const side of [0, 1] as Side[]) {
-      for (const ip of this.inPlay(side)) for (const c of ip.conditions) if (this.immuneTo(ip, c)) this.recoverFrom(ip, c);
+      for (const ip of this.inPlay(side)) {
+        if (ip.through) ip.through = ip.through.filter((c) => ip.conditions.includes(c));
+        if (!ip.through?.length) delete ip.through;
+        for (const c of ip.conditions) if (this.immuneTo(ip, c) && !ip.through?.includes(c)) this.recoverFrom(ip, c);
+      }
     }
   }
 
@@ -3473,6 +3560,8 @@ export class Battle {
   /** A yokai that stops being the Active loses its conditions and every effect an attack left on it. */
   private leaveActive(ip: InPlay) {
     ip.conditions = [];
+    delete ip.through;
+    delete ip.doom;
     delete ip.lasting;
     delete ip.venom;
     Object.assign(ip, { cantAttackUntil: 0, cantRetreatUntil: 0, reduce: null, weaken: null, protectedUntil: 0 });
@@ -3565,6 +3654,7 @@ export class Battle {
 
   private cure(ip: InPlay, c: Condition) {
     ip.conditions = ip.conditions.filter((x) => x !== c);
+    if (ip.through) ip.through = ip.through.filter((x) => x !== c);
     if (c === 'envenomed') delete ip.venom;
   }
 
@@ -3621,6 +3711,17 @@ export class Battle {
    * rolled at the same time, and its number comes back too. Neither is a success or a miss, so
    * `sureRoll` isn't for them.
    */
+  /** Both players roll `die`: 1 if `side` rolled higher, -1 if the other did, 0 on a tie. */
+  private contest(side: Side, die: Die): number {
+    const [mine, theirs] = [side, other(side)].map(() => rollFaces(this.state, die).reduce((a, b) => a + b, 0));
+    const names = [side, other(side)].map((x) => this.state.players[x].name);
+    this.state.log.push({
+      text: en`🎲 ${die}: ${names[0]} ${mine}, ${names[1]} ${theirs}.`,
+      rolls: [{ who: side, die, faces: [mine], contest: true }, { who: other(side), die, faces: [theirs], contest: true }],
+    });
+    return Math.sign(mine - theirs);
+  }
+
   private rollStatus(who: Side): Condition;
   private rollStatus(who: Side, also: Die): [Condition, number];
   private rollStatus(who: Side, also?: Die): Condition | [Condition, number] {

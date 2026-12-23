@@ -86,6 +86,8 @@
     }
   },
   "shop": {
+    "once": "ずっと使えます",
+    "owned": "所持済み",
     "title": "ショップ",
     "resets": "月ごとの購入制限は毎月1日にリセットされます。",
     "left": "今月あと{n}回（最大{max}回）",
@@ -121,6 +123,8 @@
     "price": "1パックの価格："
   },
   "progress": {
+    "goals": "コレクション目標",
+    "goalDone": "達成",
     "label": "{set} · {have} / {total}（{pct}%）",
     "claimed": "（受け取り済み）",
     "claim": "{pct}%の報酬を受け取る：{reward}",
@@ -199,10 +203,21 @@
     "surprise": "サプライズ",
     "milestoneFrom": "コレクション報酬",
     "milestoneTitle": "セットの{pct}%を収集",
+    "milestoneAll": "{n}枚すべて持っています。",
     "milestoneMessage": "{n}種類以上のカードを持っています。",
     "devFrom": "開発者より",
     "packWaiting": "プレゼントパックが届いています。",
     "openNow": "開ける"
+  },
+  "celebrate": {
+    "title": { "one": "報酬を獲得！", "other": "報酬を{n}個獲得！" },
+    "titleEmblem": { "one": "新しいエンブレム！", "other": "新しいエンブレム{n}個！" },
+    "collection": "コレクション報酬",
+    "emblem": "エンブレム",
+    "reward": "{reward}を獲得",
+    "total": "合計：{reward}",
+    "ok": "やった！",
+    "openPack": "パックを開ける"
   },
   "news": {
     "title": "お知らせ"
@@ -356,6 +371,10 @@
     "saveFailed": "デッキを保存できませんでした：{error}"
   },
   "builder": {
+    "sleeve": "スリーブ",
+    "diceLook": "ダイスの模様",
+    "lookNone": "なし",
+    "lookShop": "ショップで手に入れる",
     "name": "デッキ名",
     "rulesAria": "デッキのルールと問題点",
     "search": "検索",
@@ -425,6 +444,7 @@
     "altArt": "別イラスト"
   },
   "errors": {
+    "shopOwned": "すでに持っています。",
     "offline": "接続できません。インターネット接続を確認して、もう一度お試しください。",
     "signInFailed": "ログインに失敗しました。もう一度お試しください。",
     "wrongLogin": "メールアドレスまたはパスワードが違います。",
@@ -460,6 +480,9 @@
     "notEarnable": "{currency}はプレイでは手に入りません。"
   },
   "player": {
+    "emblems": "エンブレム",
+    "emblemsCount": "{have} / {total}",
+    "emblemLocked": "まだ獲得していません",
     "title": "プレイヤー",
     "levelUp": "レベルアップ",
     "reached": "レベル{n}になりました！",

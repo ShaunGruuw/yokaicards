@@ -88,6 +88,8 @@ export interface TableHandlers {
   /** A drag ended (dropped anywhere, or cancelled), after drop(). E.g. to clear drop highlights. */
   dragEnd?(): void;
   notify?(text: string): void;
+  /** The back for cards in this zone (e.g. the player's card sleeve on their side); none: the game's card back. */
+  backFor?(zone: string | null): THREE.Texture | null | undefined;
   /** The large reading copy opened (a card) or closed (null), e.g. to dim the rest of the screen. */
   preview?(card: CardDef | null): void;
 }
@@ -494,7 +496,7 @@ export class CardTable {
       (sharp ? getCardFaceSharp(ent.card) : getCardFaceSmall(ent.card))
         .then((canvas) => {
           if (ent.disposed || this.disposed) return;
-          ent.obj = createCardObject(canvas, this.ctx.cardBack, this.ctx.anisotropy, sideColor(ent.card.rarity), foilStrength(ent.card.rarity), { sharp, glass: faceIsGlass(ent.card) });
+          ent.obj = createCardObject(canvas, this.handlers.backFor?.(ent.zone ?? null) ?? this.ctx.cardBack, this.ctx.anisotropy, sideColor(ent.card.rarity), foilStrength(ent.card.rarity), { sharp, glass: faceIsGlass(ent.card) });
           ent.obj.group.visible = false;
           this.ctx.stage.scene.add(ent.obj.group);
           const text = ent.badgeText;

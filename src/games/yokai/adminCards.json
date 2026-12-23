@@ -1,12 +1,12 @@
 {
   "_note": "The admin test cards, for admins only: every card the later sets will have. EDIT BY HAND. Cards have all their texts and names in our own words and can battle; only some of their art is still to be made.",
   "counts": {
-    "total": 2315,
-    "yokaiAndClear": 2164,
-    "basic": 1211,
+    "total": 2306,
+    "yokaiAndClear": 2163,
+    "basic": 1210,
     "clear1": 740,
     "clear2": 213,
-    "trainers": 151,
+    "trainers": 143,
     "items": 26
   },
   "adminPacks": [
@@ -119,9 +119,7 @@
         "straw-decoy",
         "jorogumo-silk",
         "kusanagi",
-        "admin-a1-269",
-        "admin-a1-270",
-        "admin-a1-283",
+        "spirit-ryu-peek",
         "clear-fire-crimson-hellfire",
         "raiko-oni"
       ]
@@ -236,10 +234,7 @@
         "miners-hammer",
         "tengu-feather",
         "shadow-kitsune",
-        "admin-a1-267",
-        "admin-a1-271",
-        "admin-a1-273",
-        "admin-a1-283",
+        "spirit-ryu-peek",
         "clear-fire-crimson-hellfire",
         "shadow-nue"
       ]
@@ -353,10 +348,7 @@
         "herb-mortar",
         "festival-lantern",
         "harpoon",
-        "admin-a1-266",
-        "admin-a1-268",
-        "admin-a1-272",
-        "admin-a1-283",
+        "spirit-ryu-peek",
         "raiko-oni",
         "shadow-nue"
       ]
@@ -396,7 +388,7 @@
         "admin-a1a-028",
         "admin-a1a-029",
         "admin-a1a-030",
-        "admin-a1-283",
+        "spirit-ryu-peek",
         "admin-a1a-032",
         "admin-a1a-033",
         "admin-a1a-034",
@@ -1719,12 +1711,12 @@
         "admin-a4b-322",
         "admin-a4b-324",
         "admin-a2-150",
-        "admin-a1-266",
+        "herb-mortar",
         "admin-a2a-072",
         "admin-a4-157",
-        "admin-a1-270",
+        "kusanagi",
         "admin-a4-158",
-        "admin-a1-272",
+        "harpoon",
         "admin-a2b-069",
         "admin-a2-154",
         "admin-a2-155",
@@ -7234,265 +7226,6 @@
       "clearSlots": 0,
       "setId": "promo",
       "baseJa": "橋姫",
-      "artist": "OttoTsuma (AI)"
-    },
-    {
-      "id": "admin-a1-266",
-      "name": "Herb Mortar",
-      "named": {
-        "card": "herb-mortar"
-      },
-      "kind": "admin",
-      "adminType": "supporter",
-      "number": 266,
-      "rarity": "mythic",
-      "element": null,
-      "clearStage": null,
-      "hp": null,
-      "weakness": null,
-      "retreat": null,
-      "art": "assets/icons/_ITEMS/Media_115_Potions_Mortar_Pestle.png",
-      "artFit": {
-        "zoom": 0.7,
-        "x": 0.5,
-        "y": 0.5
-      },
-      "evolvesFromId": null,
-      "baseId": null,
-      "attacks": [],
-      "effect": "Heal 50 damage from 1 of your Wood yokai.",
-      "setId": "set1",
-      "artist": "Erdjie Bund"
-    },
-    {
-      "id": "admin-a1-267",
-      "name": "Fishing Net",
-      "named": {
-        "card": "fishing-net"
-      },
-      "kind": "admin",
-      "adminType": "supporter",
-      "number": 267,
-      "rarity": "mythic",
-      "element": null,
-      "clearStage": null,
-      "hp": null,
-      "weakness": null,
-      "retreat": null,
-      "art": "assets/icons/_ITEMS/Media_103_Fishing_Net.png",
-      "artFit": {
-        "zoom": 0.7,
-        "x": 0.5,
-        "y": 0.5
-      },
-      "evolvesFromId": null,
-      "baseId": null,
-      "attacks": [],
-      "effect": "Choose 1 of your Water yokai, and roll a d6 until you get 1–3. For each 4–6, take a Water ki from your Ki Well and attach it to that yokai.",
-      "setId": "set1",
-      "artist": "Erdjie Bund"
-    },
-    {
-      "id": "admin-a1-268",
-      "name": "Festival Lantern",
-      "named": {
-        "card": "festival-lantern"
-      },
-      "kind": "admin",
-      "adminType": "supporter",
-      "number": 268,
-      "rarity": "mythic",
-      "element": null,
-      "clearStage": null,
-      "hp": null,
-      "weakness": null,
-      "retreat": null,
-      "art": "assets/icons/_ITEMS/Media_125_Lantern.png",
-      "artFit": {
-        "zoom": 0.7,
-        "x": 0.5,
-        "y": 0.5
-      },
-      "evolvesFromId": null,
-      "baseId": null,
-      "attacks": [],
-      "effect": "During this turn, attacks used by your Kitsune with Wildfire, Bakecyochin with Flame Dash or Oni do +30 damage to your opponent's Active yokai.",
-      "setId": "set1",
-      "artist": "Erdjie Bund"
-    },
-    {
-      "id": "admin-a1-269",
-      "name": "Jorogumo Silk",
-      "named": {
-        "card": "jorogumo-silk"
-      },
-      "kind": "admin",
-      "adminType": "supporter",
-      "number": 269,
-      "rarity": "mythic",
-      "element": null,
-      "clearStage": null,
-      "hp": null,
-      "weakness": null,
-      "retreat": null,
-      "art": "assets/icons/_ITEMS/Media_37_JorogumoSilk.png",
-      "artFit": {
-        "zoom": 0.7,
-        "x": 0.5,
-        "y": 0.5
-      },
-      "evolvesFromId": null,
-      "baseId": null,
-      "attacks": [],
-      "effect": "Put your Jorogumo with Venom Web or Bridal Bakefurugeta with Bathhouse Haze in the Active spot into your hand.",
-      "setId": "set1",
-      "artist": "Erdjie Bund"
-    },
-    {
-      "id": "admin-a1-270",
-      "name": "Kusanagi Sword",
-      "named": {
-        "card": "kusanagi"
-      },
-      "kind": "admin",
-      "adminType": "supporter",
-      "number": 270,
-      "rarity": "mythic",
-      "element": null,
-      "clearStage": null,
-      "hp": null,
-      "weakness": null,
-      "retreat": null,
-      "art": "assets/icons/_ITEMS/Media_36_KusanagiNoTsurugi.png",
-      "artFit": {
-        "zoom": 0.7,
-        "x": 0.5,
-        "y": 0.5
-      },
-      "evolvesFromId": null,
-      "baseId": null,
-      "attacks": [],
-      "effect": "During this turn, attacks used by your yokai do +10 damage to your opponent's Active yokai.",
-      "setId": "set1",
-      "artist": "Erdjie Bund"
-    },
-    {
-      "id": "admin-a1-271",
-      "name": "Miner's Hammer",
-      "named": {
-        "card": "miners-hammer"
-      },
-      "kind": "admin",
-      "adminType": "supporter",
-      "number": 271,
-      "rarity": "mythic",
-      "element": null,
-      "clearStage": null,
-      "hp": null,
-      "weakness": null,
-      "retreat": null,
-      "art": "assets/icons/_ITEMS/Media_70_Hammer.png",
-      "artFit": {
-        "zoom": 0.7,
-        "x": 0.5,
-        "y": 0.5
-      },
-      "evolvesFromId": null,
-      "baseId": null,
-      "attacks": [],
-      "effect": "Take an Earth ki from your Ki Well and attach it to Oni Miner with Landslide or Nurikabe.",
-      "setId": "set1",
-      "artist": "Erdjie Bund"
-    },
-    {
-      "id": "admin-a1-272",
-      "name": "Harpoon",
-      "named": {
-        "card": "harpoon"
-      },
-      "kind": "admin",
-      "adminType": "supporter",
-      "number": 272,
-      "rarity": "mythic",
-      "element": null,
-      "clearStage": null,
-      "hp": null,
-      "weakness": null,
-      "retreat": null,
-      "art": "assets/icons/_ITEMS/Media_106_Harpoon.png",
-      "artFit": {
-        "zoom": 0.7,
-        "x": 0.5,
-        "y": 0.5
-      },
-      "evolvesFromId": null,
-      "baseId": null,
-      "attacks": [],
-      "effect": "Switch out your opponent's Active yokai to the Bench. (Your opponent chooses the new Active yokai.)",
-      "setId": "set1",
-      "artist": "Erdjie Bund"
-    },
-    {
-      "id": "admin-a1-273",
-      "name": "Tengu Feather",
-      "named": {
-        "card": "tengu-feather"
-      },
-      "kind": "admin",
-      "adminType": "supporter",
-      "number": 273,
-      "rarity": "mythic",
-      "element": null,
-      "clearStage": null,
-      "hp": null,
-      "weakness": null,
-      "retreat": null,
-      "art": "assets/icons/_ITEMS/Media_38_TenguFeather.png",
-      "artFit": {
-        "zoom": 0.7,
-        "x": 0.5,
-        "y": 0.5
-      },
-      "evolvesFromId": null,
-      "baseId": null,
-      "attacks": [],
-      "effect": "Move all Lightning ki from your Benched yokai to your Raiko Oni with Heaven's Drum, Fishing Outfit Hienma with Thunderclap or Raijin in the Active spot.",
-      "setId": "set1",
-      "artist": "Erdjie Bund"
-    },
-    {
-      "id": "admin-a1-283",
-      "name": "Spirit Ryu",
-      "kind": "yokai",
-      "adminType": null,
-      "number": 283,
-      "rarity": "mythic",
-      "element": "Shadow",
-      "clearStage": null,
-      "hp": 60,
-      "weakness": "Toxic",
-      "retreat": 1,
-      "art": "assets/characters/ai/spirit-ryu.webp",
-      "artFit": {
-        "zoom": 1.15,
-        "x": 0.5,
-        "y": 0.6
-      },
-      "evolvesFromId": null,
-      "baseId": null,
-      "attacks": [
-        {
-          "name": "Peek",
-          "cost": [
-            "Shadow"
-          ],
-          "damage": "20",
-          "effect": "Your opponent reveals their hand."
-        }
-      ],
-      "clearSlots": 0,
-      "setId": "set1",
-      "baseJa": "霊竜",
       "artist": "OttoTsuma (AI)"
     },
     {
@@ -25595,7 +25328,7 @@
             "Any"
           ],
           "damage": "30",
-          "effect": "Take a ki from your Ki Well and attach it to 1 of your Benched yokai."
+          "effect": "Take an Any ki from your Ki Well and attach it to 1 of your Benched yokai."
         }
       ],
       "fits": [
@@ -63466,6 +63199,9 @@
         }
       ],
       "clearSlots": 0,
+      "sameAs": [
+        "spirit-ryu-peek"
+      ],
       "setId": "admin_set_8",
       "baseJa": "霊竜",
       "artist": "OttoTsuma (AI)"
@@ -68206,7 +67942,7 @@
             "Any"
           ],
           "damage": "0",
-          "effect": "Take a ki from your Ki Well and attach it to this yokai."
+          "effect": "Take an Any ki from your Ki Well and attach it to this yokai."
         }
       ],
       "clearSlots": 1,
@@ -69601,7 +69337,7 @@
             "Any"
           ],
           "damage": "100",
-          "effect": "Take a ki from your Ki Well and attach it to 1 of your Benched yokai."
+          "effect": "Take an Any ki from your Ki Well and attach it to 1 of your Benched yokai."
         }
       ],
       "ability": {
@@ -80857,7 +80593,7 @@
       "evolvesFromId": null,
       "baseId": null,
       "attacks": [],
-      "effect": "Take a ki from your Ki Well and attach it to 1 of your yokai with a Clear II.",
+      "effect": "Take an Any ki from your Ki Well and attach it to 1 of your yokai with a Clear II.",
       "setId": "admin_set_12",
       "baseJa": "光の石",
       "artist": "OttoTsuma (AI)"
@@ -85155,6 +84891,9 @@
         }
       ],
       "clearSlots": 0,
+      "sameAs": [
+        "spirit-ryu-peek"
+      ],
       "setId": "admin_set_17",
       "artist": "OttoTsuma (AI)",
       "baseJa": "霊竜"

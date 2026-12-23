@@ -869,6 +869,15 @@ body.battle-on .bottom-nav {
 .bt3-status.s-frostburned { --c: #3a63b8; }
 .bt3-status.immune { --c: #2f8a5a; }
 .bt3-status.heal { --c: #2fa36a; }
+/* A Doom die: a dark die face with the number it shows. */
+.bt3-status.doom { --c: #2a1030; border-radius: 22%; }
+.bt3-status.doom i {
+  font-style: normal;
+  font-weight: 800;
+  color: #fff;
+  font-size: 0.62em;
+  line-height: 1;
+}
 /* Can't be given a condition that has no picture for it: the condition's own, struck through. */
 .bt3-status.struck::after {
   content: '';

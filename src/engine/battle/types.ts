@@ -82,6 +82,8 @@ export interface YokaiFilter {
   firstAttack?: boolean;
   /** Any condition, or this one. */
   condition?: boolean | Condition;
+  /** It can't be affected by at least one condition (Gear, an ability, Ward Dice…). */
+  immune?: boolean;
 }
 
 /** Yokai in play, seen from the player whose card it is. `self`: the attacker, or the yokai with the ability or Gear. */
@@ -386,8 +388,21 @@ export type Effect =
    * The opponent's Active (in a trigger, the other yokai) gets a condition. `to: 'self'`: the
    * attacker or the yokai it's written on; on an Item or Supply, your Active.
    * `poison`: damage at each checkup in place of the usual. `wake`: how many dice must all succeed to wake it.
+   * `through`: it lands even on a yokai that can't be affected by it, and stays.
    */
-  | { k: 'condition'; c: Condition; to?: 'self'; poison?: number; wake?: number }
+  | { k: 'condition'; c: Condition; to?: 'self'; poison?: number; wake?: number; through?: true }
+  /** The attacker's conditions all move to the opponent's Active (the ones it can't have are lost). */
+  | { k: 'passConditions' }
+  /** The opponent's Active loses this condition, if it has it. */
+  | { k: 'cureFoe'; c: Condition }
+  /** If this attack knocks out a yokai with this condition, the opponent's new Active gets it. */
+  | { k: 'spread'; c: Condition }
+  /** A Doom die on the opponent's Active: rolled now, it counts down at each checkup, and after 1 that yokai takes `n` damage. */
+  | { k: 'doom'; die: Die; n: number }
+  /** Each player rolls this die: `then` if yours is higher, `else` if theirs is, nothing on a tie. */
+  | { k: 'contest'; die: Die; then: Effect[]; else?: Effect[] }
+  /** Always on: when a condition would affect this yokai, roll; a success stops it. */
+  | { k: 'resist'; roll: Roll }
   /** The opponent's Active gets one of these at random, not one it has already. */
   | { k: 'randomCondition'; from: Condition[] }
   /** This yokai loses all its conditions. */
@@ -427,7 +442,7 @@ export type Effect =
   /** Attach an `element` ki to this yokai (the attacker, or the one with the ability). */
   | { k: 'attachKiSelf'; element: string }
   // ---- ki, cards and yokai: anywhere
-  /** n ki from the Ki Well to the yokai picked (`self`: to this one). `from`: one of these at random; with neither, one of your deck's at random. */
+  /** n ki from the Ki Well to the yokai picked (`self`: to this one). `from`: one of these at random; with neither, one of your deck's at random. An `element` of ANY is an Any ki: it pays only Any costs. */
   | { k: 'wellKi'; n: number; element?: string; from?: string[]; self?: boolean }
   /**
    * n ki (all, if not set; of `element`, if set) move from each of these yokai to this one, to your
@@ -586,7 +601,7 @@ export type Effect =
   | { k: 'passKi'; element: string; n: number };
 
 /** Effects that are always on: an ability with one of these has no button. */
-export const ALWAYS_ON: ReadonlySet<Effect['k']> = new Set<Effect['k']>(['aura', 'when', 'power', 'retreatCost', 'attackCost', 'noAttack', 'falter', 'noAbility', 'noWeakness', 'doubleWeakness', 'noDamage', 'noKi', 'poisonUp', 'noHeal', 'noPoints', 'armor', 'lockSupply', 'lockRealm', 'lockGear', 'hpUp', 'immune', 'veil', 'freeRetreat', 'ward', 'endure', 'doubleKi', 'alsoElement', 'gearSlots', 'fitsAs', 'noClear', 'earlyClear', 'moreDice', 'moreHits', 'reroll']);
+export const ALWAYS_ON: ReadonlySet<Effect['k']> = new Set<Effect['k']>(['aura', 'when', 'power', 'retreatCost', 'attackCost', 'noAttack', 'falter', 'noAbility', 'noWeakness', 'doubleWeakness', 'noDamage', 'noKi', 'poisonUp', 'noHeal', 'noPoints', 'armor', 'lockSupply', 'lockRealm', 'lockGear', 'hpUp', 'immune', 'veil', 'freeRetreat', 'ward', 'endure', 'doubleKi', 'alsoElement', 'gearSlots', 'fitsAs', 'noClear', 'earlyClear', 'moreDice', 'moreHits', 'reroll', 'resist']);
 
 /** Effects only an attack can have: what happens to its damage, or after it. The card reader refuses them on an ability. */
 export const ATTACK_ONLY: ReadonlySet<Effect['k']> = new Set<Effect['k']>(['first', 'altCost', 'pierce', 'extraKi', 'nothing', 'bonus', 'damage', 'perRoll', 'rollUntilFail', 'extraKiBonus', 'copyAttack', 'copyRandomAttack', 'allRoll', 'randomHits', 'snipe', 'strike', 'ifKnockedOut', 'returnNewestClear', 'secondAttack', 'discardOwnKi', 'defenderCantAttack', 'defenderCantRetreat', 'benchSpread', 'noSupplyNextTurn', 'reduceNextTurn', 'discardAllKi', 'snipeBench', 'hitOwnBench', 'drain', 'weakenNextTurn', 'shuffleAway', 'shuffleSelf', 'attachKiBench']);
@@ -650,7 +665,8 @@ export interface ClearDef {
   kind: 'clear';
   id: string;
   name: string;
-  element: string;
+  /** null: no element, only on Clear cards that fit any yokai. It costs only Any ki, and leaves the yokai its own element. */
+  element: string | null;
   /** A dual Clear card's second element: the yokai it's on is this element too, while it's the newest. */
   element2?: string;
   /** 1 fills a yokai's first blank row, 2 its second (after a Clear I). */
@@ -720,6 +736,19 @@ export interface BattleRules {
   turnLimit: number;
   /** The Status Die: the condition on each face, face 1 first (effects statusDice, wardDice). Left out: no such die. */
   statusDie?: Condition[];
+  /** Element reactions: an attack of this element on an Active with this condition. Left out: none. */
+  reactions?: Reaction[];
+}
+
+/**
+ * An attack whose attacker is `element` hits an Active that is `condition`: `bonus` more damage
+ * (counted like weakness, in the preview too), and `cures` takes the condition away once it hits.
+ */
+export interface Reaction {
+  element: string;
+  condition: Condition;
+  bonus?: number;
+  cures?: boolean;
 }
 
 /** Always-on effects and triggers that only stay for a while (effect `lasting`). */
@@ -730,6 +759,8 @@ export interface Lasting {
   until: number | null;
   /** The card that gave them. */
   card: string;
+  /** A die rolled for how long they last (Ward Dice's d4): the screen shows it beside the yokai, on the turns left. */
+  die?: Die;
 }
 
 /** A yokai (or decoy) in play. */
@@ -742,6 +773,10 @@ export interface InPlay {
   damage: number;
   ki: string[];
   conditions: Condition[];
+  /** Conditions that got past its immunities (effect condition `through`): they stay anyway. */
+  through?: Condition[];
+  /** A Doom die on it (effect doom): the face it shows, the damage when it runs out, and which die (left out in older saves: a d6). Gone when it leaves the Active spot. */
+  doom?: { left: number; n: number; die?: Die };
   /** Poison damage at each checkup, and dice to wake up, when they aren't the usual 10 and 1. */
   poison?: number;
   wake?: number;
@@ -844,6 +879,8 @@ export interface RollShown {
   conditions?: Condition[];
   /** Another die rolled at the same time, as in "Roll the Status Die and a d4" (shown beside it). */
   with?: { die: Die; faces: number[] };
+  /** Both players rolled for an attack or a card (effect contest), not for who goes first. */
+  contest?: true;
 }
 
 export interface LogEntry {

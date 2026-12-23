@@ -1,6 +1,6 @@
 import { assetUrl } from '../cards/faceRenderer';
 import type { AppContext } from '../context';
-import { FREE_PACKS, getCurrency, ITEMS, PAY_ORDER, type ItemDef } from '../data/economy';
+import { FREE_PACKS, getCurrency, isCosmetic, ITEMS, PAY_ORDER, type ItemDef } from '../data/economy';
 import { navigate, type Screen } from '../router';
 import { formatCountdown } from '../services/Backend';
 import { skipFreePackTime, timerOf, usefulItems, type FreePackState } from '../services/freePacks';
@@ -68,7 +68,8 @@ export class InventoryScreen implements Screen {
     });
 
     // Items: one row each, hidden while the player has none.
-    const rows = ITEMS.map((item) => itemRow(item));
+    // Not sleeves and dice looks: they're picked in the deck builder.
+    const rows = ITEMS.filter((i) => !isCosmetic(i)).map((item) => itemRow(item));
     el.querySelector('.inv-items')!.append(...rows.map((r) => r.li));
 
     function itemRow(item: ItemDef) {
@@ -188,7 +189,7 @@ export class InventoryScreen implements Screen {
       const known = backend.status === 'ready';
       for (const { code, amount } of currencyAmounts) setText(amount, known ? num(backend.state.balances[code] ?? 0) : '…');
       for (const r of rows) r.update();
-      (el.querySelector('.inv-empty') as HTMLElement).hidden = !known || ITEMS.some((i) => (backend.state.items[i.id] ?? 0) > 0);
+      (el.querySelector('.inv-empty') as HTMLElement).hidden = !known || ITEMS.some((i) => !isCosmetic(i) && (backend.state.items[i.id] ?? 0) > 0);
     };
 
     this.ctx.root.append(el);

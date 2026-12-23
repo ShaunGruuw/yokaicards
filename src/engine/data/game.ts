@@ -9,6 +9,7 @@
  * Rule: nothing in src/engine imports from src/games. `npm run typecheck` checks that.
  */
 import type { CardDef, PackArt, PackDef } from './types';
+import type { EmblemDef } from '../services/emblems';
 import type { AchievementDef, CurrencyDef, DailyMissionDef, ExchangeRule, FreePackRule, ItemDef, MilestoneDef, PointsDef, PlayerLevelsDef, Reward, ShopOffer } from './economy';
 import type { RarityDef } from './rarities';
 import type { DevGift } from '../services/gifts';
@@ -82,6 +83,10 @@ export interface GameDef {
   levelCard?(card: CardDef, level: number): CardDef;
   /** Sorts cards into pools that pack slots can draw from (PackSlot.pool). Unset: one pool. */
   cardPool?(card: CardDef): string;
+  /** Badges for the player page, earned by what the player has done (services/emblems.ts). Unset: none. */
+  emblems?: EmblemDef[];
+  /** The groups a card belongs to for collection rewards with a `group` (MilestoneDef), e.g. Yokai's ["Fire", "yokai"]. */
+  collectionGroups?(card: CardDef): string[];
   /** Deck-building rules: deck size, copy limits, group limits, how many decks. */
   deckRules: DeckRules;
   /** Optional engine screens this game uses. */

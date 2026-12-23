@@ -941,6 +941,12 @@ function trainerTarget(b: Battle, side: Side, effects: Effect[], targets: number
       // A ward never hurts.
       case 'wardDice':
         return null;
+      // A duel can only help (a tie or a loss does nothing, unless the card says otherwise).
+      case 'contest':
+        return e.else?.length ? false : trainerTarget(b, side, e.then, targets) === false ? false : null;
+      // One Doom die at a time on their Active.
+      case 'doom':
+        return opp.active && !opp.active.doom ? null : false;
       case 'rollDrawItem':
         return me.hand.length < b.rules.handLimit && me.deck.some((id) => b.def(id).kind === 'item') ? null : false;
       case 'spinHands':
@@ -974,6 +980,7 @@ function trainerTarget(b: Battle, side: Side, effects: Effect[], targets: number
       case 'armor':
       case 'hpUp':
       case 'immune':
+      case 'resist':
       case 'veil':
       case 'freeRetreat':
       case 'noDamage':
@@ -1010,14 +1017,14 @@ export function randomDeck(rules: BattleRules, rng: Rng, elements?: string[], ma
   shuffle(rng, yokai);
   for (const y of yokai) if (deck.length < 9) add(y.id, maxCopies);
   // Now and then, a decoy whose Clear cards match (one that comes to life).
-  const living = all.filter((c) => c.kind === 'item' && c.effects.some((e) => e.k === 'decoy' && e.slots) && all.some((x) => x.kind === 'clear' && els.includes(x.element) && x.fits.yokai?.includes(c.id)));
+  const living = all.filter((c) => c.kind === 'item' && c.effects.some((e) => e.k === 'decoy' && e.slots) && all.some((x) => x.kind === 'clear' && els.includes(x.element ?? '') && x.fits.yokai?.includes(c.id)));
   if (living.length && random(rng) < 0.4) add(living[randInt(rng, living.length)].id, maxCopies);
   // Clear cards that fit a yokai in the deck (by id or element).
   const inDeck = new Set(deck);
   const clears = all.filter(
     (c) =>
       c.kind === 'clear' &&
-      els.includes(c.element) &&
+      els.includes(c.element ?? '') &&
       (c.fits.yokai?.some((id) => inDeck.has(id)) || c.fits.elements?.some((e) => yokai.some((y) => inDeck.has(y.id) && y.kind === 'yokai' && y.element === e))),
   );
   shuffle(rng, clears);
@@ -1034,7 +1041,8 @@ export function randomDeck(rules: BattleRules, rng: Rng, elements?: string[], ma
   // Then up to two Clear cards that go on any yokai: there are many, so they never crowd out a yokai's own.
   // A Clear II only where a yokai has the second row, and a Clear I is there to go under it.
   const rows = Math.max(0, ...yokai.filter((y) => inDeck.has(y.id)).map((y) => (y.kind === 'yokai' ? y.clearSlots : 0)));
-  const open = all.filter((c) => c.kind === 'clear' && els.includes(c.element) && !c.fits.yokai && !c.fits.elements && !c.after);
+  // One with no element costs only Any ki, so it suits every deck.
+  const open = all.filter((c) => c.kind === 'clear' && (c.element === null || els.includes(c.element)) && !c.fits.yokai && !c.fits.elements && !c.after);
   shuffle(rng, open);
   let opened = 0;
   for (const c of open) {
