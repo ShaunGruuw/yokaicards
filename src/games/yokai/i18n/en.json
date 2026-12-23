@@ -399,6 +399,12 @@
     "checkup": "Checkup · {c}",
     "whyOn": "{why} on {need}",
     "rolls": "{who} rolls {die}",
+    "rollsStatus": "{who} rolls the Status Die",
+    "rollsStatusAnd": "{who} rolls the Status Die and a {die}",
+    "statusTurns": {
+      "one": "{c} · {n} turn",
+      "other": "{c} · {n} turns"
+    },
     "hits": {
       "one": "{n} hit!",
       "other": "{n} hits!"
@@ -582,6 +588,19 @@
     "pickSet": "Pick a set. Each set's challenges unlock in order.",
     "pickOpponent": "Play a set's challenges in order, or take on a challenger.",
     "opponentHint": "A deck for each set you can play. Take them on in any order.",
+    "tasksCount": "Tasks {n} / {of}",
+    "tasks": {
+      "title": "Tasks ({reward} each, once)",
+      "weak": "Win using only {elements} yokai",
+      "or": " or ",
+      "noRealm": "Win with no Realms in your deck",
+      "setCards": "Win with at least {n} {set} cards in your deck",
+      "clean": "Win without the NPC scoring a point",
+      "done": "Done",
+      "deckYes": "This deck can",
+      "deckNo": "Not with this deck",
+      "won": "Task done: {task} (+{reward})"
+    },
     "xp": "{n} XP",
     "levels": {
       "beginner": "Beginner",

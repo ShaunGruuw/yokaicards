@@ -874,6 +874,9 @@ const TRAINERS: Whole[] = [
   [/^Move a (.+?) ki from 1 of your Benched yokai to your Active yokai\.$/, (m, w) => [{ k: 'moveKi', elements: m[1].split(/, | or /).map((x) => element(x, w)) }]],
   [/^Shuffle (\d+) other cards from your hand into your deck, then draw a card\.$/, (m) => [{ k: 'trim', n: Number(m[1]) }, { k: 'draw', n: 1 }]],
   [/^Heal (\d+) damage from your Active yokai, and cure 1 of its conditions at random\.$/, (m) => [{ k: 'healCure', n: Number(m[1]) }]],
+  // The Status Die (battleRules.statusDie): one condition on each face.
+  [/^Roll the Status Die\. Both Active yokai are now affected by the condition it lands on\.$/, () => [{ k: 'statusDice' }]],
+  [new RegExp(`^Roll the Status Die and an? ${DICE}\\. For as many of your opponent's turns as the \\1 shows, your Active yokai can't be affected by the condition the Status Die lands on\\.$`), (m) => [{ k: 'wardDice', die: m[1] as Die }]],
 ];
 
 /** "your Oni and Kappa" / "your Fire yokai": whoever of yours is one of those has this for a while. */
@@ -1623,6 +1626,12 @@ const game = readCards([...ours, ...standIns]);
 /** What the reader didn't understand in the game's cards: empty, or the battle screen says so. */
 export const parseProblems = game.problems;
 
+/**
+ * The Status Die: a d12 with one condition on each face, the twelve that have a picture
+ * (conditionArt.ts STATUS_ART; Confused is left off: a d12 has no room for 13). Face 1 first. Cards: Status Dice, Ward Dice.
+ */
+export const STATUS_DIE: Condition[] = ['poisoned', 'burned', 'asleep', 'paralyzed', 'frozen', 'bleeding', 'envenomed', 'afraid', 'slowed', 'drowsy', 'afflicted', 'frostburned'];
+
 export const battleRules: BattleRules = {
   cards: game.cards,
   elements: ELEMENT_IDS,
@@ -1635,4 +1644,5 @@ export const battleRules: BattleRules = {
   maxCopies: 2,
   // The turn limit for solo battles.
   turnLimit: 50,
+  statusDie: STATUS_DIE,
 };

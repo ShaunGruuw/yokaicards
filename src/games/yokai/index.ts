@@ -21,6 +21,7 @@ import { DECK_COLORS, ELEMENTS, WEAKNESS_BONUS, elementBackground, getElement } 
 import { faceRows, underAttack } from './faceRows';
 import { FEEDBACK, otherGames, SOCIALS } from './links';
 import { LANGUAGE, local, t } from './text';
+import { taskMissions } from './battle/taskStats';
 
 /** An element id from elements.json, or "Any" (any element pays it). */
 type KiCost = string;
@@ -256,7 +257,8 @@ function localEconomy(e: GameDef['economy']): GameDef['economy'] {
     currencies: e.currencies.map((c) => ({ ...c, name: local(`currency.${c.code}`, c.name) })),
     points: e.points?.map((c) => ({ ...c, name: local(`currency.${c.code}`, c.name) })),
     items: e.items?.map((i) => ({ ...i, name: local(`items.${i.id}.name`, i.name), description: local(`items.${i.id}.description`, i.description) })),
-    achievements: e.achievements.map(mission),
+    // Each challenge's tasks (battle/taskStats.ts): a hidden mission each, paid the first time.
+    achievements: [...e.achievements.map(mission), ...taskMissions(e.achievements.map((a) => a.kind))],
     dailyMissions: e.dailyMissions?.map(mission),
   };
 }

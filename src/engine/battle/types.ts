@@ -560,6 +560,13 @@ export type Effect =
   | { k: 'cureActive' }
   /** On a success, a random Item goes from your deck to your hand. */
   | { k: 'rollDrawItem'; roll: Roll }
+  /** Roll the Status Die (BattleRules.statusDie): both Active yokai are now affected by the condition it lands on. */
+  | { k: 'statusDice' }
+  /**
+   * Roll the Status Die and a `die` together: during the opponent's next turns, as many as the `die`
+   * shows, your Active yokai can't be affected by the condition the Status Die lands on.
+   */
+  | { k: 'wardDice'; die: Die }
   /** Discard the Gear on one of the opponent's yokai (the player picks it). */
   /** Move a ki of one of these elements from one of your Benched yokai (the player picks it) to your Active. */
   | { k: 'moveKi'; elements: string[] }
@@ -711,6 +718,8 @@ export interface BattleRules {
   maxCopies: number;
   /** After this many turns (both players' together) the battle ends: most points wins, level is a draw. */
   turnLimit: number;
+  /** The Status Die: the condition on each face, face 1 first (effects statusDice, wardDice). Left out: no such die. */
+  statusDie?: Condition[];
 }
 
 /** Always-on effects and triggers that only stay for a while (effect `lasting`). */
@@ -831,6 +840,10 @@ export interface RollShown {
   what?: string;
   /** A roll at the checkup between turns, for this condition (asleep, burned, frozen, afraid, frostburned). */
   checkup?: Condition;
+  /** The Status Die: the condition on each face, face 1 first. `faces` are still numbers (face 3 is conditions[2]). */
+  conditions?: Condition[];
+  /** Another die rolled at the same time, as in "Roll the Status Die and a d4" (shown beside it). */
+  with?: { die: Die; faces: number[] };
 }
 
 export interface LogEntry {

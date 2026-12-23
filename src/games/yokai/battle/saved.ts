@@ -28,6 +28,8 @@ export interface SavedBattle {
   benchView: [(number | null)[], (number | null)[]];
   damageDone: number;
   mvp: [string, number][];
+  /** The player's deck, for the challenge tasks (missing in battles saved before them). */
+  deck?: string[] | null;
   /** How the log's sentences were made, so they can still be translated (battle/words.ts). */
   messages: Record<string, Message>;
 }

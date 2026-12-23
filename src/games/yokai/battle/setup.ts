@@ -71,6 +71,63 @@ export function challengeChoice(c: Challenge): DeckChoice {
   return { id: `challenge-${c.id}`, label: challengeName(c), group: 'challenge', cards, ki: c.ki, problem: battleProblem(cards), cover: coverOf(cards), element: c.ki[0] ?? null };
 }
 
+/** A challenge's extra goals (taskStats.ts), with what each asks for. */
+export type ChallengeTask =
+  | { id: 'weak'; elements: string[] }
+  | { id: 'noRealm' }
+  | { id: 'setCards'; setId: string; n: number }
+  | { id: 'clean' };
+
+/**
+ * The tasks a challenge has. weak: when its deck's main element (its first ki) is strong against
+ * some. noRealm: once a set at or before the challenge's has Realm cards. setCards: not on the first
+ * set's (Jōmon's), where nearly every card is from that set; 8 cards, 12 from Advanced up.
+ */
+export function challengeTasks(c: Challenge): ChallengeTask[] {
+  const tasks: ChallengeTask[] = [];
+  const strong = getElement(c.ki[0])?.strongAgainst ?? [];
+  if (strong.length) tasks.push({ id: 'weak', elements: strong });
+  const at = CHALLENGE_SETS.indexOf(c.setId);
+  if (realmSets().some((s) => CHALLENGE_SETS.indexOf(s) >= 0 && CHALLENGE_SETS.indexOf(s) <= at)) tasks.push({ id: 'noRealm' });
+  if (at > 0) tasks.push({ id: 'setCards', setId: c.setId, n: c.difficulty === 'beginner' || c.difficulty === 'intermediate' ? 8 : 12 });
+  tasks.push({ id: 'clean' });
+  return tasks;
+}
+
+/** The sets with a Realm card this player can see. */
+function realmSets(): string[] {
+  return [...new Set(CARDS.filter((c) => battleRules.cards[c.id]?.kind === 'realm').map((c) => c.setId))];
+}
+
+/** Does this deck meet a task's deck rule? (Always true for clean, which is about how the battle went.) */
+export function deckMeets(task: ChallengeTask, deck: string[]): boolean {
+  const def = (id: string) => battleRules.cards[id];
+  if (task.id === 'weak') {
+    // Every yokai and Clear card is of those elements (both of a dual card's).
+    return deck.every((id) => {
+      const d = def(id);
+      if (d?.kind !== 'yokai' && d?.kind !== 'clear') return true;
+      return !!d.element && task.elements.includes(d.element) && (!d.element2 || task.elements.includes(d.element2));
+    });
+  }
+  if (task.id === 'noRealm') return !deck.some((id) => def(id)?.kind === 'realm');
+  if (task.id === 'setCards') return deck.filter((id) => setOf(id) === task.setId).length >= task.n;
+  return true;
+}
+
+/** The tasks done in a challenge won with this deck (null: not known, from an older save) when the NPC scored this many points. */
+export function tasksMet(c: Challenge, deck: string[] | null, npcPoints: number): ChallengeTask[] {
+  return challengeTasks(c).filter((task) => (task.id === 'clean' ? npcPoints === 0 : !!deck && deckMeets(task, deck)));
+}
+
+function setOf(id: string): string | null {
+  try {
+    return getCard(id).setId;
+  } catch {
+    return null;
+  }
+}
+
 const listOf = (cards: Record<string, number>) => Object.entries(cards).flatMap(([id, n]) => Array<string>(n).fill(id));
 
 /** Why a deck can't battle (the battle's own rules), or null. */

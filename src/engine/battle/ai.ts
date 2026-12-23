@@ -934,6 +934,13 @@ function trainerTarget(b: Battle, side: Side, effects: Effect[], targets: number
         return b.state.realm && b.state.realm.owner !== side ? null : false;
       case 'moveKi':
         return canAttack ? false : pick((ip) => ip.ki.length);
+      // Both Actives get what the Status Die shows: only worth it when this turn's attack is lost anyway
+      // (Asleep, Paralyzed or Frozen would stop it), or when its own Active can't be affected.
+      case 'statusDice':
+        return opp.active && (!canAttack || b.immunities(A) === 'all') ? null : false;
+      // A ward never hurts.
+      case 'wardDice':
+        return null;
       case 'rollDrawItem':
         return me.hand.length < b.rules.handLimit && me.deck.some((id) => b.def(id).kind === 'item') ? null : false;
       case 'spinHands':

@@ -10,7 +10,7 @@
  *   me / opp        the two players (PlayerState); me is the current player, on turn 5
  *   A / D           the Active yokai at the start: mine and theirs (they stay the same objects)
  *   A is the test card (attack, ability), or a plain Fire yokai. Both sides have 2 on the Bench.
- *   dice(4, 1)      the next d6 rolled show these
+ *   dice(4, 1)      the next d6 rolled show these (diceOf('d12', 3) another die, diceSeq(['d12', 3], ['d4', 2]) a mix)
  *   attack(target, index) / play(target, cards) / use(pick) / end() / act(action)
  *   foe.attack()    their turn's attack, 30 damage (after attack() or end())
  *   pick(...picks)  answers state.choose, for whoever has to; npc() lets the NPC do the next thing
@@ -1012,6 +1012,29 @@ check('rollDrawItem', { item: 'Roll a d6. On 4–6, put a random Item from your 
   t.dice(4);
   t.play();
   t.eq(t.me.hand, ['item'], 'hand');
+});
+check('statusDice: both Actives get what the Status Die lands on', { item: 'Roll the Status Die. Both Active yokai are now affected by the condition it lands on.' }, (t) => {
+  const face = t.b.rules.statusDie.indexOf('frozen') + 1;
+  t.diceOf(`d${t.b.rules.statusDie.length}`, face);
+  t.play();
+  t.eq([t.A.conditions, t.D.conditions], [['frozen'], ['frozen']], 'both Frozen');
+  const roll = t.b.state.log.findLast((l) => l.rolls).rolls[0];
+  t.eq([roll.faces, roll.conditions === t.b.rules.statusDie, roll.ok], [[face], true, undefined], 'the roll the screen shows');
+});
+check('wardDice: the Status Die names the condition, the d4 how many of their turns', { item: "Roll the Status Die and a d4. For as many of your opponent's turns as the d4 shows, your Active yokai can't be affected by the condition the Status Die lands on." }, (t) => {
+  const faces = t.b.rules.statusDie;
+  t.diceSeq([`d${faces.length}`, faces.indexOf('burned') + 1], ['d4', 2]);
+  t.A.conditions = ['burned', 'poisoned'];
+  t.play();
+  t.eq(t.A.conditions, ['poisoned'], 'it loses Burned at once');
+  t.eq(t.b.immunities(t.A), ['burned'], 'immune now');
+  const roll = t.b.state.log.findLast((l) => l.rolls).rolls[0];
+  t.eq(roll.with, { die: 'd4', faces: [2] }, 'the d4 beside it');
+  // Turn 5 is mine: their turns 6 and 8, then no more.
+  for (const [turn, want] of [[6, ['burned']], [8, ['burned']], [9, []]]) {
+    t.b.state.turn = turn;
+    t.eq(t.b.immunities(t.A), want, `turn ${turn}`);
+  }
 });
 check('Gust Fan: a Gear of either player, or the Realm; with one of them there is no question', { item: "Choose 1: discard a Gear from a yokai in play (yours or your opponent's), or discard a Realm in play." }, (t) => {
   t.eq('problem' in t.b.trainerCheck(0), true, 'nothing to discard');
@@ -3504,6 +3527,17 @@ function table(engine, card, problems) {
     /** Sets the seed so the next d6 show these faces. */
     dice(...faces) {
       t.diceOf('d6', ...faces);
+    },
+    /** Sets the seed so the next dice, of any kinds, show these faces: diceSeq(['d12', 5], ['d4', 2]). */
+    diceSeq(...rolls) {
+      for (let seed = 1; seed < 1e7; seed++) {
+        const r = { rng: seed };
+        if (rolls.every(([die, f]) => dice.rollFaces(r, die)[0] === f)) {
+          s.rng = seed;
+          return;
+        }
+      }
+      throw new Error(`no seed rolls ${rolls.map((x) => x.join(' ')).join(', ')}`);
     },
     /** The same for another die: diceOf('d12', 12, 3). */
     diceOf(die, ...faces) {

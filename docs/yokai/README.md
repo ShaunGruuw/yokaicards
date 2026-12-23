@@ -9,6 +9,7 @@ Open only what the task needs.
 | Task | Document |
 | --- | --- |
 | Battles: rules, the mat, the NPC, Clear cards | `docs/yokai/current code/yokai-battles.md` |
+| The Status Die (a d12 of conditions): more cards, dice rolled together, other dice with pictures | `docs/yokai/ideas/status-dice.md` |
 | Clear card attacks check (a snapshot) | `docs/yokai/current code/yokai-clear-attack-audit.md` |
 | Battle sounds; music ideas | `docs/yokai/current code/yokai-sounds.md`; `docs/yokai/ideas/music.md` |
 | Voicing the tutorial (Kappa, ElevenLabs) | `docs/yokai/ideas/tutorial-voices.md` |

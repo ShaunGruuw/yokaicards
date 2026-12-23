@@ -29,6 +29,10 @@ export const FREE_PACKS = {
   initial: economy.freePacks.initial,
 };
 
+/** Keep in step with TASK_IDS and TASK_REWARD in src/games/yokai/battle/taskStats.ts. */
+const CHALLENGE_TASKS = ['weak', 'noRealm', 'setCards', 'clean'];
+const CHALLENGE_TASK_REWARD = { ZE: 3 };
+
 export async function build() {
   const cards = await readJson('src/games/yokai/cards.json');
   const packs = await readJson('src/games/yokai/packs.json');
@@ -51,6 +55,8 @@ export async function build() {
     const prefix = c.id.replace(/-[^-]*$/, '');
     if ((setOf[prefix] ??= c.setId) !== c.setId) throw new Error(`Challenge ${c.id}: "${prefix}-" is used by two sets`);
   }
+  // Each open challenge's tasks: a mission each, paid the first time, as the client has (src/games/yokai/battle/taskStats.ts).
+  const taskMissions = openChallenges.flatMap((id) => CHALLENGE_TASKS.map((task) => ({ id: `cht-${id}-${task}`, kind: `chTask-${id}-${task}`, target: 1, reward: CHALLENGE_TASK_REWARD })));
   const sets = {};
   for (const c of cards) if (!c.adminOnly) ((sets[c.setId] ??= {})[c.rarity] ??= []).push(c.id);
 
@@ -68,7 +74,7 @@ export async function build() {
     repeatRewards: economy.repeatRewards,
     gifts: (await readJson('src/games/yokai/gifts.json')).map(({ id, title, message, reward, from, until }) => ({ id, title, message, reward, from, until })),
     // Without the texts and links: only the client shows them.
-    achievements: economy.achievements.filter((a) => !closed.has(a.kind)).map(({ id, kind, target, reward }) => ({ id, kind, target, reward })),
+    achievements: economy.achievements.filter((a) => !closed.has(a.kind)).map(({ id, kind, target, reward }) => ({ id, kind, target, reward })).concat(taskMissions),
     playerLevels: { xp: Object.fromEntries(Object.entries(economy.playerLevels.xp).filter(([stat]) => !closed.has(stat))), first: economy.playerLevels.first, next: economy.playerLevels.next, step: economy.playerLevels.step, reward: economy.playerLevels.reward, cardsAt: economy.playerLevels.cardsAt },
     duplicateShells: economy.duplicatePayout,
     rules: {

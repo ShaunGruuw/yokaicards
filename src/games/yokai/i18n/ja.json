@@ -1825,6 +1825,14 @@
       "name": "身代わりの藁人形",
       "effect": "HP40の属性なしの妖怪として、控えに出す。自分のターンなら、いつでも場からトラッシュできる。このカードは交代できない。"
     },
+    "status-dice": {
+      "name": "状態異常ダイス",
+      "effect": "状態異常ダイスを1回振る。おたがいの前衛の妖怪は、出た状態異常になる。"
+    },
+    "ward-dice": {
+      "name": "守りのダイス",
+      "effect": "状態異常ダイスと4面ダイスを1回ずつ振る。次の相手のターンから、4面ダイスの数と同じ回数の相手のターンのあいだ、自分の前衛の妖怪は状態異常ダイスで出た状態異常にならない。"
+    },
     "warm-broth": {
       "name": "温かい汁",
       "effect": "自分の妖怪1体のダメージを20回復。"
@@ -8060,6 +8068,15 @@
     "{0}, until it leaves the Active spot": "{0}（前衛を離れるまで）",
     "{0}, this turn": "{0}（このターン）",
     "{0}, on {1}'s next turn": "{0}（{1}の次のターン）",
+    "{0}, on {1}'s next {2} turns": "{0}（{1}の次の{2}ターン）",
+    "{0}, this turn and {1}'s next {2} turns": "{0}（このターンと{1}の次の{2}ターン）",
+    "can't be {0}": "{0}にならない",
+    "can't be affected by conditions": "状態異常にならない",
+    "🎲 Status Die: {0}.": "🎲 状態異常ダイス：{0}。",
+    "🎲 Status Die: {0}, {1}: {2}.": "🎲 状態異常ダイス：{0}、{1}：{2}。",
+    "This game has no Status Die.": "このゲームには状態異常ダイスがありません。",
+    "You have no Active yokai.": "前衛の妖怪がいません。",
+    "A Status Die needs 4, 6, 8, 10, 12 or 20 faces, not {0}.": "状態異常ダイスの面は4、6、8、10、12、20のどれかです（{0}ではありません）。",
     "Only on the Bench.": "控えにいるときだけ使えます。",
     "It can't be used now: see its text.": "今は使えません。カードの説明を確認してください。",
     "No ki to move.": "つけ替えられる気がありません。",
@@ -8243,6 +8260,9 @@
     "checkup": "ターンの合間 · {c}",
     "whyOn": "{need}で{why}",
     "rolls": "{who}：{die}を振る",
+    "rollsStatus": "{who}：状態異常ダイスを振る",
+    "rollsStatusAnd": "{who}：状態異常ダイスと{die}を振る",
+    "statusTurns": "{c} · {n}ターン",
     "hits": "{n}ヒット！",
     "success": "{n} · 成功！",
     "tiedThree": "3回続けて引き分けました。先攻をあなたが決めてください！",
@@ -8445,6 +8465,19 @@
     "pickSet": "セットを選ぼう。チャレンジは順番に解放されます。",
     "pickOpponent": "セットのチャレンジに順番に挑むか、挑戦者と勝負しよう。",
     "opponentHint": "遊べるセットごとにデッキがひとつ。好きな順に挑もう。",
+    "tasksCount": "タスク {n} / {of}",
+    "tasks": {
+      "title": "タスク（各{reward}、1回のみ）",
+      "weak": "{elements}の妖怪だけで勝つ",
+      "or": "か",
+      "noRealm": "デッキに結界を入れずに勝つ",
+      "setCards": "{set}のカードを{n}枚以上入れたデッキで勝つ",
+      "clean": "NPCにポイントを取られずに勝つ",
+      "done": "達成",
+      "deckYes": "このデッキで挑戦できる",
+      "deckNo": "このデッキでは無理",
+      "won": "タスク達成：{task}（+{reward}）"
+    },
     "xp": "{n} XP",
     "levels": {
       "beginner": "初級",

@@ -48,6 +48,71 @@ body.battle-on .bottom-nav {
   color: var(--title);
   text-shadow: var(--title-shadow);
 }
+/* A challenge's tasks, under your deck: done, this deck can, or not with this deck. Smaller deck boxes then, so Start stays in view. */
+.dk-start:has(.bt3-tasks) {
+  gap: clamp(4px, 1vh, 10px);
+  min-height: 0;
+  overflow-y: auto;
+  justify-content: safe center;
+}
+.dk-start:has(.bt3-tasks) .dk-tile {
+  width: clamp(80px, 14vh, 170px);
+}
+.dk-start:has(.bt3-tasks) .dk-vs {
+  font-size: clamp(18px, 3vh, 32px);
+}
+.bt3-tasks {
+  width: min(100%, 360px);
+  padding: 6px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--panel-gradient);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.bt3-tasks h2 {
+  margin: 0 0 2px;
+  font-family: var(--font-title);
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.bt3-tasks ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+}
+.bt3-tasks li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  column-gap: 6px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.bt3-tasks li i {
+  font-style: normal;
+  text-align: center;
+}
+.bt3-tasks li small {
+  grid-column: 2;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+.bt3-tasks li.done i,
+.bt3-tasks li.done small {
+  color: var(--gold-ink);
+  font-weight: 700;
+}
+.bt3-tasks li.off span {
+  color: var(--text-muted);
+}
+.bt3-task-won {
+  flex-basis: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-ink);
+}
 .dk-start .bt3-start {
   min-width: 200px;
   margin-top: 8px;

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Confused: two green question marks leaning to the side, outlined in white like the other status icons. Drawn by hand in code, not AI. -->
+  <defs>
+    <g id="q" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M22 22 A10 10 0 1 1 36 31 Q32 33 32 38 V40" stroke="#fff" stroke-width="11"/>
+      <circle cx="32" cy="50" r="6" fill="#fff"/>
+      <path d="M22 22 A10 10 0 1 1 36 31 Q32 33 32 38 V40" stroke="#5fd35a" stroke-width="6"/>
+      <circle cx="32" cy="50" r="3.4" fill="#5fd35a"/>
+    </g>
+  </defs>
+  <use xlink:href="#q" transform="translate(45 22) rotate(18) scale(0.5) translate(-29 -31)"/>
+  <use xlink:href="#q" transform="translate(25 35) rotate(18) scale(0.74) translate(-29 -31)"/>
+</svg>

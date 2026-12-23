@@ -22,6 +22,7 @@ import {
   type ClearDef,
   type Condition,
   type Count,
+  type Die,
   type Effect,
   type EffectContext,
   type Group,
@@ -767,6 +768,8 @@ export class Battle {
           return e.max ? en`attacks of ${e.max} damage or less do nothing to it` : e.from ? en`some yokai's attacks do no damage to it` : en`attacks do no damage to it`;
         case 'noKi':
           return en`can't take ki from the Ki Well`;
+        case 'immune':
+          return e.to ? en`can't be ${e.to.map(title).join(' or ')}` : en`can't be affected by conditions`;
         case 'when':
           return e.then.map((x) => {
             if (x.k === 'hitFoe') return e.on === 'damaged' ? en`hits back for ${x.n} damage` : en`${x.n} damage to the new Active if the other retreats`;
@@ -780,7 +783,11 @@ export class Battle {
     };
     const what = l.effects.map(say).filter(Boolean).join(', ') || this.def(l.card).name;
     if (l.until === null) return en`${what}, until it leaves the Active spot`;
-    const whose = s.players[(l.until - s.turn) % 2 ? other(s.current) : s.current].name;
+    const left = l.until - s.turn;
+    const whose = s.players[left % 2 ? other(s.current) : s.current].name;
+    // Their turns still to come (a Status Die's ward lasts up to four of them).
+    const more = Math.ceil(left / 2);
+    if (more > 1) return left % 2 ? en`${what}, on ${whose}'s next ${more} turns` : en`${what}, this turn and ${whose}'s next ${more} turns`;
     return l.until === s.turn ? en`${what}, this turn` : en`${what}, on ${whose}'s next turn`;
   }
 
@@ -1085,6 +1092,11 @@ export class Battle {
           break;
         case 'cureActive':
           if (!me.active?.conditions.length) return { problem: en`Your Active yokai has no conditions.` };
+          break;
+        case 'statusDice':
+        case 'wardDice':
+          if (!this.rules.statusDie?.length) return { problem: en`This game has no Status Die.` };
+          if (!me.active) return { problem: en`You have no Active yokai.` };
           break;
         case 'choose':
           // What's in a deck is a secret, so only an empty one stops you.
@@ -3169,6 +3181,22 @@ export class Battle {
         this.cureOne(ip);
         break;
       }
+      case 'statusDice': {
+        const c = this.rollStatus(side);
+        for (const ip of [me.active, opp.active]) if (ip) this.inflict(ip, c);
+        break;
+      }
+      case 'wardDice': {
+        const [c, n] = this.rollStatus(side, e.die);
+        const ip = me.active;
+        if (!ip) break;
+        // The opponent's next n turns: the first is the next turn, then every other one.
+        const l: Lasting = { effects: [{ k: 'immune', to: [c] }], from: s.turn, until: this.nextTurnOf(other(side)) + 2 * (n - 1), card: ctx.from ?? ip.card };
+        (ip.lasting ??= []).push(l);
+        this.log(en`${this.yokaiOf(ip).name}: ${this.describe(l, ip)}.`);
+        if (ip.conditions.includes(c)) this.recoverFrom(ip, c);
+        break;
+      }
       case 'rollDrawItem': {
         if (!this.roll(e.roll, en`Success`)) break;
         const list = me.deck.map((id, i) => [id, i] as const).filter(([id]) => this.def(id).kind === 'item');
@@ -3586,6 +3614,28 @@ export class Battle {
       rolls: [{ who, die: e.die, faces, min: want.min, max: want.max, ok, what: en`Success` }],
     });
     return band?.then ?? [];
+  }
+
+  /**
+   * The Status Die (BattleRules.statusDie): the condition it lands on. With `also`, another die is
+   * rolled at the same time, and its number comes back too. Neither is a success or a miss, so
+   * `sureRoll` isn't for them.
+   */
+  private rollStatus(who: Side): Condition;
+  private rollStatus(who: Side, also: Die): [Condition, number];
+  private rollStatus(who: Side, also?: Die): Condition | [Condition, number] {
+    const conditions = this.rules.statusDie!;
+    const shape = (Object.keys(DIE_RANGE) as Die[]).find((d) => d !== '2d6' && DIE_RANGE[d][1] === conditions.length);
+    if (!shape) throw new BattleError(en`A Status Die needs 4, 6, 8, 10, 12 or 20 faces, not ${conditions.length}.`);
+    const face = 1 + randInt(this.state, conditions.length);
+    const c = conditions[face - 1];
+    const other = also ? rollFaces(this.state, also) : null;
+    const n = other ? other.reduce((a, b) => a + b, 0) : 0;
+    this.state.log.push({
+      text: other ? en`🎲 Status Die: ${title(c)}, ${also}: ${n}.` : en`🎲 Status Die: ${title(c)}.`,
+      rolls: [{ who, die: shape, faces: [face], conditions, what: title(c), ...(other ? { with: { die: also!, faces: other } } : {}) }],
+    });
+    return other ? [c, n] : c;
   }
 
   /** Rolls `n` dice at once; returns how many succeeded. One log line, all the dice on it. */

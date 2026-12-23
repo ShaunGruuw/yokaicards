@@ -7763,6 +7763,40 @@
     "clearSlots": 1
   },
   {
+    "id": "status-dice",
+    "kind": "item",
+    "setId": "set1",
+    "number": 1052,
+    "name": "Status Dice",
+    "rarity": "common",
+    "element": null,
+    "effect": "Roll the Status Die. Both Active yokai are now affected by the condition it lands on.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/ui/icon_skill_06festival.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "ward-dice",
+    "kind": "item",
+    "setId": "set1",
+    "number": 1053,
+    "name": "Ward Dice",
+    "rarity": "common",
+    "element": null,
+    "effect": "Roll the Status Die and a d4. For as many of your opponent's turns as the d4 shows, your Active yokai can't be affected by the condition the Status Die lands on.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/ui/icon_skill_03shrine.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
     "id": "warm-broth",
     "kind": "item",
     "setId": "promo-a",

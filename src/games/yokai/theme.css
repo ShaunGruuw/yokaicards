@@ -15,12 +15,14 @@
 
 /* ---------- Night colours (the engine's palette plus this file's own variables) ---------- */
 :root {
-  /* The main action: green, with a darker edge underneath for the pressed-down look. */
-  --go-top: #6fd65a;
-  --go: #34a33f;
-  --go-hover: #3fb84a;
-  --go-edge: #1e6e27;
-  --go-glow: rgba(52, 163, 63, 0.35);
+  /* The main action: green, with a darker edge underneath for the pressed-down look. Night's is
+     deeper and calmer than day's, so it doesn't glare on the navy (day's values are below). */
+  --go-top: #5aa84c;
+  --go: #2b8236;
+  --go-hover: #33923e;
+  --go-hover-top: #68b95a;
+  --go-edge: #18561f;
+  --go-glow: rgba(43, 130, 54, 0.25);
   /* Battle: your side and the opponent's. */
   --side-me: linear-gradient(90deg, rgba(18, 84, 74, 0.95), rgba(34, 140, 116, 0.95));
   --side-opp: linear-gradient(90deg, rgba(168, 40, 36, 0.95), rgba(96, 18, 22, 0.95));
@@ -48,6 +50,13 @@
   --gold-light: #f2c45a;
   --gold-ink: #9a5f0c;
   --ink-shadow: none;
+  /* The main action's green: brighter than night's. */
+  --go-top: #6fd65a;
+  --go: #34a33f;
+  --go-hover: #3fb84a;
+  --go-hover-top: #84e56d;
+  --go-edge: #1e6e27;
+  --go-glow: rgba(52, 163, 63, 0.35);
 
   --bg-base: #fbf3e4;
   /* A light, even wash (the same strength top to bottom): enough for text that sits straight on the
@@ -156,7 +165,7 @@
 }
 
 .btn.primary:hover {
-  background: linear-gradient(180deg, #84e56d, var(--go-hover) 70%);
+  background: linear-gradient(180deg, var(--go-hover-top), var(--go-hover) 70%);
   border-color: var(--go-edge);
   color: #fff;
   /* The engine's hover swaps the shadow for an inner glow: keep the edge and the glow. */
@@ -220,7 +229,7 @@
 }
 
 .btn.buy:hover::after {
-  background: linear-gradient(180deg, #84e56d, var(--go-hover) 70%);
+  background: linear-gradient(180deg, var(--go-hover-top), var(--go-hover) 70%);
 }
 
 /* Reward and result lines in the highlight colour. */

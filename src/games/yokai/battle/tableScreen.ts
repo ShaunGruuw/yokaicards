@@ -38,12 +38,13 @@ import { game } from '@game';
 import agesJson from '../ages.json';
 import type { AppContext } from '../../../engine/context';
 import { navigate, type Screen } from '../../../engine/router';
-import { DiceRoller, type DieKind } from '../../../engine/scene/dice';
+import { DiceRoller, type DieFace, type DieKind } from '../../../engine/scene/dice';
 import { DIE_RANGE } from '../../../engine/battle/dice';
 import { getElement } from '../elements';
 import { faceRows, underAttack } from '../faceRows';
 import { battleRules, parseProblems } from './cards';
-import { buildPlayers, CHALLENGES, diceColors, challengeChoice, challengeName, challengeMission, CHALLENGE_SETS, challengesOf, challengeXp, deckChoices, npcChoices, type Challenge } from './setup';
+import { buildPlayers, CHALLENGES, diceColors, challengeChoice, challengeName, challengeMission, CHALLENGE_SETS, challengesOf, challengeTasks, challengeXp, deckChoices, deckMeets, npcChoices, tasksMet, type Challenge, type ChallengeTask } from './setup';
+import { TASK_REWARD, taskMission, taskStat } from './taskStats';
 import { endStreakBattle, levelChoice, levelDecks, levelName, levelStats, levelTasks, RANDOM_LEVELS, startStreakBattle, streakOf, winReward, type RandomLevel } from './randomBattle';
 import { deckTile, openDeckSheet, paintTiles } from './deckPicker';
 import { storageKey } from '../../../engine/services/storage';
@@ -55,7 +56,7 @@ import type { SoundName } from './sounds';
 import { local, t as tx } from '../text';
 import { t as tEngine } from '../../../engine/text';
 import { conditionName, says } from './words';
-import { CONDITION_ICON, conditionBadge, HEAL_ART, IMMUNE_ART, STATUS_ART, statusArt } from './conditionArt';
+import { CONDITION_ICON, conditionBadge, HEAL_ART, IMMUNE_ART, STATUS_ART, statusArt, statusImage } from './conditionArt';
 import { openRules } from './rulesPage';
 import { loadOpponent, OPPONENT_SET, opponentChallenge, opponentOf, opponentSay, openOpponents, type OpponentChallenge } from './opponents';
 
@@ -263,6 +264,11 @@ export class BattleTableScreen implements Screen {
   private levelWin: Promise<Reward[]> | null = null;
   /** The challenge just beaten: first time, and its reward claim. */
   private challengeWin: { first: boolean; claim: Promise<boolean> } | null = null;
+  /** The challenge tasks done for the first time in the battle just ended, and the ones whose reward was claimed. */
+  private tasksWon: ChallengeTask[] = [];
+  private taskClaims: Promise<ChallengeTask[]> = Promise.resolve([]);
+  /** The player's deck in this battle (for the challenge tasks), or null if not known (an older save). */
+  private myDeck: string[] | null = null;
   private coachSaid = '';
   /** The VS intro is on: the coach waits. */
   private introOn = false;
@@ -487,7 +493,26 @@ export class BattleTableScreen implements Screen {
     const previous = index > 0 ? list[index - 1] : null;
     // A character (opponents.ts) is open from the start.
     const unlocked = c.setId === OPPONENT_SET || !previous || (st.stats[challengeMission(previous.id).stat] ?? 0) > 0;
-    return { cleared, claimed, claimable: cleared && !claimed, unlocked };
+    // Tasks done whose reward wasn't claimed (the claim after the battle failed).
+    const tasksToClaim = challengeTasks(c).filter((task) => (st.stats[taskStat(c.id, task.id)] ?? 0) > 0 && !st.giftsClaimed.includes(`ach:${taskMission(c.id, task.id)}`));
+    return { cleared, claimed, claimable: (cleared && !claimed) || tasksToClaim.length > 0, tasksToClaim, unlocked };
+  }
+
+  /** How many of a challenge's tasks are done. */
+  private tasksDone(c: Challenge) {
+    const tasks = challengeTasks(c);
+    return { n: tasks.filter((task) => this.ctx.backend.state.stats[taskStat(c.id, task.id)]).length, of: tasks.length };
+  }
+
+  /** A challenge's tasks on its deck pick: done, or whether the deck picked can do it. */
+  private taskList(c: Challenge, deck: string[] | null): string {
+    const rows = challengeTasks(c).map((task) => {
+      const done = !!this.ctx.backend.state.stats[taskStat(c.id, task.id)];
+      const fits = task.id === 'clean' || (!!deck && deckMeets(task, deck));
+      const note = done ? tx('challenge.tasks.done') : task.id === 'clean' ? '' : tx(fits ? 'challenge.tasks.deckYes' : 'challenge.tasks.deckNo');
+      return `<li class="${done ? 'done' : fits ? 'fits' : 'off'}"><i>${done ? '✓' : '○'}</i><span>${esc(taskText(task))}</span>${note ? `<small>${esc(note)}</small>` : ''}</li>`;
+    });
+    return `<section class="bt3-tasks"><h2>${esc(tx('challenge.tasks.title', { reward: giftRewardText(TASK_REWARD) }))}</h2><ul>${rows.join('')}</ul></section>`;
   }
 
   /**
@@ -690,7 +715,7 @@ export class BattleTableScreen implements Screen {
             : '';
       return `<div class="bt3-ch ${st.cleared ? 'cleared' : ''} ${st.unlocked ? '' : 'locked'}" data-ch="${c.id}" data-unlocked="${st.unlocked}" role="button" aria-disabled="${!st.unlocked}" tabindex="${st.unlocked ? 0 : -1}">
         <span class="bt3-ch-n">${i + 1}</span>
-        <span class="bt3-ch-text"><b>${esc(challengeName(c))}</b><small>${esc([local(`challenge.levels.${c.difficulty}`, c.difficulty), local(`challenges.${c.id}.blurb`, c.blurb)].filter(Boolean).join(' · '))}</small>
+        <span class="bt3-ch-text"><b>${esc(challengeName(c))}</b><small>${esc([local(`challenge.levels.${c.difficulty}`, c.difficulty), local(`challenges.${c.id}.blurb`, c.blurb), tx('challenge.tasksCount', this.tasksDone(c))].filter(Boolean).join(' · '))}</small>
           <span class="bt3-ch-ki">${c.ki.map((k) => kiIcon(k)).join('')}</span>${status}</span>
       </div>`;
     }).join('');
@@ -718,9 +743,14 @@ export class BattleTableScreen implements Screen {
     );
   }
 
-  /** Claims a challenge's first-win reward; packs open right away. */
-  private claimChallenge(id: string): Promise<boolean> {
-    return this.claim(challengeMission(id).ach);
+  /** Claims a challenge's first-win reward (packs open right away), then its tasks' still to claim. */
+  private async claimChallenge(id: string): Promise<boolean> {
+    const c = CHALLENGES.find((x) => x.id === id);
+    if (!c) return false;
+    const st = this.challengeState(c);
+    if (st.cleared && !st.claimed && !(await this.claim(challengeMission(id).ach))) return false;
+    for (const task of st.tasksToClaim) if (!(await this.claim(taskMission(id, task.id)))) return false;
+    return true;
   }
 
   /** Claims a mission's reward; says so when it can't. */
@@ -756,6 +786,7 @@ export class BattleTableScreen implements Screen {
         <section class="dk-who opp ${fixed ? 'fixed' : ''}"><h2>${this.challenge ? esc(opponentTitle(this.challenge) ?? tx('challenge.vs', { n: nth })) : tx('battle.opponent')}</h2>${deckTile(npc, nth || theirs.indexOf(npc) + 1)}</section>
         <div class="dk-vs">VS</div>
         <section class="dk-who me"><h2>${tx('battle.yourDeck')}</h2>${deckTile(me, me ? mine.indexOf(me) + 1 : 0)}</section>
+        ${this.challenge ? this.taskList(this.challenge, me?.cards ?? null) : ''}
         <button class="btn primary bt3-start" ${me && !fixed?.problem ? '' : 'disabled'}>${tx('battle.start')}</button>
       </div>`;
     paintTiles(el);
@@ -824,7 +855,9 @@ export class BattleTableScreen implements Screen {
         // A later set's challenge can wait on cards not made yet (admin stand-ins).
         if (npc.problem && npc.cards) return this.showPicker();
         this.seed = (Date.now() % 1e9) | 0;
-        this.battle = new Battle(battleRules, { seed: this.seed, players: buildPlayers(choice, npc, this.seed) });
+        const players = buildPlayers(choice, npc, this.seed);
+        this.myDeck = [...players[ME].deck];
+        this.battle = new Battle(battleRules, { seed: this.seed, players });
         this.diceColors = diceColors(choice, npc);
         if (this.level) startStreakBattle(this.level);
         // A character's challenge (opponents.ts): she says hello.
@@ -871,6 +904,7 @@ export class BattleTableScreen implements Screen {
       benchView: this.benchView,
       damageDone: this.damageDone,
       mvp: [...this.mvp],
+      deck: this.myDeck,
     });
   }
 
@@ -895,6 +929,7 @@ export class BattleTableScreen implements Screen {
     this.benchView = saved.benchView;
     this.damageDone = saved.damageDone;
     this.mvp = new Map(saved.mvp);
+    this.myDeck = saved.deck ?? null;
     const b = (this.battle = Battle.restore(battleRules, saved.state));
     this.freshBoard();
     this.sync(null);
@@ -1048,6 +1083,8 @@ export class BattleTableScreen implements Screen {
     table.addZone('play', el.querySelector<HTMLElement>('.bt3-side.me')!, { kind: 'target' });
     this.table = table;
     this.dice = new DiceRoller(el.querySelector<HTMLElement>('.bt3-dice')!);
+    // The Status Die's pictures, so they're there by the first roll.
+    for (const art of Object.values(STATUS_ART)) statusImage(art);
 
     el.querySelector('.bt3-end')!.addEventListener('click', () => this.onEnd());
     el.querySelector('.bt3-menu')!.addEventListener('click', () => this.openMenu());
@@ -1965,6 +2002,7 @@ export class BattleTableScreen implements Screen {
     const total = (r: RollShown) => r.faces.reduce((x, y) => x + y, 0);
     const r0 = rolls[0];
     if (rolls.length > 1) title.innerHTML = `<b>${tx('battle.whoFirst')}</b><small>${tx('battle.whoFirstHint')}</small>`;
+    else if (r0.conditions) title.innerHTML = `<b>${r0.with ? tx('battle.rollsStatusAnd', { who: name(r0.who), die: r0.with.die.toUpperCase() }) : tx('battle.rollsStatus', { who: name(r0.who) })}</b>`;
     else if (r0.each && !r0.checkup) title.innerHTML = `<b>${tx('battle.rollsMany', { who: name(r0.who), n: r0.faces.length, die: r0.die.toUpperCase() })}</b><small>${tx('battle.eachHit', { need: need(r0) })}</small>`;
     else if (r0.checkup) {
       // A checkup between turns: the condition, and what a success does.
@@ -1988,12 +2026,20 @@ export class BattleTableScreen implements Screen {
     if (rolls.length === 1 && r0.who === NPC) ov.insertAdjacentHTML('beforeend', `<div class="bt3-dice-wait">${tx('battle.npcRolling')}</div>`);
     ov.classList.add('on');
     // Each side rolls dice of its deck's colour.
-    const rows = rolls.map((r) => r.faces.map((value) => ({ kind: (r.die === '2d6' ? 'd6' : r.die) as DieKind, value: Math.min(value, dieMax(r.die === '2d6' ? 'd6' : r.die)), color: this.diceColors?.[r.who] })));
+    const rows: { kind: DieKind; value: number; color?: string; faces?: DieFace[] }[][] = rolls.map((r) => r.faces.map((value) => ({ kind: (r.die === '2d6' ? 'd6' : r.die) as DieKind, value: Math.min(value, dieMax(r.die === '2d6' ? 'd6' : r.die)), color: this.diceColors?.[r.who] })));
+    // The Status Die has a condition on each face; a die rolled with it lands beside it.
+    if (r0.conditions) {
+      rows[0][0].faces = this.statusFaces(r0.conditions);
+      if (r0.with) rows[0].push(...r0.with.faces.map((value) => ({ kind: r0.with!.die as DieKind, value, color: this.diceColors?.[r0.who] })));
+    }
     rollSound(rows.flat().map((d) => d.kind));
     await this.dice!.roll(rows, fast);
     if (!this.el) return;
     sound('dice');
-    if (rolls.length > 1) {
+    if (r0.conditions) {
+      const c = conditionName(r0.conditions[r0.faces[0] - 1]);
+      result.textContent = r0.with ? tx('battle.statusTurns', { c, n: r0.with.faces.reduce((x, y) => x + y, 0) }) : c;
+    } else if (rolls.length > 1) {
       rolls.forEach((r, i) => (rowsEl.children[i].querySelector('span')!.textContent = String(total(r))));
       const [a, c] = rolls.map(total);
       result.textContent = tx(a === c ? 'battle.tie' : rolls[a > c ? 0 : 1].who === ME ? 'battle.youFirst' : 'battle.npcFirst');
@@ -2014,6 +2060,19 @@ export class BattleTableScreen implements Screen {
     if (rolls.length === 1 && r0.ok !== undefined) sound(r0.ok ? 'diceOk' : 'diceMiss');
     result.classList.add('show');
     await wait(fast ? 350 : 1100);
+  }
+
+  /** The Status Die's faces: each condition's picture on its badge colour (battle.css `.bt3-status.s-…`), or its emoji. */
+  private statusFaces(conditions: Condition[]): DieFace[] {
+    return conditions.map((c) => {
+      const probe = document.createElement('span');
+      probe.className = `bt3-status s-${c}`;
+      this.el!.append(probe);
+      const color = getComputedStyle(probe).getPropertyValue('--c').trim() || '#555555';
+      probe.remove();
+      const art = STATUS_ART[c];
+      return art ? { color, image: statusImage(art) } : { color, text: CONDITION_ICON[c] ?? '?' };
+    });
   }
 
   private hideDice() {
@@ -3179,7 +3238,20 @@ export class BattleTableScreen implements Screen {
     const first = !!ch && won && !this.challengeState(ch).cleared;
     const counted = first ? backend.addStat(challengeMission(ch.id).stat) : null;
     if (ch && won && !first) void backend.addStat('challengesReplayed');
-    this.challengeWin = ch && won ? { first, claim: counted ? counted.then(() => this.claimChallenge(ch.id)) : Promise.resolve(false) } : null;
+    // Its tasks done for the first time: each counted once, for XP (taskStats.ts).
+    this.tasksWon = ch && won ? tasksMet(ch, this.myDeck, s.players[NPC].points).filter((task) => !backend.state.stats[taskStat(ch.id, task.id)]) : [];
+    const taskCounts = this.tasksWon.map((task) => backend.addStat(taskStat(ch!.id, task.id)));
+    const firstClaim = counted ? counted.then(() => this.claim(challengeMission(ch!.id).ach)) : Promise.resolve(false);
+    this.challengeWin = ch && won ? { first, claim: firstClaim } : null;
+    // Their rewards once counted, one claim at a time (after the first win's).
+    this.taskClaims = Promise.all([firstClaim, ...taskCounts]).then(async () => {
+      const got: ChallengeTask[] = [];
+      for (const task of this.tasksWon) {
+        if (!(await this.claim(taskMission(ch!.id, task.id)))) break;
+        got.push(task);
+      }
+      return got;
+    });
     // A random battle: its streak, the win and each point scored, then the rewards those reach.
     this.levelWin = null;
     const level = this.level;
@@ -3266,12 +3338,16 @@ export class BattleTableScreen implements Screen {
     const ch = this.challenge;
     if (win && ch) {
       const box = el.querySelector<HTMLElement>('.bt3-over-reward')!;
-      void win.claim.then((got) => {
+      void Promise.all([win.claim, this.taskClaims]).then(([got, paid]) => {
+        const tasks = this.tasksWon.map((task) => `<span class="bt3-task-won">✓ ${esc(tx('challenge.tasks.won', { task: taskText(task), reward: giftRewardText(TASK_REWARD) }))}</span>`).join('');
+        const unpaid = paid.length < this.tasksWon.length && !(win.first && !got);
         const reward = ACHIEVEMENTS.find((a) => a.id === challengeMission(ch.id).ach)?.reward;
         const packs = got && reward && (reward.packs || Object.keys(reward.packsOf ?? {}).length);
         box.innerHTML = `<b>${esc(tx('challenge.clearedName', { name: challengeName(ch) }))}</b>
           ${win.first && got && reward ? `<span>${esc(tx('challenge.got', { reward: challengeRewardText(ch) }))}</span>` : ''}
           ${win.first && !got ? `<span>${esc(tx('challenge.claimLater'))}</span>` : ''}
+          ${tasks}
+          ${unpaid ? `<span>${esc(tx('challenge.claimLater'))}</span>` : ''}
           ${packs ? `<button class="bt3-ok" data-open>${tx('challenge.openPack')}</button>` : ''}`;
         box.hidden = false;
       });
@@ -3429,7 +3505,21 @@ function challengeRewardText(c: Challenge): string {
   return [reward && giftRewardText(reward), xp && tx('challenge.xp', { n: xp })].filter(Boolean).join(' · ');
 }
 
-/** A set's picture on the challenge sets list: its festival (Jōmon's shrine), or the game's icon. */
+/** A challenge task in words. */
+function taskText(task: ChallengeTask): string {
+  switch (task.id) {
+    case 'weak':
+      return tx('challenge.tasks.weak', { elements: task.elements.map((e) => getElement(e)?.name ?? e).join(tx('challenge.tasks.or')) });
+    case 'noRealm':
+      return tx('challenge.tasks.noRealm');
+    case 'setCards':
+      return tx('challenge.tasks.setCards', { n: task.n, set: game.setNames[task.setId] ?? task.setId });
+    case 'clean':
+      return tx('challenge.tasks.clean');
+  }
+}
+
+
 /** A character's challenge's title (opponents.ts): their name, and the set for any but Jōmon's ("Mari · Yayoi"). */
 function opponentTitle(c: Challenge): string | null {
   const o = opponentChallenge(c.id);
@@ -3437,6 +3527,7 @@ function opponentTitle(c: Challenge): string | null {
   return o.unlockSet === CHALLENGE_SETS[0] ? o.opponent.name : `${o.opponent.name} · ${game.setNames[o.unlockSet] ?? o.unlockSet}`;
 }
 
+/** A set's picture on the challenge sets list: its festival (Jōmon's shrine), or the game's icon. */
 function challengeSetArt(setId: string): string {
   if (setId === CHALLENGE_SETS[0]) return 'assets/icons/festivals/icon_shrine_01jomon.png';
   return agesJson.find((a) => a.id === setId)?.festival ?? 'assets/brand/icon-512.png';

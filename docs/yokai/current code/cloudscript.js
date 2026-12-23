@@ -1050,6 +1050,9 @@ handlers.claimGift = function (args) {
 var ONCE = ["tutorialDone", "decksReady"];
 /** A challenge's stat is "challenge-<id>". */
 var CHALLENGE = "challenge-";
+/** A challenge task's stat is "chTask-<challenge id>-<task>", counted once (src/games/yokai/battle/taskStats.ts). */
+var TASK = "chTask-";
+var TASKS = ["weak", "noRealm", "setCards", "clean"];
 var DEFAULT_BATTLES = { minSeconds: 45, perDay: 30, pointsToWin: 3, challenges: [] };
 
 /** The stats one battle may report that make sense together, as { stat: n }. Anything else is dropped. */
@@ -1082,6 +1085,15 @@ function battleCounts(list, stats, title, rules) {
         var sameSet = before && before.replace(/-[^-]*$/, "") === challenge.replace(/-[^-]*$/, "");
         if (won && at >= 0 && !stats[CHALLENGE + challenge] && (!sameSet || stats[CHALLENGE + before])) out[CHALLENGE + challenge] = 1;
         else if (won && !challenge && rules.challenges.some(function (id) { return stats[CHALLENGE + id]; })) out.challengesReplayed = 1;
+        // Its tasks: only in a win, all of one challenge, beaten before or now, each once.
+        var taskOf = null;
+        for (j = 0; j < names.length; j++) {
+            var t = /^chTask-(.+)-([^-]+)$/.exec(names[j]);
+            if (!t || TASKS.indexOf(t[2]) < 0) continue;
+            taskOf = taskOf || t[1];
+            var beaten = stats[CHALLENGE + t[1]] || out[CHALLENGE + t[1]];
+            if (won && t[1] === taskOf && rules.challenges.indexOf(t[1]) >= 0 && beaten && !stats[names[j]]) out[names[j]] = 1;
+        }
     } else if (level) {
         if (won) out["randomWins-" + level] = 1;
         var points = Math.min(rules.pointsToWin, asked["randomPoints-" + level] || 0);
@@ -1195,7 +1207,7 @@ handlers.importGuest = function (args) {
     var achs = title.achievements || [];
     for (i = 0; i < achs.length; i++) known.push(achs[i].kind);
     for (i = 0; i < known.length; i++) {
-        var once = ONCE.indexOf(known[i]) >= 0 || known[i].indexOf(CHALLENGE) === 0;
+        var once = ONCE.indexOf(known[i]) >= 0 || known[i].indexOf(CHALLENGE) === 0 || known[i].indexOf(TASK) === 0;
         var n = known[i] !== "packsOpened" && from.hasOwnProperty(known[i]) ? whole(from[known[i]], once ? 1 : IMPORT_MAX.stat) : 0;
         if (n) stats[known[i]] = n;
     }

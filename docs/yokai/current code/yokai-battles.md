@@ -126,6 +126,21 @@ Where they are in Jōmon:
 
 Frozen joins Asleep, Paralyzed and Confused: one of the four at a time. The others stack with anything. "The usual ways" are the ones every condition has: moving to the Bench, a Clear card, or a card that cures conditions.
 
+#### The Status Die (since 23 December 2026)
+
+A d12 with a condition on each face instead of numbers: Poisoned, Burned, Asleep, Paralyzed, Frozen, Bleeding, Envenomed, Afraid, Slowed, Drowsy, Afflicted and Frostburned (`STATUS_DIE` in `src/games/yokai/battle/cards.ts`, given to the engine as `battleRules.statusDie`). Each face is the condition's status icon on its badge colour. Confused has no icon, so it isn't on the die. The die has no success or miss, so a sure roll doesn't change it.
+
+| Card | Text |
+|---|---|
+| Status Dice (Item, 1052) | Roll the Status Die. Both Active yokai are now affected by the condition it lands on. |
+| Ward Dice (Item, 1053) | Roll the Status Die and a d4. For as many of your opponent's turns as the d4 shows, your Active yokai can't be affected by the condition the Status Die lands on. |
+
+- Status Dice goes through the usual rules: a yokai that can't be affected isn't, Envenomed keeps out Poisoned, and so on.
+- Ward Dice is an immunity that lasts (an `immune` effect on the yokai, like "during your opponent's next turn" ones): it starts at once, so the yokai loses that condition if it has it, and it ends after the opponent's last turn it covers, or when the yokai leaves the Active spot. The chip under the card says how many of their turns are left.
+- The NPC plays Status Dice only when its Active can't attack this turn anyway (or can't be affected by conditions), and Ward Dice whenever it can.
+- The dice screen shows the Status Die (and the d4 beside it) and names the result: "Frozen", or "Frozen · 3 turns".
+- Code: the effects `statusDice` and `wardDice` (`src/engine/battle/types.ts`); the roll is `RollShown.conditions` (the face → condition list) and `RollShown.with` (a second die rolled at the same time). The 3D dice take a picture per face (`DieFace` in `src/engine/scene/dice.ts`).
+
 **Healing later:** "At the end of your next turn, heal 30 damage from this yokai." and "In 3 turns, heal 50 damage from this yokai." (your own turns). It arrives wherever the yokai is by then, Bench included, and is lost if the yokai is knocked out or Afflicted when it lands.
 
 ### Effects that last a while
@@ -382,6 +397,18 @@ Challenges opens Jōmon's list straight away. Once the player owns a card from a
 - **Ki:** the ki its attacks ask for, most used first (up to 3).
 - **First-win reward:** Zeni (usually 1), Toki Lanterns (1 to 4 by difficulty, or more) and XP, through `playerLevels.xp` for the stat `challenge-<id>`. A challenge's stat now counts only its first win (Jōmon's too), so its XP is once; beating any challenge again gives a flat 15 XP (`challengesReplayed`), on top of the usual win XP.
 
+### Challenge tasks
+
+Each challenge has extra tasks, shown under your deck when you pick it (done, "this deck can" or "not with this deck") and as "Tasks n / of" on the list. Any win of a challenge can do them, the first one too. Each counts once, as the stat `chTask-<challenge id>-<task>`, and pays 3 Zeni through the hidden mission `cht-<challenge id>-<task>`, claimed straight after the battle (`battle/taskStats.ts`; `index.ts` adds the missions, and `scripts/playfab-build.mjs` does the same for the server, open challenges only). A claim that fails shows Claim on the Challenges list. The rules are `challengeTasks` in `battle/setup.ts`.
+
+| Task | Win with | Which challenges |
+|---|---|---|
+| `weak` | only yokai (and Clear cards) of the elements the NPC deck's main element (its first ki) is strong against: against Fire, Wood or Ice | All with a ki |
+| `noRealm` | no Realm in your deck | Once a set at or before the challenge's has a Realm card the player can see (only admin sets today) |
+| `setCards` | at least 8 cards of the challenge's set in your deck (12 from Advanced up) | Every set but Jōmon, where nearly every card is Jōmon's |
+| `clean` | the NPC on 0 points | All |
+
+The deck is kept with the saved battle, so a battle carried on later still counts its tasks. The server takes a task only in a win, from a challenge beaten before or in that battle, all from one challenge, once each (`addStats`, `chTask` in `cloudscript.js`).
 ### Tutorial
 
 `battle/tutorial.ts`: a whole battle against an easy Wood NPC.
