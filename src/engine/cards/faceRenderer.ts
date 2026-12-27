@@ -52,7 +52,7 @@ type Art = HTMLImageElement | HTMLCanvasElement;
 const artSize = (a: Art) => (a instanceof HTMLImageElement ? { w: a.naturalWidth, h: a.naturalHeight } : { w: a.width, h: a.height });
 
 /** The drawing as a silhouette (CardDef.artTint). */
-function tinted(img: HTMLImageElement, { color, glow, detail }: ArtTint): HTMLCanvasElement {
+function tinted(img: Art, { color, glow, detail }: ArtTint): HTMLCanvasElement {
   const { w, h } = artSize(img);
   const layer = () => {
     const c = document.createElement('canvas');
@@ -85,6 +85,50 @@ function tinted(img: HTMLImageElement, { color, glow, detail }: ArtTint): HTMLCa
 
 export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
+const CODE_ART = 'code:';
+/** Pictures drawn in code, by name. Each is ~2 MB, so only the latest few are kept: the finished faces have caches of their own. */
+const DRAWN_CACHE_SIZE = 4;
+const drawnArt = new Map<string, Promise<HTMLCanvasElement>>();
+
+/** A card's picture, from its file or drawn in code (GameDef.artFromCode), or its backup when that fails. */
+async function loadArt(card: CardDef): Promise<Art> {
+  const code = game.artFromCode;
+  if (!code || !card.art.startsWith(CODE_ART)) return loadImage(assetUrl(card.art), false);
+  const name = card.art.slice(CODE_ART.length);
+  let p = drawnArt.get(name);
+  if (!p) {
+    p = code.draw(name);
+    p.catch(() => drawnArt.delete(name));
+    drawnArt.set(name, p);
+    while (drawnArt.size > DRAWN_CACHE_SIZE) drawnArt.delete(drawnArt.keys().next().value!);
+  }
+  return p.catch((e) => {
+    console.warn(`Couldn't draw ${name}`, e);
+    return loadImage(assetUrl(code.backup(card)));
+  });
+}
+
+const artUrls = new Map<string, string>();
+/**
+ * A card's picture alone, small, for an <img>. One drawn in code starts as its backup; `ready` is called with the real one
+ * when it's drawn (never, if it's there already).
+ */
+export function cardArtUrl(card: CardDef, ready: (url: string) => void): string {
+  const code = game.artFromCode;
+  if (!code || !card.art.startsWith(CODE_ART)) return assetUrl(card.art);
+  const known = artUrls.get(card.art);
+  if (known) return known;
+  void loadArt(card)
+    .then(async (art) => {
+      if (!(art instanceof HTMLCanvasElement)) return;
+      const url = artUrls.get(card.art) ?? (await canvasToUrl(scaleCanvas(art, 128)));
+      artUrls.set(card.art, url);
+      ready(url);
+    })
+    .catch(() => undefined);
+  return assetUrl(code.backup(card));
+}
+
 /** Full-size faces are ~6 MB each, so only the most recent few are kept. */
 const FACE_CACHE_SIZE = 15;
 const faceCache = new Map<string, Promise<HTMLCanvasElement>>();
@@ -105,7 +149,7 @@ export function getCardFace(card: CardDef): Promise<HTMLCanvasElement> {
     // A see-through card can borrow another card's picture (CardStats.overlay.artOf).
     const artCard = (stats?.overlay?.artOf && game.cards.find((c) => c.id === stats.overlay!.artOf)) || card;
     const [img, icon, second, icons] = await Promise.all([
-      loadImage(assetUrl(artCard.art), false).then((img) => (artCard.artTint ? tinted(img, artCard.artTint) : img)),
+      loadArt(artCard).then((img) => (artCard.artTint ? tinted(img, artCard.artTint) : img)),
       badge?.icon ? loadImage(assetUrl(badge.icon)).catch(() => null) : Promise.resolve(null),
       badge?.second ? loadImage(assetUrl(badge.second.icon)).catch(() => null) : Promise.resolve(null),
       stats ? loadStatIcons(stats) : Promise.resolve(new Map<string, HTMLImageElement>()),
@@ -207,7 +251,8 @@ export function outlineOf(img: HTMLImageElement, width: number): Promise<string>
 export function getCardSilhouette(card: CardDef): Promise<string> {
   let p = silhouetteCache.get(card.id);
   if (!p) {
-    p = loadImage(assetUrl(card.art), false).then((art) => {
+    p = loadArt(card).then((art) => {
+      const { w: aw, h: ah } = artSize(art);
       const w = THUMB_W, h = Math.round((THUMB_W * FACE_H) / FACE_W);
       const c = document.createElement('canvas');
       c.width = w;
@@ -217,8 +262,8 @@ export function getCardSilhouette(card: CardDef): Promise<string> {
       // Art drawn with the card's framing, then filled flat.
       const fit = card.artFit;
       const iw = FACE_W - EDGE * 2, ih = FACE_H - EDGE * 2;
-      const scale = Math.min(iw / art.naturalWidth, ih / art.naturalHeight) * fit.zoom * s;
-      const dw = art.naturalWidth * scale, dh = art.naturalHeight * scale;
+      const scale = Math.min(iw / aw, ih / ah) * fit.zoom * s;
+      const dw = aw * scale, dh = ah * scale;
       ctx.drawImage(art, w * fit.x - dw / 2, h * fit.y - dh / 2, dw, dh);
       if (game.missingCards === 'outline') {
         toOutline(ctx, w, h);

@@ -866,19 +866,6 @@ body.battle-on .bottom-nav {
   width: 1.73em;
   height: 1.73em;
 }
-.bt3-status.s-poisoned { --c: #8a3fc0; }
-.bt3-status.s-burned { --c: #e0621c; }
-.bt3-status.s-asleep { --c: #4a6fd0; }
-.bt3-status.s-paralyzed { --c: #c79a10; }
-.bt3-status.s-confused { --c: #c45fb0; }
-.bt3-status.s-bleeding { --c: #b3202c; }
-.bt3-status.s-envenomed { --c: #3d7a2a; }
-.bt3-status.s-frozen { --c: #2f9fc8; }
-.bt3-status.s-afraid { --c: #4b3a78; }
-.bt3-status.s-slowed { --c: #7a6a4a; }
-.bt3-status.s-drowsy { --c: #6f86b8; }
-.bt3-status.s-afflicted { --c: #5a2a5e; }
-.bt3-status.s-frostburned { --c: #3a63b8; }
 .bt3-status.immune { --c: #2f8a5a; }
 .bt3-status.heal { --c: #2fa36a; }
 /* A Doom die: a dark die face with the number it shows. */
@@ -939,12 +926,24 @@ body.battle-on .bottom-nav {
   box-shadow: inset 0 0 0 0.08em rgba(90, 150, 230, 0.8);
   color: #1a1530;
   font-size: 4.4cqw;
-  animation: bt3-crow 0.5s ease-out;
 }
-@keyframes bt3-crow {
-  from {
+/* Its card is sliding into the sleeve: nothing until it's in, then the row lights up. */
+.bt3-crow.seating {
+  animation: bt3-crow-lit 0.9s ease-out both;
+}
+@keyframes bt3-crow-lit {
+  0% {
     opacity: 0;
-    transform: scale(1.15);
+  }
+  1% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  28% {
+    transform: scale(1.09);
+    filter: brightness(1.12);
+    box-shadow: inset 0 0 0 0.12em #fff, 0 0 0.9em 0.35em rgba(120, 205, 255, 0.95);
   }
 }
 .bt3-crow .cost {
@@ -1176,6 +1175,16 @@ body.battle-on .bottom-nav {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 14px color-mix(in srgb, var(--vermilion, #d8452e) 55%, transparent), inset 0 2px 4px rgba(255, 255, 255, 0.35);
   cursor: pointer;
   transition: transform 0.1s, filter 0.15s;
+}
+/* Over your kept die, which is on the 3D canvas: only there to be tapped. */
+.bt3-kept {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
 }
 .bt3-end:hover:not(:disabled) {
   transform: translateY(-50%) scale(1.05);
@@ -1911,6 +1920,35 @@ body.battle-on .bottom-nav {
   pointer-events: auto;
   transition: opacity 0.22s;
 }
+/* The Candle Die has gone out. */
+.bt3-dice.on.blackout {
+  background: rgba(2, 1, 6, 0.96);
+}
+/* Longer than a number: what one of our own dice came to. */
+.bt3-dice-result.own {
+  padding: 0 16px;
+  font-size: clamp(26px, 7vmin, 60px);
+}
+/* Under the bowl. */
+.bt3-dice-result.bowl {
+  top: 77%;
+}
+/* The Candle Die burns: darker and bluer the smaller it gets (its opacity, set by the screen). */
+.bt3-gloom {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 34, 84, 0.35), rgba(4, 6, 24, 0.95) 75%);
+}
+.bt3-status.daruma {
+  --c: #b8261c;
+}
+.bt3-status.daruma i {
+  font-size: 0.55em;
+  letter-spacing: -0.05em;
+}
 .bt3-dice-title {
   position: absolute;
   left: 0;
@@ -1989,6 +2027,10 @@ body.battle-on .bottom-nav {
 .bt3-dice-result.no {
   color: #ff7a60;
   text-shadow: 0 4px 0 #000, 0 0 36px rgba(255, 90, 60, 0.7);
+}
+/* Below the slip, and longer than a number. */
+.bt3-dice-result.omikuji {
+  font-size: clamp(22px, 5vmin, 48px);
 }
 @keyframes bt3-slam {
   from {

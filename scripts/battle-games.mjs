@@ -71,7 +71,7 @@ export function playGames({ rules, Battle, npcStep, decks, games, seed: first = 
         const said = b.state.log.slice(logAt).map((l) => l.text).join(' ');
         for (const side of [0, 1]) for (const ip of b.inPlay(side)) {
           const was = kiBefore.get(ip.uid);
-          if (was !== undefined && ip.ki.length < was && !/discards|loses a|retreats|ki move to|knocked out/.test(said))
+          if (was !== undefined && ip.ki.length < was && !/discards|loses a|retreats|ki move to|temporary \w+ ki fades|knocked out/.test(said))
             throw new Error(`ki on ${ip.card} went ${was} -> ${ip.ki.length} after ${JSON.stringify(action)} with no reason in the log: ${said}`);
         }
         if (/ takes .+ from .+'s cards\./.test(said)) {

@@ -1,5 +1,13 @@
 import { game } from '@game';
+import type { RevealMoment } from '../scene/revealFx';
 import type { RarityId } from './types';
+
+/** How a card's foil shines: a rainbow band, rays from the middle, twinkling stars, or waves (seigaiha). */
+export type FoilPattern = 'sweep' | 'rays' | 'stars' | 'waves';
+export interface Foil {
+  strength: number;
+  pattern: FoilPattern;
+}
 
 export interface RarityDef {
   id: RarityId;
@@ -11,6 +19,8 @@ export interface RarityDef {
   stars: number;
   /** Strength of the rainbow foil on the 3D card (0 or unset = plain). */
   foil?: number;
+  /** The foil's pattern; 'sweep' when unset. */
+  foilPattern?: FoilPattern;
   /** false: never drops from packs and doesn't count toward set progress (Yokai: unique). */
   inPacks?: boolean;
   /**
@@ -18,6 +28,8 @@ export interface RarityDef {
    * (Yokai: none now). 2: also a screen flash (Yokai: epic and up). Unset: a plain reveal.
    */
   reveal?: 1 | 2;
+  /** What else happens round the card as it's revealed (scene/revealFx.ts), with `reveal`. Unset: only the flare. */
+  moment?: RevealMoment;
   /**
    * For a plain reveal: a soft glow of the rarity's colour swells behind the card and fades over
    * about 2.5 s, with sparkles, as the card shows; nothing before the pack opens (Yokai: rare).
@@ -29,9 +41,10 @@ export const RARITIES: Record<RarityId, RarityDef> = Object.fromEntries(
   game.rarities.map((r, order) => [r.id, { ...r, order }]),
 );
 
-/** Strength of the rainbow foil on the 3D card (0 = plain). */
-export function foilStrength(rarity: RarityId): number {
-  return RARITIES[rarity]?.foil ?? 0;
+/** The foil on the 3D card, or undefined for a plain one. */
+export function foilOf(rarity: RarityId): Foil | undefined {
+  const r = RARITIES[rarity];
+  return r?.foil ? { strength: r.foil, pattern: r.foilPattern ?? 'sweep' } : undefined;
 }
 
 export const RARITY_LADDER: RarityId[] = game.rarities.map((r) => r.id);

@@ -29,9 +29,9 @@ import { whoActs } from '../../../engine/battle/ai';
 import { thinkAlong } from '../../../engine/battle/think';
 import { Battle, copying } from '../../../engine/battle/rules';
 import { rememberMessages } from '../../../engine/battle/words';
-import { ANY, type Action, type AttackDef, type BattleState, type ClearDef, type Condition, type Die, type InPlay, type LogEntry, type RollShown, type Side } from '../../../engine/battle/types';
-import { CardTable, type Outcome, type Sticker, type TableItem } from '../../../engine/cards/cardTable';
-import { assetUrl, FACE_H, FACE_W, getCardFace, getSleeveBack, statFootBox, statRowBox } from '../../../engine/cards/faceRenderer';
+import { ANY, type Action, type AttackDef, type Effect, type BattleState, type ClearDef, type Condition, type Die, type InPlay, type LogEntry, type RollShown, type Side, type StickShown } from '../../../engine/battle/types';
+import { CardTable, SLIDE_IN_MS, SLIDE_MS, type Outcome, type Sticker, type TableItem } from '../../../engine/cards/cardTable';
+import { assetUrl, cardArtUrl, FACE_H, FACE_W, getCardFace, getSleeveBack, statFootBox, statRowBox } from '../../../engine/cards/faceRenderer';
 import { createBackTexture } from '../../../engine/cards/cardMesh';
 import type * as THREE from 'three';
 import { getCard, PACKS } from '../../../engine/data/catalog';
@@ -40,9 +40,11 @@ import { game } from '@game';
 import agesJson from '../ages.json';
 import type { AppContext } from '../../../engine/context';
 import { navigate, type Screen } from '../../../engine/router';
-import { DiceRoller, type DieColor, type DieFace, type DieKind } from '../../../engine/scene/dice';
+import { DiceRoller, type DieColor, type DieKind, type DieProp, type Throw } from '../../../engine/scene/dice';
+import { DARUMA_SKIN, KEPT_SKIN, burned, candleFaces, candleFlame, chinaBowl, cushion, darumaFaces, darumaGlow, elementFace, foxfire, keptFaces, type KeptGlow, kitsuneFaces, pipFaces, tanukiDisguise, tanukiFaces, weightedFaces } from './diceLooks';
+import { OmikujiBox } from './omikuji';
 import { MatDice, type MatDie } from '../../../engine/scene/matDice';
-import { DIE_RANGE } from '../../../engine/battle/dice';
+import { DIE_RANGE, keptCouldHelp } from '../../../engine/battle/dice';
 import { getElement } from '../elements';
 import { faceRows, underAttack } from '../faceRows';
 import { battleRules, parseProblems } from './cards';
@@ -61,7 +63,7 @@ import type { SoundName } from './sounds';
 import { local, t as tx } from '../text';
 import { t as tEngine } from '../../../engine/text';
 import { conditionName, says } from './words';
-import { CONDITION_ICON, conditionBadge, HEAL_ART, IMMUNE_ART, STATUS_ART, statusArt, statusImage } from './conditionArt';
+import { CONDITION_ICON, conditionBadge, HEAL_ART, IMMUNE_ART, STATUS_ART, statusArt, statusFaces, statusImage } from './conditionArt';
 import { openRules } from './rulesPage';
 import { loadOpponent, OPPONENT_SET, opponentChallenge, opponentOf, opponentSay, openOpponents, type OpponentChallenge } from './opponents';
 
@@ -131,6 +133,13 @@ function factsOf(b: Battle, ip: InPlay): Fact[] {
   }
   // A Doom die: the number it shows now; it runs out after 1. On the mat it's a 3D die (syncMatDice), so only its chip shows it.
   if (ip.doom) out.push({ icon: `<span class="bt3-status doom"><i>${ip.doom.left}</i></span>`, name: tx('battle.doom'), text: tx('battle.doomInfo', { left: ip.doom.left, n: ip.doom.n }), onMat: false });
+  // A Weighted Die it has rolled: what's on its faces now, opposite faces together.
+  for (const n of Object.values(ip.weighted ?? {})) {
+    const pairs = n.slice(0, n.length / 2).map((x, i) => `${x} ↔ ${n[n.length - 1 - i]}`).join(' · ');
+    out.push({ icon: '<span>🎲</span>', name: tx('battle.weighted'), text: tx('battle.weightedInfo', { pairs }), onMat: false });
+  }
+  // A Daruma Die with an eye painted, or both.
+  for (const n of Object.values(ip.eyes ?? {})) if (n) out.push({ icon: '<span class="bt3-status daruma"><i>' + '●'.repeat(n) + '○'.repeat(2 - n) + '</i></span>', name: tx('battle.daruma'), text: tx(n > 1 ? 'battle.darumaSure' : 'battle.darumaInfo'), onMat: false });
   if (ip.protectedUntil >= s.turn && s.turn) out.push({ icon: '<span>🛡</span>', name: tx('battle.protected'), text: tx('battle.protectedInfo') });
   const lasting = b.lastingText(ip).map(says);
   if (lasting.length) out.push({ icon: '<span class="bt3-lasting">⏳</span>', name: tx('battle.lasting'), text: lasting.map((x) => x[0].toUpperCase() + x.slice(1)).join('\n') });
@@ -146,21 +155,6 @@ function conditionFx(c: string, fresh: boolean): string {
   const glyph = c === 'asleep' ? 'Z' : c === 'drowsy' ? 'z' : c === 'confused' ? '★' : c === 'frozen' || c === 'frostburned' ? '❄' : '';
   const bits = Array.from({ length: n }, (_, i) => `<i style="--i:${i};--x:${(8 + ((i * 37) % 84)).toFixed(0)}%;--d:${(i * 0.37) % 1.8}s">${glyph}</i>`).join('');
   return `<div class="bt3-fx ${c}${fresh ? ' fresh' : ''}" aria-hidden="true">${bits}</div>`;
-}
-
-const elementImages = new Map<string, HTMLImageElement>();
-
-/** A face of the Element Die: the element's icon on paper, so its own colours show. */
-function elementFace(id: string): DieFace {
-  const icon = getElement(id)?.icon;
-  if (!icon) return { color: '#f4ead6', text: id[0] };
-  let image = elementImages.get(id);
-  if (!image) {
-    image = new Image();
-    image.src = assetUrl(icon);
-    elementImages.set(id, image);
-  }
-  return { color: '#f4ead6', image };
 }
 
 /** A ki icon (element icon, or a grey dot for Any). */
@@ -207,7 +201,12 @@ function rowsOf(b: Battle, ip: InPlay) {
  * scale of an animation in progress) times the screen's pixel ratio.
  */
 /** A Gear card as a small picture. */
-const gearIcon = (id: string) => `<img class="bt3-gear" src="${assetUrl(getCard(id).art)}" alt="" title="${esc(getCard(id).name)}">`;
+/** A gear's picture; one drawn in code is put in when it's ready. */
+const gearIcon = (id: string) => {
+  const card = getCard(id);
+  const src = cardArtUrl(card, (url) => document.querySelectorAll<HTMLImageElement>(`img[data-gear="${CSS.escape(id)}"]`).forEach((img) => (img.src = url)));
+  return `<img class="bt3-gear" data-gear="${esc(id)}" src="${src}" alt="" title="${esc(card.name)}">`;
+};
 
 /** Down a card's side: its Gear, conditions, what can't affect it, healing on its way, and a sign for protection and for effects that last a while. */
 function tokensHtml(b: Battle, ip: InPlay): string {
@@ -266,6 +265,8 @@ export class BattleTableScreen implements Screen {
   private back: HTMLElement | null = null;
   private table: CardTable | null = null;
   private dice: DiceRoller | null = null;
+  /** The omikuji box, made the first time one is drawn. */
+  private omikuji: OmikujiBox | null = null;
   /** Dice that stay on the mat beside an Active yokai (its Doom die, a ward's turns left), and the cards they're on now. */
   private matDice: MatDice | null = null;
   private matKeys = new Set<string>();
@@ -323,6 +324,8 @@ export class BattleTableScreen implements Screen {
   private diceTimer: ReturnType<typeof setTimeout> | null = null;
   /** Each side's dice colour (its deck's), by side; null: the dice's own colours (the tutorial). */
   private diceColors: [string, string] | null = null;
+  /** Clear cards still sliding into their yokai's sleeve, by yokai and row: their attack shows once they're in (performance.now()). */
+  private seats = new Map<string, number>();
   /** The player's deck's card sleeve and dice look (item ids; shop cosmetics), used only while the player owns them. */
   private looks: { sleeve?: string; diceLook?: string } = {};
   /** The sleeve's back texture, drawn once it loads. */
@@ -409,6 +412,8 @@ export class BattleTableScreen implements Screen {
     this.table = null;
     this.dice?.dispose();
     this.dice = null;
+    this.omikuji?.dispose();
+    this.omikuji = null;
     this.matDice?.dispose();
     this.matDice = null;
     this.sleeveTex?.tex.dispose();
@@ -1097,6 +1102,7 @@ export class BattleTableScreen implements Screen {
       <div class="bt3-opp-hand" data-zone="opp-hand"></div>
       ${side(NPC)}
       <div class="bt3-mid"><div class="bt3-realm-panel"><div class="bt3-realm-zone" data-zone="realm"></div><button class="bt3-realm-use" hidden>${tx('battle.useRealm')}</button></div><div class="bt3-msg"></div><button class="bt3-end">${tx('battle.endTurn')}</button></div>
+      <button class="bt3-kept" hidden></button>
       <button class="bt3-auto" ${this.tut !== null ? 'hidden' : ''}>${tx('battle.auto')}</button>
       <div class="bt3-coach" hidden><p></p></div>
       ${side(ME)}
@@ -1117,7 +1123,7 @@ export class BattleTableScreen implements Screen {
     // The mats, behind the 3D canvas so the cards sit on them.
     const back = document.createElement('div');
     back.className = 'bt3-back';
-    back.innerHTML = '<div class="bt3-mat opp"></div><div class="bt3-mat me"></div>';
+    back.innerHTML = '<div class="bt3-mat opp"></div><div class="bt3-mat me"></div><div class="bt3-gloom"></div>';
     back.style.setProperty('--bg-opp', cssUrl(ART.matOpp));
     back.style.setProperty('--bg-me', cssUrl(ART.matMe));
     // A character's challenge (opponents.ts): she stands across the table, over her mat
@@ -1173,6 +1179,7 @@ export class BattleTableScreen implements Screen {
     el.querySelector('.bt3-end')!.addEventListener('click', () => this.onEnd());
     el.querySelector('.bt3-menu')!.addEventListener('click', () => this.openMenu());
     el.querySelector('.bt3-auto')!.addEventListener('click', () => this.toggleAuto());
+    el.querySelector('.bt3-kept')!.addEventListener('click', () => this.tapKept());
     el.querySelector('.bt3-realm-use')!.addEventListener('click', () => {
       if (this.myDecision && !this.busy) void this.perform({ t: 'useRealm' }, ME);
     });
@@ -1474,13 +1481,13 @@ export class BattleTableScreen implements Screen {
     if (!b || !table || !mat) return;
     const s = b.state;
     const seen = new Set<string>();
+    const shape = (d: Die | undefined): DieKind | null => (d && d !== '2d6' ? d : null);
     for (const side of [ME, NPC]) {
       const ip = s.players[side].active;
       if (!ip) continue;
       const key = yKey(ip.uid);
       seen.add(key);
       const dice: MatDie[] = [];
-      const shape = (d: Die | undefined): DieKind | null => (d && d !== '2d6' ? d : null);
       const fits = (k: DieKind, n: number) => Math.min(Math.max(1, n), DIE_RANGE[k][1]);
       if (ip.doom) {
         const k = shape(ip.doom.die) ?? 'd6';
@@ -1491,10 +1498,88 @@ export class BattleTableScreen implements Screen {
         // The opponent's turns left, this one included while it's theirs.
         if (k && l.until !== null && l.until >= s.turn) dice.push({ kind: k, value: fits(k, Math.ceil((l.until - s.turn + 1) / 2)), color: WARD_DIE });
       }
+      const eyes = Math.max(0, ...Object.values(ip.eyes ?? {}));
+      if (eyes) dice.push({ kind: 'd6', value: 1, look: { id: `daruma${eyes}`, make: () => ({ faces: darumaFaces(eyes), skin: DARUMA_SKIN }) } });
       mat.set(key, dice, () => table.rectOf(activeZone(side), key));
     }
+    // A kept die, on its cushion at the foot of its player's deck.
+    for (const side of [ME, NPC]) {
+      const { kept } = s.players[side];
+      const at = () => {
+        const r = this.zoneEl(`${SIDE[side]}-deck`).getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const y = side === ME ? r.top - r.height * 0.02 : r.bottom + r.height * 0.02;
+        if (side === ME) this.placeKept(x, y, r.width);
+        return { x, y, w: r.width * 1.7, middle: true };
+      };
+      mat.set(`kept${side}`, kept === undefined ? [] : [{ kind: 'd6', value: kept, look: { id: 'kept', make: () => ({ faces: keptFaces(), skin: KEPT_SKIN, prop: cushion(side === ME ? () => this.keptGlow : undefined) }) } }], at);
+    }
+    this.syncKept();
+    // The Candle Die, between the two sides; the mat gets darker and bluer as it burns down.
+    const wax = shape(s.candle?.die);
+    mat.set('candle', wax ? [{ kind: wax, value: DIE_RANGE[wax][1], look: { id: `candle-${wax}`, make: () => ({ faces: candleFaces(DIE_RANGE[wax][1]), prop: candleFlame(wax) }) } }] : [], () => {
+      const r = this.el!.querySelector('.bt3-mid')!.getBoundingClientRect();
+      return { x: r.left + Math.min(r.width * 0.09, 60), y: r.top + r.height * 0.6, w: 125, middle: true };
+    });
+    const gloom = this.back?.querySelector<HTMLElement>('.bt3-gloom');
+    if (gloom) gloom.style.opacity = wax ? String(0.25 + burned(wax) * 0.5) : '0';
     for (const key of this.matKeys) if (!seen.has(key)) mat.set(key, []);
     this.matKeys = seen;
+  }
+
+  /** Your kept die: blue when tapping it could help something you can do now, gold once it's ready. */
+  private keptGlow: KeptGlow = 'off';
+
+  private syncKept() {
+    const b = this.battle!;
+    const me = b.state.players[ME];
+    const btn = this.el!.querySelector<HTMLButtonElement>('.bt3-kept')!;
+    btn.hidden = me.kept === undefined;
+    const mine = this.myDecision && b.state.phase === 'play';
+    this.keptGlow = me.kept === undefined ? 'off' : me.keptReady ? 'ready' : mine && this.keptHelps() ? 'can' : 'off';
+    if (btn.hidden) return;
+    btn.setAttribute('aria-label', tx(me.keptReady ? 'battle.keptReady' : 'battle.keptTap', { n: me.kept! }));
+    btn.setAttribute('aria-pressed', String(!!me.keptReady));
+  }
+
+  /** Could the kept die help this attack, or (left out) anything you can do now? */
+  private keptHelps(atk?: AttackDef): boolean {
+    const b = this.battle!;
+    const me = b.state.players[ME];
+    if (me.kept === undefined) return false;
+    // The Tanuki Die is a d6 when the opponent's last die was a plain one: only a 6 helps.
+    const last = b.state.players[NPC].lastDie;
+    const tanuki = me.kept === 6 && (!last || (last.die === 'd6' && !last.conditions && !last.elements && !last.amounts && !last.twoFaced));
+    const helps = (effects: Effect[]) => keptCouldHelp(effects, me.kept!) || (tanuki && effects.some((e) => e.k === 'tanukiDie' || (e.k === 'first' && e.then.some((x) => x.k === 'tanukiDie'))));
+    if (atk) return helps(atk.effects);
+    if (me.active && b.attacksOf(me.active).some((a, i) => !b.attackProblem(i) && helps(a.effects))) return true;
+    return me.hand.some((id, i) => {
+      const d = b.def(id);
+      return 'effects' in d && helps(d.effects) && this.playable(i);
+    });
+  }
+
+  private placeKept(x: number, y: number, w: number) {
+    const btn = this.el?.querySelector<HTMLElement>('.bt3-kept');
+    if (!btn || btn.hidden) return;
+    const r = this.el!.getBoundingClientRect();
+    const size = Math.max(40, w);
+    const at = `${Math.round(x - r.left)}px, ${Math.round(y - r.top)}px, ${Math.round(size)}px`;
+    if (btn.dataset.at === at) return;
+    btn.dataset.at = at;
+    Object.assign(btn.style, { left: `${x - r.left - size / 2}px`, top: `${y - r.top - size / 2}px`, width: `${size}px`, height: `${size}px` });
+  }
+
+  /** Tapped: it's used on your next d6 that misses. Again: not after all. */
+  private tapKept() {
+    const b = this.battle;
+    if (!b) return;
+    const me = b.state.players[ME];
+    if (me.kept === undefined) return;
+    if (!this.myDecision || b.state.phase !== 'play') return this.toast(tx(me.keptReady ? 'battle.keptReady' : 'battle.keptInfo', { n: me.kept }));
+    const on = !me.keptReady;
+    this.toast(tx(on ? 'battle.keptReady' : 'battle.keptOff', { n: me.kept }));
+    void this.perform({ t: 'readyKept', on }, ME);
   }
 
   /** Cards the player didn't drag fly to where they went: NPC plays, draws, knock-outs, moves. */
@@ -1529,16 +1614,24 @@ export class BattleTableScreen implements Screen {
       const sticker = !toHand && p.discard.includes(was.card) ? hpSticker(0, 1) : undefined;
       table.flyIn(getCard(was.card), was.rect, center(toHand ? (was.side === NPC ? 'opp-hand' : 'hand') : `${SIDE[was.side]}-discard`), { sticker });
     }
-    // The NPC's Clear cards, Items and Supplies fly out of its hand face up, so you see what it played.
     const a = info.action;
+    // A Clear card slides into the yokai's sleeve. One the player dropped there is on its way already.
+    if (a?.t === 'playClear') {
+      const t = now.get(yKey(a.target));
+      const had = [...(before.cards.get(yKey(a.target))?.clears ?? [])];
+      // Not always the newest: a Clear I can go under a Clear II.
+      const k = t?.ip.clears.findIndex((x) => (had.includes(x) ? (had.splice(had.indexOf(x), 1), false) : true)) ?? -1;
+      if (t && k >= 0) {
+        if (!info.landed) table.flyIn(getCard(t.ip.clears[k]), center(info.by === NPC ? 'opp-hand' : 'hand'), { zone: t.zone, key: yKey(a.target), slide: true }, { keepTarget: true });
+        this.seats.set(`${a.target}:${k}`, performance.now() + SLIDE_IN_MS);
+        const def = this.battle!.def(t.ip.clears[k]);
+        setTimeout(() => this.alive && this.battle && sound(def.kind === 'clear' && def.stage === 2 ? 'clear2' : 'clear'), Math.max(0, SLIDE_IN_MS - 120));
+      }
+    }
+    // The NPC's Items and Supplies fly out of its hand face up, so you see what it played.
     if (a && info.by === NPC && before.oppHand > 0) {
       const p = s.players[NPC];
-      if (a.t === 'playClear') {
-        const t = now.get(yKey(a.target));
-        // Not always the newest: a Clear I can go under a Clear II.
-        const id = t?.ip.clears.find((x) => !before.cards.get(yKey(a.target))?.clears.includes(x));
-        if (t && id) table.flyIn(getCard(id), center('opp-hand'), { zone: t.zone, key: yKey(a.target) }, { keepTarget: true });
-      } else if (a.t === 'playTrainer' && a.target !== undefined && now.get(yKey(a.target))?.ip.gear.length !== before.cards.get(yKey(a.target))?.gear) {
+      if (a.t === 'playTrainer' && a.target !== undefined && now.get(yKey(a.target))?.ip.gear.length !== before.cards.get(yKey(a.target))?.gear) {
         // Gear flies onto the yokai it's for.
         const t = now.get(yKey(a.target));
         const gear = t?.ip.gear.at(-1);
@@ -1770,7 +1863,8 @@ export class BattleTableScreen implements Screen {
     if (!card || !this.battle) return null;
     const d = this.battle.def(card);
     if (d.kind === 'yokai') return a.t === 'playYokai' ? 'bench' : null;
-    if (d.kind === 'clear') return d.stage === 2 ? 'clear2' : 'clear';
+    // A Clear card's plays as it slides in (animateMoves).
+    if (d.kind === 'clear') return null;
     return d.kind === 'realm' ? 'realm' : 'trainer';
   }
 
@@ -1868,6 +1962,8 @@ export class BattleTableScreen implements Screen {
       const d = b.def(played);
       if (d.kind !== 'yokai') await this.showPlayed(played, by === ME ? tx('battle.youPlay', { card: d.name }) : tx('battle.npcPlays', { card: d.name }), fast ? 450 : 1300);
     }
+    // The Clear card is all the way in before anything it does.
+    if (a.t === 'playClear' && landed && !fast) await wait(SLIDE_IN_MS);
     // Ki that flies makes its sound when it arrives.
     if (a.t === 'attachKi' && (fast || skipKi !== null) && alive()) sound('ki');
     // An attack: the attacker rises toward the middle and its attack is called; it stays up through
@@ -1884,6 +1980,7 @@ export class BattleTableScreen implements Screen {
       for (const entry of b.state.log.slice(at, upTo).filter(shown)) {
         if (!alive()) return;
         if (entry.rolls) await this.showRoll(entry);
+        if (entry.omikuji) await this.showOmikuji(entry.omikuji);
         if (entry.reveal && entry.reveal.cards.length) await this.showReveal(entry.reveal.title, entry.reveal.cards);
       }
       at = upTo;
@@ -1900,7 +1997,7 @@ export class BattleTableScreen implements Screen {
     const notes = (upTo: number) => {
       const lines = b.state.log
         .slice(noted, upTo)
-        .filter((l) => shown(l) && !l.rolls && /is now |^Checkup: |knocked out|can move again|discards .*ki|loses a .* ki|'s next turn\.$|until it leaves the|is marked|is no longer|no damage to/.test(l.text))
+        .filter((l) => shown(l) && !l.rolls && /is now |^Checkup: |knocked out|can move again|discards .*ki|loses a .* ki|'s next turn\.$|until it leaves the|is marked|^The next stick|left in the omikuji box|is no longer|no damage to/.test(l.text))
         .map((l) => says(l.text).replace(/^Checkup: /, ''));
       noted = upTo;
       const two = lines.slice(-2).join(' ');
@@ -1930,6 +2027,8 @@ export class BattleTableScreen implements Screen {
     // or card gives), or from the yokai it moved off.
     if (!fast) await this.flyGains(snap, b.state, skipKi);
     if (!landed || frames.length) this.sync(snap, frames.length ? {} : { action: a, by });
+    if (a.t === 'playClear' && !frames.length && !fast) await wait(landed ? SLIDE_MS - SLIDE_IN_MS : SLIDE_MS);
+    if (!alive()) return false;
     notes(b.state.log.length);
     const last = b.state.log.slice(from).reverse().find((l) => shown(l) && !l.rolls && !QUIET.test(l.text));
     if (last) this.say(last.text);
@@ -2118,9 +2217,11 @@ export class BattleTableScreen implements Screen {
     const total = (r: RollShown) => r.faces.reduce((x, y) => x + y, 0);
     const r0 = rolls[0];
     if (rolls.length > 1 && r0.contest) title.innerHTML = `<b>${tx('battle.duel', { die: r0.die.toUpperCase() })}</b><small>${tx('battle.duelHint')}</small>`;
+    else if (r0.look) title.innerHTML = this.lookTitle(r0, name(r0.who), need(r0));
     else if (rolls.length > 1) title.innerHTML = `<b>${tx('battle.whoFirst')}</b><small>${tx('battle.whoFirstHint')}</small>`;
     else if (r0.conditions) title.innerHTML = `<b>${r0.with ? tx('battle.rollsStatusAnd', { who: name(r0.who), die: r0.with.die.toUpperCase() }) : tx('battle.rollsStatus', { who: name(r0.who) })}</b>`;
     else if (r0.elements) title.innerHTML = `<b>${tx('battle.rollsElement', { who: name(r0.who) })}</b>`;
+    else if (r0.amounts) title.innerHTML = `<b>${tx('battle.rollsWeighted', { who: name(r0.who) })}</b>`;
     else if (r0.each && !r0.checkup) title.innerHTML = `<b>${tx('battle.rollsMany', { who: name(r0.who), n: r0.faces.length, die: r0.die.toUpperCase() })}</b><small>${tx('battle.eachHit', { need: need(r0) })}</small>`;
     else if (r0.checkup) {
       // A checkup between turns: the condition, and what a success does.
@@ -2143,24 +2244,33 @@ export class BattleTableScreen implements Screen {
     ov.querySelector('.bt3-dice-wait')?.remove();
     if (rolls.length === 1 && r0.who === NPC) ov.insertAdjacentHTML('beforeend', `<div class="bt3-dice-wait">${tx('battle.npcRolling')}</div>`);
     ov.classList.add('on');
+    ov.classList.remove('blackout');
     // Each side rolls dice of its deck's colour.
-    const rows: { kind: DieKind; value: number; color?: DieColor; faces?: DieFace[] }[][] = rolls.map((r) => r.faces.map((value) => ({ kind: (r.die === '2d6' ? 'd6' : r.die) as DieKind, value: Math.min(value, dieMax(r.die === '2d6' ? 'd6' : r.die)), color: this.dieColor(r.who) })));
+    const rows: Throw[][] = rolls.map((r) => r.faces.map((value) => ({ kind: (r.die === '2d6' ? 'd6' : r.die) as DieKind, value: Math.min(value, dieMax(r.die === '2d6' ? 'd6' : r.die)), color: this.dieColor(r.who) })));
     // The Status Die has a condition on each face; a die rolled with it lands beside it.
     if (r0.conditions) {
-      rows[0][0].faces = this.statusFaces(r0.conditions);
+      rows[0][0].faces = statusFaces(r0.conditions);
       if (r0.with) rows[0].push(...r0.with.faces.map((value) => ({ kind: r0.with!.die as DieKind, value, color: this.dieColor(r0.who) })));
     }
     if (r0.elements) rows[0][0].faces = r0.elements.map(elementFace);
+    if (r0.amounts) rows[0][0].faces = weightedFaces(r0.amounts);
+    const cup = this.dressDice(rolls, rows);
     rollSound(rows.flat().map((d) => d.kind));
-    await this.dice!.roll(rows, fast);
+    await this.dice!.roll(rows, fast, cup);
     if (!this.el) return;
     sound('dice');
-    if (r0.conditions) {
+    if (r0.look && this.lookResult(r0, result)) {
+      if (r0.look === 'candle' && !r0.ok) ov.classList.add('blackout');
+    } else if (r0.conditions) {
       const c = conditionName(r0.conditions[r0.faces[0] - 1]);
       result.textContent = r0.with ? tx('battle.statusTurns', { c, n: r0.with.faces.reduce((x, y) => x + y, 0) }) : c;
     } else if (r0.elements) {
       const el = r0.elements[r0.faces[0] - 1];
       result.textContent = getElement(el)?.name ?? el;
+    } else if (r0.amounts) {
+      const n = r0.amounts[r0.faces[0] - 1];
+      result.textContent = String(n);
+      result.classList.add(n ? 'ok' : 'no');
     } else if (rolls.length > 1) {
       rolls.forEach((r, i) => (rowsEl.children[i].querySelector('span')!.textContent = String(total(r))));
       const [a, c] = rolls.map(total);
@@ -2185,24 +2295,104 @@ export class BattleTableScreen implements Screen {
     await wait(fast ? 350 : 1100);
   }
 
-  /** The Status Die's faces: each condition's picture on its badge colour (battle.css `.bt3-status.s-…`), or its emoji. */
-  private statusFaces(conditions: Condition[]): DieFace[] {
-    return conditions.map((c) => {
-      const probe = document.createElement('span');
-      probe.className = `bt3-status s-${c}`;
-      this.el!.append(probe);
-      const color = getComputedStyle(probe).getPropertyValue('--c').trim() || '#555555';
-      probe.remove();
-      const art = STATUS_ART[c];
-      return art ? { color, image: statusImage(art) } : { color, text: CONDITION_ICON[c] ?? '?' };
+  /** What's being rolled, for one of our own dice (RollShown.look). */
+  private lookTitle(r: RollShown, who: string, need: string): string {
+    const die = r.die.toUpperCase();
+    const [title, sub] =
+      r.look === 'chinchirorin' ? [tx('battle.rollsChinchirorin', { who }), tx('battle.chinchirorinHint')]
+      : r.look === 'daruma' ? (r.sure ? [tx('battle.daruma'), tx('battle.darumaBoth')] : [tx('battle.rollsDaruma', { who }), tx('battle.needs', { need })])
+      : r.look === 'kitsune' ? [r.turned ? tx('battle.turnsKitsune', { who }) : tx('battle.rollsKitsune', { who }), '']
+      : r.look === 'tanuki' ? [tx('battle.rollsTanuki', { who }), r.min === undefined ? '' : tx('battle.needs', { need })]
+      : r.look === 'candle' ? [tx('battle.rollsCandle', { who, die }), tx('battle.candleHint')]
+      : [tx('battle.rollsKept', { who }), ''];
+    return `<b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}`;
+  }
+
+  /** Gives the dice about to be thrown their look; returns the bowl for Chinchirorin. */
+  private dressDice(rolls: RollShown[], rows: Throw[][]): DieProp | undefined {
+    const [r] = rolls;
+    const [row] = rows;
+    for (const d of row) {
+      if (r.look === 'chinchirorin') Object.assign(d, { faces: pipFaces(), skin: { round: 0.18 } });
+      else if (r.look === 'daruma') Object.assign(d, { faces: darumaFaces(r.sure ? 2 : null), skin: DARUMA_SKIN, ...(r.sure && { prop: darumaGlow() }) });
+      else if (r.look === 'kitsune') Object.assign(d, { faces: kitsuneFaces(r.amounts!), prop: foxfire(), ...(r.turned && { turnFrom: r.amounts!.length + 1 - d.value }) });
+      else if (r.look === 'candle') Object.assign(d, { faces: candleFaces(dieMax(d.kind)), prop: candleFlame(d.kind, !r.ok) });
+      else if (r.look === 'kept') Object.assign(d, { faces: keptFaces(), skin: KEPT_SKIN });
+      else if (r.look === 'tanuki') {
+        // A plain die is brown; a special one keeps its own faces.
+        if (!r.conditions && !r.elements && !r.amounts) d.faces = tanukiFaces(dieMax(d.kind));
+        d.prop = tanukiDisguise();
+      }
+    }
+    // The kept die drops in where one of the others was.
+    rolls.forEach((x, i) => {
+      if (x.kept === undefined) return;
+      rows[i].forEach((d, j) => {
+        if (j !== x.kept) d.still = true;
+        else Object.assign(d, { faces: x.look === 'daruma' ? d.faces : keptFaces(), skin: KEPT_SKIN, drop: true, prop: undefined });
+      });
     });
+    return r.look === 'chinchirorin' ? chinaBowl() : undefined;
+  }
+
+  /** What one of our own dice came to; false when it's said as for any other die. */
+  private lookResult(r: RollShown, el: HTMLElement): boolean {
+    const say = (text: string, good?: boolean) => {
+      el.textContent = text;
+      el.classList.add('own');
+      if (r.look === 'chinchirorin') el.classList.add('bowl');
+      if (good !== undefined) el.classList.add(good ? 'ok' : 'no');
+      return true;
+    };
+    if (r.look === 'chinchirorin') {
+      const n = r.worth ?? 0;
+      return say(r.hand === 'pair' ? tx('battle.handPair', { n }) : r.hand === 'triple' ? tx('battle.handTriple', { n }) : r.hand === '456' ? tx('battle.hand456', { n }) : r.hand === '123' ? tx('battle.hand123') : tx('battle.handNone'), n > 0);
+    }
+    if (r.look === 'daruma') return say(r.ok ? tx('battle.darumaHit') : tx(r.eyes === 2 ? 'battle.darumaSecond' : 'battle.darumaFirst'), r.ok);
+    if (r.look === 'kitsune') return say(tx('battle.kitsuneFaces', { n: r.amounts![r.faces[0] - 1], heal: r.amounts![r.amounts!.length - r.faces[0]] }));
+    if (r.look === 'candle') return say(r.ok ? tx('battle.candleOn', { n: r.faces[0] }) : tx('battle.candleOut'), r.ok);
+    if (r.look === 'kept') return say(String(r.faces[0]));
+    return false;
   }
 
   private hideDice() {
     const ov = this.el?.querySelector<HTMLElement>('.bt3-dice');
     if (!ov?.classList.contains('on')) return;
     ov.classList.remove('on');
-    this.diceTimer = setTimeout(() => this.dice?.clear(), 260);
+    this.diceTimer = setTimeout(() => {
+      this.dice?.clear();
+      this.omikuji?.clear();
+    }, 260);
+  }
+
+  /** An omikuji over the dimmed battle: the box is shaken, a stick comes out, and the slip opens. */
+  private async showOmikuji({ who, fortune, saved }: StickShown) {
+    const ov = this.el!.querySelector<HTMLElement>('.bt3-dice')!;
+    if (this.diceTimer) clearTimeout(this.diceTimer);
+    this.dice?.clear();
+    const fast = this.auto;
+    const result = ov.querySelector<HTMLElement>('.bt3-dice-result')!;
+    ov.querySelector<HTMLElement>('.bt3-dice-title')!.innerHTML = `<b>${who === ME ? tx('battle.youDrawOmikuji') : tx('battle.drawsOmikuji', { who: 'NPC' })}</b>`;
+    ov.querySelector<HTMLElement>('.bt3-dice-rows')!.innerHTML = '';
+    result.textContent = '';
+    result.className = 'bt3-dice-result omikuji';
+    ov.classList.remove('two', 'checkup');
+    ov.classList.toggle('me', who === ME);
+    ov.classList.toggle('opp', who === NPC);
+    ov.querySelector('.bt3-dice-wait')?.remove();
+    ov.classList.add('on');
+    this.omikuji ??= new OmikujiBox(ov);
+    sound('dice');
+    const names = [tx('battle.misfortune'), tx('battle.blessing'), tx('battle.greatBlessing')];
+    const kanji = ['凶', '吉', '大吉'][fortune];
+    // The number on the stick is only for looks.
+    await this.omikuji.draw({ stick: 1 + Math.floor(Math.random() * 50), fortune: kanji, ...(names[fortune] !== kanji && { name: names[fortune] }), tone: (['bad', 'good', 'great'] as const)[fortune] }, fast);
+    if (!this.el) return;
+    if (saved) {
+      result.textContent = tx(saved === 'tied' ? 'battle.omikujiTied' : 'battle.omikujiCharm');
+      result.classList.add('ok', 'show');
+    }
+    await wait(fast ? 350 : 1100);
   }
 
   /** Cards you're shown (the top of your deck, the NPC's hand), big, until you close them. */
@@ -2300,8 +2490,12 @@ export class BattleTableScreen implements Screen {
     // What it asks: the card's own text (Yes or No to what?), or the dice that can be rolled again.
     const d = c.ctx.from ? b.def(c.ctx.from) : null;
     const { log, again } = b.state;
-    const rolled = again && log.filter((_, i) => log.slice(i).every((l) => l.rolls)).map((l) => says(l.text));
-    const about = rolled ?? [(d && c.ctx.as !== 'attack' && (('ability' in d && d.ability?.text) || ('text' in d && d.text))) || ''];
+    const rolled = again && log.filter((_, i) => log.slice(i).every((l) => l.rolls || l.omikuji)).map((l) => says(l.text));
+    // Shake the box or not: the stick you've just seen.
+    const peeked = c.effect.k === 'chooseOne' && c.effect.options.some((o) => o.then.some((e) => e.k === 'shakeOmikuji')) ? [says(log.at(-1)!.text)] : null;
+    // Chinchirorin and the Kitsune Die: the dice you've just rolled.
+    const own = c.effect.k === 'chooseOne' && c.effect.options.some((o) => o.then.some((e) => e.k === 'bank' || e.k === 'chinchirorin')) ? [says(log.at(-1)!.text)] : null;
+    const about = rolled ?? peeked ?? own ?? [(d && c.ctx.as !== 'attack' && (('ability' in d && d.ability?.text) || ('text' in d && d.text))) || ''];
     const hint = about.filter(Boolean).map((x) => `<p class="bt3-facts">${esc(x)}</p>`).join('');
     const body = `${hint}<div class="bt3-ask-btns">${c.options.map((o, i) => `<button class="bt3-ok" data-option="${i}">${esc(label(o))}</button>`).join('')}</div>`;
     void this.overlay([from, tx('battle.pickOne')].filter(Boolean).join(' · '), body, 'ask', '', (t) => {
@@ -2464,20 +2658,21 @@ export class BattleTableScreen implements Screen {
     this.confirmEnd(tx('battle.endTurnQ'), left, go);
   }
 
-  /** What you could still do this turn (for the End turn warning). An attack ends the turn, so it isn't listed when you're `attacking`. */
-  private stillToDo(attacking = false): string[] {
+  /** What you could still do this turn (for the End turn warning). `attacking`: with this attack, which ends the turn, so attacks aren't listed. */
+  private stillToDo(attacking?: AttackDef): string[] {
     const b = this.battle!;
     const s = b.state;
     const me = s.players[ME];
     const out: string[] = [];
     if (me.ki && b.inPlay(ME).length) out.push(tx('battle.leftKi'));
     if (!attacking && me.active && b.attacksOf(me.active).some((_, i) => !b.attackProblem(i))) out.push(tx('battle.leftAttack'));
-    const kinds = new Set(me.hand.map((id, i) => ({ kind: b.def(id).kind, i })).filter(({ kind, i }) => kind !== 'yokai' && this.playable(i)).map(({ kind }) => kind));
+    const kinds = new Set(me.hand.map((id, i) => ({ kind: b.def(id).kind, i })).filter(({ kind, i }) => kind !== 'yokai' && this.playable(i) && !b.turnCardWasted(i, attacking)).map(({ kind }) => kind));
     if (kinds.has('supply')) out.push(tx('battle.leftSupply'));
     if (kinds.has('item')) out.push(tx('battle.leftItem'));
     if (kinds.has('gear')) out.push(tx('battle.leftGear'));
     if (kinds.has('realm')) out.push(tx('battle.leftRealm'));
     if (kinds.has('clear')) out.push(tx('battle.leftClear'));
+    if (attacking && !me.keptReady && this.keptHelps(attacking)) out.push(tx('battle.leftKept', { n: me.kept! }));
     return out;
   }
 
@@ -2635,7 +2830,7 @@ export class BattleTableScreen implements Screen {
     }
     if (a.t === 'playClear') {
       const z = this.zoneOfUid(a.target);
-      if (z) return { zone: z, key: yKey(a.target) };
+      if (z) return { zone: z, key: yKey(a.target), slide: true };
     }
     // Items and Supplies go to the discard pile.
     const r = this.zoneEl('me-discard').getBoundingClientRect();
@@ -2778,7 +2973,11 @@ export class BattleTableScreen implements Screen {
     return ip.clears
       .flatMap((id, k) => {
         const d = b.def(id) as ClearDef;
-        return underAttack(d.attacks, d.ability).map((atk, i) => `<div class="bt3-crow${atk.text ? ' has-text' : ''}" style="${rowPos(rowsAt.n, rowsAt.clear(k, i))}">${rowInner(atk)}</div>`);
+        // While its card is sliding in, the row waits, then lights up (however often it's redrawn meanwhile).
+        const seat = (this.seats.get(`${ip.uid}:${k}`) ?? -Infinity) - performance.now();
+        const sliding = seat > -900;
+        if (!sliding) this.seats.delete(`${ip.uid}:${k}`);
+        return underAttack(d.attacks, d.ability).map((atk, i) => `<div class="bt3-crow${atk.text ? ' has-text' : ''}${sliding ? ' seating' : ''}" style="${rowPos(rowsAt.n, rowsAt.clear(k, i))}${sliding ? `;animation-delay:${Math.round(seat)}ms` : ''}">${rowInner(atk)}</div>`);
       })
       .join('');
   }
@@ -3032,7 +3231,7 @@ export class BattleTableScreen implements Screen {
       const go = () => (this.battle!.copyable(atk)?.length ? this.showCopy(index, atk) : this.attackWith(index, atk));
       // Attacking ends the turn, so it gets the End turn check too. The tutorial's steps choose the order themselves.
       const step = this.tutStep();
-      const left = skipEndWarning() || (step && !step.free) ? [] : this.stillToDo(true);
+      const left = skipEndWarning() || (step && !step.free) ? [] : this.stillToDo(atk);
       if (!left.length) return go();
       this.confirmEnd(tx('battle.attackQ'), left, go);
     }

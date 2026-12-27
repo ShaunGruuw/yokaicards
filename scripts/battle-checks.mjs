@@ -251,6 +251,35 @@ check('perRoll', { attack: 'Roll 3 d6. This attack does 50 damage for each 4–6
   t.attack();
   t.eq(t.D.damage, 100, 'damage');
 });
+const WEIGHTED = 'Roll the Weighted Die (10 on each face). This attack does that much damage. Then that face gets +10, and the opposite face gets -10.';
+check('weightedDie: the face it lands on goes up, the opposite one down', { attack: WEIGHTED }, (t) => {
+  const faces = () => Object.values(t.A.weighted)[0];
+  t.dice(2);
+  t.attack();
+  t.eq([t.D.damage, faces()], [10, [10, 20, 10, 10, 0, 10]], 'first roll: 10, then 2 is up and 5 (opposite) down');
+  const roll = t.b.state.log.findLast((l) => l.rolls).rolls[0];
+  t.eq([roll.faces, roll.amounts, roll.ok], [[2], [10, 10, 10, 10, 10, 10], undefined], 'the roll the screen shows: the faces before it');
+  t.foe.attack();
+  t.dice(2);
+  t.attack();
+  t.eq([t.D.damage, faces()], [30, [10, 30, 10, 10, 0, 10]], 'the same face: 20 more, and the opposite one stays at 0');
+  t.foe.attack();
+  t.dice(5);
+  t.attack();
+  t.eq([t.D.damage, faces()], [30, [10, 20, 10, 10, 10, 10]], 'the empty face: no damage, and it comes back up');
+});
+check('weightedDie: each yokai has its own, and it goes back to 10s when its Clear card comes off', { clear: WEIGHTED }, (t) => {
+  const def = t.b.rules.cards.test;
+  t.eq(def.attacks[0].effects, [{ k: 'weightedDie', die: 'd6', start: 10, step: 10 }], 'read');
+  t.b.rules.cards.other.attacks[0].effects = [{ k: 'returnNewestClear' }];
+  t.D.card = 'other';
+  t.A.clears = ['test'];
+  t.A.weighted = { [def.attacks[0].id]: [20, 10, 10, 10, 10, 0] };
+  t.eq(t.b.weightedFaces(t.me.bench[0], def.attacks[0].id, def.attacks[0].effects[0]), [10, 10, 10, 10, 10, 10], 'another yokai');
+  t.end();
+  t.foe.attack();
+  t.eq([t.A.clears, t.A.weighted], [[], {}], 'off');
+});
 check('rollUntilFail', { attack: 'Roll a d6 until you get 1–3. This attack does 20 damage for each 4–6.' }, (t) => {
   t.dice(5, 4, 2);
   t.attack();
@@ -389,6 +418,33 @@ check('copyRandomAttack: ask for the copied attack\'s target', { attack: "1 atta
   t.eq(t.b.state.choose.uids, [t.D.uid, ...t.opp.bench.map((ip) => ip.uid)], 'the copied attack\'s targets');
   t.pick(t.opp.bench[0].uid);
   t.eq([t.D.damage, t.opp.bench[0].damage], [0, 20], 'chosen target');
+});
+
+const COPY_RANDOM = "1 attack from among the yokai and Clear cards in your opponent's hand and deck is chosen at random, and you use the chosen attack as this attack";
+const COPY_PICK = "Choose 1 of your opponent's yokai's attacks and use it as this attack. If this yokai doesn't have the necessary ki to use that attack, this attack does nothing.";
+check('copyRandomAttack: never an attack that copies', { attack: COPY_RANDOM, damage: null }, (t) => {
+  t.b.rules.cards.fire2.attacks[0].effects = [{ k: 'copyAttack' }];
+  t.opp.hand = [];
+  t.opp.deck = ['test', 'fire2'];
+  t.fails(() => t.attack(), 'with nothing else to copy');
+  for (let i = 0; i < 20; i++) {
+    const u = t.again();
+    u.b.rules.cards.fire2.attacks[0].effects = [{ k: 'copyAttack' }];
+    u.b.state.rng = i * 7919 + 1;
+    u.opp.hand = [];
+    u.opp.deck = ['test', 'copyTarget', 'fire2', 'test'];
+    u.attack();
+    u.eq(u.D.damage, 60, 'always the other one');
+  }
+});
+check('copyAttack: never an attack that copies', { attack: COPY_PICK, damage: null }, (t) => {
+  t.D.card = 'test';
+  t.D.clears = ['clear1'];
+  t.opp.bench = [];
+  t.eq(t.b.copyable(t.b.attacksOf(t.A)[0]).map((x) => x.index), [1], 'what can be picked');
+  t.D.clears = [];
+  t.attack();
+  t.eq([t.D.damage, t.b.state.current], [0, 1], 'nothing to copy: the attack does nothing');
 });
 
 // ------------------------------------------------------------------ attacks: after the damage
@@ -759,6 +815,21 @@ check('borrowSupply: choose a target for the borrowed card effect', { ability: "
   t.act({ t: 'choose', player: 0, picks: [t.me.bench[0].uid] });
   t.eq([t.A.damage, t.me.bench[0].damage], [50, 20], 'the picked yokai heals');
 });
+const NECKLACE = "Look at a random Supply card that's not Test from your opponent's deck and shuffle it back into their deck. Use the effect of that card as the effect of this card.";
+check('borrowSupply: from their deck, never a copy of itself', { supply: NECKLACE }, (t) => {
+  t.opp.deck = ['test', 'test', 'fire'];
+  const hand = t.me.hand.length;
+  t.play();
+  t.eq([t.me.hand.length, t.b.state.log.some((l) => l.text === 'No Supply card to use.')], [hand - 1, true], 'only copies: nothing to use');
+  for (let i = 0; i < 20; i++) {
+    const u = t.again();
+    u.b.state.rng = i * 7919 + 1;
+    u.opp.deck = ['test', 'supply', 'test'];
+    const had = u.me.hand.length;
+    u.play();
+    u.eq([u.me.hand.length, [...u.opp.deck].sort()], [had + 1, ['supply', 'test', 'test']], 'always the other one: draws 2, and it stays in their deck');
+  }
+});
 check('pullIn: only one with no Clear cards, only from the Active spot', { ability: 'In the Active spot, once a turn, you may make a Benched enemy yokai with no Clear cards the Active one.' }, (t) => {
   t.opp.bench[0].clears = ['clear1'];
   const to = t.opp.bench[1];
@@ -917,6 +988,60 @@ check('boostAll, this turn only', { supply: "During this turn, attacks used by y
   t.end();
   t.attack();
   t.eq(t.D.damage, 70, 'the next one');
+});
+check('turnCardWasted: a boost with nobody to use it', { supply: "During this turn, attacks used by your yokai do +10 damage to your opponent's Active yokai." }, (t) => {
+  t.eq(t.b.turnCardWasted(0), false, 'the Active can attack');
+  t.A.conditions = ['paralyzed'];
+  t.me.bench[0].ki = ['Fire'];
+  t.eq(t.b.turnCardWasted(0), true, "it can't attack or retreat");
+  t.A.conditions = [];
+  t.A.cantAttackUntil = 5;
+  t.eq(t.b.turnCardWasted(0), false, 'it can retreat for one that can attack');
+  t.me.retreated = true;
+  t.eq(t.b.turnCardWasted(0), true, "it can't any more");
+  t.me.hand = ['supply'];
+  t.eq(t.b.turnCardWasted(0), false, 'a card that draws');
+});
+check('turnCardWasted: named', { supply: "During this turn, attacks used by your Ripple or Cinder do +30 damage to your opponent's Active yokai." }, (t) => {
+  t.eq(t.b.turnCardWasted(0, t.b.attacksOf(t.A)[0]), true, 'attacking with another yokai');
+  t.eq(t.b.turnCardWasted(0), false, 'a named one can come in');
+  t.A.card = 'fire2';
+  t.eq(t.b.turnCardWasted(0, t.b.attacksOf(t.A)[0]), false, 'attacking with a named one');
+});
+check('turnCardWasted: only against a Great Yokai', { supply: "During this turn, attacks used by your yokai do +20 damage to your opponent's Active Great Yokai." }, (t) => {
+  t.eq(t.b.turnCardWasted(0), true, 'another yokai');
+  t.D.card = 'great';
+  t.eq(t.b.turnCardWasted(0), false, 'a Great Yokai');
+});
+check('turnCardWasted: cheaper attacks', { supply: 'During this turn, attacks used by your Ember cost 2 less Any ki.' }, (t) => {
+  const row = t.b.def('fire').attacks[0];
+  t.eq(t.b.turnCardWasted(0), true, 'it can already pay');
+  row.cost = Array(5).fill('Any');
+  t.eq(t.b.turnCardWasted(0), false, 'it can pay with the card');
+  t.eq(t.b.turnCardWasted(0, row), false, 'or use that attack instead of another');
+  t.A.conditions = ['asleep'];
+  t.eq(t.b.turnCardWasted(0), true, 'asleep');
+  t.A.conditions = [];
+  row.cost = Array(6).fill('Any');
+  t.eq(t.b.turnCardWasted(0), true, 'still too much');
+  row.cost = Array(5).fill('Any');
+  t.A.card = 'water';
+  t.eq(t.b.turnCardWasted(0), true, 'not one it names');
+});
+check('turnCardWasted: a cheaper retreat', { item: 'During this turn, the retreat cost of your Active yokai is 1 less.' }, (t) => {
+  t.A.card = 'heavy';
+  t.eq(t.b.turnCardWasted(0), false, 'it saves a ki');
+  t.eq(t.b.turnCardWasted(0, t.b.attacksOf(t.A)[0]), true, 'attacking');
+  t.A.ki = ['Fire', 'Fire'];
+  t.eq(t.b.turnCardWasted(0), false, 'it can retreat with the card');
+  t.A.ki = ['Fire'];
+  t.eq(t.b.turnCardWasted(0), true, 'still not enough ki');
+  t.A.ki = ['Fire', 'Fire', 'Fire'];
+  t.me.retreated = true;
+  t.eq(t.b.turnCardWasted(0), true, 'already retreated');
+  t.me.retreated = false;
+  t.me.retreatDiscount = 3;
+  t.eq(t.b.turnCardWasted(0), true, 'already free');
 });
 check('boostNamed', { supply: "During this turn, attacks used by your Ripple or Cinder do +30 damage to your opponent's Active yokai." }, (t) => {
   t.play();
@@ -3964,6 +4089,427 @@ check('abilityChange removes: read from the card, with its words on it', { clear
   t.eq(namesOn(t), ['Draw'], 'before');
   t.act({ t: 'playClear', hand: 0, target: t.A.uid });
   t.eq([namesOn(t), t.b.def('test').attacks[0].text], [[], 'This yokai loses the ability it had.'], 'after');
+});
+
+// ------------------------------------------------------------------ dice of our own: Daruma, Kept, Chinchirorin, Kitsune, Tanuki, Candle
+
+const DARUMA = "Roll a d6. On 1–4, paint 1 of the daruma's eyes. On 5–6, or instead of rolling when both eyes are painted, this attack does 50 more damage, and both eyes are blank again.";
+check('daruma: a miss paints an eye, and with two the next one cannot miss', { attack: DARUMA, damage: '10+' }, (t) => {
+  const eyes = () => Object.values(t.A.eyes ?? {})[0];
+  t.dice(5);
+  t.attack();
+  t.eq([t.D.damage, eyes()], [60, 0], 'a 5');
+  const u = t.again();
+  const painted = () => Object.values(u.A.eyes)[0];
+  const got = [];
+  for (const face of [1, 4, null]) {
+    u.D.damage = 0;
+    if (face) u.dice(face);
+    u.attack();
+    got.push([u.D.damage, painted()]);
+    if (!face) u.eq(u.b.state.log.findLast((l) => l.rolls).rolls[0].sure, true, 'the sure hit is not rolled');
+    u.A.damage = 0;
+    u.foe.attack();
+    u.A.damage = 0;
+  }
+  u.eq(got, [[10, 1], [10, 2], [60, 0]], 'two misses, then a hit, and blank eyes');
+});
+check('daruma: the eyes go when its Clear card comes off', { clear: DARUMA, damage: '10+' }, (t) => {
+  const [atk] = t.b.rules.cards.test.attacks;
+  t.b.rules.cards.other.attacks[0].effects = [{ k: 'returnNewestClear' }];
+  t.A.clears = ['test'];
+  t.A.eyes = { [atk.id]: 2 };
+  t.end();
+  t.foe.attack();
+  t.eq([t.A.clears, t.A.eyes], [[], {}], 'off');
+});
+
+const KEEP = "Roll a d6 and keep it on the mat. Once, after you roll any d6 for an attack or a card, you may use the kept die in place of 1 of them. You can keep only 1 die at a time.";
+/** My attack, with a kept die and these effects. */
+const keeping = (t, kept, effects) => {
+  t.me.kept = kept;
+  t.me.keptReady = true;
+  t.b.rules.cards.fire.attacks[0].effects = effects;
+};
+const HIT = { k: 'onRoll', roll: { die: 'd6', min: 4, max: 6 }, then: [{ k: 'bonus', n: 40 }] };
+check('keepDie: rolled and kept, one at a time', { item: KEEP }, (t) => {
+  t.dice(6);
+  t.play();
+  t.eq([t.me.kept, t.b.state.phase], [6, 'play'], 'kept');
+  t.me.hand = ['test'];
+  t.dice(2);
+  t.play();
+  t.eq([t.me.kept, t.b.state.phase], [2, 'play'], 'a new one takes its place, and is not one it can be swapped for');
+});
+check('keepDie: used once in place of a d6, or not', { item: KEEP }, (t) => {
+  keeping(t, 6, [HIT]);
+  t.dice(2);
+  t.attack();
+  const roll = t.b.state.log.findLast((l) => l.rolls).rolls[0];
+  t.eq([t.b.state.players[1].active.damage, t.b.state.players[0].kept, t.b.state.players[0].keptReady, roll.faces, roll.kept, t.b.state.current], [70, undefined, undefined, [6], 0, 1], 'used, without asking');
+  t.eq(t.b.state.log.filter((l) => l.rolls).slice(-2).map((l) => l.rolls[0].faces), [[2], [6]], 'the first roll is shown too');
+  const u = t.again();
+  keeping(u, 6, [HIT]);
+  u.act({ t: 'readyKept', on: false });
+  u.dice(2);
+  u.attack();
+  u.eq([u.b.state.players[1].active.damage, u.b.state.players[0].kept, u.b.state.current], [30, 6, 1], 'not ready: kept for later, and not asked');
+  const v = t.again();
+  keeping(v, 6, [{ ...HIT, roll: { die: 'd8', min: 5, max: 8 } }]);
+  v.diceOf('d8', 2);
+  v.attack();
+  v.eq([v.b.state.current, v.me.kept], [1, 6], 'a d8: still kept');
+});
+check('keepDie: the other dice stay as they were, and the ones after them are new', { item: KEEP }, (t) => {
+  keeping(t, 5, [{ k: 'perRoll', dice: 3, roll: { die: 'd6', min: 4, max: 6 }, per: 20 }]);
+  t.dice(1, 4, 2);
+  t.attack();
+  t.eq([t.b.state.players[1].active.damage, t.b.state.log.findLast((l) => l.rolls).rolls[0].faces], [40, [5, 4, 2]], 'only the first that missed');
+  // Two different futures after the same roll: rolling on doesn't follow the old one.
+  const ends = new Set();
+  for (const rng of [11, 222, 3333, 44444, 555555, 6666666]) {
+    const u = t.again();
+    keeping(u, 6, [{ k: 'rollUntilFail', roll: { die: 'd6', min: 4, max: 6 }, per: 20 }]);
+    u.dice(1);
+    u.b.state.rng = rng;
+    u.attack();
+    ends.add(u.b.state.players[1].active?.damage ?? 'out');
+  }
+  if (ends.size < 2) throw new Error('the dice after a swap are always the same');
+});
+check('keepDie: only used when it would help', { item: KEEP }, (t) => {
+  const used = (kept, dice, effect) => {
+    const u = t.again();
+    keeping(u, kept, [effect]);
+    u.dice(...dice);
+    u.attack();
+    return u.b.state.players[0].kept === undefined;
+  };
+  const both = { k: 'allRoll', roll: { die: 'd6', min: 4, max: 6 }, dice: 2, n: 40 };
+  const count = { k: 'eachRoll', roll: { die: 'd6', min: 4, max: 6 }, dice: 3, by: [[], [], [{ k: 'bonus', n: 20 }], [{ k: 'bonus', n: 50 }]] };
+  const table = { k: 'rollTable', die: 'd6', bands: [{ roll: { die: 'd6', min: 1, max: 3 }, then: [{ k: 'selfDamage', n: 20 }] }, { roll: { die: 'd6', min: 4, max: 6 }, then: [{ k: 'bonus', n: 20 }] }] };
+  const versus = { k: 'contest', die: 'd6', then: [{ k: 'bonus', n: 20 }] };
+  const each = { k: 'perRoll', dice: 3, roll: { die: 'd6', min: 4, max: 6 }, per: 20 };
+  t.eq([used(6, [4], HIT), used(2, [5], HIT), used(2, [1], HIT), used(6, [3], HIT)], [false, false, false, true], 'one die: a hit, a hit, no use, a miss');
+  t.eq([used(6, [1, 2], both), used(6, [1, 5], both), used(6, [4, 5], both)], [false, true, false], 'both dice: only when one is missing');
+  t.eq([used(6, [4, 5, 6], each), used(3, [1, 2, 6], each), used(6, [4, 2, 6], each)], [false, false, true], 'each die');
+  t.eq([used(6, [1, 2, 3], count), used(6, [1, 2, 5], count), used(6, [2, 5, 6], count)], [false, true, true], 'for 2 or 3 of them: when 1 more counts');
+  t.eq([used(6, [2], table), used(3, [2], table), used(1, [5], table)], [true, false, false], 'a table: only for a better band');
+  t.eq([used(6, [2, 5], versus), used(3, [2, 5], versus), used(6, [5, 2], versus)], [true, false, false], 'against their die');
+});
+check('keepDie: the NPC turns a miss into a hit, and saves it otherwise', { item: KEEP }, (t) => {
+  for (const [kept, rolled, damage, left] of [[6, 2, 70, undefined], [2, 1, 30, 2], [6, 4, 70, 6]]) {
+    const u = t.again();
+    keeping(u, kept, [HIT]);
+    delete u.me.keptReady;
+    u.npc();
+    u.eq(u.b.state.players[0].keptReady, true, 'always ready');
+    u.dice(rolled);
+    u.attack();
+    u.eq([u.b.state.players[1].active.damage, u.b.state.players[0].kept], [damage, left], `kept ${kept}, rolled ${rolled}`);
+  }
+});
+
+const CHINCHIRORIN = "Roll 3 d6, up to 3 times; stop when you like. Only the last roll counts. Pair: 10 damage times the third die. Three of a kind or 4-5-6: 100 damage. 1-2-3: no damage, and this yokai does 30 damage to itself. Anything else: no damage.";
+check('chinchirorin, pushedDamage: every hand', { attack: CHINCHIRORIN, damage: '10x' }, (t) => {
+  for (const [dice, hand, damage, self] of [[[2, 5, 2], 'pair', 50, 0], [[3, 3, 3], 'triple', 100, 0], [[6, 4, 5], '456', 100, 0], [[3, 1, 2], '123', 0, 30]]) {
+    const u = t.again();
+    // Room for 100 damage.
+    u.D.clears = ['clear1'];
+    u.dice(...dice);
+    u.attack();
+    if (hand === 'pair') {
+      u.eq(u.b.state.choose.options, ['Stop: 50 damage', 'Roll again (2 left)'], 'asked');
+      u.pick(0);
+    }
+    const roll = u.b.state.log.findLast((l) => l.rolls).rolls[0];
+    u.eq([u.D.damage, u.A.damage, roll.hand, u.b.state.current], [damage, self, hand, 1], dice.join('-'));
+  }
+});
+check('chinchirorin: only the last roll counts, and no hand rolls on by itself', { attack: CHINCHIRORIN, damage: '10x' }, (t) => {
+  t.dice(2, 2, 1, 6, 6, 4);
+  t.attack();
+  t.pick(1);
+  t.eq(t.b.state.choose.options, ['Stop: 40 damage', 'Roll again (1 left)'], 'the second roll');
+  t.pick(0);
+  t.eq(t.D.damage, 40, 'the second roll\'s damage');
+  // Three times nothing: no question, no damage.
+  for (let seed = 1; ; seed++) {
+    if (seed > 500) throw new Error('no seed rolls nothing three times');
+    const u = t.again();
+    const before = u.b.state.log.length;
+    u.b.state.rng = seed;
+    u.attack();
+    const hands = u.b.state.log.slice(before).flatMap((l) => l.rolls ?? []).map((r) => r.hand);
+    if (hands.join() !== 'none,none,none') continue;
+    u.eq([u.D.damage, u.A.damage, u.b.state.current], [0, 0, 1], 'three times nothing');
+    break;
+  }
+});
+check('chinchirorin: the kept die makes a hand', { attack: CHINCHIRORIN, damage: '10x' }, (t) => {
+  t.D.clears = ['clear1'];
+  const u = t.again();
+  u.me.kept = 4;
+  u.dice(1, 5, 6);
+  u.attack();
+  u.eq([u.me.kept, u.b.state.log.filter((l) => l.rolls).length > 1], [4, true], 'not ready: rolls on by itself');
+  Object.assign(t.me, { kept: 4, keptReady: true });
+  t.dice(1, 5, 6);
+  t.attack();
+  t.eq(t.b.state.choose.options, ['Roll again (2 left)', 'Use the kept 4 in place of the 1: 100 damage'], 'asked');
+  t.npc();
+  t.eq([t.D.damage, t.me.kept, t.b.state.current], [100, undefined, 1], 'the NPC takes 4-5-6');
+});
+
+const TWO_FACED = "Roll the Kitsune Die (0, 10, 20, 20, 30, 40). You may turn it upside down. This attack does the top number's damage, and heals the bottom number's damage from this yokai.";
+check('twoFaced, bank: either way up, one side hurts and the other heals', { attack: TWO_FACED, damage: '10x' }, (t) => {
+  for (const [face, pick, damage, healed] of [[6, 0, 40, 0], [6, 1, 0, 40], [2, 0, 10, 30], [2, 1, 30, 10], [3, null, 20, 20]]) {
+    const u = t.again();
+    u.A.damage = 50;
+    u.dice(face);
+    u.attack();
+    if (pick !== null) u.pick(pick);
+    u.eq([u.D.damage, 50 - u.A.damage, u.b.state.current], [damage, healed, 1], `a ${face}, option ${pick}`);
+  }
+  for (const [face, damage, turned] of [[6, 40, false], [1, 40, true], [2, 30, true], [5, 30, false]]) {
+    const u = t.again();
+    u.dice(face);
+    u.attack();
+    u.eq([u.D.damage, u.b.state.current, u.b.state.log.some((l) => l.rolls?.[0].turned)], [damage, 1, turned], `nothing to heal, a ${face}: not asked`);
+  }
+});
+check('bank: null does nothing', { attack: [{ k: 'first', then: [{ k: 'bank', n: null }] }, { k: 'pushedDamage' }] }, (t) => {
+  t.attack();
+  t.eq(t.D.damage, 0, 'damage');
+});
+
+const TANUKI = "The Tanuki Die turns into the last die your opponent rolled (or a d6). Roll it. If it lands on its highest number, this attack does 10 times that number more damage. Special dice do what they usually do.";
+check('tanukiDie: the last die the opponent rolled', { attack: TANUKI, damage: '10+' }, (t) => {
+  t.dice(6);
+  t.attack();
+  t.eq(t.D.damage, 70, 'a d6 when they rolled nothing: 10 + 60');
+  for (const [die, face, damage] of [['d4', 4, 50], ['d4', 3, 10], ['d20', 20, 210]]) {
+    const u = t.again();
+    u.D.card = 'great';
+    u.opp.lastDie = { die };
+    u.diceOf(die, face);
+    u.attack();
+    u.eq((u.b.state.log.find((l) => l.text.includes(' takes ')) ?? { text: '' }).text.match(/\d+/)[0], String(damage), `${die}, ${face}`);
+  }
+  // Remembered when they roll it.
+  const v = t.again();
+  v.b.rules.cards.other.attacks[0].effects = [{ ...HIT, roll: { die: 'd10', min: 6, max: 10 } }];
+  v.end();
+  v.foe.attack();
+  v.eq(v.opp.lastDie, { die: 'd10' }, 'their d10');
+});
+check('tanukiDie: special dice do their own thing', { attack: TANUKI, damage: '10+' }, (t) => {
+  const seen = (lastDie, face) => {
+    const u = t.again();
+    u.A.damage = 50;
+    u.opp.lastDie = lastDie;
+    u.diceOf(lastDie.die, face);
+    u.attack();
+    return [u.D.damage, u.D.conditions, u.A.ki.length, 50 - u.A.damage];
+  };
+  t.eq(seen({ die: 'd4', conditions: ['slowed', 'slowed', 'slowed', 'poisoned'] }, 4), [20, ['poisoned'], 3, 0], 'a condition (and poison at the checkup)');
+  t.eq(seen({ die: 'd4', elements: ['Fire', 'Fire', 'Fire', 'Water'] }, 4), [10, [], 4, 0], 'a ki');
+  t.eq(seen({ die: 'd6', amounts: [10, 10, 10, 10, 10, 30] }, 6), [40, [], 3, 0], 'a Weighted Die');
+  t.eq(seen({ die: 'd6', twoFaced: [0, 10, 20, 20, 30, 40] }, 5), [40, [], 3, 10], 'a Kitsune Die');
+});
+
+const CANDLE = "If no Candle Die is lit, light one (d12). At the end of each player's turn, starting with your opponent's next, that player rolls it. On a 1, it goes out, and their Active yokai takes 60 damage. Otherwise it becomes the next smaller die, down to a d4.";
+check('candle: rolled at the end of each turn after it is lit, one size smaller each time', { attack: CANDLE, damage: '20' }, (t) => {
+  const s = t.b.state;
+  const before = s.log.length;
+  t.attack();
+  t.eq([t.D.damage, s.candle, s.log.slice(before).some((l) => l.rolls)], [20, { die: 'd12', n: 60, lit: 5 }, false], 'lit, not rolled yet');
+  t.diceOf('d12', 7);
+  t.end();
+  t.eq([s.candle.die, s.log.findLast((l) => l.rolls).rolls[0].who], ['d10', 1], 'their turn, their roll');
+  t.diceOf('d10', 2);
+  t.attack();
+  t.eq([s.candle.die, s.candle.lit], ['d8', 5], 'mine, and lighting it again does nothing');
+  s.candle.die = 'd4';
+  t.diceOf('d4', 3);
+  t.end();
+  t.eq(s.candle.die, 'd4', 'a d4 stays a d4');
+});
+check('candle, candleProof: a 1 burns the Active of whoever rolled it, but not this yokai', { ability: 'This yokai takes no damage from the Candle Die.' }, (t) => {
+  const lit = (u) => {
+    u.b.state.candle = { die: 'd4', n: 60, lit: 1 };
+    u.diceOf('d4', 1);
+  };
+  lit(t);
+  t.end();
+  t.eq([t.A.damage, t.b.state.candle], [0, undefined], 'its own side');
+  lit(t);
+  t.end();
+  t.eq([t.D.damage, t.A.damage], [60, 0], 'the other side');
+  const u = t.again();
+  u.A.card = 'fire';
+  u.A.damage = 50;
+  lit(u);
+  u.end();
+  u.eq([u.opp.points, u.me.active], [1, null], 'it can knock out');
+});
+
+// ------------------------------------------------------------------ omikuji (0 Misfortune, 1 Blessing, 2 Great Blessing)
+
+/** Puts these sticks next in the box, in this order, with some more under them. */
+const boxOf = (t, ...next) => {
+  t.b.state.omikuji = { sticks: [1, 0, 2, 1, 1, ...next.reverse()], out: [0, 0, 0], known: [false, false] };
+};
+const OMIKUJI = 'Draw an omikuji. Great Blessing: this attack does 40 more damage. Misfortune: this attack does nothing.';
+const NEW_YEAR = 'Draw an omikuji. Great Blessing: draw 3 cards. Blessing: draw a card. Misfortune: discard a random card from your hand.';
+const PUSH = 'Draw up to 3 omikuji, stopping when you like. This attack does 60 damage for each Blessing and 80 for each Great Blessing. If you draw a Misfortune, this attack does nothing.';
+const REDRAW = "Once during your turn, after you draw an omikuji, you may put it back, shake the box and draw again. You can't use more than 1 Test Ability ability each turn.";
+check('omikuji: each fortune does its own thing', { attack: OMIKUJI }, (t) => {
+  for (const [fortune, damage] of [[0, 0], [1, 30], [2, 70]]) {
+    const u = t.again();
+    boxOf(u, fortune);
+    u.attack();
+    u.eq([u.D.damage, u.b.state.omikuji.sticks.length, u.b.state.omikuji.out[fortune]], [damage, 5, 1], `fortune ${fortune}`);
+    u.eq(u.b.state.log.find((l) => l.omikuji).omikuji, { who: 0, fortune }, 'what the screen shows');
+  }
+});
+check('omikuji: a hidden box of 6 to 12, always with every fortune in it, filled again when empty', { item: NEW_YEAR }, (t) => {
+  const sizes = new Set();
+  for (let i = 0; i < 300; i++) {
+    const u = t.again();
+    u.b.state.rng = i * 7919 + 1;
+    if (u.b.state.omikuji) throw new Error('there is a box before anyone draws');
+    u.play();
+    const { sticks, out } = u.b.state.omikuji;
+    const n = [0, 1, 2].map((f) => sticks.filter((x) => x === f).length + out[f]);
+    sizes.add(n[0] + n[1] + n[2]);
+    if (n[0] < 1 || n[0] > 4 || n[1] < 1 || n[2] < 1 || n[2] > 3) throw new Error(`a box of ${n}`);
+  }
+  t.eq([...sizes].sort((a, b) => a - b), [6, 7, 8, 9, 10, 11, 12], 'sizes');
+  t.b.state.omikuji = { sticks: [1], out: [3, 4, 2], known: [false, false] };
+  t.play();
+  t.eq(t.b.state.omikuji, undefined, 'the last stick: a new box next time');
+});
+check('omikuji: draws and discards from the hand', { item: NEW_YEAR }, (t) => {
+  for (const [fortune, hand] of [[0, 1], [1, 3], [2, 5]]) {
+    const u = t.again();
+    u.me.hand.push('fire', 'fire2');
+    boxOf(u, fortune);
+    u.play();
+    u.eq(u.me.hand.length, hand, `fortune ${fortune}`);
+  }
+});
+check('pushLuck, pushedDamage: stop when you like, and a Misfortune loses it all', { attack: PUSH, damage: '50x' }, (t) => {
+  boxOf(t, 1, 2, 1);
+  t.attack();
+  t.pick(1);
+  t.pick(0);
+  t.eq(t.D.damage, 140, '60 and 80, then stop');
+  const u = t.again();
+  boxOf(u, 1);
+  u.attack();
+  u.pick(0);
+  u.eq(u.D.damage, 60, 'one stick');
+  const v = t.again();
+  boxOf(v, 2, 0);
+  v.attack();
+  v.pick(1);
+  v.eq([v.D.damage, v.b.state.current], [0, 1], 'a Misfortune');
+  const w = t.again();
+  w.b.rules.cards.other.hp = 300;
+  boxOf(w, 1, 1, 2);
+  w.attack();
+  w.pick(1);
+  w.pick(1);
+  w.eq([w.D.damage, w.b.state.current], [200, 1], 'the third stick ends it');
+});
+check('peekOmikuji, shakeOmikuji: only the player who looked is told', { ability: 'Once during your turn, you may look at the next stick in the omikuji box. Then you may shake the box.' }, (t) => {
+  boxOf(t, 0);
+  t.use();
+  const said = t.b.state.log.find((l) => l.text.startsWith('The next stick'));
+  t.eq([said.text, said.only, t.b.state.omikuji.known], ['The next stick in the box is a Misfortune.', 0, [true, false]], 'told');
+  t.pick(0);
+  t.eq([t.b.state.omikuji.sticks.at(-1), t.b.state.omikuji.known], [0, [true, false]], 'left');
+  const u = t.again();
+  boxOf(u, 0);
+  u.use();
+  u.pick(1);
+  u.eq([u.b.state.omikuji.sticks.length, u.b.state.omikuji.known], [6, [false, false]], 'shaken: nobody knows it');
+});
+check('peekOmikuji: the NPC shakes a Misfortune away, and leaves a Great Blessing', { ability: 'Once during your turn, you may look at the next stick in the omikuji box. Then you may shake the box.' }, (t) => {
+  for (const [fortune, known] of [[0, false], [2, true]]) {
+    const u = t.again();
+    u.b.rules.cards.test.attacks[0].effects = [{ k: 'omikuji', by: [[{ k: 'nothing' }], [], [{ k: 'bonus', n: 40 }]] }];
+    boxOf(u, fortune);
+    u.use();
+    u.npc();
+    u.eq(u.b.state.omikuji.known[0], known, `fortune ${fortune}`);
+  }
+});
+check('shakeOmikuji: the same sticks, in an order nobody knows', { item: [{ k: 'shakeOmikuji' }] }, (t) => {
+  boxOf(t, 0, 2);
+  t.b.state.omikuji.known = [true, true];
+  t.play();
+  t.eq([[...t.b.state.omikuji.sticks].sort(), t.b.state.omikuji.known], [[0, 0, 1, 1, 1, 2, 2], [false, false]], 'the box');
+});
+check('redraw: the stick goes back, once a turn', { ability: REDRAW }, (t) => {
+  const draws = (u) => (u.b.rules.cards.test.attacks[0].effects = [{ k: 'omikuji', by: [[{ k: 'nothing' }], [], []] }]);
+  draws(t);
+  boxOf(t, 0);
+  t.attack();
+  t.eq(t.b.state.choose.options, ['Keep it', 'Draw again'], 'asked');
+  t.pick(0);
+  // The battle went back to before the draw, so t.D is an old copy.
+  const hurt = (u) => u.b.state.players[1].active.damage;
+  t.eq([hurt(t), t.b.state.current, t.b.state.omikuji.sticks.length], [0, 1, 5], 'kept');
+  for (let i = 0; i < 20; i++) {
+    const v = t.again();
+    draws(v);
+    v.b.state.omikuji = { sticks: [1, 1, 1, 1, 0], out: [0, 0, 0], known: [false, false] };
+    v.b.state.rng = i * 7919 + 1;
+    v.attack();
+    v.pick(1);
+    v.eq([v.b.state.current, v.b.state.omikuji.out.reduce((a, b) => a + b), v.b.state.omikuji.sticks.length], [1, 1, 4], 'drawn again, and only one stick is out');
+    if (hurt(v) === 30) return;
+  }
+  throw new Error('never another stick');
+});
+check('countOmikuji: private, and the draws since are taken off', { item: 'Choose 1: learn how many sticks are left in the omikuji box, or learn how many Misfortunes are left in the omikuji box.' }, (t) => {
+  for (const [pick, text] of [[0, 'Sticks left in the omikuji box: 6.'], [1, 'Misfortunes left in the omikuji box: 2.']]) {
+    const u = t.again();
+    boxOf(u, 0);
+    u.play();
+    u.pick(pick);
+    const said = u.b.state.log.find((l) => l.text.includes('left in the omikuji box:'));
+    u.eq([said.text, said.only], [text, 0], 'told');
+  }
+});
+check('tieOmikuji: the first Misfortune this turn is drawn again', { item: "During this turn, the first Misfortune you draw doesn't count: tie it to the pine and draw again." }, (t) => {
+  t.b.rules.cards.fire.attacks[0].effects = [{ k: 'omikuji', by: [[{ k: 'nothing' }], [], [{ k: 'bonus', n: 40 }]] }];
+  t.play();
+  boxOf(t, 0, 2);
+  t.attack();
+  t.eq([t.D.damage, t.me.tied, t.b.state.omikuji.out], [70, undefined, [1, 0, 1]], 'the next stick counts');
+  const u = t.again();
+  u.play();
+  u.end();
+  u.eq(u.me.tied, undefined, 'only this turn');
+});
+check('luckyCharm: a Misfortune counts as a Blessing, once', { gear: 'The first Misfortune the yokai this is on draws counts as a Blessing. Then discard this card.' }, (t) => {
+  t.b.rules.cards.fire.attacks[0].effects = [{ k: 'omikuji', by: [[{ k: 'nothing' }], [], []] }];
+  t.play(t.A.uid);
+  boxOf(t, 0);
+  t.attack();
+  t.eq([t.D.damage, t.A.gear, t.me.discard.includes('test')], [30, [], true], 'used up');
+});
+check('misfortunes: more damage on a turn with a Misfortune', { ability: "If you drew a Misfortune this turn, attacks used by this yokai do +40 damage to your opponent's Active yokai." }, (t) => {
+  t.b.rules.cards.test.attacks[0].effects = [{ k: 'omikuji', by: [[], [], []] }];
+  boxOf(t, 0);
+  t.attack();
+  t.eq(t.D.damage, 70, 'its own draw counts');
+  const u = t.again();
+  u.attack();
+  u.eq(u.D.damage, 30, 'none drawn');
 });
 
 // ------------------------------------------------------------------ running them

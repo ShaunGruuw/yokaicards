@@ -7,6 +7,7 @@ import { ADMIN_CARDS, REPRINTS, localName, wholeHp } from '../adminCards';
 import cardsJson from '../cards.json';
 import { WEAKNESS_BONUS } from '../elements';
 import elementsJson from '../elements.json';
+import { STATUS_DIE } from './statusDie';
 import { withAbilityNote } from '../abilityNote';
 import { local } from '../text';
 import {
@@ -371,6 +372,7 @@ const TESTS: [string, (m: RegExpMatchArray, where: string) => Test][] = [
   ['your opponent has gotten at least (\\d+) points?', (m) => ({ count: { of: 'points', side: 'theirs' }, min: Number(m[1]) })],
   ['your opponent has gotten exactly (\\d+) points?', (m) => ({ count: { of: 'points', side: 'theirs' }, only: [Number(m[1])] })],
   // What happened before
+  ['you drew a misfortune this turn', () => ({ count: { of: 'misfortunes' } })],
   ['you played a supply card from your hand during this turn', () => ({ count: { of: 'supplies' } })],
   ["any of your (?:(\\w+) )?yokai were knocked out by damage from an attack during your opponent's last turn", (m, w) => ({ count: { of: 'lost', last: true, ...(m[1] ? { element: element(m[1], w) } : {}) } })],
   ['1 of your yokai used ([^,]+) during your last turn', (m, w) => ({ count: { of: 'used', attack: attackId(m[1], w), last: true } })],
@@ -659,6 +661,21 @@ function clauses(text: string, where: string): Effect[] {
   return m ? [...phrase(m[1], where), ...phrase(m[2], where)] : phrase(text, where);
 }
 
+/** "Great Blessing: X. Blessing: Y. Misfortune: Z." after `at`: what each fortune does, in Fortune's order. A fortune left out does nothing. */
+const FORTUNES = ['misfortune', 'blessing', 'great blessing'];
+function omikuji(list: string[], at: number, out: Effect[], where: string, read: (clause: string) => Effect[]): number {
+  const by: Effect[][] = [[], [], []];
+  let i = at;
+  for (; i + 1 < list.length; i++) {
+    const m = list[i + 1].match(/^(Great Blessing|Blessing|Misfortune): (.+)$/i);
+    if (!m) break;
+    by[FORTUNES.indexOf(m[1].toLowerCase())] = read(m[2]);
+  }
+  if (i === at) problems.push(`${where}: "${list[at]}." needs "Great Blessing: …", "Blessing: …" or "Misfortune: …" after it.`);
+  out.push({ k: 'omikuji', by });
+  return i;
+}
+
 function phrase(text: string, where: string): Effect[] {
   for (const [re, make] of PHRASES) {
     const m = text.match(re);
@@ -672,9 +689,30 @@ function sentences(text: string): string[] {
   return text.split(/(?<=\.)\s+(?=[A-Z])/).map((s) => s.replace(/\.$/, '').trim()).filter(Boolean);
 }
 
+/** Our own dice: attacks read whole, because their sentences only mean something together. */
+const OWN_DICE: [RegExp, (m: RegExpMatchArray) => Effect[]][] = [
+  [new RegExp(`^Roll a ${DICE}\\. On \\d+${DASH}\\d+, paint 1 of the daruma's eyes\\. On (\\d+)${DASH}(\\d+), or instead of rolling when both eyes are painted, this attack does (\\d+) more damage, and both eyes are blank again\\.$`), (m) => [
+    { k: 'daruma', roll: range(m[1] as Die, m[2], m[3]), n: Number(m[4]) },
+  ]],
+  [/^Roll 3 d6, up to (\d+) times; stop when you like\. Only the last roll counts\. Pair: (\d+) damage times the third die\. Three of a kind or 4-5-6: (\d+) damage\. 1-2-3: no damage, and this yokai does (\d+) damage to itself\. Anything else: no damage\.$/, (m) => [
+    { k: 'first', then: [{ k: 'chinchirorin', rolls: Number(m[1]), per: Number(m[2]), big: Number(m[3]), hurt: Number(m[4]) }] },
+    { k: 'pushedDamage' },
+  ]],
+  [/^Roll the Kitsune Die \((\d+(?:, \d+){5})\)\. You may turn it upside down\. This attack does the top number's damage, and heals the bottom number's damage from this yokai\.$/, (m) => [
+    { k: 'first', then: [{ k: 'twoFaced', faces: m[1].split(', ').map(Number) }] },
+    { k: 'pushedDamage' },
+  ]],
+  [/^The Tanuki Die turns into the last die your opponent rolled \(or a d6\)\. Roll it\. If it lands on its highest number, this attack does (\d+) times that number more damage\. Special dice do what they usually do\.$/, (m) => [{ k: 'tanukiDie', per: Number(m[1]) }]],
+  [/^If no Candle Die is lit, light one \(d12\)\. At the end of each player's turn, starting with your opponent's next, that player rolls it\. On a 1, it goes out, and their Active yokai takes (\d+) damage\. Otherwise it becomes the next smaller die, down to a d4\.$/, (m) => [{ k: 'candle', n: Number(m[1]) }]],
+];
+
 /** An attack's (or ability's) text → effects. Dice sentences take the clauses after them. */
 function parseAttackText(text: string | null, where: string): Effect[] {
   if (!text) return [];
+  for (const [re, make] of OWN_DICE) {
+    const m = text.match(re);
+    if (m) return make(m);
+  }
   const twice = text.match(/^This attack is used twice in a row\. The second attack does (\d+) damage\.\s*\(If the first attack knocks out your opponent's Active yokai, the second attack is used after your opponent chooses a new Active yokai\.\)$/i);
   if (twice) return [{ k: 'secondAttack', n: Number(twice[1]) }];
   const list = sentences(text);
@@ -754,6 +792,24 @@ function parseAttackText(text: string | null, where: string): Effect[] {
           if (sorted.some((x, n) => x.roll.min < lo || x.roll.max > hi || x.roll.min > x.roll.max || (n > 0 && x.roll.min <= sorted[n - 1].roll.max))) problems.push(`${where}: the ranges after "${s}." overlap, or aren't on a ${die}.`);
           out.push({ k: 'rollTable', die, bands: branches.map((x) => ({ roll: x.roll, then: x.effects })) });
         }
+      }
+    } else if (/^Draw an omikuji$/i.test(s)) {
+      i = omikuji(list, i, out, where, (clause) => clauses(clause, where));
+    } else if ((m = s.match(/^Draw up to (\d+) omikuji, stopping when you like$/i))) {
+      // "Draw up to 3 omikuji, stopping when you like. This attack does 50 damage for each Blessing and 80 for each Great Blessing. If you draw a Misfortune, this attack does nothing."
+      const per = list[i + 1]?.match(/^This attack does (\d+) damage for each Blessing and (\d+) for each Great Blessing$/i);
+      if (!per || list[i + 2] !== 'If you draw a Misfortune, this attack does nothing') problems.push(`${where}: "${s}." needs "This attack does … damage for each Blessing and … for each Great Blessing. If you draw a Misfortune, this attack does nothing." after it.`);
+      else {
+        out.push({ k: 'first', then: [{ k: 'pushLuck', max: Number(m[1]), good: Number(per[1]), great: Number(per[2]) }] }, { k: 'pushedDamage' });
+        i += 2;
+      }
+    } else if ((m = s.match(/^Roll the Weighted Die \((\d+) on each face\)$/i))) {
+      // "Roll the Weighted Die (10 on each face). This attack does that much damage. Then that face gets +10, and the opposite face gets -10."
+      const step = list[i + 1] === 'This attack does that much damage' && list[i + 2]?.match(/^Then that face gets \+(\d+), and the opposite face gets -(\d+)$/i);
+      if (!step || step[1] !== step[2]) problems.push(`${where}: "${s}." needs "This attack does that much damage. Then that face gets +10, and the opposite face gets -10." after it.`);
+      else {
+        out.push({ k: 'weightedDie', die: 'd6', start: Number(m[1]), step: Number(step[1]) });
+        i += 2;
       }
     } else if ((m = s.match(/^Roll (\d+) (d4|d6|d8|d10|d12|d20|2d6)$/i))) {
       // "Roll 2 d6. This attack does 30 damage for each 4–6."
@@ -933,6 +989,7 @@ const TRAINERS: Whole[] = [
     { k: 'needs', test: { count: { of: 'myTurn' }, min: 2 }, why: "You can't use this during your first turn." },
     pickYokai(BENCH, 1, [{ k: 'attachNextKi' }, { k: 'endTurn' }]),
   ]],
+  [/^Roll a d6 and keep it on the mat\. Once, after you roll any d6 for an attack or a card, you may use the kept die in place of 1 of them\. You can keep only 1 die at a time\.$/, () => [{ k: 'keepDie' }]],
   // The Status Die (battleRules.statusDie): one condition on each face.
   [/^Roll the Status Die\. Both Active yokai are now affected by the condition it lands on\.$/, () => [{ k: 'statusDice' }]],
   [new RegExp(`^Roll the Status Die and an? ${DICE}\\. For as many of your opponent's turns as the \\1 shows, your Active yokai can't be affected by the condition the Status Die lands on\\.$`), (m) => [{ k: 'wardDice', die: m[1] as Die }]],
@@ -959,6 +1016,11 @@ const TO_THAT: Phrase[] = [
  */
 const CARD_DEEDS: Phrase[] = [
   [/^look at a random supply card that's not .+? from your opponent's deck and shuffle it back into their deck\. use the effect of that card as the effect of this card$/i, () => [{ k: 'borrowSupply', zone: 'deck' }]],
+  // ---- omikuji
+  [/^during this turn, the first misfortune you draw doesn't count: tie it to the pine and draw again$/i, () => [{ k: 'tieOmikuji' }]],
+  [/^learn how many sticks are left in the omikuji box$/i, () => [{ k: 'countOmikuji', what: 'sticks' }]],
+  [/^learn how many misfortunes are left in the omikuji box$/i, () => [{ k: 'countOmikuji', what: 'misfortunes' }]],
+  [/^discard a random card from your hand$/i, () => [takeCards({ zone: 'hand', random: true }, { k: 'moveCards', to: 'discard' })]],
   // ---- two effects, or one of your yokai first
   [/^choose 1: (.+?), or (.+)$/i, (m, w) => [{ k: 'chooseOne', options: [m[1], m[2]].map((x) => ({ label: x[0].toUpperCase() + x.slice(1), then: cardText(x, w) })) }]],
   [new RegExp(`^choose 1 of (your .+?), and roll a (d4|d6|d8|d10|d12|d20) until you get \\d+(?:${DASH}\\d+)?\\. For each (\\d+)(?:${DASH}(\\d+))?, heal (\\d+) damage from that yokai$`, 'i'), (m, w) => [
@@ -1057,6 +1119,13 @@ function cardText(text: string, where: string): Effect[] {
   if (together) return together;
   // Dice take the sentences after them.
   if (/^(?:roll |each player rolls )/i.test(text)) return parseAttackText(`${text}.`, where);
+  if (/^draw an omikuji\. /i.test(text)) {
+    const list = sentences(text);
+    const out: Effect[] = [];
+    const last = omikuji(list, 0, out, where, (clause) => find(CARD_DEEDS, clause, where) ?? deeds(clause, where));
+    if (last < list.length - 1) problems.push(`${where}: don't know "${list[last + 1]}".`);
+    return out;
+  }
   return sentences(text).flatMap((s) => find(CARD_DEEDS, s, where) ?? deeds(s, where));
 }
 
@@ -1086,6 +1155,7 @@ function wearer(words: string, where: string): Pick<TrainerDef, 'needs'> {
 /** Gear: what it does for the yokai it's on, and which yokai that can be. */
 const GEAR: [RegExp, (m: RegExpMatchArray, where: string) => Pick<TrainerDef, 'effects' | 'needs'>][] = [
   [/^The yokai this is on can use any attack from its previous Evolutions\. \(You still need the necessary ki to use each attack\.\)$/i, () => ({ effects: [] })],
+  [/^The first Misfortune the yokai this is on draws counts as a Blessing\. Then discard this card\.$/, () => ({ effects: [{ k: 'luckyCharm' }] })],
   [/^The yokai this is on gets \+(\d+) HP\.$/, (m) => ({ effects: [{ k: 'hpUp', n: Number(m[1]) }] })],
   [/^While the yokai this is on has a Clear I and no Clear II, it gets \+(\d+) HP\.$/, (m) => ({ effects: [{ k: 'hpUp', n: Number(m[1]) }], needs: { clears: 1 } })],
   [/^The yokai this is on can't be (\w+(?: or \w+)*)\.$/, (m, w) => ({ effects: [{ k: 'immune', to: conditions(m[1], w) }] })],
@@ -1130,6 +1200,7 @@ const ABILITIES: Whole[] = [
   [/^Once during your turn, you may heal (\d+) damage from each of your yokai\.$/, (m) => [{ k: 'healEach', n: Number(m[1]) }]],
   [/^In the Active spot, once a turn, you may make a Benched enemy yokai with no Clear cards the Active one\.$/, () => [{ k: 'pullIn' }]],
   [/^In the Active spot, when an attack damages this yokai, do (\d+) damage to the attacker\.$/, (m) => [{ k: 'when', on: 'damaged', then: [{ k: 'hitFoe', n: Number(m[1]) }] }]],
+  [/^This yokai takes no damage from the Candle Die\.$/, () => [{ k: 'candleProof' }]],
   [/^This yokai takes -(\d+) damage from attacks\.$/, (m) => [{ k: 'armor', n: Number(m[1]) }]],
   [new RegExp(`^When this yokai is knocked out, roll a ${DICE}\\. On (\\d+)${DASH}(\\d+), your opponent can't get any points for it\\.$`), (m) => [{ k: 'noPoints', roll: range(m[1] as Die, m[2], m[3]) }]],
   [/^Once during your turn, you may do (\d+) damage to 1 of your opponent's yokai\.$/, (m) => [{ k: 'abilityHit', n: Number(m[1]) }]],
@@ -1166,6 +1237,8 @@ const ABILITIES: Whole[] = [
   }],
   [/^Once during your turn, you may look at the top card of your deck\.$/, () => [{ k: 'lookTop', n: 1 }]],
   [/^Once during your turn, you may look at the top (\d+) cards of your deck\.$/, (m) => [{ k: 'lookTop', n: Number(m[1]) }]],
+  // ---- omikuji
+  [/^Once during your turn, after you draw an omikuji, you may put it back, shake the box and draw again\. You can't use more than 1 .+ ability each turn\.$/, () => [{ k: 'redraw' }]],
   // ---- rolling again
   [/^Once during your turn, after you roll any dice for an attack of 1 of your (?:(\w+) )?yokai, you may ignore all results of those rolls and begin rolling those dice again\. You can't use more than 1 .+ ability each turn\.$/, (m, w) => [
     { k: 'reroll', for: 'attack', ...(m[1] ? { element: element(m[1], w) } : {}) },
@@ -1177,7 +1250,7 @@ const ABILITIES: Whole[] = [
 
 /** Every effect in a list, and the ones inside them. */
 const within = (effects: Effect[]): Effect[] =>
-  effects.flatMap((e) => [e, ...('then' in e && e.then ? within(e.then) : []), ...('else' in e && e.else ? within(e.else) : []), ...(e.k === 'chooseOne' ? e.options.flatMap((o) => within(o.then)) : [])]);
+  effects.flatMap((e) => [e, ...('then' in e && e.then ? within(e.then) : []), ...('else' in e && e.else ? within(e.else) : []), ...(e.k === 'chooseOne' ? e.options.flatMap((o) => within(o.then)) : []), ...(e.k === 'omikuji' ? e.by.flatMap(within) : [])]);
 
 /** "You may", for a trigger: it only asks when you could want to say no. Drawing or healing just happens. */
 function may(effects: Effect[]): Effect[] {
@@ -1189,6 +1262,7 @@ function may(effects: Effect[]): Effect[] {
 
 /** What an ability does, when attacks say it another way or can't do it. One sentence, or a few that belong together. */
 const DEEDS: Phrase[] = [
+  [/^look at the next stick in the omikuji box\. Then you may shake the box$/i, () => [{ k: 'peekOmikuji' }]],
   [/^look at the top (\d+) cards of your deck and put 1 of them into your hand\. Shuffle the other cards back into your deck$/i, (m) => [
     { k: 'choose', pick: { of: 'cards', side: 'mine', zone: 'deck', top: Number(m[1]) }, then: [toHand] }, { k: 'shuffleDeck' },
   ]],
@@ -1384,7 +1458,7 @@ function readAbility(text: string, where: string): Omit<Ability, 'id' | 'name' |
   return {
     effects,
     // Rolling again is offered after the roll: it has no button.
-    passive: !uses || effects.some((e) => e.k === 'reroll'),
+    passive: !uses || effects.some((e) => e.k === 'reroll' || e.k === 'redraw'),
     activeOnly: spot?.[1] === 'In the Active spot',
     benchOnly: spot?.[1] === 'On the Bench',
     often,
@@ -1706,11 +1780,6 @@ const game = readCards([...ours, ...standIns]);
 /** What the reader didn't understand in the game's cards: empty, or the battle screen says so. */
 export const parseProblems = game.problems;
 
-/**
- * The Status Die: a d12 with one condition on each face, the twelve that have a picture
- * (conditionArt.ts STATUS_ART; Confused is left off: a d12 has no room for 13). Face 1 first. Cards: Status Dice, Ward Dice.
- */
-export const STATUS_DIE: Condition[] = ['poisoned', 'burned', 'asleep', 'paralyzed', 'frozen', 'bleeding', 'envenomed', 'afraid', 'slowed', 'drowsy', 'afflicted', 'frostburned'];
 
 export const battleRules: BattleRules = {
   cards: game.cards,

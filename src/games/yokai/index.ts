@@ -131,13 +131,25 @@ const FULL_SLOTS: GameDef['packs'][number]['slots'] = [
   { count: 1, odds: { normal: 60, rare: 20, epic: 6.664, legendary: 10.288, mythic: 3.048 } },
 ];
 const adminPackDefs: GameDef['packs'] = [];
-// Only id and kind are read here (pack contents and cover picks).
-const cardById = new Map<string, { id: string; kind: string }>([...regularCards, ...ADMIN_CARDS].map((card) => [card.id, card] as const));
+// Only these are read here (pack contents and cover picks).
+const cardById = new Map<string, { id: string; kind: string; art: string; look?: string }>([...regularCards, ...ADMIN_CARDS].map((card) => [card.id, card] as const));
+/** How many covers each drawing is on, so the packs don't all show the same yokai. */
+const onCovers = new Map<string, number>();
+/** Three yokai from the pack with a finished drawing, the least used first; then silhouettes' drawings, in full colour. Never an element's icon. */
+function coverYokai(contents: { id: string; kind: string; art: string; look?: string }[]): string[] {
+  const drawn = contents.filter((c) => c.kind === 'yokai' && /\/_?characters\//i.test(c.art));
+  const own = new Set(drawn.filter((c) => !c.look).map((c) => c.art));
+  const picks = [...new Map(drawn.map((c) => [c.art, c.id]))]
+    .sort(([a], [b]) => Number(own.has(b)) - Number(own.has(a)) || (onCovers.get(a) ?? 0) - (onCovers.get(b) ?? 0))
+    .slice(0, 3);
+  for (const [art] of picks) onCovers.set(art, (onCovers.get(art) ?? 0) + 1);
+  return picks.map(([, id]) => id);
+}
 for (const sourcePack of ADMIN_PACKS) {
   const contents = sourcePack.cards.map((id) => cardById.get(id)).filter((card) => !!card);
   const age = agesJson.find((candidate) => candidate.id === sourcePack.setId);
   const baseArt = (packsJson as unknown as GameDef['packs'])[0].art;
-  const ageColors = age?.colors as [string, string, string] | undefined;
+  const colors = sourcePack.colors;
   const packName = local(`packs.${sourcePack.id}.name`, sourcePack.name);
   // A1 test cards join the three existing Jōmon boosters; they do not create extra packs.
   if (sourcePack.setId !== 'set1') adminPackDefs.push({
@@ -149,15 +161,17 @@ for (const sourcePack of ADMIN_PACKS) {
     ...(sourcePack.shopOnly ? { shopOnly: true } : {}),
     art: {
       ...baseArt,
-      ...(age && ageColors ? {
+      colors,
+      crimp: colors[0],
+      glow: 'rgba(255,235,200,0.5)',
+      rays: 'rgba(255,240,210,0.10)',
+      titleColors: ['#fffbe8', '#f2d48a', '#d9a441'] as [string, string, string],
+      backColors: [colors[0], colors[1]] as [string, string],
+      ...(age ? {
         cover: [],
         picture: age.festival,
-        colors: ageColors,
-        crimp: ageColors[0],
-        titleColors: ['#fffbe8', '#f2d48a', '#d9a441'] as [string, string, string],
-        backColors: [ageColors[0], ageColors[1]] as [string, string],
         coverSize: 0.56,
-      } : { cover: contents.filter((card) => card.kind === 'yokai').slice(0, 3).map((card) => card.id) }),
+      } : { cover: coverYokai([...contents, ...regularCards.filter((card) => card.packs?.includes(sourcePack.id))]) }),
       title: packName.toUpperCase(),
       subtitle: age ? '' : local(`sets.${sourcePack.setId}`, sourcePack.setId).toUpperCase(),
     },
@@ -337,18 +351,18 @@ export const game: GameDef = {
     };
   }),
   setNames: {
+    ...Object.fromEntries([...ADMIN_SETS].map((id) => [id, local(`sets.${id}`, id)])),
     set1: local('sets.set1', 'Jōmon'),
     ...Object.fromEntries(agesJson.map((a) => [a.id, local(`ages.${a.id}`, a.name)])),
-    ...Object.fromEntries([...ADMIN_SETS].filter((id) => id.startsWith('admin_set_')).map((id, i) => [id, local(`sets.${id}`, `Set ${i + 1}`)])),
   },
   rarities: [
     { id: 'common', label: local('rarity.common', 'Common'), color: '#B4B4B4', stars: 1 },
     { id: 'normal', label: local('rarity.normal', 'Normal'), color: '#4169E1', stars: 2 },
     { id: 'rare', label: local('rarity.rare', 'Rare'), color: '#BA55D3', stars: 3, shine: true },
-    { id: 'epic', label: local('rarity.epic', 'Epic'), color: '#FF0000', stars: 4, foil: 0.6, reveal: 2 },
-    { id: 'legendary', label: local('rarity.legendary', 'Legendary'), color: '#FFA500', stars: 5, foil: 0.6, reveal: 2 },
-    { id: 'mythic', label: local('rarity.mythic', 'Mythic'), color: '#7000FF', stars: 6, foil: 0.85, reveal: 2 },
-    { id: 'unique', label: local('rarity.unique', 'Unique'), color: '#FF00FF', stars: 0, foil: 0.85, inPacks: false, reveal: 2 },
+    { id: 'epic', label: local('rarity.epic', 'Epic'), color: '#FF0000', stars: 4, foil: 0.6, reveal: 2, moment: 'embers' },
+    { id: 'legendary', label: local('rarity.legendary', 'Legendary'), color: '#FFA500', stars: 5, foil: 0.6, foilPattern: 'rays', reveal: 2, moment: 'rays' },
+    { id: 'mythic', label: local('rarity.mythic', 'Mythic'), color: '#7000FF', stars: 6, foil: 0.85, foilPattern: 'stars', reveal: 2, moment: 'eclipse' },
+    { id: 'unique', label: local('rarity.unique', 'Unique'), color: '#FF00FF', stars: 0, foil: 0.85, foilPattern: 'waves', inPacks: false, reveal: 2, moment: 'eclipse' },
   ],
   economy: localEconomy(economyJson as unknown as GameDef['economy']),
   gifts: (giftsJson as DevGift[]).map((g) => ({ ...g, title: local(`gifts.${g.id}.title`, g.title), ...(g.message ? { message: local(`gifts.${g.id}.message`, g.message) } : {}) })),
@@ -409,6 +423,11 @@ export const game: GameDef = {
     },
     sides: 'plain',
     stats: cardStats,
+  },
+  // Objects drawn in 3D when a card needs them (cardObjects.ts); the backup is the card's element, or the plain one.
+  artFromCode: {
+    draw: async (name) => (await import('./cardObjects')).drawObject(name),
+    backup: (card) => getElement((card as YokaiCard).element)?.icon ?? 'assets/icons/elements/big/icon_elem_physical.png',
   },
   cardBack: { colors: ['#4b2a8a', '#140b2e'], disc: '#c8463d', ring: '#f2d48a', glyph: '妖', image: 'assets/brand/kitsune-mask.png', glyphColor: '#fff6e0', pattern: 'waves' },
   filter: {

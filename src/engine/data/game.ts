@@ -107,6 +107,11 @@ export interface GameDef {
   /** Profile pictures players can choose once they own the card (services/profile.ts). Unset: everyone has `playerLevels.picture`. */
   portraits?: Portrait[];
 
+  /**
+   * Card pictures drawn in code when they're needed, with no picture file: a card's `art` is "code:<name>". `draw` gives a
+   * square canvas with a clear background. `backup` is the picture (a path) shown if drawing it fails. Not for pack covers.
+   */
+  artFromCode?: { draw(name: string): Promise<HTMLCanvasElement>; backup(card: CardDef): string };
   /** How the engine's card face is filled in for this game. */
   card: CardStyle;
   /** Shared card back. */

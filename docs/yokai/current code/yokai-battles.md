@@ -66,6 +66,7 @@ The rules also know these, though no card of ours uses them yet:
 - **Limits:** "During your opponent's next turn, they can't play any Items" (or Supplies, Gear or Clear cards).
 - **Copying an attack** from the opponent's Active or your own Bench.
 - **Copying a random attack** from a yokai in the opponent's hand or deck, including its target choice and effects.
+- An attack that copies can't be copied itself, by either kind. With nothing else to copy, a random copy can't be used, and the other kind does nothing.
 - **Using an attack twice**, with the second hit after any knock-out and promotion from the first.
 - **Returning the newest Clear card** from the defending yokai to its owner's hand.
 - **What happened before:** a yokai knocked out last turn, a Supply played this turn, how often an attack was used in this battle.
@@ -174,6 +175,42 @@ A d12 with a condition on each face instead of numbers: Poisoned, Burned, Asleep
 - The NPC plays Status Dice only when its Active can't attack this turn anyway (or can't be affected by conditions), and Ward Dice whenever it can.
 - The dice screen shows the Status Die (and the d4 beside it) and names the result: "Frozen", or "Frozen · 3 turns".
 - Code: the effects `statusDice` and `wardDice` (`src/engine/battle/types.ts`); the roll is `RollShown.conditions` (the face → condition list) and `RollShown.with` (a second die rolled at the same time). The 3D dice take a picture per face (`DieFace` in `src/engine/scene/dice.ts`).
+
+#### The Weighted Die (since 27 December 2026)
+
+"Roll the Weighted Die (10 on each face). This attack does that much damage. Then that face gets +10, and the opposite face gets -10." One card has it: Weighted Die (Clear I, no element, 1240).
+
+- A d6. Opposite faces are 1 and 6, 2 and 5, 3 and 4, as on the 3D die. A face never goes below 0, and landing on a 0 does no damage, but still gives that face +10.
+- Each yokai has its own die, and keeps it on the Bench. It's gone when the yokai is, or when the Clear card goes back to the hand.
+- It has no success or miss, so a sure roll doesn't change it. Weakness and boosts count, except on a 0.
+- **On screen** the die shows its numbers: gold faces are above its average, grey ones are 0. Once it's been rolled, a chip under the big card lists the faces.
+- Code: the effect `weightedDie`; the faces are `InPlay.weighted`, and the roll is `RollShown.amounts`.
+
+#### Our own dice (since 27 December 2026)
+
+Six cards, each matched by its whole text (`OWN_DICE` in `src/games/yokai/battle/cards.ts`). Their design is in `docs/yokai/ideas/new-dice-cards.md`.
+
+- **Daruma Die** (effect `daruma`): the painted eyes are `InPlay.eyes`. They stay with the yokai on the Bench and go when the Clear card does.
+- **Kept Die** (`keepDie`): the number is `PlayerState.kept`; a second one replaces it. **It never asks after a roll.** On your turn it glows blue on the mat when it could help something you can do (`keptCouldHelp`); tap it and it's ready (action `readyKept`, `keptReady`) and glows gold; tap again to save it. When it's ready, it takes the place of your next d6 for an attack or a card that it would help: one that missed, or landed in a lower band of a table (`keptSwaps` in `dice.ts`; the first one, if there are several). It stays ready until it's used. Attacking without it, when it could help, puts it on the usual "Attack and end your turn?" list. In the rules, `run()` plays the effect again from the same dice with that one changed (`BattleState.again.picks`, `Rng.replay`), so any card that rolls a d6 works with it. Not for dice with their own faces, checkups or the opponent's rolls.
+- **Chinchirorin** (`chinchirorin`, then `bank`): `handOf` in `dice.ts` reads the hand. You choose after each roll, and a kept die is one of the choices when it makes a better hand (if there's nothing else to choose, only when it's ready); with no hand and rolls left, there's nothing to stop on.
+- **Kitsune Die** (`twoFaced`): opposite faces add up to 40. It asks only if the two sides differ and the yokai has damage to heal; with none, the bigger number goes on top by itself.
+- **Tanuki Die** (`tanukiDie`): copies `PlayerState.lastDie`, which every shown roll sets. A copied Status, Element, Weighted or Kitsune Die does its own thing; an omikuji isn't a die.
+- **Candle Die** (`candle`): one for the battle, `BattleState.candle`, and it keeps burning when Bakecyochin leaves. `endTurn` queues the roll before the checkup. `candleProof` is the ability that shrugs it off.
+- **The NPC** works out the odds of each (`ai.ts`), and always has its kept die ready.
+- **On screen:** the looks are drawn in code in `src/games/yokai/battle/diceLooks.ts`: no picture files. A daruma die sits on the Active yokai, a kept die on a cushion by its owner's deck, and the lit candle at the left of the middle row; the mat darkens as it burns down. In `src/engine/scene/dice.ts` a die can have a `skin` (rounder, or like amber), a `prop` that goes with it (a flame, a tail) and a `cup` to land in. Every die lands with its number the right way up.
+
+#### The omikuji box (since 27 December 2026)
+
+"Draw an omikuji. Great Blessing: … Blessing: … Misfortune: …" (a fortune that isn't named does nothing extra). There's one box for the battle, `BattleState.omikuji`; nobody owns it and it isn't on the table.
+
+- **Filling it** (`fillBox` in `dice.ts`): the first time a card needs it, in secret, with 6 to 12 sticks: 1 to 3 Great Blessings, 1 to 4 Misfortunes, and Blessings for the rest, always at least one of each. Drawn sticks stay out. When the last one is drawn the box is gone, and the next draw fills a new one.
+- **What players know:** the sticks that came out (they're in the log). `known` says who has looked at the next stick, until it's drawn or the box is shaken. Lines only one player may see have `only` in the log.
+- **One More Stick** (`pushLuck`): each stick is a choice, Stop or Draw another. The running damage is `done.luck` (`null` after a Misfortune), and `pushedDamage` turns it into the attack's damage.
+- **A Misfortune that doesn't count** (`drawOmikuji`): Tie It to the Pine first (another stick is drawn), then the yokai's Omamori (it counts as a Blessing). Neither counts for Oni's Born Unlucky.
+- **Sleight of Paw** (`redraw`) works like the abilities that roll dice again: the battle goes back to before the draw, stick included, and the box is shaken.
+- **The NPC** never looks inside: `think.ts` swaps the box for one that fits the sticks that came out (`guessBox`), keeping the next stick only if it has looked. It doesn't play Listen to the Box, because it wouldn't use the answer.
+- **On screen:** `src/games/yokai/battle/omikuji.ts` draws the box, stick and slip in 3D, all in code. The six card pictures are drawn from the same shapes (`src/games/yokai/cardObjects.ts`).
+- **Adding a card:** write its text like the others and `cards.ts` reads it.
 
 #### Your own Ki Well (since 27 December 2026)
 
@@ -478,7 +515,7 @@ A first win counts the stat `challenge-<id>` and claims the hidden mission `ch-<
 
 #### Mari
 
-There is also a character challenge, **Mari** (Hienma, Yokai Idle's partner who plays you from its inn), with a deck for each set. Her decks are in `battle/opponents.json` (the fields of `challenges.json` plus `opponent` and `unlockSet`; set `opponents`; ids `mari` for Jōmon, then `mari_<set id>`, e.g. `mari_yayoi`), and her art and voice in `battle/opponents.ts`, so no script rebuilds them. A deck opens when the player can play its set's challenges (Jōmon's from the start), in any order, never admin-only. On the Challenges screen she is one row under the sets, with her picture: with one deck open the row is that challenge and goes straight to the deck pick; with more it says how many are cleared and opens her list (each deck with its set's festival art, star cards and reward; the deck pick says "Mari · Yayoi"). `setup.ts` adds her decks to `CHALLENGES` but not to `CHALLENGE_SETS`, and random battles leave them out. The decks were picked by the user and turned into our card ids by hand-run setup work, with a removed reprint replaced by the card it repeats (the game data holds only our card ids); ki is what their attacks cost, as `build-challenges.mjs` does. Jōmon's: Great Oonamazu, Blue Kokuko, Dragon God, Yokai Bait, Warm Broth, Light Yukata, Fishing Net, Travel Sack and Harpoon ×2 each; Purifying Salt and Kusanagi Sword ×1. Her `admin_set_9` deck differs from the list it came from, which had four Yama-warashi (2 of each printing), more than the 2 of one name a deck may hold. It keeps the Small Giant Slayer pair and has 2 Chibi Nurikabe and 2 Mountain Child instead of 1 each (23 December 2026). Each deck's first win pays its mission `ch-<id>` in `economy.json`: Jōmon's 1 Zeni, 2 packs and 6 Toki Lanterns (as Counterblow Crew), each later one the reward and XP of its set's last challenge; later wins give the usual `challengesReplayed` XP. `playfab-build.mjs` adds the decks of open sets to title data `battles.challenges` after every set's; their ids have no set prefix, so the CloudScript doesn't make them wait for anyone. Signed-in players' wins against her count once that is deployed. During her battle her name is on the VS bar and the who-goes-first roll, and she stands across the table on her mat, right of her cards. Where there's no room there (phone portrait) she stands behind her mat with only her head above it, in the corner under her name, and her face-down hand fans tighter to the left to make room. She says a line when the battle starts and when it ends (Yokai Idle's clips, `public/yokai/voice/mari_cards_*.<en|ja>.mp3`, in the voice language from Settings; nothing on a draw). When you lose she changes to her taunt, which also shows on the Defeat banner (in portrait the title and card move left and the card shrinks, so she stands beside it) (`public/yokai/assets/opponents/`, from `art/yokai/ai/idle/Hienma.png` and `art/yokai/ai/new/hienma-taunt.png`).
+There is also a character challenge, **Mari** (Hienma, Yokai Idle's partner who plays you from its inn), with a deck for each set. Her decks are in `battle/opponents.json` (the fields of `challenges.json` plus `opponent` and `unlockSet`; set `opponents`; ids `mari` for Jōmon, then `mari_<set id>`, e.g. `mari_yayoi`; the sets from Sengoku on keep their old ids, `mari_admin_set_1` to `16`, because saves hold them), and her art and voice in `battle/opponents.ts`, so no script rebuilds them. A deck opens when the player can play its set's challenges (Jōmon's from the start), in any order, never admin-only. On the Challenges screen she is one row under the sets, with her picture: with one deck open the row is that challenge and goes straight to the deck pick; with more it says how many are cleared and opens her list (each deck with its set's festival art, star cards and reward; the deck pick says "Mari · Yayoi"). `setup.ts` adds her decks to `CHALLENGES` but not to `CHALLENGE_SETS`, and random battles leave them out. The decks were picked by the user and turned into our card ids by hand-run setup work, with a removed reprint replaced by the card it repeats (the game data holds only our card ids); ki is what their attacks cost, as `build-challenges.mjs` does. Jōmon's: Great Oonamazu, Blue Kokuko, Dragon God, Yokai Bait, Warm Broth, Light Yukata, Fishing Net, Travel Sack and Harpoon ×2 each; Purifying Salt and Kusanagi Sword ×1. Her `tenmei` deck differs from the list it came from, which had four Yama-warashi (2 of each printing), more than the 2 of one name a deck may hold. It keeps the Small Giant Slayer pair and has 2 Chibi Nurikabe and 2 Mountain Child instead of 1 each (23 December 2026). Each deck's first win pays its mission `ch-<id>` in `economy.json`: Jōmon's 1 Zeni, 2 packs and 6 Toki Lanterns (as Counterblow Crew), each later one the reward and XP of its set's last challenge; later wins give the usual `challengesReplayed` XP. `playfab-build.mjs` adds the decks of open sets to title data `battles.challenges` after every set's; their ids have no set prefix, so the CloudScript doesn't make them wait for anyone. Signed-in players' wins against her count once that is deployed. During her battle her name is on the VS bar and the who-goes-first roll, and she stands across the table on her mat, right of her cards. Where there's no room there (phone portrait) she stands behind her mat with only her head above it, in the corner under her name, and her face-down hand fans tighter to the left to make room. She says a line when the battle starts and when it ends (Yokai Idle's clips, `public/yokai/voice/mari_cards_*.<en|ja>.mp3`, in the voice language from Settings; nothing on a draw). When you lose she changes to her taunt, which also shows on the Defeat banner (in portrait the title and card move left and the card shrinks, so she stands beside it) (`public/yokai/assets/opponents/`, from `art/yokai/ai/idle/Hienma.png` and `art/yokai/ai/new/hienma-taunt.png`).
 
 #### Later sets
 
@@ -542,7 +579,7 @@ The deck is kept with the saved battle, so a battle carried on later still count
 - **No double-tap attacks:** the big card moves (down, up or aside, smaller if it must) so its buttons aren't where you tapped, there's room between the buttons, and taps in the first 350 ms are ignored (`placeFocus`). On a very small phone, a yokai with four buttons can still have one partly over that spot.
 - **Piles show no numbers:** tap a deck for its count, or a discard pile for its cards.
 - **Mouse:** resting on a card in a list, or on a yokai you're choosing, shows it big.
-- **"End your turn?"** asks first when you could still do something, and lists what. The same check runs before an attack. "Don't show again" turns it off on the device.
+- **"End your turn?"** asks first when you could still do something, and lists what. The same check runs before an attack. A card that only helps this turn's attacks or retreat isn't listed when it would change nothing (`turnCardWasted`): a boost when nobody it boosts can attack, cheaper attacks when they make no new attack possible, a cheaper retreat when you still couldn't retreat or it's already free. "Don't show again" turns it off on the device.
 
 ### What you see
 
@@ -600,6 +637,6 @@ The deck is kept with the saved battle, so a battle carried on later still count
 
 - **Japanese for the newer rules sentences.** The user asked to keep that mechanics pass English-only; `npm run battle:test` lists the sentences that still show in English.
 - **Music:** `docs/yokai/ideas/music.md`. Battle sounds are in (`docs/yokai/current code/yokai-sounds.md`).
-- **Art** for the 62 silhouette yokai, mats of their own, and a sleeve animation for Clear cards: `docs/yokai/ideas/art.md`.
+- **Art** for the 62 silhouette yokai, and mats of their own: `docs/yokai/ideas/art.md`.
 - **Wins checked by the server.** It could replay a battle from its seed and moves with the same `rules.ts`.
 - **Search in the deck builder and more:** `docs/yokai/ideas/player-features.md`.

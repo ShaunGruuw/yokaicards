@@ -5,6 +5,8 @@
  * The fingerprint at the end sums up every line of every game's log: if it's the same before and
  * after a change (same games= and seed=), the cards play exactly as they did.
  * Usage: npm run battle:test [-- games=500] [-- seed=1] [-- verbose]   (games=0: only the checks)
+ *   part=checks | npc | games | saved runs only that part, so the four can run side by side: the cards, checks and
+ *   translations; that the NPC doesn't cheat; the NPC games and the fingerprint; saving and loading, and the stand-ins.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -14,6 +16,9 @@ import { playGames } from './battle-games.mjs';
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')).map(([k, v]) => [k, v ?? true]));
 const GAMES = Number(args.games ?? 300);
 const SEED = Number(args.seed ?? 1);
+const PARTS = ['checks', 'npc', 'games', 'saved'];
+if (args.part && !PARTS.includes(args.part)) throw new Error(`part= is one of ${PARTS.join(', ')}`);
+const on = (part) => !args.part || args.part === part;
 
 const server = await createServer({ mode: 'yokai', server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
 let failed = false;
@@ -36,12 +41,12 @@ try {
 
   const dice = await server.ssrLoadModule('/src/engine/battle/dice.ts');
   const { ALWAYS_ON } = await server.ssrLoadModule('/src/engine/battle/types.ts');
-  const checks = runChecks({ battleRules, readCards, Battle, dice, npcStep, ALWAYS_ON });
-  if (checks.problems.length) {
+  const checks = on('checks') ? runChecks({ battleRules, readCards, Battle, dice, npcStep, ALWAYS_ON }) : null;
+  if (checks?.problems.length) {
     failed = true;
     console.log(`\n${checks.problems.length} of the effect checks failed:`);
     for (const p of checks.problems) console.log('  ' + p);
-  } else console.log(`${checks.count} effect checks pass, covering all ${checks.kinds} kinds of effect.`);
+  } else if (checks) console.log(`${checks.count} effect checks pass, covering all ${checks.kinds} kinds of effect.`);
 
   // Rental decks: the right size, real cards, copy limits, at least one yokai, ki of a real element.
   const { RENTAL_DECKS, CHALLENGES, challengeMission } = await server.ssrLoadModule('/src/games/yokai/battle/setup.ts');
@@ -89,16 +94,20 @@ try {
   }
 
   // The NPC never cheats: with other cards in the opponent's hand and deck, its own deck in another
-  // order and other dice to come, it does the same thing.
-  try {
+  // order, other dice to come and other sticks in the omikuji box, it does the same thing.
+  if (on('npc')) try {
     const { shuffle } = dice;
+    // One game each level with the omikuji cards on both sides.
+    const omikuji = { ki: ['Fire'], cards: { 'kitsune-peek': 2, 'tanuki-redraw': 2, 'oni-unlucky': 2, 'clear-omikuji-box': 2, 'clear-one-more-stick': 2, 'new-years-draw': 2, 'tie-to-the-pine': 2, 'listen-to-the-box': 2, omamori: 2, 'clear-shadow-misfortune': 2 } };
+    // And one with our own dice: Daruma, Kept, Chinchirorin, Kitsune, Tanuki and Candle.
+    const ownDice = { ki: ['Fire'], cards: { 'kitsune-two-faced': 2, 'tanuki-shifting-die': 2, 'bakecyochin-candles': 2, 'clear-daruma-die': 2, 'clear-chinchirorin': 2, 'clear-weighted-die': 2, 'kept-die': 2, 'status-dice': 2, 'ward-dice': 2, 'clear-omikuji-box': 2 } };
     let moves = 0;
     let same = 0;
     for (const level of ['smart', 'best']) for (let g = 0; g < 6; g++) {
       const rng = { rng: 1000 + g };
       const pick = () => CHALLENGES[Math.floor(dice.random(rng) * CHALLENGES.length)];
       const setup = (name, d) => ({ name, deck: Object.entries(d.cards).flatMap(([id, n]) => Array(n).fill(id)), kiTypes: d.ki });
-      const real = new Battle(battleRules, { seed: 50 + g, players: [setup('North', pick()), setup('South', pick())] });
+      const real = new Battle(battleRules, { seed: 50 + g, players: g === 5 ? [setup('North', omikuji), setup('South', omikuji)] : g === 4 ? [setup('North', ownDice), setup('South', ownDice)] : [setup('North', pick()), setup('South', pick())] });
       for (let i = 0; i < 400 && real.state.phase !== 'over'; i++) {
         const side = whoActs(real);
         const action = think(real, level, { playouts: 24 });
@@ -110,6 +119,13 @@ try {
           foe.hand = foe.hand.map((_, j) => others[j % others.length]);
           foe.deck = foe.deck.map((_, j) => others[(j + 7) % others.length]);
           shuffle(rng, me.deck);
+          const box = twin.state.omikuji;
+          if (box) {
+            const next = box.sticks.at(-1);
+            box.sticks = dice.guessBox(rng, box.out);
+            // What it has looked at stays.
+            if (box.known[side]) box.sticks.push(next);
+          }
           twin.state.rng = rng.rng;
           const again = think(twin, level, { playouts: 24 });
           moves++;
@@ -149,7 +165,7 @@ try {
   }
   console.log(`${templates.length} rules sentences checked for translations.`);
 
-  if (GAMES > 0) {
+  if (GAMES > 0 && (on('games') || on('saved'))) {
     // Only our cards, so the fingerprint doesn't move when stand-ins are added.
     const gamesWith = (list, games, reload = false) => {
       const pool = { ...battleRules, cards: Object.fromEntries(list.map((c) => [c.id, c])) };
@@ -157,23 +173,27 @@ try {
       if (played.error) failed = true;
       return played;
     };
-    const played = gamesWith(cards, GAMES);
-    const seen = played.names;
-    // Saved and loaded before every move (all the cards, stand-ins too), games play out the same.
-    const n = Math.min(GAMES, 100);
-    const all = [...cards, ...extra];
-    const [straight, reloaded] = [gamesWith(all, n), gamesWith(all, n, true)];
-    if (straight.fingerprint !== reloaded.fingerprint) {
-      failed = true;
-      console.log('\nA battle saved and loaded again plays differently.');
-    } else console.log(`\n${n} games saved and loaded before every move play out the same.`);
-    const unused = cards.flatMap((c) =>
-      c.kind === 'yokai' ? [...c.attacks.map((a) => a.name), ...(c.ability ? [c.ability.name] : [])].filter((n) => !seen.has(n)).map((n) => `${c.name} · ${n}`)
-      : c.kind === 'clear' ? (seen.has(c.name) ? [] : [`${c.name} (Clear)`])
-      : seen.has(c.name) ? [] : [c.name]);
-    if (unused.length) console.log(`\nNever used by the NPC (${unused.length}): ${unused.join('; ')}`);
-    console.log(`\n${played.summary}\nFingerprint: ${played.fingerprint}`);
-    if (extra.length) console.log(`\nWith only the admin stand-ins: ${gamesWith(extra, Math.ceil(GAMES / 3)).summary}`);
+    const played = on('games') ? gamesWith(cards, GAMES) : null;
+    if (on('saved')) {
+      // Saved and loaded before every move (all the cards, stand-ins too), games play out the same.
+      const n = Math.min(GAMES, 100);
+      const all = [...cards, ...extra];
+      const [straight, reloaded] = [gamesWith(all, n), gamesWith(all, n, true)];
+      if (straight.fingerprint !== reloaded.fingerprint) {
+        failed = true;
+        console.log('\nA battle saved and loaded again plays differently.');
+      } else console.log(`\n${n} games saved and loaded before every move play out the same.`);
+    }
+    if (played) {
+      const seen = played.names;
+      const unused = cards.flatMap((c) =>
+        c.kind === 'yokai' ? [...c.attacks.map((a) => a.name), ...(c.ability ? [c.ability.name] : [])].filter((n) => !seen.has(n)).map((n) => `${c.name} · ${n}`)
+        : c.kind === 'clear' ? (seen.has(c.name) ? [] : [`${c.name} (Clear)`])
+        : seen.has(c.name) ? [] : [c.name]);
+      if (unused.length) console.log(`\nNever used by the NPC (${unused.length}): ${unused.join('; ')}`);
+      console.log(`\n${played.summary}\nFingerprint: ${played.fingerprint}`);
+    }
+    if (on('saved') && extra.length) console.log(`\nWith only the admin stand-ins: ${gamesWith(extra, Math.ceil(GAMES / 3)).summary}`);
   }
 } finally {
   await server.close();

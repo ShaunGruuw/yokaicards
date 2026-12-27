@@ -12,7 +12,7 @@
  * `at` is asked every frame, so the dice follow the card as it moves; null hides them.
  */
 import * as THREE from 'three';
-import { disposeDie, makeDie, type Die, type DieKind } from './dice';
+import { disposeDie, disposeProp, makeDie, type Die, type DieFace, type DieKind, type DieProp, type DieSkin } from './dice';
 import type { Stage } from './stage';
 
 export interface MatDie {
@@ -20,14 +20,19 @@ export interface MatDie {
   value: number;
   /** The faces' colour; left out, the kind's own. */
   color?: string;
+  /** A die that isn't plain: `id` says which look it is (another id: another die takes its place), `make` makes it. */
+  look?: { id: string; make: () => { faces?: DieFace[]; skin?: DieSkin; prop?: DieProp } };
 }
 
-type At = () => { x: number; y: number; w: number } | null;
+/** The card (its middle and width) the dice sit on the edge of. `middle`: one die right there instead, `w` / 3 across. */
+type At = () => { x: number; y: number; w: number; middle?: boolean } | null;
 
 interface Placed {
   die: Die;
   kind: DieKind;
   color: string | undefined;
+  look: string | undefined;
+  prop: DieProp | undefined;
   value: number;
   /** Seconds since it appeared; since the number last changed; since it began to leave (null: staying). */
   age: number;
@@ -68,7 +73,7 @@ export class MatDice {
     const staying = g.dice.filter((p) => p.leaving === null);
     dice.forEach((d, i) => {
       const p = staying[i];
-      if (p && p.kind === d.kind && p.color === d.color) {
+      if (p && p.kind === d.kind && p.color === d.color && p.look === d.look?.id) {
         if (p.value !== d.value) {
           p.from.copy(p.die.mesh.quaternion);
           p.axis.set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
@@ -78,10 +83,15 @@ export class MatDice {
         return;
       }
       if (p) p.leaving = 0;
-      const die = makeDie(d.kind, d.color);
+      const own = d.look?.make();
+      const die = makeDie(d.kind, d.color, own?.faces, own?.skin);
+      if (own?.prop) {
+        own.prop.object.visible = false;
+        this.stage.scene.add(own.prop.object);
+      }
       die.mesh.visible = false;
       this.stage.scene.add(die.mesh);
-      const fresh: Placed = { die, kind: d.kind, color: d.color, value: d.value, age: 0, turned: TURN, leaving: null, from: new THREE.Quaternion(), axis: new THREE.Vector3(0, 1, 0) };
+      const fresh: Placed = { die, kind: d.kind, color: d.color, look: d.look?.id, prop: own?.prop, value: d.value, age: 0, turned: TURN, leaving: null, from: new THREE.Quaternion(), axis: new THREE.Vector3(0, 1, 0) };
       // A new one tumbles in onto its face.
       fresh.from.setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, 0));
       fresh.turned = 0;
@@ -92,8 +102,13 @@ export class MatDice {
 
   /** Every die off the table at once. */
   clear() {
-    for (const g of this.groups.values()) for (const p of g.dice) disposeDie(p.die);
+    for (const g of this.groups.values()) for (const p of g.dice) this.drop(p);
     this.groups.clear();
+  }
+
+  private drop(p: Placed) {
+    disposeDie(p.die);
+    if (p.prop) disposeProp(p.prop);
   }
 
   dispose() {
@@ -115,18 +130,19 @@ export class MatDice {
         p.turned += dt;
         if (p.leaving !== null) p.leaving += dt;
         if (p.leaving !== null && p.leaving >= LEAVE) {
-          disposeDie(p.die);
+          this.drop(p);
           g.dice.splice(g.dice.indexOf(p), 1);
           continue;
         }
         const m = p.die.mesh;
         m.visible = !!r;
+        if (p.prop) p.prop.object.visible = !!r;
         if (!r) continue;
         const px = r.w * SIZE;
         // Over the card's left edge, a little below the middle, more of them stacking upwards: clear of the
         // mat's border below and of the card's chips, which run down its left side from the top.
-        const cx = r.x - r.w / 2 + px * 0.1;
-        const cy = r.y + r.w * ASPECT * 0.2 - slot * px * 1.15;
+        const cx = r.middle ? r.x : r.x - r.w / 2 + px * 0.1;
+        const cy = r.middle ? r.y : r.y + r.w * ASPECT * 0.2 - slot * px * 1.15;
         if (p.leaving === null) slot++;
         // Its size in world units at that depth (the camera is a perspective one).
         const a = this.stage.screenToWorld(cx - px / 2, cy, DEPTH);
@@ -145,6 +161,11 @@ export class MatDice {
         const pop = grow < 1 ? 1 + Math.sin(grow * Math.PI) * 0.25 - (1 - grow) : 1;
         const shrink = p.leaving === null ? 1 : 1 - p.leaving / LEAVE;
         m.scale.setScalar(size * Math.max(0.001, pop * shrink));
+        if (p.prop) {
+          p.prop.object.position.copy(pos);
+          p.prop.object.scale.copy(m.scale);
+          p.prop.tick?.(1, p.age, m);
+        }
       }
       if (!g.dice.length) this.groups.delete(key);
     }

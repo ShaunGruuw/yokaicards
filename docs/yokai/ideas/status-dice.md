@@ -39,6 +39,9 @@ The 3D dice take a picture per face (`DieFace` in `src/engine/scene/dice.ts`), s
 - **A Ki Die:** a d6 with ki on four faces and two blanks. "Roll the Ki Die for each of your Benched yokai."
 - **A Fortune Die:** a d6 with a good face and a bad face for each of three outcomes (draw, heal, ki). An Item for decks that like a gamble.
 
+- **The Weighted Die:** built (27 December 2026) as a Clear card, `clear-weighted-die`. A d6 with 10 on each face; the face it lands on goes up, the opposite one down.
+- **Six more** (Daruma, Kept, Chinchirorin, Kitsune, Tanuki and Candle): built (27 December 2026). Their design is in [new-dice-cards.md](new-dice-cards.md).
+
 ## Cards that change dice
 
 - **Loaded Die (Gear):** when the yokai this is on rolls the Status Die, roll it twice and choose.

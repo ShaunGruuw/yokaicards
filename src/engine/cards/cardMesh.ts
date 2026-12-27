@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Foil, FoilPattern } from '../data/rarities';
 
 export const CARD_W = 2.5;
 export const CARD_H = (CARD_W * 88) / 63;
@@ -89,15 +90,52 @@ function edgeMaterial(color: string) {
 
 /** Shared clock for every foil card (advanced once per frame by updateFoil). */
 const foilTime = { value: 0 };
-const foilMats = new Map<number, THREE.ShaderMaterial>();
+const foilMats = new Map<string, THREE.ShaderMaterial>();
+
+/** How bright each pattern is at `vUv` (0 to 1), `turn` being how the card is tilted. */
+const FOIL_PATTERN: Record<FoilPattern, string> = {
+  sweep: 'return 0.0;',
+  // Fine rays from behind the character, brightening in turn as the card tilts.
+  rays: `
+    vec2 p = (vUv - vec2(0.5, 0.56)) * vec2(1.0, 1.397);
+    float a = atan(p.y, p.x);
+    float ray = pow(0.5 + 0.5 * cos(a * 22.0), 7.0);
+    float lit = pow(0.5 + 0.5 * cos(a * 2.0 - uTime * 0.7 + turn * 5.0), 2.0);
+    return 0.65 * ray * lit * smoothstep(0.15, 0.5, length(p));`,
+  // Four-pointed stars scattered over the card, each twinkling in its own time.
+  stars: `
+    float sum = 0.0;
+    for (int layer = 0; layer < 2; layer++) {
+      vec2 g = vUv * vec2(1.0, 1.397) * (layer == 0 ? 7.0 : 12.0) + float(layer) * 3.7;
+      vec2 cell = floor(g);
+      vec2 r = fract(sin(vec2(dot(cell, vec2(127.1, 311.7)), dot(cell, vec2(269.5, 183.3)))) * 43758.5453);
+      vec2 q = abs(fract(g) - 0.25 - r * 0.5);
+      float star = smoothstep(0.24, 0.0, q.x + q.y + 9.0 * q.x * q.y * 4.0);
+      sum += star * pow(0.5 + 0.5 * sin(uTime * (0.8 + r.x) + r.y * 6.283 + turn * 9.0), 5.0);
+    }
+    return min(1.0, sum);`,
+  // Overlapping wave scales, lit where the band passes.
+  waves: `
+    vec2 g = vUv * vec2(1.0, 1.397) * 7.0;
+    float best = 0.0;
+    for (int k = 2; k >= 0; k--) {
+      float row = floor(g.y * 2.0) - float(k);
+      vec2 c = vec2((floor(g.x - mod(row, 2.0) * 0.5) + 0.5 + mod(row, 2.0) * 0.5), row * 0.5);
+      float d = length(g - c);
+      if (d < 0.5) best = smoothstep(0.55, 0.95, 0.5 + 0.5 * cos(d * 37.7));
+    }
+    return best * (0.25 + 0.75 * pow(0.5 + 0.5 * sin(vUv.y * 5.0 + vUv.x * 3.0 - uTime * 0.9 + turn * 5.0), 2.0));`,
+};
 
 /**
  * Rainbow foil: a soft diagonal band of light that sweeps across the face on its own and slides
  * further as the card tilts (driven by the face normal in view space), plus a faint rainbow tint.
+ * Any pattern but 'sweep' is drawn as well, and the band is softer under it.
  * Drawn additively over the face, so it only ever brightens the art.
  */
-function foilMaterial(strength: number): THREE.ShaderMaterial {
-  let m = foilMats.get(strength);
+function foilMaterial({ strength, pattern }: Foil): THREE.ShaderMaterial {
+  const key = `${pattern}:${strength}`;
+  let m = foilMats.get(key);
   if (m) return m;
   m = new THREE.ShaderMaterial({
     uniforms: { uTime: foilTime, uStrength: { value: strength } },
@@ -117,12 +155,16 @@ function foilMaterial(strength: number): THREE.ShaderMaterial {
       vec3 hue(float h) {
         return clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
       }
+      float shape(float turn) {
+        ${FOIL_PATTERN[pattern]}
+      }
       void main() {
         float d = vUv.x * 0.8 + vUv.y * 0.6 + vN.x * 1.6 - vN.y * 0.9;
         float s = fract(d * 0.5 - uTime * 0.12);
         float band = smoothstep(0.0, 0.12, s) * (1.0 - smoothstep(0.12, 0.32, s));
         vec3 rainbow = mix(vec3(1.0), hue(d * 1.3 + uTime * 0.05), 0.65);
-        gl_FragColor = vec4(rainbow, (band * 0.85 + 0.07) * uStrength);
+        float lines = shape(vN.x * 1.6 - vN.y * 0.9);
+        gl_FragColor = vec4(rainbow, (band * ${pattern === 'sweep' ? '0.85' : '0.55'} + lines * 0.6 + 0.07) * uStrength);
       }`,
     transparent: true,
     blending: THREE.AdditiveBlending,
@@ -132,7 +174,7 @@ function foilMaterial(strength: number): THREE.ShaderMaterial {
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
-  foilMats.set(strength, m);
+  foilMats.set(key, m);
   return m;
 }
 
@@ -143,9 +185,9 @@ export function updateFoil(t: number) {
 
 /**
  * `edgeColor` tints the card's thickness to match its tier edge; omitted = silver.
- * `foil` (0–1) adds the rainbow foil sheen to the face; 0 = none.
+ * `foil` adds a foil sheen to the face (rarities.ts foilOf); none = plain.
  */
-export function createCardObject(front: HTMLCanvasElement, back: THREE.Texture, anisotropy: number, edgeColor?: string, foil = 0, opts: { sharp?: boolean; glass?: boolean; paper?: boolean; clearBack?: boolean } = {}): CardObject {
+export function createCardObject(front: HTMLCanvasElement, back: THREE.Texture, anisotropy: number, edgeColor?: string, foil?: Foil, opts: { sharp?: boolean; glass?: boolean; paper?: boolean; clearBack?: boolean } = {}): CardObject {
   const { face, back: backGeo, edge } = getShared();
   const edgeMat = opts.glass ? glassEdge() : edgeColor ? edgeMaterial(edgeColor) : getShared().edgeMat;
   const frontTex = new THREE.CanvasTexture(front);
@@ -173,7 +215,7 @@ export function createCardObject(front: HTMLCanvasElement, back: THREE.Texture, 
   const group = new THREE.Group();
   group.add(new THREE.Mesh(edge, edgeMat), new THREE.Mesh(face, frontMat));
   if (!clearBack) group.add(new THREE.Mesh(backGeo, backMat));
-  if (foil > 0) group.add(new THREE.Mesh(face, foilMaterial(foil)));
+  if (foil) group.add(new THREE.Mesh(face, foilMaterial(foil)));
   // `paper`: a glass face over near-white paper instead of whatever is behind the card.
   if (opts.glass && opts.paper) group.add(paperMesh());
 

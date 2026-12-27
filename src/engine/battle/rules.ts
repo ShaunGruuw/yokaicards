@@ -3,7 +3,7 @@
  * is allowed (throws BattleError if not), applies it and writes what happened to `state.log`.
  * No DOM: the screen, the NPC and the tests all drive the same object.
  */
-import { DIE_RANGE, flipRoll, randInt, rollFaces, rollText, shuffle } from './dice';
+import { DIE_RANGE, fillBox, flipRoll, handOf, keptSwaps, randInt, rollFaces, rollText, shuffle } from './dice';
 import { en } from './words';
 
 /** "empty", for a list with nothing in it. */
@@ -26,10 +26,12 @@ import {
   type Die,
   type Effect,
   type EffectContext,
+  type Fortune,
   type Group,
   type InPlay,
   type Job,
   type Lasting,
+  type LastDie, type LogEntry,
   type Pick,
   type PlayerState,
   type Roll,
@@ -65,6 +67,9 @@ function canGive(effects: Effect[], want: Effect['k']): boolean {
 
 /** A yokai in play, or a decoy played as one. */
 export type InPlayDef = YokaiDef & { decoy: boolean };
+
+/** The names of the omikuji fortunes (Fortune). */
+const FORTUNES = [en`Misfortune`, en`Blessing`, en`Great Blessing`] as const;
 
 /** Poison damage at each checkup, unless a card says otherwise. */
 const POISON = 10;
@@ -272,21 +277,21 @@ export class Battle {
     return this.find(0, ip.uid) ? 0 : 1;
   }
 
-  /** The attacks a copying attack of the current Active's can use (see effect copyAttack), or null if it doesn't copy. */
+  /** The attacks a copying attack of the current Active's can use (see effect copyAttack; never one that copies), or null if it doesn't copy. */
   copyable(atk: AttackDef): { uid: number; index: number; attack: AttackDef }[] | null {
     const copy = copying(atk)?.copy;
     const side = this.state.current;
     const a = this.state.players[side].active;
     if (!copy || !a) return null;
-    return this.group(side, copy.from ?? { side: 'theirs' }, a.uid).flatMap((ip) => this.attacksOf(ip).map((attack, index) => ({ uid: ip.uid, index, attack })));
+    return this.group(side, copy.from ?? { side: 'theirs' }, a.uid).flatMap((ip) => this.attacksOf(ip).map((attack, index) => ({ uid: ip.uid, index, attack })).filter((x) => !copies(x.attack)));
   }
 
-  /** Attacks on yokai cards in the other player's hand or deck (for a random-copy effect). */
+  /** Attacks on yokai cards in the other player's hand or deck (for a random-copy effect), except the ones that copy. */
   randomAttacks(side: Side): AttackDef[] {
     const p = this.state.players[other(side)];
     return [...p.hand, ...p.deck].flatMap((id) => {
       const d = this.def(id);
-      return d.kind === 'yokai' || d.kind === 'clear' ? d.attacks : [];
+      return d.kind === 'yokai' || d.kind === 'clear' ? d.attacks.filter((a) => !copies(a)) : [];
     });
   }
 
@@ -483,6 +488,8 @@ export class Battle {
         return of('mine').used.filter((x) => x.attack === c.attack && (!c.last || x.turn === s.turn - 2)).length;
       case 'supplies':
         return of('mine').supplyUsed ? 1 : 0;
+      case 'misfortunes':
+        return of('mine').misfortunes?.turn === s.turn ? of('mine').misfortunes!.n : 0;
       case 'realm':
         return s.realm ? 1 : 0;
       case 'done':
@@ -904,12 +911,12 @@ export class Battle {
 
   // ------------------------------------------------------------------ checks the screen and NPC use
 
-  /** Why the current player can't use attack row `index` now, or null if they can. */
-  attackProblem(index: number): string | null {
+  /** Why the current player can't use attack row `index` now, or null if they can. `by`: one on their Bench, as if it were Active. `more`: as if it cost that much more Any ki (below 0: less). */
+  attackProblem(index: number, by?: InPlay, more = 0): string | null {
     const s = this.state;
     if (s.phase !== 'play') return en`Not now.`;
     const me = s.players[s.current];
-    const a = me.active;
+    const a = by ?? me.active;
     if (!a) return en`No Active yokai.`;
     const atk = this.attacksOf(a)[index];
     if (!atk) return en`No such attack.`;
@@ -922,13 +929,64 @@ export class Battle {
       if (!e.attack) return en`It can't attack this turn.`;
       if (e.attack === atk.id) return en`It can't use ${atk.name} this turn.`;
     }
-    if (!canPay(this.kiOf(a), atk.cost)) return en`Not enough ki.`;
+    if (!canPay(this.kiOf(a), costing(atk, more).cost)) return en`Not enough ki.`;
     if (atk.effects.some((e) => e.k === 'copyRandomAttack') && !this.randomAttacks(s.current).length) return en`No attack to copy.`;
     if (atk.effects.some((e) => e.k === 'needs' && !this.test(s.current, e.test, a.uid))) return en`${atk.name} can't be used now: see its text.`;
     return null;
   }
 
-  retreatProblem(): string | null {
+  /**
+   * Would this Item or Supply from the current player's hand be wasted: does it only help this turn's
+   * attacks or retreat, and change nothing? A boost needs someone it boosts who can attack, a cheaper
+   * attack one that can't be paid for without it, and a cheaper retreat a retreat that costs ki and can
+   * be made with it. Counts the Active, and the Bench if the Active can retreat. `attacking`: the Active
+   * is about to use this attack, so the turn is as good as over (a cheaper attack could still replace it).
+   */
+  turnCardWasted(hand: number, attacking?: AttackDef): boolean {
+    const side = this.state.current;
+    const me = this.state.players[side];
+    const foe = this.state.players[other(side)].active;
+    const d = this.def(me.hand[hand]);
+    if ((d.kind !== 'item' && d.kind !== 'supply') || !d.effects.length) return false;
+    const could = attacking ? [me.active] : [me.active, ...(this.retreatProblem() ? [] : me.bench)];
+    const attackers = could.flatMap((ip) => {
+      if (!ip) return [];
+      const attacks = attacking ? [attacking] : this.attacksOf(ip).filter((_, i) => !this.attackProblem(i, ip));
+      return attacks.length ? [{ ip, attacks }] : [];
+    });
+    const wasted = (e: Effect): boolean => {
+      switch (e.k) {
+        case 'boostAll':
+          return !attackers.length;
+        case 'boostNamed':
+        case 'morePoints':
+          return !attackers.some(({ ip }) => this.called(ip, e.names));
+        case 'onRoll':
+          return [...e.then, ...(e.else ?? [])].every(wasted);
+        case 'retreatDiscount':
+          return !!attacking || !this.retreatCost() || !!this.retreatProblem(e.n);
+        case 'lasting': {
+          if (e.for !== 'turn') return false;
+          const on = this.group(side, e.on);
+          return e.then.every((x) => {
+            if (x.k === 'attackCost') {
+              // An attack that copies pays for the one it copies, so a discount can help it even when it can be used.
+              return !could.some((ip) => ip && on.includes(ip) && this.attacksOf(ip).some((a, i) => !this.attackProblem(i, ip, x.n) && (copies(a) || !!this.attackProblem(i, ip))));
+            }
+            if (x.k !== 'power' && x.k !== 'moreHits') return false;
+            if (x.k === 'power' && x.to && !(foe && this.matches(foe, x.to))) return true;
+            return !attackers.some(({ ip, attacks }) => on.includes(ip) && attacks.some((a) => !x.attack || a.id === x.attack));
+          });
+        }
+        default:
+          return false;
+      }
+    };
+    return d.effects.every(wasted);
+  }
+
+  /** Why the current player can't retreat now, or null if they can. `less`: as if it cost that much less. */
+  retreatProblem(less = 0): string | null {
     const s = this.state;
     if (s.phase !== 'play') return en`Not now.`;
     const me = s.players[s.current];
@@ -940,7 +998,7 @@ export class Battle {
     if (a.conditions.includes('asleep') || a.conditions.includes('paralyzed')) return en`Asleep or Paralyzed: it can't retreat.`;
     if (a.conditions.includes('frozen')) return en`Frozen: it can't retreat.`;
     if (a.cantRetreatUntil >= s.turn) return en`It can't retreat this turn.`;
-    if (this.kiOf(a).length < this.retreatCost()) return en`Not enough ki to retreat.`;
+    if (this.kiOf(a).length < this.retreatCost() - less) return en`Not enough ki to retreat.`;
     return null;
   }
 
@@ -1288,6 +1346,11 @@ export class Battle {
       }
       case 'playTrainer':
         return this.playTrainer(side, a.hand, a.target, a.cards);
+      case 'readyKept':
+        if (me.kept === undefined) throw new BattleError(en`You have no kept die.`);
+        if (a.on) me.keptReady = true;
+        else delete me.keptReady;
+        return;
       case 'useRealm': {
         const check = this.realmCheck();
         if ('problem' in check) throw new BattleError(check.problem);
@@ -1376,50 +1439,143 @@ export class Battle {
     }
   }
 
-  /** Does a job. If it rolled dice that an ability can roll again, the player decides that first (effect reroll). */
+  /**
+   * Does a job. If it rolled dice that an ability can roll again, the player decides that first (effect reroll).
+   * A kept die that's ready takes a missed one's place by itself.
+   */
   private run(job: Job) {
     const s = this.state;
-    const by = this.rerollFor(job);
-    if (!by) return this.doJob(job);
+    const can = this.rerollFor(job);
+    const { kept: die, keptReady } = s.players[s.current];
+    const kept = keptReady && this.rollsFor(job) ? die : undefined;
+    if (!can.dice && !can.stick && kept === undefined) return this.doJob(job);
+    // Filled now, so a stick that's put back goes into the same box.
+    if (can.stick) this.omikujiBox();
     const before = structuredClone(s);
+    const seen: number[] = [];
+    this.d6s = { seen };
     this.doJob(job);
+    this.d6s = null;
     const since = s.log.slice(before.log.length);
-    if (s.phase !== 'play' || !since.some((l) => l.rolls?.some((r) => r.who === s.current && !r.checkup))) return;
+    const rolled = since.some((l) => l.rolls?.some((r) => r.who === s.current && !r.checkup));
+    const by = (rolled ? can.dice : undefined) ?? (since.some((l) => l.omikuji?.who === s.current) ? can.stick : undefined);
+    const swaps = kept === undefined ? [] : keptSwaps(since.flatMap((l) => l.rolls ?? []), seen, kept, s.current);
+    const again = !!by && (s.phase === 'play' || (by === can.stick && s.phase === 'choose'));
+    if (!again && !(swaps.length && (s.phase === 'play' || s.phase === 'choose'))) return;
     // Back to just before, with the dice on show: what they did only happens if the roll is kept.
-    const dice = since.filter((l) => l.rolls);
-    const after = { ...structuredClone(s), log: [...before.log, ...dice, ...since.filter((l) => !l.rolls)] };
-    Object.assign(s, before, { rng: s.rng, log: [...before.log, ...dice] });
-    s.again = { job, ability: by.ability.id, after };
+    const chance = (l: LogEntry) => !!l.rolls || !!l.omikuji;
+    const dice = since.filter(chance);
+    const after = { ...structuredClone(s), log: [...before.log, ...dice, ...since.filter((l) => !chance(l))] };
+    Object.assign(s, before, { rng: s.rng, omikuji: before.omikuji, candle: before.candle, log: [...before.log, ...dice] });
+    s.again = { job, ability: again ? by!.ability.id : '', after, picks: swaps.length ? [swaps[0]] : ['keep', 'again'], rng: before.rng, end: s.rng };
+    if (swaps.length) return this.keepRoll(0);
     s.phase = 'choose';
-    const options = ['Keep the roll', 'Roll again'];
-    s.choose = { player: s.current, of: 'option', uids: [], cards: [], options, min: 1, max: 1, effect: { k: 'chooseOne', options: options.map((label) => ({ label, then: [] })) }, ctx: { side: s.current, as: 'ability', from: by.card } };
+    const [keep, more] = by === can.stick ? ['Keep it', 'Draw again'] : ['Keep the roll', 'Roll again'];
+    const options = [keep, more];
+    s.choose = { player: s.current, of: 'option', uids: [], cards: [], options, min: 1, max: 1, effect: { k: 'chooseOne', options: options.map((label) => ({ label, then: [] })) }, ctx: { side: s.current, as: 'ability', from: by!.card } };
   }
 
-  /** The current player's ability that can roll this job's dice again, if it has one it hasn't used this turn. */
-  private rerollFor(job: Job): HeldAbility | undefined {
+  /**
+   * While a job runs in run(): the d6s the current player rolls for it, in order. `swap`: the kept die is `n`, in place of the
+   * one at `at`. Never kept between actions, so it isn't part of the state.
+   */
+  private d6s: { seen: number[]; swap?: { at: number; n: number }; shown?: true } | null = null;
+
+  /** Dice for an attack or a card: their d6s are noted for the kept die, which may take one's place. */
+  private noted(faces: number[], die: Die, who: Side): number[] {
+    const d = this.d6s;
+    if (!d || who !== this.state.current || (die !== 'd6' && die !== '2d6')) return faces;
+    return faces.map((f) => {
+      const n = d.swap?.at === d.seen.length ? d.swap.n : f;
+      d.seen.push(n);
+      return n;
+    });
+  }
+
+  /** Logs a roll for the screen, and remembers it as its player's last die (for the Tanuki Die). `after`: what's on its faces now, when that's not what was rolled. */
+  private show(entry: LogEntry, after?: LastDie) {
+    const d = this.d6s;
+    for (const r of entry.rolls ?? []) {
+      this.state.players[r.who].lastDie = after ?? {
+        die: r.die === '2d6' ? 'd6' : r.die,
+        ...(r.conditions ? { conditions: r.conditions } : {}),
+        ...(r.elements ? { elements: r.elements } : {}),
+        ...(r.amounts ? { [r.look === 'kitsune' ? 'twoFaced' : 'amounts']: r.amounts } : {}),
+      };
+      if (!d?.swap || d.shown || r.who !== this.state.current) continue;
+      const at = r.faces.length - (d.seen.length - d.swap.at);
+      if (d.seen.length > d.swap.at && at >= 0) {
+        r.kept = at;
+        d.shown = true;
+      }
+    }
+    this.state.log.push(entry);
+  }
+
+  /** What the current player is rolling for in this job, if it's their attack or card. */
+  private rollsFor(job: Job): 'attack' | 'card' | null {
+    const as = job.t === 'attack' ? 'attack' : job.t === 'effects' && job.ctx.side === this.state.current ? job.ctx.as : undefined;
+    return as === 'attack' || as === 'move' ? 'attack' : as === 'card' ? 'card' : null;
+  }
+
+  /** The current player's abilities that can roll this job's dice again, or draw its omikuji again: the first of each it hasn't used this turn. */
+  private rerollFor(job: Job): { dice?: HeldAbility; stick?: HeldAbility } {
     const s = this.state;
     const me = s.players[s.current];
     const as = job.t === 'attack' ? 'attack' : job.t === 'effects' && job.ctx.side === s.current ? job.ctx.as : undefined;
-    const what = as === 'attack' || as === 'move' ? 'attack' : as === 'card' ? 'card' : null;
-    if (!what) return undefined;
-    for (const a of this.inPlay(s.current).flatMap((ip) => this.abilitiesOf(ip))) {
-      if (!me.rerolled.includes(a.ability.id) && a.ability.effects.some((e) => e.k === 'reroll' && e.for === what && (what === 'card' || !e.element || (!!me.active && this.is(me.active, e.element))))) return a;
-    }
-    return undefined;
+    const what = this.rollsFor(job);
+    if (!as) return {};
+    const free = this.inPlay(s.current).flatMap((ip) => this.abilitiesOf(ip)).filter((a) => !me.rerolled.includes(a.ability.id));
+    return {
+      dice: what ? free.find((a) => a.ability.effects.some((e) => e.k === 'reroll' && e.for === what && (what === 'card' || !e.element || (!!me.active && this.is(me.active, e.element))))) : undefined,
+      stick: free.find((a) => a.ability.effects.some((e) => e.k === 'redraw')),
+    };
   }
 
-  /** The answer to a `reroll` choice. */
-  private keepRoll(keep: boolean) {
+  private useKept(p: PlayerState) {
+    delete p.kept;
+    delete p.keptReady;
+  }
+
+  /** The answer to a choice about dice just rolled (BattleState.again). */
+  private keepRoll(option: number) {
     const s = this.state;
-    const { job, ability, after } = s.again!;
+    const { job, ability, after, picks = ['keep', 'again'], rng, end } = s.again!;
+    const pick = picks[option];
     s.again = null;
-    if (keep) {
-      Object.assign(s, after);
+    if (pick === 'keep') {
+      Object.assign(s, after, { omikuji: after.omikuji, candle: after.candle });
+      return;
+    }
+    if (pick !== 'again') {
+      const me = s.players[s.current];
+      const n = me.kept!;
+      this.useKept(me);
+      this.log(en`${me.name} uses the kept ${n} in place of the ${pick.face}.`);
+      // The same dice again, except that one; anything rolled after them is new.
+      s.replay = { end: end!, next: s.rng };
+      s.rng = rng!;
+      this.d6s = { seen: [], swap: { at: pick.at, n } };
+      this.doJob(job);
+      this.d6s = null;
+      if (s.replay) {
+        s.rng = s.replay.next;
+        delete s.replay;
+      }
       return;
     }
     s.players[s.current].rerolled.push(ability);
-    this.log(en`${s.players[s.current].name} rolls the dice again (${ability}).`);
+    if (this.redraws(ability)) {
+      this.log(en`${s.players[s.current].name} puts the stick back and draws again (${ability}).`);
+      // The box is as it was before the draw: shaken, another stick can come out.
+      this.shakeBox();
+    } else this.log(en`${s.players[s.current].name} rolls the dice again (${ability}).`);
     this.queue(job);
+  }
+
+  /** Is this the name of an ability in play that draws omikuji again (and not dice)? */
+  private redraws(ability: string): boolean {
+    return this.inPlay(this.state.current).some((ip) => this.abilitiesOf(ip).some((a) => a.ability.id === ability && a.ability.effects.some((e) => e.k === 'redraw')));
   }
 
   private doJob(job: Job) {
@@ -1463,6 +1619,8 @@ export class Battle {
         return shuffle(s, s.players[job.side].deck);
       case 'endTurn':
         return this.endTurn();
+      case 'candle':
+        return this.burnCandle();
       case 'checkup':
         return this.checkup(s.current, job.hurt);
       case 'startTurn':
@@ -1486,6 +1644,51 @@ export class Battle {
         return then(Array.from({ length: this.count(ctx.side, e.count, ctx.self, ctx.target) }, () => e.then).flat());
       case 'eachRoll':
         return then(this.rollEach(e, ctx.side, ctx.self, ctx.attack));
+      case 'omikuji':
+        return then(e.by[this.drawOmikuji(ctx.side, ctx.self)]);
+      case 'pushLuck':
+        return this.pushLuck(e, ctx);
+      case 'chinchirorin':
+        return this.chinchirorin(e, ctx);
+      case 'twoFaced':
+        return this.rollTwoFaced(e, ctx);
+      case 'bank':
+        this.state.done.luck = e.n;
+        if (e.turned) {
+          const { faces, face } = e.turned;
+          this.show({ text: en`The Kitsune Die is turned over: ${faces[face - 1]} on top.`, rolls: [{ who: ctx.side, die: 'd6', faces: [face], amounts: faces, look: 'kitsune', turned: true }] });
+        }
+        return;
+      case 'candle': {
+        const s = this.state;
+        if (s.candle) return this.log(en`The Candle Die is still burning.`);
+        s.candle = { die: 'd12', n: e.n, lit: s.turn };
+        return this.log(en`🕯 The Candle Die is lit.`);
+      }
+      case 'keepDie': {
+        // Not one of the dice the kept die could replace.
+        const [n] = rollFaces(this.state, 'd6');
+        this.useKept(this.state.players[ctx.side]);
+        this.state.players[ctx.side].kept = n;
+        return this.show({ text: en`🎲 ${this.state.players[ctx.side].name} keeps a ${n}.`, rolls: [{ who: ctx.side, die: 'd6', faces: [n], look: 'kept' }] });
+      }
+      case 'peekOmikuji': {
+        const box = this.omikujiBox();
+        box.known[ctx.side] = true;
+        this.log(en`The next stick in the box is a ${FORTUNES[box.sticks.at(-1)!]}.`, ctx.side);
+        return this.ask({ k: 'chooseOne', options: [{ label: 'Leave it', then: [] }, { label: 'Shake the box', then: [{ k: 'shakeOmikuji' }] }] }, ctx);
+      }
+      case 'shakeOmikuji':
+        this.shakeBox();
+        return this.log(en`${this.state.players[ctx.side].name} shakes the omikuji box.`);
+      case 'countOmikuji': {
+        const { sticks } = this.omikujiBox();
+        const bad = sticks.filter((f) => f === 0).length;
+        return this.log(e.what === 'sticks' ? en`Sticks left in the omikuji box: ${sticks.length}.` : en`Misfortunes left in the omikuji box: ${bad}.`, ctx.side);
+      }
+      case 'tieOmikuji':
+        this.state.players[ctx.side].tied = true;
+        return this.log(en`${this.state.players[ctx.side].name}'s next Misfortune this turn won't count.`);
       // Only about when it can be used.
       case 'needs':
         return;
@@ -1588,7 +1791,7 @@ export class Battle {
     if (picks.length < c.min || picks.length > c.max) throw new BattleError(c.min === c.max ? en`Pick ${c.max}.` : en`Pick ${c.min} to ${c.max}.`);
     s.choose = null;
     s.phase = 'play';
-    if (s.again) return this.keepRoll(picks[0] === 0);
+    if (s.again) return this.keepRoll(picks[0]);
     if (c.ctx.randomAttack) return this.queue({ t: 'attack', attack: c.ctx.randomAttack, target: picks[0] });
     if (c.effect.k === 'chooseOne') this.queue({ t: 'effects', effects: c.effect.options[picks[0]].then, ctx: c.ctx });
     else this.picked(c.effect, c.ctx, picks, c.cards);
@@ -1760,7 +1963,10 @@ export class Battle {
     }
     const p = s.players[side];
     Object.assign(p, { supplyUsed: false, retreated: false, boostAll: 0, boostNamed: [], morePoints: [], retreatDiscount: 0, abilityUsed: [], abilityUsedFrom: [], rerolled: [], ki: null });
-    for (const x of s.players) delete x.sureRoll;
+    for (const x of s.players) {
+      delete x.sureRoll;
+      delete x.tied;
+    }
     this.log(en`— Turn ${s.turn}: ${p.name} —`);
     this.draw(side, 1, true);
     if (s.turn === 1) {
@@ -1804,6 +2010,7 @@ export class Battle {
       ...fire(now, 'turnEnd'),
       ...([0, 1] as Side[]).flatMap((side) => (side === now ? fire(side, 'anyTurnEnd') : fire(side, 'anyTurnEnd', 'foeTurnEnd'))),
       ...realmEnd,
+      ...(s.candle && s.candle.lit < s.turn ? [{ t: 'candle' } as const] : []),
       { t: 'checkup', hurt: this.damageInPlay() },
       // The conditions first, then what abilities do at the checkup.
       ...atCheckup,
@@ -1811,6 +2018,29 @@ export class Battle {
       { t: 'knockOuts' },
       { t: 'startTurn', side: other(now) },
     );
+  }
+
+  /** The player whose turn ends rolls the Candle Die: on a 1 it goes out and burns their Active; otherwise the next smaller die, down to a d4. */
+  private burnCandle() {
+    const s = this.state;
+    const c = s.candle;
+    if (!c) return;
+    const who = s.current;
+    const [n] = rollFaces(s, c.die);
+    const out = n === 1;
+    this.show({ text: en`🕯 Candle Die, ${c.die}: ${n}.`, rolls: [{ who, die: c.die, faces: [n], min: 2, max: DIE_RANGE[c.die][1], ok: !out, look: 'candle' }] });
+    if (!out) {
+      const sizes: Die[] = ['d12', 'd10', 'd8', 'd6', 'd4'];
+      c.die = sizes[Math.min(sizes.indexOf(c.die) + 1, sizes.length - 1)];
+      return;
+    }
+    delete s.candle;
+    const ip = s.players[who].active;
+    if (!ip) return this.log(en`The last candle goes out.`);
+    const { name } = this.yokaiOf(ip);
+    if (this.alwaysOn(ip, 'candleProof').length) return this.log(en`The last candle goes out, but ${name} isn't afraid of the dark.`);
+    ip.damage += c.n;
+    this.log(en`The last candle goes out: ${name} takes ${c.n} damage.`);
   }
 
   /** The spots whose time is up this turn: what happens to whoever is there. */
@@ -1931,7 +2161,7 @@ export class Battle {
     const a = me.active!;
     let atk = this.attacksOf(a)[index];
     const name = this.yokaiOf(a).name;
-    const copies = copying(atk);
+    const copier = copying(atk);
     const randomCopy = atk.effects.some((e) => e.k === 'copyRandomAttack');
     const fizzle = () => this.queue({ t: 'beat', beat: 'hit' }, { t: 'knockOuts' }, { t: 'endTurn' });
     this.startDoing();
@@ -1960,7 +2190,7 @@ export class Battle {
         }
         target ??= pick.uids[0];
       }
-    } else if (copies) {
+    } else if (copier) {
       const list = this.copyable(atk)!;
       const from = copy && list.find((x) => x.uid === copy.uid && x.index === copy.index);
       const row = from && this.rowsOf(this.anyone(from.uid)!)[from.index];
@@ -1972,7 +2202,7 @@ export class Battle {
         return fizzle();
       }
       this.log(en`${name} uses ${atk.name}, copying ${copied.name}.`);
-      if (!copies.copy.free && !canPay(this.kiOf(a), copied.cost)) {
+      if (!copier.copy.free && !canPay(this.kiOf(a), copied.cost)) {
         this.log(en`It doesn't have the ki for that attack, so nothing happens.`);
         return fizzle();
       }
@@ -1992,7 +2222,7 @@ export class Battle {
         return fizzle();
       }
     }
-    if (copies?.roll && !this.roll(copies.roll, en`The attack works`)) {
+    if (copier?.roll && !this.roll(copier.roll, en`The attack works`)) {
       this.log(en`The attack does nothing.`);
       return fizzle();
     }
@@ -2045,6 +2275,13 @@ export class Battle {
           case 'eachRoll':
             run(this.rollEach(e, side, A.uid, atk.id));
             break;
+          case 'omikuji':
+            run(e.by[this.drawOmikuji(side, A.uid)]);
+            break;
+          case 'pushedDamage':
+            if (s.done.luck === undefined || s.done.luck === null) ctx.nothing = true;
+            else ctx.damage = s.done.luck;
+            break;
           case 'contest': {
             const won = this.contest(side, e.die);
             run(won > 0 ? e.then : won < 0 ? (e.else ?? []) : []);
@@ -2074,6 +2311,15 @@ export class Battle {
             if (e.min !== undefined && hits >= e.min) run(e.then ?? []);
             break;
           }
+          case 'weightedDie':
+            ctx.damage = this.rollWeighted(A, atk.id, e, side);
+            break;
+          case 'daruma':
+            if (this.rollDaruma(A, atk.id, e, side)) ctx.damage += e.n;
+            break;
+          case 'tanukiDie':
+            run(this.rollTanuki(e, side));
+            break;
           case 'rollUntilFail': {
             let hits = 0;
             while (hits < 50 && this.roll(e.roll, en`+${e.per}`)) hits++;
@@ -2087,7 +2333,7 @@ export class Battle {
             break;
           }
           case 'allRoll':
-            if (this.rollTogether(e.roll, e.dice, en`+${e.n}`) === e.dice) ctx.damage += e.n;
+            if (this.rollTogether(e.roll, e.dice, en`+${e.n}`, (hits) => hits + 1 === e.dice) === e.dice) ctx.damage += e.n;
             break;
           case 'randomHits':
             for (let i = 0, hits = e.times + this.moreHits(A, atk.id); i < hits; i++) {
@@ -2298,8 +2544,8 @@ export class Battle {
       case 'doom': {
         const foe = opp.active;
         if (!foe) break;
-        const face = rollFaces(this.state, e.die).reduce((a, b) => a + b, 0);
-        this.state.log.push({ text: en`🎲 Doom ${e.die}: ${face}.`, rolls: [{ who: side, die: e.die, faces: [face], what: en`Doom` }] });
+        const face = this.noted(rollFaces(this.state, e.die), e.die, side).reduce((a, b) => a + b, 0);
+        this.show({ text: en`🎲 Doom ${e.die}: ${face}.`, rolls: [{ who: side, die: e.die, faces: [face], what: en`Doom` }] });
         foe.doom = { left: face, n: e.n, die: e.die };
         this.log(en`A Doom die showing ${face} sits on ${this.yokaiOf(foe).name}.`);
         break;
@@ -2670,6 +2916,11 @@ export class Battle {
       case 'returnNewestClear':
         if (D?.clears.length) {
           const id = D.clears.pop()!;
+          // Its Weighted Die or Daruma Die goes with it: put on again, it starts over.
+          for (const a of (this.def(id) as ClearDef).attacks) {
+            delete D.weighted?.[a.id];
+            delete D.eyes?.[a.id];
+          }
           opp.hand.push(id);
           this.log(en`${this.yokaiOf(D).name}'s newest Clear card goes to ${opp.name}'s hand.`);
         }
@@ -3055,7 +3306,9 @@ export class Battle {
       }
       case 'borrowSupply': {
         const owner = s.players[other(side)];
-        const cards = owner[e.zone].map((id, i) => [id, i] as const).filter(([id]) => this.def(id).kind === 'supply');
+        // Never a copy of the card doing the looking ("a random Supply card that's not …"): it would go round for ever.
+        const own = ctx.from === undefined ? undefined : this.def(ctx.from).name;
+        const cards = owner[e.zone].map((id, i) => [id, i] as const).filter(([id]) => this.def(id).kind === 'supply' && this.def(id).name !== own);
         if (!cards.length) {
           this.log(en`No Supply card to use.`);
           break;
@@ -3084,15 +3337,15 @@ export class Battle {
           this.log(en`The Supply has no usable target.`);
           break;
         }
-        const ctx = { side, as: 'card' as const, from: id };
+        const borrowed = { side, as: 'card' as const, from: id };
         if (check.targets && check.targets.length > 1) {
           this.queue({
             t: 'effects',
             effects: [{ k: 'choose', pick: { of: 'yokai', group: { side: check.side === undefined || check.side === side ? 'mine' : 'theirs' }, uids: check.targets }, then: d.effects }],
-            ctx,
+            ctx: borrowed,
           });
         } else {
-          this.queue({ t: 'effects', effects: d.effects, ctx: { ...ctx, ...(check.targets ? { target: check.targets[0] } : {}) } });
+          this.queue({ t: 'effects', effects: d.effects, ctx: { ...borrowed, ...(check.targets ? { target: check.targets[0] } : {}) } });
         }
         break;
       }
@@ -3189,7 +3442,7 @@ export class Battle {
         break;
       }
       case 'rollDiscardKi':
-        if (this.rollTogether(e.roll, e.dice, en`Success`) === e.dice && opp.active) this.loseKi(opp, opp.active);
+        if (this.rollTogether(e.roll, e.dice, en`Success`, (hits) => hits + 1 === e.dice) === e.dice && opp.active) this.loseKi(opp, opp.active);
         break;
       case 'spinHands': {
         const at = randInt(s, me.hand.length + opp.hand.length);
@@ -3713,7 +3966,7 @@ export class Battle {
     const dice = typeof e.dice === 'number' ? e.dice + (by ? this.moreDice(by, attack!) : 0) : this.count(side, e.dice, self);
     let hits = 0;
     if (e.until) while (hits < 50 && this.roll(e.roll, en`Success`)) hits++;
-    else if (dice > 0) hits = this.rollTogether(e.roll, dice, en`Success`);
+    else if (dice > 0) hits = this.rollTogether(e.roll, dice, en`Success`, (n) => !!e.then?.length || (!!e.by?.[n + 1]?.length && JSON.stringify(e.by[n + 1]) !== JSON.stringify(e.by[n])));
     return [...times(e.then ?? [], hits), ...(e.by?.[hits] ?? [])];
   }
 
@@ -3772,7 +4025,7 @@ export class Battle {
     let faces = rollFaces(this.state, r.die);
     if (p.sureRoll) for (let i = 0; i < 500 && !ok(faces); i++) faces = rollFaces(this.state, r.die);
     delete p.sureRoll;
-    return faces;
+    return this.noted(faces, r.die, who);
   }
 
   /** Rolls and logs; true on a success. `plain`: a condition's roll, which `sureRoll` isn't for. */
@@ -3781,7 +4034,7 @@ export class Battle {
     const n = faces.reduce((a, b) => a + b, 0);
     const ok = n >= r.min && n <= r.max;
     const result = ok ? what : en`no`;
-    this.state.log.push({
+    this.show({
       text: en`🎲 ${r.die}: ${n} (needs ${rollText(r).replace(r.die + ' ', '')}) → ${result}.`,
       rolls: [{ who, die: r.die, faces, min: r.min, max: r.max, ok, what, ...(checkup ? { checkup } : {}) }],
     });
@@ -3803,9 +4056,9 @@ export class Battle {
     const band = e.bands.find((x) => n >= x.roll.min && n <= x.roll.max);
     const ok = !!band && !bad(band);
     const result = ok ? en`Success` : en`no`;
-    this.state.log.push({
+    this.show({
       text: en`🎲 ${e.die}: ${n} (needs ${rollText(want).replace(e.die + ' ', '')}) → ${result}.`,
-      rolls: [{ who, die: e.die, faces, min: want.min, max: want.max, ok, what: en`Success` }],
+      rolls: [{ who, die: e.die, faces, min: want.min, max: want.max, ok, what: en`Success`, bands: good.map((x) => ({ min: x.roll.min, max: x.roll.max })) }],
     });
     return band?.then ?? [];
   }
@@ -3817,9 +4070,9 @@ export class Battle {
    */
   /** Both players roll `die`: 1 if `side` rolled higher, -1 if the other did, 0 on a tie. */
   private contest(side: Side, die: Die): number {
-    const [mine, theirs] = [side, other(side)].map(() => rollFaces(this.state, die).reduce((a, b) => a + b, 0));
+    const [mine, theirs] = [side, other(side)].map((x) => this.noted(rollFaces(this.state, die), die, x).reduce((a, b) => a + b, 0));
     const names = [side, other(side)].map((x) => this.state.players[x].name);
-    this.state.log.push({
+    this.show({
       text: en`🎲 ${die}: ${names[0]} ${mine}, ${names[1]} ${theirs}.`,
       rolls: [{ who: side, die, faces: [mine], contest: true }, { who: other(side), die, faces: [theirs], contest: true }],
     });
@@ -3838,8 +4091,190 @@ export class Battle {
     if (!shape) throw new BattleError(en`An Element Die needs 4, 6, 8, 10, 12 or 20 faces, not ${elements.length}.`);
     const face = 1 + randInt(this.state, elements.length);
     const element = elements[face - 1];
-    this.state.log.push({ text: en`🎲 Element Die: ${element}.`, rolls: [{ who, die: shape, faces: [face], elements, what: element }] });
+    this.show({ text: en`🎲 Element Die: ${element}.`, rolls: [{ who, die: shape, faces: [face], elements, what: element }] });
     return element;
+  }
+
+  /** The numbers on this attack's Weighted Die now (InPlay.weighted), face 1 first. */
+  weightedFaces(ip: InPlay, attack: string, e: Extract<Effect, { k: 'weightedDie' }>): number[] {
+    return ip.weighted?.[attack] ?? Array<number>(DIE_RANGE[e.die][1]).fill(e.start);
+  }
+
+  /**
+   * Rolls a yokai's Weighted Die: the number it lands on. That face then goes up and the opposite one down
+   * (opposite faces add up to the number of faces + 1, as on the 3D die). No success or miss, so `sureRoll` isn't for it.
+   */
+  private rollWeighted(ip: InPlay, attack: string, e: Extract<Effect, { k: 'weightedDie' }>, who: Side): number {
+    const amounts = this.weightedFaces(ip, attack, e);
+    const at = randInt(this.state, amounts.length);
+    const across = amounts.length - 1 - at;
+    const next = [...amounts];
+    next[at] += e.step;
+    next[across] = Math.max(0, next[across] - e.step);
+    (ip.weighted ??= {})[attack] = next;
+    this.show({ text: en`🎲 Weighted Die: ${amounts[at]}.`, rolls: [{ who, die: e.die, faces: [at + 1], amounts, what: String(amounts[at]) }] }, { die: e.die, amounts: next });
+    this.log(en`Weighted Die: that face is now ${next[at]}, and the opposite face ${next[across]}.`);
+    return amounts[at];
+  }
+
+  /** A yokai's Daruma Die: is it a success? A miss paints an eye; with both painted it's sure, without a roll. A success wipes them. */
+  private rollDaruma(ip: InPlay, attack: string, e: Extract<Effect, { k: 'daruma' }>, who: Side): boolean {
+    const painted = ip.eyes?.[attack] ?? 0;
+    const eyes = (n: number) => ((ip.eyes ??= {})[attack] = n);
+    if (painted >= 2) {
+      eyes(0);
+      const top = DIE_RANGE[e.roll.die][1];
+      this.show({ text: en`🎲 Daruma Die: both eyes are painted, so it can't miss.`, rolls: [{ who, die: e.roll.die, faces: [top], look: 'daruma', eyes: 2, sure: true, ok: true }] });
+      return true;
+    }
+    const faces = this.faces(e.roll, who);
+    const n = faces.reduce((a, b) => a + b, 0);
+    const ok = n >= e.roll.min && n <= e.roll.max;
+    const now = eyes(ok ? 0 : painted + 1);
+    this.show({
+      text: ok ? en`🎲 Daruma Die: ${n}. It hits, and its eyes are blank again.` : now === 2 ? en`🎲 Daruma Die: ${n}. Its second eye is painted: the next one can't miss.` : en`🎲 Daruma Die: ${n}. One of its eyes is painted.`,
+      rolls: [{ who, die: e.roll.die, faces, min: e.roll.min, max: e.roll.max, ok, look: 'daruma', eyes: now }],
+    });
+    return ok;
+  }
+
+  /** The Tanuki Die as the opponent's last die: rolls it, and says what it does for the attack. */
+  private rollTanuki(e: Extract<Effect, { k: 'tanukiDie' }>, who: Side): Effect[] {
+    const as = this.state.players[other(who)].lastDie ?? { die: 'd6' as Die };
+    const top = DIE_RANGE[as.die][1];
+    const special = as.conditions ?? as.elements ?? as.amounts ?? as.twoFaced;
+    if (!special) {
+      const faces = this.faces({ die: as.die, min: top, max: top }, who);
+      const ok = faces[0] === top;
+      this.show({ text: en`🎲 Tanuki Die, as a ${as.die}: ${faces[0]} (needs ${top}).`, rolls: [{ who, die: as.die, faces, min: top, max: top, ok, look: 'tanuki' }] });
+      return ok ? [{ k: 'bonus', n: e.per * top }] : [];
+    }
+    const face = 1 + randInt(this.state, special.length);
+    const got = special[face - 1];
+    const what = as.conditions ? title(got as Condition) : String(got);
+    const amounts = as.amounts ?? as.twoFaced;
+    this.show(
+      { text: en`🎲 Tanuki Die, as the opponent's last die: ${what}.`, rolls: [{ who, die: as.die, faces: [face], look: 'tanuki', what, ...(as.conditions ? { conditions: as.conditions } : as.elements ? { elements: as.elements } : { amounts }) }] },
+      as,
+    );
+    if (as.conditions) return [{ k: 'condition', c: got as Condition }];
+    if (as.elements) return [{ k: 'attachKiSelf', element: got as string }];
+    const n: Effect = { k: 'bonus', n: got as number };
+    const under = as.twoFaced?.[special.length - face];
+    return under ? [n, { k: 'healSelf', n: under }] : [n];
+  }
+
+  /** The Kitsune Die: it lands, then its player may turn it upside down. */
+  private rollTwoFaced({ faces }: Extract<Effect, { k: 'twoFaced' }>, ctx: EffectContext) {
+    const face = 1 + randInt(this.state, faces.length);
+    const under = faces.length + 1 - face;
+    const [top, bottom] = [faces[face - 1], faces[under - 1]];
+    this.show({ text: en`🎲 Kitsune Die: ${top} on top, ${bottom} underneath.`, rolls: [{ who: ctx.side, die: 'd6', faces: [face], amounts: faces, look: 'kitsune' }] });
+    const heal = (n: number): Effect[] => (n ? [{ k: 'healSelf', n }] : []);
+    const keep: Effect[] = [{ k: 'bank', n: top }, ...heal(bottom)];
+    const turn: Effect[] = [{ k: 'bank', n: bottom, turned: { faces, face: under } }, ...heal(top)];
+    // With nothing to heal, the bigger number goes on top without asking.
+    if (top === bottom || !this.anyone(ctx.self)?.damage) return this.queue({ t: 'effects', effects: bottom > top ? turn : keep, ctx });
+    this.ask({ k: 'chooseOne', options: [
+      { label: en`Leave it: ${top} damage, heal ${bottom}`, then: keep },
+      { label: en`Turn it over: ${bottom} damage, heal ${top}`, then: turn },
+    ] }, ctx);
+  }
+
+  /** One roll of Chinchirorin. The player stops, rolls again, or puts their kept die in place of one of the three. */
+  private chinchirorin(e: Extract<Effect, { k: 'chinchirorin' }>, ctx: EffectContext) {
+    const me = this.state.players[ctx.side];
+    const { dice: put, at, ...plain } = e;
+    const dice = put ?? Array.from({ length: 3 }, () => rollFaces(this.state, 'd6')[0]);
+    const { hand, n } = handOf(dice, e);
+    if (put) {
+      this.log(en`${me.name} uses the kept ${put[at!]}.`);
+      this.useKept(me);
+    }
+    this.show({
+      text: hand === 'none' ? en`🎲 Chinchirorin: ${dice.join('-')}, no hand.` : hand === '123' ? en`🎲 Chinchirorin: 1-2-3, bad luck!` : en`🎲 Chinchirorin: ${dice.join('-')}, worth ${n} damage.`,
+      rolls: [{ who: ctx.side, die: 'd6', faces: dice, look: 'chinchirorin', hand, worth: n, ...(put ? { kept: at } : {}) }],
+    });
+    const rolled = (e.rolled ?? 0) + 1;
+    const end: Effect[] = hand === '123' ? [{ k: 'bank', n: null }, { k: 'selfDamage', n: e.hurt }] : [{ k: 'bank', n: n || null }];
+    const more = !put && hand !== '123' && n < e.big && rolled < e.rolls;
+    const roll: Effect[] = [{ ...plain, rolled }];
+    const kept = put ? undefined : me.kept;
+    const swaps = kept === undefined ? [] : [...new Set(dice)].flatMap((face) => {
+      const i = dice.indexOf(face);
+      const swapped = dice.map((d, j) => (j === i ? kept : d));
+      return handOf(swapped, e).n > n ? [{ label: en`Use the kept ${kept} in place of the ${face}: ${handOf(swapped, e).n} damage`, then: [{ ...plain, rolled, dice: swapped, at: i }] as Effect[] }] : [];
+    });
+    const options = [
+      // With no hand and a roll left, there's nothing to stop for.
+      ...(n || !more ? [{ label: n ? en`Stop: ${n} damage` : 'Stop', then: end }] : []),
+      ...(more ? [{ label: en`Roll again (${e.rolls - rolled} left)`, then: roll }] : []),
+      ...swaps,
+    ];
+    // The kept die is one more choice when there's a choice anyway. Otherwise only if it's ready; after the last roll it
+    // makes the best hand it can by itself.
+    const plainOptions = options.length - swaps.length;
+    if (plainOptions === 1 && swaps.length) {
+      if (!me.keptReady) options.splice(1);
+      else if (!more) return this.queue({ t: 'effects', effects: swaps.reduce((x, y) => (handOf((y.then[0] as typeof e).dice!, e).n > handOf((x.then[0] as typeof e).dice!, e).n ? y : x)).then, ctx });
+    }
+    if (options.length === 1) return this.queue({ t: 'effects', effects: options[0].then, ctx });
+    this.ask({ k: 'chooseOne', options }, ctx);
+  }
+
+  /** The omikuji box, filled in secret when it's needed. */
+  private omikujiBox(): NonNullable<BattleState['omikuji']> {
+    const s = this.state;
+    return (s.omikuji ??= { sticks: fillBox(s), out: [0, 0, 0], known: [false, false] });
+  }
+
+  /** The sticks left in the box change order: nobody knows the next one any more. */
+  private shakeBox() {
+    const box = this.omikujiBox();
+    shuffle(this.state, box.sticks);
+    box.known = [false, false];
+  }
+
+  /** `who` draws a stick, for their yokai `self` if it's an attack or ability: the fortune that counts. It stays out until the box is empty. */
+  private drawOmikuji(who: Side, self?: number): Fortune {
+    const s = this.state;
+    const p = s.players[who];
+    const box = this.omikujiBox();
+    const fortune = box.sticks.pop()!;
+    box.out[fortune]++;
+    box.known = [false, false];
+    if (!box.sticks.length) delete s.omikuji;
+    const ip = self === undefined ? undefined : this.find(who, self);
+    const charm = ip?.gear.find((id) => (this.def(id) as TrainerDef).effects.some((e) => e.k === 'luckyCharm'));
+    const saved = fortune !== 0 ? undefined : p.tied ? 'tied' : charm ? 'charm' : undefined;
+    s.log.push({ text: en`🎋 ${p.name} draws an omikuji: ${FORTUNES[fortune]}.`, omikuji: { who, fortune, ...(saved ? { saved } : {}) } });
+    if (!s.omikuji) this.log(en`That was the last stick: the omikuji box is filled again.`);
+    if (saved === 'tied') {
+      delete p.tied;
+      this.log(en`The Misfortune is tied to the pine, and ${p.name} draws again.`);
+      return this.drawOmikuji(who, self);
+    }
+    if (saved === 'charm') {
+      this.log(en`${this.def(charm!).name} turns the Misfortune into a Blessing.`);
+      this.dropGear(p, ip!, charm);
+      return 1;
+    }
+    if (fortune === 0) p.misfortunes = { turn: s.turn, n: (p.misfortunes?.turn === s.turn ? p.misfortunes.n : 0) + 1 };
+    return fortune;
+  }
+
+  /** One more stick (effect pushLuck): a Misfortune loses it all; otherwise the player goes on or stops. */
+  private pushLuck(e: Extract<Effect, { k: 'pushLuck' }>, ctx: EffectContext) {
+    const { done } = this.state;
+    const fortune = this.drawOmikuji(ctx.side, ctx.self);
+    if (fortune === 0) {
+      done.luck = null;
+      return;
+    }
+    done.luck = (done.luck ?? 0) + (fortune === 2 ? e.great : e.good);
+    const drawn = (e.drawn ?? 0) + 1;
+    if (drawn >= e.max) return;
+    this.ask({ k: 'chooseOne', options: [{ label: en`Stop: ${done.luck} damage`, then: [] }, { label: 'Draw another', then: [{ ...e, drawn }] }] }, ctx);
   }
 
   private rollStatus(who: Side): Condition;
@@ -3852,20 +4287,20 @@ export class Battle {
     const c = conditions[face - 1];
     const other = also ? rollFaces(this.state, also) : null;
     const n = other ? other.reduce((a, b) => a + b, 0) : 0;
-    this.state.log.push({
+    this.show({
       text: other ? en`🎲 Status Die: ${title(c)}, ${also}: ${n}.` : en`🎲 Status Die: ${title(c)}.`,
       rolls: [{ who, die: shape, faces: [face], conditions, what: title(c), ...(other ? { with: { die: also!, faces: other } } : {}) }],
     });
     return other ? [c, n] : c;
   }
 
-  /** Rolls `n` dice at once; returns how many succeeded. One log line, all the dice on it. */
-  private rollTogether(r: Roll, n: number, what: string): number {
+  /** Rolls `n` dice at once; returns how many succeeded. One log line, all the dice on it. `more`: would one more success add anything? */
+  private rollTogether(r: Roll, n: number, what: string, more: (hits: number) => boolean = () => true): number {
     const faces = Array.from({ length: n }, () => this.faces(r, this.state.current).reduce((a, b) => a + b, 0));
     const hits = faces.filter((f) => f >= r.min && f <= r.max).length;
-    this.state.log.push({
+    this.show({
       text: en`🎲 ${n} ${r.die}: ${faces.join(', ')} (each needs ${rollText(r).replace(r.die + ' ', '')}) → ${hits} × ${what}.`,
-      rolls: [{ who: this.state.current, die: r.die, faces, min: r.min, max: r.max, ok: hits > 0, each: true, what }],
+      rolls: [{ who: this.state.current, die: r.die, faces, min: r.min, max: r.max, ok: hits > 0, each: true, ...(more(hits) ? {} : { moot: true }), what }],
     });
     return hits;
   }
@@ -3875,7 +4310,7 @@ export class Battle {
     const faces = Array.from({ length: n }, () => rollFaces(this.state, r.die)[0]);
     const ok = faces.every((f) => f >= r.min && f <= r.max);
     const result = ok ? what : en`no`;
-    this.state.log.push({
+    this.show({
       text: en`🎲 ${n} ${r.die}: ${faces.join(', ')} (all need ${rollText(r).replace(r.die + ' ', '')}) → ${result}.`,
       rolls: [{ who, die: r.die, faces, min: r.min, max: r.max, ok, each: true, what: en`${what}, with all ${n} dice`, checkup }],
     });
@@ -3908,6 +4343,9 @@ export function copying(atk: AttackDef): { copy: Extract<Effect, { k: 'copyAttac
   }
   return null;
 }
+
+/** Does this attack use another one (one you choose, or a random one)? Such an attack can't be copied itself. */
+const copies = (atk: AttackDef): boolean => !!copying(atk) || atk.effects.some((e) => e.k === 'copyRandomAttack');
 
 /** An attack that costs `more` ki of any element; a negative number takes that many Any off its cost. */
 function costing(a: AttackDef, more: number): AttackDef {

@@ -10,8 +10,8 @@
  * swapped for made-up ones, its own deck is shuffled, and the dice are different from the real ones.
  * `npm run battle:test` checks that hidden cards and coming dice don't change what it does.
  */
-import { npcStep, randomDeck, whoActs, type NpcOptions } from './ai';
-import { randInt, shuffle, type Rng } from './dice';
+import { npcStep, readyKept, randomDeck, whoActs, type NpcOptions } from './ai';
+import { guessBox, randInt, shuffle, type Rng } from './dice';
 import { copying, type Battle } from './rules';
 import type { Action, BattleState, InPlay, PlayerState, Side } from './types';
 import { quietly } from './words';
@@ -99,6 +99,18 @@ export function guessed(b: Battle, side: Side, rng: Rng): Battle {
     const cards = places.map((i) => deck[i]).sort();
     shuffle(rng, cards);
     places.forEach((i, j) => (deck[i] = cards[j]));
+    // The omikuji box: only the sticks that came out, and the next one if it has looked.
+    if (x.omikuji) {
+      const { out, known, sticks } = x.omikuji;
+      const next = known[side] ? sticks.at(-1)! : null;
+      const box = guessBox(rng, out);
+      if (next !== null) {
+        const at = box.indexOf(next);
+        if (at >= 0) box.splice(at, 1);
+        box.push(next);
+      }
+      x.omikuji = { ...x.omikuji, sticks: box };
+    }
   };
   hide(s);
   if (s.again) hide(s.again.after);
@@ -319,6 +331,8 @@ function allowed(b: Battle, a: Action, opts: NpcOptions): Action {
 export function think(b: Battle, level: NpcLevel, how: Thinking = {}, opts: NpcOptions = {}): Action {
   const side = whoActs(b);
   if (level === 'simple' || side === null) return npcStep(b, opts);
+  const ready = readyKept(b);
+  if (ready) return ready;
   // The smart checklist, going by what it can see.
   if (level === 'smart' || tooMany(b)) return allowed(b, quietly(() => npcStep(guessed(b, side, ownDice(b)), SMART)), opts);
   const run = search(b, side, how);
@@ -331,7 +345,7 @@ export function think(b: Battle, level: NpcLevel, how: Thinking = {}, opts: NpcO
 /** The same for the screen: it thinks in short bursts, so nothing on it stutters. */
 export async function thinkAlong(b: Battle, level: NpcLevel, how: Thinking = {}, opts: NpcOptions = {}): Promise<Action> {
   const side = whoActs(b);
-  if (level !== 'best' || side === null) return think(b, level, how, opts);
+  if (level !== 'best' || side === null || readyKept(b)) return think(b, level, how, opts);
   if (tooMany(b)) return think(b, 'smart', how, opts);
   const run = search(b, side, how);
   const end = performance.now() + (how.ms ?? Infinity);

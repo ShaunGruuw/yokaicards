@@ -7771,10 +7771,10 @@
     "rarity": "common",
     "element": null,
     "effect": "Roll the Status Die. Both Active yokai are now affected by the condition it lands on.",
-    "artist": "Erdjie Bund",
-    "art": "assets/icons/ui/icon_skill_06festival.png",
+    "artist": null,
+    "art": "code:status-dice",
     "artFit": {
-      "zoom": 0.7,
+      "zoom": 0.75,
       "x": 0.5,
       "y": 0.5
     }
@@ -7788,10 +7788,10 @@
     "rarity": "common",
     "element": null,
     "effect": "Roll the Status Die and a d4. For as many of your opponent's turns as the d4 shows, your Active yokai can't be affected by the condition the Status Die lands on.",
-    "artist": "Erdjie Bund",
-    "art": "assets/icons/ui/icon_skill_03shrine.png",
+    "artist": null,
+    "art": "code:ward-dice",
     "artFit": {
-      "zoom": 0.7,
+      "zoom": 0.64,
       "x": 0.5,
       "y": 0.5
     }
@@ -8975,7 +8975,7 @@
   {
     "id": "jomon-festival",
     "kind": "realm",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 273,
     "name": "Jōmon Festival",
     "rarity": "normal",
@@ -8994,7 +8994,7 @@
   {
     "id": "yayoi-festival",
     "kind": "realm",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 274,
     "name": "Yayoi Festival",
     "rarity": "normal",
@@ -9013,7 +9013,7 @@
   {
     "id": "harvest-festival",
     "kind": "realm",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 275,
     "name": "Harvest Festival",
     "rarity": "normal",
@@ -9032,7 +9032,7 @@
   {
     "id": "kofun-festival",
     "kind": "realm",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 276,
     "name": "Kofun Festival",
     "rarity": "normal",
@@ -9051,7 +9051,7 @@
   {
     "id": "asuka-festival",
     "kind": "realm",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 277,
     "name": "Asuka Festival",
     "rarity": "normal",
@@ -9070,7 +9070,7 @@
   {
     "id": "nara-festival",
     "kind": "realm",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 278,
     "name": "Nara Festival",
     "rarity": "normal",
@@ -9089,7 +9089,7 @@
   {
     "id": "heian-festival",
     "kind": "realm",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 279,
     "name": "Heian Festival",
     "rarity": "normal",
@@ -9108,7 +9108,7 @@
   {
     "id": "kamakura-festival",
     "kind": "realm",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 280,
     "name": "Kamakura Festival",
     "rarity": "normal",
@@ -9127,7 +9127,7 @@
   {
     "id": "muromachi-festival",
     "kind": "realm",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 281,
     "name": "Muromachi Festival",
     "rarity": "normal",
@@ -14936,7 +14936,7 @@
   {
     "id": "clear-fire-bonfire-leap",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 462,
     "name": "Bonfire Leap",
     "rarity": "common",
@@ -14969,7 +14969,7 @@
   {
     "id": "clear-lightning-charged-fur",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 463,
     "name": "Charged Fur",
     "rarity": "common",
@@ -15003,7 +15003,7 @@
   {
     "id": "clear-ice-snow-flurry",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 464,
     "name": "Snow Flurry",
     "rarity": "common",
@@ -15036,7 +15036,7 @@
   {
     "id": "clear-wood-seed-scatter",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 465,
     "name": "Seed Scatter",
     "rarity": "common",
@@ -15070,7 +15070,7 @@
   {
     "id": "clear-water-raindrop",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 466,
     "name": "Raindrop",
     "rarity": "common",
@@ -15103,7 +15103,7 @@
   {
     "id": "clear-earth-stone-lantern",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 467,
     "name": "Stone Lantern",
     "rarity": "common",
@@ -15137,7 +15137,7 @@
   {
     "id": "clear-wind-wind-chime",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 468,
     "name": "Wind Chime",
     "rarity": "common",
@@ -15170,7 +15170,7 @@
   {
     "id": "clear-shadow-goosebumps",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 469,
     "name": "Goosebumps",
     "rarity": "common",
@@ -15204,7 +15204,7 @@
   {
     "id": "clear-light-spark-of-hope",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 470,
     "name": "Spark of Hope",
     "rarity": "common",
@@ -15237,7 +15237,7 @@
   {
     "id": "clear-toxic-toadstool",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 471,
     "name": "Toadstool",
     "rarity": "common",
@@ -15271,7 +15271,7 @@
   {
     "id": "clear-fire-phoenix-feather",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 472,
     "name": "Phoenix Feather",
     "rarity": "normal",
@@ -15305,7 +15305,7 @@
   {
     "id": "clear-lightning-blinding-bolt",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 473,
     "name": "Blinding Bolt",
     "rarity": "normal",
@@ -15338,7 +15338,7 @@
   {
     "id": "clear-ice-hailstorm",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 474,
     "name": "Hailstorm",
     "rarity": "normal",
@@ -15372,7 +15372,7 @@
   {
     "id": "clear-wood-timber-fall",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 475,
     "name": "Timber Fall",
     "rarity": "normal",
@@ -15405,7 +15405,7 @@
   {
     "id": "clear-water-hundred-rivers",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 476,
     "name": "Hundred Rivers",
     "rarity": "normal",
@@ -15439,7 +15439,7 @@
   {
     "id": "clear-earth-earth-dragon",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 477,
     "name": "Earth Dragon",
     "rarity": "normal",
@@ -15472,7 +15472,7 @@
   {
     "id": "clear-wind-high-wind",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 478,
     "name": "High Wind",
     "rarity": "normal",
@@ -15506,7 +15506,7 @@
   {
     "id": "clear-shadow-dark-moon",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 479,
     "name": "Dark Moon",
     "rarity": "normal",
@@ -15539,7 +15539,7 @@
   {
     "id": "clear-light-shooting-star",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 480,
     "name": "Shooting Star",
     "rarity": "normal",
@@ -15573,7 +15573,7 @@
   {
     "id": "clear-toxic-blight",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 481,
     "name": "Blight",
     "rarity": "normal",
@@ -15606,7 +15606,7 @@
   {
     "id": "clear-fire-hot-ash",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 482,
     "name": "Hot Ash",
     "rarity": "common",
@@ -15638,7 +15638,7 @@
   {
     "id": "clear-lightning-distant-rumble",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 483,
     "name": "Distant Rumble",
     "rarity": "common",
@@ -15669,7 +15669,7 @@
   {
     "id": "clear-ice-thin-ice",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 484,
     "name": "Thin Ice",
     "rarity": "common",
@@ -15701,7 +15701,7 @@
   {
     "id": "clear-wood-twig-snap",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 485,
     "name": "Twig Snap",
     "rarity": "common",
@@ -15732,7 +15732,7 @@
   {
     "id": "clear-water-wet-sleeve",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 486,
     "name": "Wet Sleeve",
     "rarity": "common",
@@ -15764,7 +15764,7 @@
   {
     "id": "clear-earth-clod",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 487,
     "name": "Clod",
     "rarity": "common",
@@ -15795,7 +15795,7 @@
   {
     "id": "clear-wind-pinwheel",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 488,
     "name": "Pinwheel",
     "rarity": "common",
@@ -15827,7 +15827,7 @@
   {
     "id": "clear-shadow-dim-lantern",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 489,
     "name": "Dim Lantern",
     "rarity": "common",
@@ -15858,7 +15858,7 @@
   {
     "id": "clear-light-moonbeam",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 490,
     "name": "Moonbeam",
     "rarity": "common",
@@ -15890,7 +15890,7 @@
   {
     "id": "clear-toxic-thorn-prick",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 491,
     "name": "Thorn Prick",
     "rarity": "common",
@@ -15921,7 +15921,7 @@
   {
     "id": "clear-fire-molten-fang",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 492,
     "name": "Molten Fang",
     "rarity": "normal",
@@ -15955,7 +15955,7 @@
   {
     "id": "clear-lightning-azure-thunder",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 493,
     "name": "Azure Thunder",
     "rarity": "normal",
@@ -15988,7 +15988,7 @@
   {
     "id": "clear-ice-deep-freeze",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 494,
     "name": "Deep Freeze",
     "rarity": "normal",
@@ -16022,7 +16022,7 @@
   {
     "id": "clear-wood-giant-camphor",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 495,
     "name": "Giant Camphor",
     "rarity": "normal",
@@ -16055,7 +16055,7 @@
   {
     "id": "clear-water-raging-current",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 496,
     "name": "Raging Current",
     "rarity": "normal",
@@ -16089,7 +16089,7 @@
   {
     "id": "clear-earth-cliff-edge",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 497,
     "name": "Cliff Edge",
     "rarity": "normal",
@@ -16122,7 +16122,7 @@
   {
     "id": "clear-wind-howling-pass",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 498,
     "name": "Howling Pass",
     "rarity": "normal",
@@ -16156,7 +16156,7 @@
   {
     "id": "clear-shadow-soul-lantern",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 499,
     "name": "Soul Lantern",
     "rarity": "normal",
@@ -16189,7 +16189,7 @@
   {
     "id": "clear-light-heavens-gate",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 500,
     "name": "Heaven's Gate",
     "rarity": "normal",
@@ -16223,7 +16223,7 @@
   {
     "id": "clear-toxic-viper-coil",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 501,
     "name": "Viper Coil",
     "rarity": "normal",
@@ -16256,7 +16256,7 @@
   {
     "id": "clear-fire-flare-up",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 502,
     "name": "Flare Up",
     "rarity": "common",
@@ -16289,7 +16289,7 @@
   {
     "id": "clear-lightning-bolt-toss",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 503,
     "name": "Bolt Toss",
     "rarity": "common",
@@ -16321,7 +16321,7 @@
   {
     "id": "clear-ice-winter-sigh",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 504,
     "name": "Winter Sigh",
     "rarity": "common",
@@ -16354,7 +16354,7 @@
   {
     "id": "clear-wood-fern-curl",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 505,
     "name": "Fern Curl",
     "rarity": "common",
@@ -16386,7 +16386,7 @@
   {
     "id": "clear-water-shallow-wave",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 506,
     "name": "Shallow Wave",
     "rarity": "common",
@@ -16419,7 +16419,7 @@
   {
     "id": "clear-earth-earthen-pot",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 507,
     "name": "Earthen Pot",
     "rarity": "common",
@@ -16451,7 +16451,7 @@
   {
     "id": "clear-wind-updraft",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 508,
     "name": "Updraft",
     "rarity": "common",
@@ -16484,7 +16484,7 @@
   {
     "id": "clear-shadow-shadow-step",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 509,
     "name": "Shadow Step",
     "rarity": "common",
@@ -16516,7 +16516,7 @@
   {
     "id": "clear-light-star-dust",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 510,
     "name": "Star Dust",
     "rarity": "common",
@@ -16549,7 +16549,7 @@
   {
     "id": "clear-toxic-swamp-gas",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 511,
     "name": "Swamp Gas",
     "rarity": "common",
@@ -16581,7 +16581,7 @@
   {
     "id": "clear-fire-pyre-dance",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 512,
     "name": "Pyre Dance",
     "rarity": "normal",
@@ -16613,7 +16613,7 @@
   {
     "id": "clear-lightning-roaring-heavens",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 513,
     "name": "Roaring Heavens",
     "rarity": "normal",
@@ -16646,7 +16646,7 @@
   {
     "id": "clear-ice-frozen-lake",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 514,
     "name": "Frozen Lake",
     "rarity": "normal",
@@ -16678,7 +16678,7 @@
   {
     "id": "clear-wood-jungle-coil",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 515,
     "name": "Jungle Coil",
     "rarity": "normal",
@@ -16711,7 +16711,7 @@
   {
     "id": "clear-water-abyss-call",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 516,
     "name": "Abyss Call",
     "rarity": "normal",
@@ -16743,7 +16743,7 @@
   {
     "id": "clear-earth-quarry",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 517,
     "name": "Quarry",
     "rarity": "normal",
@@ -16776,7 +16776,7 @@
   {
     "id": "clear-wind-wind-gods-bag",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 518,
     "name": "Wind God's Bag",
     "rarity": "normal",
@@ -16808,7 +16808,7 @@
   {
     "id": "clear-shadow-cursed-mirror",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 519,
     "name": "Cursed Mirror",
     "rarity": "normal",
@@ -16841,7 +16841,7 @@
   {
     "id": "clear-light-sun-goddesss-ray",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 520,
     "name": "Sun Goddess's Ray",
     "rarity": "normal",
@@ -16873,7 +16873,7 @@
   {
     "id": "clear-toxic-toxic-tide",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 521,
     "name": "Toxic Tide",
     "rarity": "normal",
@@ -16906,7 +16906,7 @@
   {
     "id": "clear-fire-lantern-flicker",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 522,
     "name": "Lantern Flicker",
     "rarity": "common",
@@ -16939,7 +16939,7 @@
   {
     "id": "clear-lightning-thunder-seed",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 523,
     "name": "Thunder Seed",
     "rarity": "common",
@@ -16973,7 +16973,7 @@
   {
     "id": "clear-ice-frost-flower",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 524,
     "name": "Frost Flower",
     "rarity": "common",
@@ -17006,7 +17006,7 @@
   {
     "id": "clear-wood-petal-drift",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 525,
     "name": "Petal Drift",
     "rarity": "common",
@@ -17040,7 +17040,7 @@
   {
     "id": "clear-water-spring-water",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 526,
     "name": "Spring Water",
     "rarity": "common",
@@ -17073,7 +17073,7 @@
   {
     "id": "clear-earth-stepping-stone",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 527,
     "name": "Stepping Stone",
     "rarity": "common",
@@ -17107,7 +17107,7 @@
   {
     "id": "clear-wind-tailwind",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 528,
     "name": "Tailwind",
     "rarity": "common",
@@ -17140,7 +17140,7 @@
   {
     "id": "clear-shadow-hush",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 529,
     "name": "Hush",
     "rarity": "common",
@@ -17174,7 +17174,7 @@
   {
     "id": "clear-light-bright-eyes",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 530,
     "name": "Bright Eyes",
     "rarity": "common",
@@ -17207,7 +17207,7 @@
   {
     "id": "clear-toxic-bitter-tea",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 531,
     "name": "Bitter Tea",
     "rarity": "common",
@@ -17241,7 +17241,7 @@
   {
     "id": "clear-fire-sun-flare",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 532,
     "name": "Sun Flare",
     "rarity": "normal",
@@ -17276,7 +17276,7 @@
   {
     "id": "clear-lightning-judgment-bolt",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 533,
     "name": "Judgment Bolt",
     "rarity": "normal",
@@ -17312,7 +17312,7 @@
   {
     "id": "clear-ice-icicle-rain",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 534,
     "name": "Icicle Rain",
     "rarity": "normal",
@@ -17347,7 +17347,7 @@
   {
     "id": "clear-wood-moonlit-grove",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 535,
     "name": "Moonlit Grove",
     "rarity": "normal",
@@ -17383,7 +17383,7 @@
   {
     "id": "clear-water-sea-gods-hand",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 536,
     "name": "Sea God's Hand",
     "rarity": "normal",
@@ -17418,7 +17418,7 @@
   {
     "id": "clear-earth-standing-stones",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 537,
     "name": "Standing Stones",
     "rarity": "normal",
@@ -17454,7 +17454,7 @@
   {
     "id": "clear-wind-cloud-sweeper",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 538,
     "name": "Cloud Sweeper",
     "rarity": "normal",
@@ -17489,7 +17489,7 @@
   {
     "id": "clear-shadow-black-mist",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 539,
     "name": "Black Mist",
     "rarity": "normal",
@@ -17525,7 +17525,7 @@
   {
     "id": "clear-light-full-moon",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 540,
     "name": "Full Moon",
     "rarity": "normal",
@@ -17560,7 +17560,7 @@
   {
     "id": "clear-toxic-wolfsbane",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 541,
     "name": "Wolfsbane",
     "rarity": "normal",
@@ -17596,7 +17596,7 @@
   {
     "id": "clear-fire-brazier",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 542,
     "name": "Brazier",
     "rarity": "common",
@@ -17628,7 +17628,7 @@
   {
     "id": "clear-lightning-sky-flicker",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 543,
     "name": "Sky Flicker",
     "rarity": "common",
@@ -17661,7 +17661,7 @@
   {
     "id": "clear-ice-ice-shard",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 544,
     "name": "Frost Needle",
     "rarity": "common",
@@ -17693,7 +17693,7 @@
   {
     "id": "clear-wood-sap-drop",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 545,
     "name": "Sap Drop",
     "rarity": "common",
@@ -17726,7 +17726,7 @@
   {
     "id": "clear-water-water-mirror",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 546,
     "name": "Water Mirror",
     "rarity": "common",
@@ -17758,7 +17758,7 @@
   {
     "id": "clear-earth-loam",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 547,
     "name": "Loam",
     "rarity": "common",
@@ -17791,7 +17791,7 @@
   {
     "id": "clear-wind-whisper",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 548,
     "name": "Whisper",
     "rarity": "common",
@@ -17823,7 +17823,7 @@
   {
     "id": "clear-shadow-peeking-eye",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 549,
     "name": "Peeking Eye",
     "rarity": "common",
@@ -17856,7 +17856,7 @@
   {
     "id": "clear-light-daybreak-bell",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 550,
     "name": "Daybreak Bell",
     "rarity": "common",
@@ -17888,7 +17888,7 @@
   {
     "id": "clear-toxic-slime-trail",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 551,
     "name": "Slime Trail",
     "rarity": "common",
@@ -17921,7 +17921,7 @@
   {
     "id": "clear-fire-ashen-storm",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 552,
     "name": "Ashen Storm",
     "rarity": "normal",
@@ -17954,7 +17954,7 @@
   {
     "id": "clear-lightning-storm-beast",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 553,
     "name": "Storm Beast",
     "rarity": "normal",
@@ -17986,7 +17986,7 @@
   {
     "id": "clear-ice-great-snowfall",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 554,
     "name": "Great Snowfall",
     "rarity": "normal",
@@ -18019,7 +18019,7 @@
   {
     "id": "clear-wood-world-tree-bough",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 555,
     "name": "World Tree Bough",
     "rarity": "normal",
@@ -18051,7 +18051,7 @@
   {
     "id": "clear-water-torrent",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 556,
     "name": "Torrent",
     "rarity": "normal",
@@ -18084,7 +18084,7 @@
   {
     "id": "clear-earth-cave-in",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 557,
     "name": "Cave-In",
     "rarity": "normal",
@@ -18116,7 +18116,7 @@
   {
     "id": "clear-wind-falcon-dive",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 558,
     "name": "Falcon Dive",
     "rarity": "normal",
@@ -18149,7 +18149,7 @@
   {
     "id": "clear-shadow-witching-hour",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 559,
     "name": "Witching Hour",
     "rarity": "normal",
@@ -18181,7 +18181,7 @@
   {
     "id": "clear-light-dazzling-wings",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 560,
     "name": "Dazzling Wings",
     "rarity": "normal",
@@ -18214,7 +18214,7 @@
   {
     "id": "clear-toxic-scorpion-tail",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 561,
     "name": "Scorpion Tail",
     "rarity": "normal",
@@ -18246,7 +18246,7 @@
   {
     "id": "clear-fire-singe",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 562,
     "name": "Singe",
     "rarity": "common",
@@ -18278,7 +18278,7 @@
   {
     "id": "clear-lightning-tingle",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 563,
     "name": "Tingle",
     "rarity": "common",
@@ -18309,7 +18309,7 @@
   {
     "id": "clear-ice-powder-snow",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 564,
     "name": "Spirit Snowfall",
     "rarity": "common",
@@ -18341,7 +18341,7 @@
   {
     "id": "clear-wood-bud-burst",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 565,
     "name": "Bud Burst",
     "rarity": "common",
@@ -18372,7 +18372,7 @@
   {
     "id": "clear-water-pond-skip",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 566,
     "name": "Pond Skip",
     "rarity": "common",
@@ -18404,7 +18404,7 @@
   {
     "id": "clear-earth-small-tremor",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 567,
     "name": "Small Tremor",
     "rarity": "common",
@@ -18435,7 +18435,7 @@
   {
     "id": "clear-wind-dandelion-seed",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 568,
     "name": "Dandelion Seed",
     "rarity": "common",
@@ -18467,7 +18467,7 @@
   {
     "id": "clear-shadow-moonless-night",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 569,
     "name": "Moonless Night",
     "rarity": "common",
@@ -18498,7 +18498,7 @@
   {
     "id": "clear-light-glint",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 570,
     "name": "Glint",
     "rarity": "common",
@@ -18530,7 +18530,7 @@
   {
     "id": "clear-toxic-smoke-puff",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 571,
     "name": "Smoke Puff",
     "rarity": "common",
@@ -18561,7 +18561,7 @@
   {
     "id": "clear-fire-flame-emperor",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 572,
     "name": "Flame Emperor",
     "rarity": "normal",
@@ -18595,7 +18595,7 @@
   {
     "id": "clear-lightning-great-thundercloud",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 573,
     "name": "Great Thundercloud",
     "rarity": "normal",
@@ -18628,7 +18628,7 @@
   {
     "id": "clear-ice-polar-wind",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 574,
     "name": "Polar Wind",
     "rarity": "normal",
@@ -18662,7 +18662,7 @@
   {
     "id": "clear-wood-emerald-canopy",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 575,
     "name": "Emerald Canopy",
     "rarity": "normal",
@@ -18695,7 +18695,7 @@
   {
     "id": "clear-water-thundering-falls",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 576,
     "name": "Thundering Falls",
     "rarity": "normal",
@@ -18729,7 +18729,7 @@
   {
     "id": "clear-earth-mountain-god",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 577,
     "name": "Mountain God",
     "rarity": "normal",
@@ -18762,7 +18762,7 @@
   {
     "id": "clear-wind-hurricane-dance",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 578,
     "name": "Hurricane Dance",
     "rarity": "normal",
@@ -18796,7 +18796,7 @@
   {
     "id": "clear-shadow-silent-scream",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 579,
     "name": "Silent Scream",
     "rarity": "normal",
@@ -18829,7 +18829,7 @@
   {
     "id": "clear-light-pure-white",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 580,
     "name": "Pure White",
     "rarity": "normal",
@@ -18863,7 +18863,7 @@
   {
     "id": "clear-toxic-rot-king",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 581,
     "name": "Rot King",
     "rarity": "normal",
@@ -18896,7 +18896,7 @@
   {
     "id": "clear-fire-sparkler",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 582,
     "name": "Sparkler",
     "rarity": "common",
@@ -18929,7 +18929,7 @@
   {
     "id": "clear-lightning-cloud-spark",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 583,
     "name": "Cloud Spark",
     "rarity": "common",
@@ -18961,7 +18961,7 @@
   {
     "id": "clear-ice-cold-moon",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 584,
     "name": "Cold Moon",
     "rarity": "common",
@@ -18994,7 +18994,7 @@
   {
     "id": "clear-wood-leaf-whistle",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 585,
     "name": "Leaf Whistle",
     "rarity": "common",
@@ -19026,7 +19026,7 @@
   {
     "id": "clear-water-eddy",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 586,
     "name": "Eddy",
     "rarity": "common",
@@ -19059,7 +19059,7 @@
   {
     "id": "clear-earth-sandbag",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 587,
     "name": "Sandbag",
     "rarity": "common",
@@ -19091,7 +19091,7 @@
   {
     "id": "clear-wind-swallow-turn",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 588,
     "name": "Swallow Turn",
     "rarity": "common",
@@ -19124,7 +19124,7 @@
   {
     "id": "clear-shadow-old-mirror",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 589,
     "name": "Old Mirror",
     "rarity": "common",
@@ -19156,7 +19156,7 @@
   {
     "id": "clear-light-rainbow-edge",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 590,
     "name": "Rainbow Edge",
     "rarity": "common",
@@ -19189,7 +19189,7 @@
   {
     "id": "clear-toxic-venom-drop",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 591,
     "name": "Venom Drop",
     "rarity": "common",
@@ -19221,7 +19221,7 @@
   {
     "id": "clear-fire-hundred-lanterns",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 592,
     "name": "Hundred Lanterns",
     "rarity": "normal",
@@ -19253,7 +19253,7 @@
   {
     "id": "clear-lightning-lightning-cage",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 593,
     "name": "Lightning Cage",
     "rarity": "normal",
@@ -19286,7 +19286,7 @@
   {
     "id": "clear-ice-crystal-fang",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 594,
     "name": "Crystal Fang",
     "rarity": "normal",
@@ -19318,7 +19318,7 @@
   {
     "id": "clear-wood-wisteria-cascade",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 595,
     "name": "Wisteria Cascade",
     "rarity": "normal",
@@ -19351,7 +19351,7 @@
   {
     "id": "clear-water-azure-deep",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 596,
     "name": "Azure Deep",
     "rarity": "normal",
@@ -19383,7 +19383,7 @@
   {
     "id": "clear-earth-thousand-stones",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 597,
     "name": "Thousand Stones",
     "rarity": "normal",
@@ -19416,7 +19416,7 @@
   {
     "id": "clear-wind-north-wind",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 598,
     "name": "North Wind",
     "rarity": "normal",
@@ -19448,7 +19448,7 @@
   {
     "id": "clear-shadow-shadow-lord",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 599,
     "name": "Shadow Lord",
     "rarity": "normal",
@@ -19481,7 +19481,7 @@
   {
     "id": "clear-light-milky-way",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 600,
     "name": "Milky Way",
     "rarity": "normal",
@@ -19513,7 +19513,7 @@
   {
     "id": "clear-toxic-poison-mist-sea",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 601,
     "name": "Poison Mist Sea",
     "rarity": "normal",
@@ -19546,7 +19546,7 @@
   {
     "id": "clear-fire-kiln-heat",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 602,
     "name": "Kiln Heat",
     "rarity": "common",
@@ -19577,7 +19577,7 @@
   {
     "id": "clear-lightning-rain-flash",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 603,
     "name": "Rain Flash",
     "rarity": "common",
@@ -19609,7 +19609,7 @@
   {
     "id": "clear-ice-snow-step",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 604,
     "name": "Snow Step",
     "rarity": "common",
@@ -19640,7 +19640,7 @@
   {
     "id": "clear-wood-bramble",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 605,
     "name": "Bramble",
     "rarity": "common",
@@ -19672,7 +19672,7 @@
   {
     "id": "clear-water-morning-dew",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 606,
     "name": "Morning Dew",
     "rarity": "common",
@@ -19703,7 +19703,7 @@
   {
     "id": "clear-earth-dirt-road",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 607,
     "name": "Dirt Road",
     "rarity": "common",
@@ -19735,7 +19735,7 @@
   {
     "id": "clear-wind-light-step",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 608,
     "name": "Light Step",
     "rarity": "common",
@@ -19766,7 +19766,7 @@
   {
     "id": "clear-shadow-cobweb",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 609,
     "name": "Cobweb",
     "rarity": "common",
@@ -19798,7 +19798,7 @@
   {
     "id": "clear-light-gold-leaf",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 610,
     "name": "Gold Leaf",
     "rarity": "common",
@@ -19829,7 +19829,7 @@
   {
     "id": "clear-toxic-rotten-log",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 611,
     "name": "Rotten Log",
     "rarity": "common",
@@ -19861,7 +19861,7 @@
   {
     "id": "clear-fire-fire-dragon-breath",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 612,
     "name": "Fire Dragon Breath",
     "rarity": "normal",
@@ -19894,7 +19894,7 @@
   {
     "id": "clear-lightning-bolt-rain",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 613,
     "name": "Bolt Rain",
     "rarity": "normal",
@@ -19928,7 +19928,7 @@
   {
     "id": "clear-ice-snow-mountain",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 614,
     "name": "Snow Mountain",
     "rarity": "normal",
@@ -19961,7 +19961,7 @@
   {
     "id": "clear-wood-old-pine",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 615,
     "name": "Old Pine",
     "rarity": "normal",
@@ -19995,7 +19995,7 @@
   {
     "id": "clear-water-tide-lord",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 616,
     "name": "Tide Lord",
     "rarity": "normal",
@@ -20028,7 +20028,7 @@
   {
     "id": "clear-earth-dune-sea",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 617,
     "name": "Dune Sea",
     "rarity": "normal",
@@ -20062,7 +20062,7 @@
   {
     "id": "clear-wind-vacuum-slash",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 618,
     "name": "Vacuum Slash",
     "rarity": "normal",
@@ -20095,7 +20095,7 @@
   {
     "id": "clear-shadow-deep-dream",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 619,
     "name": "Deep Dream",
     "rarity": "normal",
@@ -20129,7 +20129,7 @@
   {
     "id": "clear-light-sacred-dance",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 620,
     "name": "Sacred Dance",
     "rarity": "normal",
@@ -20162,7 +20162,7 @@
   {
     "id": "clear-toxic-centipede-march",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 621,
     "name": "Centipede March",
     "rarity": "normal",
@@ -20196,7 +20196,7 @@
   {
     "id": "clear-fire-firefly-glow",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 622,
     "name": "Firefly Glow",
     "rarity": "common",
@@ -20228,7 +20228,7 @@
   {
     "id": "clear-lightning-drumbeat",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 623,
     "name": "Drumbeat",
     "rarity": "common",
@@ -20261,7 +20261,7 @@
   {
     "id": "clear-ice-frozen-bell",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 624,
     "name": "Frozen Bell",
     "rarity": "common",
@@ -20293,7 +20293,7 @@
   {
     "id": "clear-wood-chestnut-burr",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 625,
     "name": "Chestnut Burr",
     "rarity": "common",
@@ -20326,7 +20326,7 @@
   {
     "id": "clear-water-well-bucket",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 626,
     "name": "Well Bucket",
     "rarity": "common",
@@ -20358,7 +20358,7 @@
   {
     "id": "clear-earth-boulder-push",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 627,
     "name": "Boulder Push",
     "rarity": "common",
@@ -20391,7 +20391,7 @@
   {
     "id": "clear-wind-sleeve-flutter",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 628,
     "name": "Sleeve Flutter",
     "rarity": "common",
@@ -20423,7 +20423,7 @@
   {
     "id": "clear-shadow-sleepwalk",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 629,
     "name": "Sleepwalk",
     "rarity": "common",
@@ -20456,7 +20456,7 @@
   {
     "id": "clear-light-white-feather",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 630,
     "name": "White Feather",
     "rarity": "common",
@@ -20488,7 +20488,7 @@
   {
     "id": "clear-toxic-nausea",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 631,
     "name": "Nausea",
     "rarity": "common",
@@ -20521,7 +20521,7 @@
   {
     "id": "clear-fire-scarlet-tide",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 632,
     "name": "Scarlet Tide",
     "rarity": "normal",
@@ -20554,7 +20554,7 @@
   {
     "id": "clear-lightning-sky-forge",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 633,
     "name": "Sky Forge",
     "rarity": "normal",
@@ -20586,7 +20586,7 @@
   {
     "id": "clear-ice-thousand-year-ice",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 634,
     "name": "Thousand-Year Ice",
     "rarity": "normal",
@@ -20619,7 +20619,7 @@
   {
     "id": "clear-wood-forest-king",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 635,
     "name": "Forest King",
     "rarity": "normal",
@@ -20651,7 +20651,7 @@
   {
     "id": "clear-water-endless-rain",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 636,
     "name": "Endless Rain",
     "rarity": "normal",
@@ -20684,7 +20684,7 @@
   {
     "id": "clear-earth-clay-army",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 637,
     "name": "Clay Army",
     "rarity": "normal",
@@ -20716,7 +20716,7 @@
   {
     "id": "clear-wind-sky-road",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 638,
     "name": "Sky Road",
     "rarity": "normal",
@@ -20749,7 +20749,7 @@
   {
     "id": "clear-shadow-thousand-whispers",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 639,
     "name": "Thousand Whispers",
     "rarity": "normal",
@@ -20781,7 +20781,7 @@
   {
     "id": "clear-light-rainbow-bridge",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 640,
     "name": "Rainbow Bridge",
     "rarity": "normal",
@@ -20814,7 +20814,7 @@
   {
     "id": "clear-toxic-fever-dream",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 641,
     "name": "Fever Dream",
     "rarity": "normal",
@@ -20846,7 +20846,7 @@
   {
     "id": "clear-fire-scorch-mark",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 642,
     "name": "Scorch Mark",
     "rarity": "common",
@@ -20878,7 +20878,7 @@
   {
     "id": "clear-lightning-zigzag",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 643,
     "name": "Zigzag",
     "rarity": "common",
@@ -20909,7 +20909,7 @@
   {
     "id": "clear-ice-white-breath",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 644,
     "name": "White Breath",
     "rarity": "common",
@@ -20941,7 +20941,7 @@
   {
     "id": "clear-wood-willow-sway",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 645,
     "name": "Willow Sway",
     "rarity": "common",
@@ -20972,7 +20972,7 @@
   {
     "id": "clear-water-rain-song",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 646,
     "name": "Rain Song",
     "rarity": "common",
@@ -21004,7 +21004,7 @@
   {
     "id": "clear-earth-terrace",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 647,
     "name": "Terrace",
     "rarity": "common",
@@ -21035,7 +21035,7 @@
   {
     "id": "clear-wind-mountain-breeze",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 648,
     "name": "Mountain Breeze",
     "rarity": "common",
@@ -21067,7 +21067,7 @@
   {
     "id": "clear-shadow-black-cats-path",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 649,
     "name": "Black Cat's Path",
     "rarity": "common",
@@ -21098,7 +21098,7 @@
   {
     "id": "clear-light-clear-sky",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 650,
     "name": "Clear Sky",
     "rarity": "common",
@@ -21130,7 +21130,7 @@
   {
     "id": "clear-toxic-bug-bite",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 651,
     "name": "Mukade Swarm",
     "rarity": "common",
@@ -21161,7 +21161,7 @@
   {
     "id": "clear-fire-searing-comet",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 652,
     "name": "Searing Comet",
     "rarity": "normal",
@@ -21195,7 +21195,7 @@
   {
     "id": "clear-lightning-thunder-wheel",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 653,
     "name": "Thunder Wheel",
     "rarity": "normal",
@@ -21228,7 +21228,7 @@
   {
     "id": "clear-ice-frozen-storm",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 654,
     "name": "Frozen Storm",
     "rarity": "normal",
@@ -21262,7 +21262,7 @@
   {
     "id": "clear-wood-petal-blizzard",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 655,
     "name": "Tempest Petals",
     "rarity": "normal",
@@ -21295,7 +21295,7 @@
   {
     "id": "clear-water-river-dragon",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 656,
     "name": "River Dragon",
     "rarity": "normal",
@@ -21329,7 +21329,7 @@
   {
     "id": "clear-earth-deep-cavern",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 657,
     "name": "Deep Cavern",
     "rarity": "normal",
@@ -21362,7 +21362,7 @@
   {
     "id": "clear-wind-tempest-wing",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 658,
     "name": "Tempest Wing",
     "rarity": "normal",
@@ -21396,7 +21396,7 @@
   {
     "id": "clear-shadow-hollow-eyes",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 659,
     "name": "Hollow Eyes",
     "rarity": "normal",
@@ -21429,7 +21429,7 @@
   {
     "id": "clear-light-blinding-noon",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 660,
     "name": "Blinding Noon",
     "rarity": "normal",
@@ -21463,7 +21463,7 @@
   {
     "id": "clear-toxic-black-smoke",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 661,
     "name": "Black Smoke",
     "rarity": "normal",
@@ -21496,7 +21496,7 @@
   {
     "id": "clear-fire-tinder-snap",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 662,
     "name": "Tinder Snap",
     "rarity": "common",
@@ -21529,7 +21529,7 @@
   {
     "id": "clear-lightning-quick-bolt",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 663,
     "name": "Quick Bolt",
     "rarity": "common",
@@ -21561,7 +21561,7 @@
   {
     "id": "clear-ice-glaze",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 664,
     "name": "Glaze",
     "rarity": "common",
@@ -21594,7 +21594,7 @@
   {
     "id": "clear-wood-mushroom-ring",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 665,
     "name": "Mushroom Ring",
     "rarity": "common",
@@ -21626,7 +21626,7 @@
   {
     "id": "clear-water-tide-pool",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 666,
     "name": "Tide Pool",
     "rarity": "common",
@@ -21659,7 +21659,7 @@
   {
     "id": "clear-earth-clay-doll",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 667,
     "name": "Clay Doll",
     "rarity": "common",
@@ -21691,7 +21691,7 @@
   {
     "id": "clear-wind-flag-snap",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 668,
     "name": "Flag Snap",
     "rarity": "common",
@@ -21724,7 +21724,7 @@
   {
     "id": "clear-shadow-shoulder-tap",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 669,
     "name": "Shoulder Tap",
     "rarity": "common",
@@ -21756,7 +21756,7 @@
   {
     "id": "clear-light-shimmer",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 670,
     "name": "Shimmer",
     "rarity": "common",
@@ -21789,7 +21789,7 @@
   {
     "id": "clear-toxic-murky-water",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 671,
     "name": "Murky Water",
     "rarity": "common",
@@ -21821,7 +21821,7 @@
   {
     "id": "clear-fire-forge-hammer",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 672,
     "name": "Forge Hammer",
     "rarity": "normal",
@@ -21853,7 +21853,7 @@
   {
     "id": "clear-lightning-electric-sea",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 673,
     "name": "Electric Sea",
     "rarity": "normal",
@@ -21886,7 +21886,7 @@
   {
     "id": "clear-ice-winter-solstice",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 674,
     "name": "Winter Solstice",
     "rarity": "normal",
@@ -21918,7 +21918,7 @@
   {
     "id": "clear-wood-log-slide",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 675,
     "name": "Log Slide",
     "rarity": "normal",
@@ -21951,7 +21951,7 @@
   {
     "id": "clear-water-ocean-drum",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 676,
     "name": "Ocean Drum",
     "rarity": "normal",
@@ -21983,7 +21983,7 @@
   {
     "id": "clear-earth-earth-pillar",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 677,
     "name": "Earth Pillar",
     "rarity": "normal",
@@ -22016,7 +22016,7 @@
   {
     "id": "clear-wind-hundred-kites",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 678,
     "name": "Hundred Kites",
     "rarity": "normal",
@@ -22048,7 +22048,7 @@
   {
     "id": "clear-shadow-forgotten-shrine",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 679,
     "name": "Forgotten Shrine",
     "rarity": "normal",
@@ -22081,7 +22081,7 @@
   {
     "id": "clear-light-star-festival",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 680,
     "name": "Star Festival",
     "rarity": "normal",
@@ -22113,7 +22113,7 @@
   {
     "id": "clear-toxic-cursed-sake",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 681,
     "name": "Cursed Sake",
     "rarity": "normal",
@@ -22146,7 +22146,7 @@
   {
     "id": "clear-fire-red-coal",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 682,
     "name": "Red Coal",
     "rarity": "common",
@@ -22177,7 +22177,7 @@
   {
     "id": "clear-lightning-storm-scent",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 683,
     "name": "Storm Scent",
     "rarity": "common",
@@ -22209,7 +22209,7 @@
   {
     "id": "clear-ice-snow-lantern",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 684,
     "name": "Snow Lantern",
     "rarity": "common",
@@ -22240,7 +22240,7 @@
   {
     "id": "clear-wood-green-shade",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 685,
     "name": "Green Shade",
     "rarity": "common",
@@ -22272,7 +22272,7 @@
   {
     "id": "clear-water-water-bead",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 686,
     "name": "Water Bead",
     "rarity": "common",
@@ -22303,7 +22303,7 @@
   {
     "id": "clear-earth-hard-ground",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 687,
     "name": "Hard Ground",
     "rarity": "common",
@@ -22335,7 +22335,7 @@
   {
     "id": "clear-wind-spring-wind",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 688,
     "name": "Spring Wind",
     "rarity": "common",
@@ -22366,7 +22366,7 @@
   {
     "id": "clear-shadow-empty-room",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 689,
     "name": "Empty Room",
     "rarity": "common",
@@ -22398,7 +22398,7 @@
   {
     "id": "clear-light-sunrise-step",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 690,
     "name": "Sunrise Step",
     "rarity": "common",
@@ -22429,7 +22429,7 @@
   {
     "id": "clear-toxic-ink-spit",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 691,
     "name": "Ink Spit",
     "rarity": "common",
@@ -22461,7 +22461,7 @@
   {
     "id": "clear-fire-burning-mountain",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 692,
     "name": "Burning Mountain",
     "rarity": "normal",
@@ -22494,7 +22494,7 @@
   {
     "id": "clear-lightning-thunder-gods-wrath",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 693,
     "name": "Thunder God's Wrath",
     "rarity": "normal",
@@ -22528,7 +22528,7 @@
   {
     "id": "clear-ice-ice-mirror",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 694,
     "name": "Ice Mirror",
     "rarity": "normal",
@@ -22561,7 +22561,7 @@
   {
     "id": "clear-wood-green-tide",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 695,
     "name": "Green Tide",
     "rarity": "normal",
@@ -22595,7 +22595,7 @@
   {
     "id": "clear-water-cloudburst",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 696,
     "name": "Cloudburst",
     "rarity": "normal",
@@ -22628,7 +22628,7 @@
   {
     "id": "clear-earth-ridge-line",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 697,
     "name": "Ridge Line",
     "rarity": "normal",
@@ -22662,7 +22662,7 @@
   {
     "id": "clear-wind-wind-wall",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 698,
     "name": "Wind Wall",
     "rarity": "normal",
@@ -22695,7 +22695,7 @@
   {
     "id": "clear-shadow-nether-wind",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 699,
     "name": "Nether Wind",
     "rarity": "normal",
@@ -22729,7 +22729,7 @@
   {
     "id": "clear-light-divine-arrow",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 700,
     "name": "Divine Arrow",
     "rarity": "normal",
@@ -22762,7 +22762,7 @@
   {
     "id": "clear-toxic-venom-jar",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 701,
     "name": "Venom Jar",
     "rarity": "normal",
@@ -22796,7 +22796,7 @@
   {
     "id": "clear-fire-heat-haze",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 702,
     "name": "Heat Haze",
     "rarity": "common",
@@ -22828,7 +22828,7 @@
   {
     "id": "clear-lightning-purple-spark",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 703,
     "name": "Purple Spark",
     "rarity": "common",
@@ -22861,7 +22861,7 @@
   {
     "id": "clear-ice-shiver",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 704,
     "name": "Shiver",
     "rarity": "common",
@@ -22893,7 +22893,7 @@
   {
     "id": "clear-wood-reed-flute",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 705,
     "name": "Reed Flute",
     "rarity": "common",
@@ -22926,7 +22926,7 @@
   {
     "id": "clear-water-reed-shore",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 706,
     "name": "Reed Shore",
     "rarity": "common",
@@ -22958,7 +22958,7 @@
   {
     "id": "clear-earth-pit-trap",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 707,
     "name": "Pit Trap",
     "rarity": "common",
@@ -22991,7 +22991,7 @@
   {
     "id": "clear-wind-autumn-wind",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 708,
     "name": "Autumn Wind",
     "rarity": "common",
@@ -23023,7 +23023,7 @@
   {
     "id": "clear-shadow-long-shadow",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 709,
     "name": "Long Shadow",
     "rarity": "common",
@@ -23056,7 +23056,7 @@
   {
     "id": "clear-light-starlight",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 710,
     "name": "Starlight",
     "rarity": "common",
@@ -23088,7 +23088,7 @@
   {
     "id": "clear-toxic-dizzy-scent",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 711,
     "name": "Dizzy Scent",
     "rarity": "common",
@@ -23121,7 +23121,7 @@
   {
     "id": "clear-fire-conflagration",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 712,
     "name": "Conflagration",
     "rarity": "normal",
@@ -23154,7 +23154,7 @@
   {
     "id": "clear-lightning-white-flash",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 713,
     "name": "White Flash",
     "rarity": "normal",
@@ -23186,7 +23186,7 @@
   {
     "id": "clear-ice-silver-world",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 714,
     "name": "Silver World",
     "rarity": "normal",
@@ -23219,7 +23219,7 @@
   {
     "id": "clear-wood-spirit-grove",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 715,
     "name": "Spirit Grove",
     "rarity": "normal",
@@ -23251,7 +23251,7 @@
   {
     "id": "clear-water-flood-gate",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 716,
     "name": "Flood Gate",
     "rarity": "normal",
@@ -23284,7 +23284,7 @@
   {
     "id": "clear-earth-old-stone-bridge",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 717,
     "name": "Old Stone Bridge",
     "rarity": "normal",
@@ -23316,7 +23316,7 @@
   {
     "id": "clear-wind-high-sky",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 718,
     "name": "High Sky",
     "rarity": "normal",
@@ -23349,7 +23349,7 @@
   {
     "id": "clear-shadow-twilight-veil",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 719,
     "name": "Twilight Veil",
     "rarity": "normal",
@@ -23381,7 +23381,7 @@
   {
     "id": "clear-light-jewel-light",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 720,
     "name": "Jewel Light",
     "rarity": "normal",
@@ -23414,7 +23414,7 @@
   {
     "id": "clear-toxic-violet-fog",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 721,
     "name": "Violet Fog",
     "rarity": "normal",
@@ -23446,7 +23446,7 @@
   {
     "id": "clear-fire-signal-fire",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 722,
     "name": "Signal Fire",
     "rarity": "common",
@@ -23478,7 +23478,7 @@
   {
     "id": "clear-lightning-thunder-pebble",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 723,
     "name": "Thunder Pebble",
     "rarity": "common",
@@ -23509,7 +23509,7 @@
   {
     "id": "clear-ice-ice-needle",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 724,
     "name": "Ice Needle",
     "rarity": "common",
@@ -23541,7 +23541,7 @@
   {
     "id": "clear-wood-camellia-fall",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 725,
     "name": "Camellia Fall",
     "rarity": "common",
@@ -23572,7 +23572,7 @@
   {
     "id": "clear-water-soft-rain",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 726,
     "name": "Soft Rain",
     "rarity": "common",
@@ -23604,7 +23604,7 @@
   {
     "id": "clear-earth-stone-pile",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 727,
     "name": "Stone Pile",
     "rarity": "common",
@@ -23635,7 +23635,7 @@
   {
     "id": "clear-wind-crosswind",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 728,
     "name": "Crosswind",
     "rarity": "common",
@@ -23667,7 +23667,7 @@
   {
     "id": "clear-shadow-half-dream",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 729,
     "name": "Half-Dream",
     "rarity": "common",
@@ -23698,7 +23698,7 @@
   {
     "id": "clear-light-blessing",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 730,
     "name": "Blessing",
     "rarity": "common",
@@ -23730,7 +23730,7 @@
   {
     "id": "clear-toxic-lacquer-rash",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 731,
     "name": "Lacquer Rash",
     "rarity": "common",
@@ -23761,7 +23761,7 @@
   {
     "id": "clear-fire-vermilion-blaze",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 732,
     "name": "Vermilion Blaze",
     "rarity": "normal",
@@ -23795,7 +23795,7 @@
   {
     "id": "clear-lightning-heaven-drum-barrage",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 733,
     "name": "Heaven Drum Barrage",
     "rarity": "normal",
@@ -23828,7 +23828,7 @@
   {
     "id": "clear-ice-frostbite",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 734,
     "name": "Frostbite",
     "rarity": "normal",
@@ -23862,7 +23862,7 @@
   {
     "id": "clear-wood-thousand-roots",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 735,
     "name": "Thousand Roots",
     "rarity": "normal",
@@ -23895,7 +23895,7 @@
   {
     "id": "clear-water-thousand-waves",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 736,
     "name": "Thousand Waves",
     "rarity": "normal",
@@ -23929,7 +23929,7 @@
   {
     "id": "clear-earth-ground-split",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 737,
     "name": "Ground Split",
     "rarity": "normal",
@@ -23962,7 +23962,7 @@
   {
     "id": "clear-wind-first-gale-of-spring",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 738,
     "name": "First Gale of Spring",
     "rarity": "normal",
@@ -23996,7 +23996,7 @@
   {
     "id": "clear-shadow-wailing-well",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 739,
     "name": "Wailing Well",
     "rarity": "normal",
@@ -24029,7 +24029,7 @@
   {
     "id": "clear-light-silver-moon",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 740,
     "name": "Silver Moon",
     "rarity": "normal",
@@ -24063,7 +24063,7 @@
   {
     "id": "clear-toxic-spider-lily",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 741,
     "name": "Spider Lily",
     "rarity": "normal",
@@ -24096,7 +24096,7 @@
   {
     "id": "clear-fire-pine-torch",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 742,
     "name": "Pine Torch",
     "rarity": "common",
@@ -24130,7 +24130,7 @@
   {
     "id": "clear-lightning-sudden-flash",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 743,
     "name": "Sudden Flash",
     "rarity": "common",
@@ -24163,7 +24163,7 @@
   {
     "id": "clear-ice-first-snow",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 744,
     "name": "First Snow",
     "rarity": "common",
@@ -24197,7 +24197,7 @@
   {
     "id": "clear-wood-new-leaf",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 745,
     "name": "New Leaf",
     "rarity": "common",
@@ -24230,7 +24230,7 @@
   {
     "id": "clear-water-trickle",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 746,
     "name": "Trickle",
     "rarity": "common",
@@ -24264,7 +24264,7 @@
   {
     "id": "clear-earth-dry-riverbed",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 747,
     "name": "Dry Riverbed",
     "rarity": "common",
@@ -24297,7 +24297,7 @@
   {
     "id": "clear-wind-rustle",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 748,
     "name": "Rustle",
     "rarity": "common",
@@ -24331,7 +24331,7 @@
   {
     "id": "clear-shadow-ghost-light",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 749,
     "name": "Ghost Light",
     "rarity": "common",
@@ -24364,7 +24364,7 @@
   {
     "id": "clear-light-small-miracle",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 750,
     "name": "Small Miracle",
     "rarity": "common",
@@ -24398,7 +24398,7 @@
   {
     "id": "clear-toxic-bitter-root",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 751,
     "name": "Bitter Root",
     "rarity": "common",
@@ -24431,7 +24431,7 @@
   {
     "id": "clear-fire-eternal-flame",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 752,
     "name": "Eternal Flame",
     "rarity": "normal",
@@ -24464,7 +24464,7 @@
   {
     "id": "clear-lightning-final-thunder",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 753,
     "name": "Final Thunder",
     "rarity": "normal",
@@ -24498,7 +24498,7 @@
   {
     "id": "clear-ice-eternal-snow",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 754,
     "name": "Eternal Snow",
     "rarity": "normal",
@@ -24531,7 +24531,7 @@
   {
     "id": "clear-wood-evergreen",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 755,
     "name": "Evergreen",
     "rarity": "normal",
@@ -24565,7 +24565,7 @@
   {
     "id": "clear-water-sea-roar",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 756,
     "name": "Sea Roar",
     "rarity": "normal",
@@ -24598,7 +24598,7 @@
   {
     "id": "clear-earth-sacred-peak",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 757,
     "name": "Sacred Peak",
     "rarity": "normal",
@@ -24632,7 +24632,7 @@
   {
     "id": "clear-wind-wild-wind",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 758,
     "name": "Wild Wind",
     "rarity": "normal",
@@ -24665,7 +24665,7 @@
   {
     "id": "clear-shadow-last-candle",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 759,
     "name": "Last Candle",
     "rarity": "normal",
@@ -24699,7 +24699,7 @@
   {
     "id": "clear-light-everlasting-light",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 760,
     "name": "Everlasting Light",
     "rarity": "normal",
@@ -24732,7 +24732,7 @@
   {
     "id": "clear-toxic-final-dose",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 761,
     "name": "Final Dose",
     "rarity": "normal",
@@ -28196,7 +28196,7 @@
   {
     "id": "clear-fire-kettle-steam",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 862,
     "name": "Kettle Steam",
     "rarity": "normal",
@@ -28231,7 +28231,7 @@
   {
     "id": "clear-lightning-thunder-step",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 863,
     "name": "Thunder Step",
     "rarity": "common",
@@ -28263,7 +28263,7 @@
   {
     "id": "clear-ice-winter-tally",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 864,
     "name": "Winter Tally",
     "rarity": "normal",
@@ -28298,7 +28298,7 @@
   {
     "id": "clear-wood-vine-ladder",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 865,
     "name": "Vine Ladder",
     "rarity": "common",
@@ -28330,7 +28330,7 @@
   {
     "id": "clear-water-water-wheel",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 866,
     "name": "Water Wheel",
     "rarity": "normal",
@@ -28362,7 +28362,7 @@
   {
     "id": "clear-earth-mole-hills",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 867,
     "name": "Mole Hills",
     "rarity": "common",
@@ -28394,7 +28394,7 @@
   {
     "id": "clear-wind-swirl-ladder",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 868,
     "name": "Swirl Ladder",
     "rarity": "normal",
@@ -28429,7 +28429,7 @@
   {
     "id": "clear-shadow-hollow-laughter",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 869,
     "name": "Hollow Laughter",
     "rarity": "common",
@@ -28461,7 +28461,7 @@
   {
     "id": "clear-light-glitter-rain",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 870,
     "name": "Glitter Rain",
     "rarity": "normal",
@@ -28496,7 +28496,7 @@
   {
     "id": "clear-toxic-stench-wave",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 871,
     "name": "Stench Wave",
     "rarity": "common",
@@ -28528,7 +28528,7 @@
   {
     "id": "clear-fire-rolling-fireball",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 872,
     "name": "Rolling Fireball",
     "rarity": "common",
@@ -28561,7 +28561,7 @@
   {
     "id": "clear-lightning-flash-storm",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 873,
     "name": "Flash Storm",
     "rarity": "normal",
@@ -28594,7 +28594,7 @@
   {
     "id": "clear-ice-snow-squall",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 874,
     "name": "Snow Squall",
     "rarity": "common",
@@ -28627,7 +28627,7 @@
   {
     "id": "clear-wood-forest-lottery",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 875,
     "name": "Forest Lottery",
     "rarity": "normal",
@@ -28660,7 +28660,7 @@
   {
     "id": "clear-water-wave-count",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 876,
     "name": "Wave Count",
     "rarity": "common",
@@ -28693,7 +28693,7 @@
   {
     "id": "clear-earth-rock-garden",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 877,
     "name": "Rock Garden",
     "rarity": "normal",
@@ -28726,7 +28726,7 @@
   {
     "id": "clear-wind-paper-streamers",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 878,
     "name": "Paper Streamers",
     "rarity": "common",
@@ -28759,7 +28759,7 @@
   {
     "id": "clear-shadow-midnight-bells",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 879,
     "name": "Midnight Bells",
     "rarity": "normal",
@@ -28792,7 +28792,7 @@
   {
     "id": "clear-light-sun-dapples",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 880,
     "name": "Sun Dapples",
     "rarity": "common",
@@ -28823,7 +28823,7 @@
   {
     "id": "clear-toxic-thorn-count",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 881,
     "name": "Thorn Count",
     "rarity": "normal",
@@ -28854,7 +28854,7 @@
   {
     "id": "clear-fire-fire-festival",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 882,
     "name": "Fire Festival",
     "rarity": "normal",
@@ -28885,7 +28885,7 @@
   {
     "id": "clear-lightning-rumbling-sky",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 883,
     "name": "Rumbling Sky",
     "rarity": "common",
@@ -28917,7 +28917,7 @@
   {
     "id": "clear-ice-frost-chain",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 884,
     "name": "Frost Chain",
     "rarity": "normal",
@@ -28950,7 +28950,7 @@
   {
     "id": "clear-wood-chestnut-rain",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 885,
     "name": "Chestnut Rain",
     "rarity": "common",
@@ -28982,7 +28982,7 @@
   {
     "id": "clear-water-dew-chain",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 886,
     "name": "Dew Chain",
     "rarity": "normal",
@@ -29015,7 +29015,7 @@
   {
     "id": "clear-earth-sand-timer",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 887,
     "name": "Sand Timer",
     "rarity": "common",
@@ -29046,7 +29046,7 @@
   {
     "id": "clear-wind-whistling-reeds",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 888,
     "name": "Whistling Reeds",
     "rarity": "normal",
@@ -29079,7 +29079,7 @@
   {
     "id": "clear-shadow-shadow-hands",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 889,
     "name": "Shadow Hands",
     "rarity": "common",
@@ -29111,7 +29111,7 @@
   {
     "id": "clear-light-lamp-row",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 890,
     "name": "Lamp Row",
     "rarity": "normal",
@@ -29144,7 +29144,7 @@
   {
     "id": "clear-toxic-sour-rain",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 891,
     "name": "Sour Rain",
     "rarity": "common",
@@ -29176,7 +29176,7 @@
   {
     "id": "clear-fire-scorched-earth",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 892,
     "name": "Scorched Earth",
     "rarity": "common",
@@ -29210,7 +29210,7 @@
   {
     "id": "clear-lightning-spark-chain",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 893,
     "name": "Spark Chain",
     "rarity": "normal",
@@ -29244,7 +29244,7 @@
   {
     "id": "clear-ice-icicle-fall",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 894,
     "name": "Icicle Fall",
     "rarity": "common",
@@ -29278,7 +29278,7 @@
   {
     "id": "clear-wood-twig-bundle",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 895,
     "name": "Twig Bundle",
     "rarity": "normal",
@@ -29312,7 +29312,7 @@
   {
     "id": "clear-water-fish-leap",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 896,
     "name": "Fish Leap",
     "rarity": "common",
@@ -29346,7 +29346,7 @@
   {
     "id": "clear-earth-boulder-row",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 897,
     "name": "Boulder Row",
     "rarity": "normal",
@@ -29380,7 +29380,7 @@
   {
     "id": "clear-wind-cloud-chase",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 898,
     "name": "Cloud Chase",
     "rarity": "common",
@@ -29413,7 +29413,7 @@
   {
     "id": "clear-shadow-rattling-shutters",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 899,
     "name": "Rattling Shutters",
     "rarity": "normal",
@@ -29447,7 +29447,7 @@
   {
     "id": "clear-light-star-chain",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 900,
     "name": "Star Chain",
     "rarity": "common",
@@ -29480,7 +29480,7 @@
   {
     "id": "clear-toxic-leech-swarm",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 901,
     "name": "Leech Swarm",
     "rarity": "normal",
@@ -29513,7 +29513,7 @@
   {
     "id": "clear-fire-lantern-oil",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 902,
     "name": "Lantern Oil",
     "rarity": "normal",
@@ -29547,7 +29547,7 @@
   {
     "id": "clear-lightning-lightning-rod",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 903,
     "name": "Lightning Rod",
     "rarity": "common",
@@ -29578,7 +29578,7 @@
   {
     "id": "clear-ice-black-ice",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 904,
     "name": "Black Ice",
     "rarity": "normal",
@@ -29612,7 +29612,7 @@
   {
     "id": "clear-wood-moss-carpet",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 905,
     "name": "Moss Carpet",
     "rarity": "common",
@@ -29643,7 +29643,7 @@
   {
     "id": "clear-water-rain-gutter",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 906,
     "name": "Rain Gutter",
     "rarity": "normal",
@@ -29677,7 +29677,7 @@
   {
     "id": "clear-earth-mud-wall",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 907,
     "name": "Mud Wall",
     "rarity": "common",
@@ -29708,7 +29708,7 @@
   {
     "id": "clear-wind-dust-spiral",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 908,
     "name": "Dust Spiral",
     "rarity": "normal",
@@ -29742,7 +29742,7 @@
   {
     "id": "clear-shadow-cold-fingers",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 909,
     "name": "Cold Fingers",
     "rarity": "common",
@@ -29773,7 +29773,7 @@
   {
     "id": "clear-light-bright-bells",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 910,
     "name": "Bright Bells",
     "rarity": "normal",
@@ -29807,7 +29807,7 @@
   {
     "id": "clear-toxic-rot-spots",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 911,
     "name": "Rot Spots",
     "rarity": "common",
@@ -29838,7 +29838,7 @@
   {
     "id": "clear-fire-blaze-step",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 912,
     "name": "Blaze Step",
     "rarity": "common",
@@ -29871,7 +29871,7 @@
   {
     "id": "clear-lightning-thunder-tally",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 913,
     "name": "Thunder Tally",
     "rarity": "normal",
@@ -29904,7 +29904,7 @@
   {
     "id": "clear-ice-snowflake-dance",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 914,
     "name": "Snowflake Dance",
     "rarity": "common",
@@ -29935,7 +29935,7 @@
   {
     "id": "clear-wood-bud-chain",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 915,
     "name": "Bud Chain",
     "rarity": "normal",
@@ -29968,7 +29968,7 @@
   {
     "id": "clear-water-riverbed-stones",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 916,
     "name": "Riverbed Stones",
     "rarity": "common",
@@ -30001,7 +30001,7 @@
   {
     "id": "clear-earth-stone-ladder",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 917,
     "name": "Stone Ladder",
     "rarity": "normal",
@@ -30034,7 +30034,7 @@
   {
     "id": "clear-wind-sparrow-flock",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 918,
     "name": "Sparrow Flock",
     "rarity": "common",
@@ -30067,7 +30067,7 @@
   {
     "id": "clear-shadow-dark-tally",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 919,
     "name": "Dark Tally",
     "rarity": "normal",
@@ -30098,7 +30098,7 @@
   {
     "id": "clear-light-morning-rays",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 920,
     "name": "Morning Rays",
     "rarity": "common",
@@ -30129,7 +30129,7 @@
   {
     "id": "clear-toxic-bad-mushrooms",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 921,
     "name": "Bad Mushrooms",
     "rarity": "normal",
@@ -30160,7 +30160,7 @@
   {
     "id": "clear-fire-smoke-dance",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 922,
     "name": "Smoke Dance",
     "rarity": "normal",
@@ -30193,7 +30193,7 @@
   {
     "id": "clear-lightning-split-sky",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 923,
     "name": "Split Sky",
     "rarity": "common",
@@ -30225,7 +30225,7 @@
   {
     "id": "clear-ice-cold-front",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 924,
     "name": "Cold Front",
     "rarity": "normal",
@@ -30258,7 +30258,7 @@
   {
     "id": "clear-wood-leaf-storm",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 925,
     "name": "Leaf Storm",
     "rarity": "common",
@@ -30290,7 +30290,7 @@
   {
     "id": "clear-water-mist-veil",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 926,
     "name": "Mist Veil",
     "rarity": "normal",
@@ -30323,7 +30323,7 @@
   {
     "id": "clear-earth-pebble-beach",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 927,
     "name": "Pebble Beach",
     "rarity": "common",
@@ -30355,7 +30355,7 @@
   {
     "id": "clear-wind-flag-row",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 928,
     "name": "Flag Row",
     "rarity": "normal",
@@ -30388,7 +30388,7 @@
   {
     "id": "clear-shadow-ghost-flames",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 929,
     "name": "Ghost Flames",
     "rarity": "common",
@@ -30420,7 +30420,7 @@
   {
     "id": "clear-light-lucky-charm",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 930,
     "name": "Lucky Charm",
     "rarity": "normal",
@@ -30451,7 +30451,7 @@
   {
     "id": "clear-toxic-venom-beads",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 931,
     "name": "Venom Beads",
     "rarity": "common",
@@ -30483,7 +30483,7 @@
   {
     "id": "clear-fire-lotus-petals-of-flame",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 932,
     "name": "Lotus Petals of Flame",
     "rarity": "common",
@@ -30515,7 +30515,7 @@
   {
     "id": "clear-lightning-dancing-bolt",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 933,
     "name": "Dancing Bolt",
     "rarity": "normal",
@@ -30547,7 +30547,7 @@
   {
     "id": "clear-ice-frozen-pond",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 934,
     "name": "Frozen Pond",
     "rarity": "common",
@@ -30579,7 +30579,7 @@
   {
     "id": "clear-wood-bamboo-shoots",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 935,
     "name": "Bamboo Shoots",
     "rarity": "normal",
@@ -30610,7 +30610,7 @@
   {
     "id": "clear-water-evening-shower",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 936,
     "name": "Evening Shower",
     "rarity": "common",
@@ -30642,7 +30642,7 @@
   {
     "id": "clear-earth-clay-marbles",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 937,
     "name": "Clay Marbles",
     "rarity": "normal",
@@ -30674,7 +30674,7 @@
   {
     "id": "clear-wind-eddy-dance",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 938,
     "name": "Eddy Dance",
     "rarity": "common",
@@ -30706,7 +30706,7 @@
   {
     "id": "clear-shadow-whispering-wall",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 939,
     "name": "Whispering Wall",
     "rarity": "normal",
@@ -30738,7 +30738,7 @@
   {
     "id": "clear-light-light-marbles",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 940,
     "name": "Light Marbles",
     "rarity": "common",
@@ -30769,7 +30769,7 @@
   {
     "id": "clear-toxic-swamp-bubbles",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 941,
     "name": "Swamp Bubbles",
     "rarity": "normal",
@@ -30800,7 +30800,7 @@
   {
     "id": "clear-fire-fire-ring-toss",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 942,
     "name": "Fire Ring Toss",
     "rarity": "normal",
@@ -30834,7 +30834,7 @@
   {
     "id": "clear-lightning-cloud-drummer",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 943,
     "name": "Cloud Drummer",
     "rarity": "common",
@@ -30865,7 +30865,7 @@
   {
     "id": "clear-ice-rime-coat",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 944,
     "name": "Rime Coat",
     "rarity": "normal",
@@ -30899,7 +30899,7 @@
   {
     "id": "clear-wood-fern-spiral",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 945,
     "name": "Fern Spiral",
     "rarity": "common",
@@ -30930,7 +30930,7 @@
   {
     "id": "clear-water-tide-ladder",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 946,
     "name": "Tide Ladder",
     "rarity": "normal",
@@ -30961,7 +30961,7 @@
   {
     "id": "clear-earth-earth-drum",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 947,
     "name": "Earth Drum",
     "rarity": "common",
@@ -30992,7 +30992,7 @@
   {
     "id": "clear-wind-seed-fluff",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 948,
     "name": "Seed Fluff",
     "rarity": "normal",
@@ -31026,7 +31026,7 @@
   {
     "id": "clear-shadow-black-feathers",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 949,
     "name": "Black Feathers",
     "rarity": "common",
@@ -31057,7 +31057,7 @@
   {
     "id": "clear-light-seven-stars",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 950,
     "name": "Seven Stars",
     "rarity": "normal",
@@ -31091,7 +31091,7 @@
   {
     "id": "clear-toxic-hornet-swarm",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 951,
     "name": "Hornet Swarm",
     "rarity": "common",
@@ -31122,7 +31122,7 @@
   {
     "id": "clear-fire-cinder-rain",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 952,
     "name": "Cinder Rain",
     "rarity": "common",
@@ -31155,7 +31155,7 @@
   {
     "id": "clear-lightning-shock-wave",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 953,
     "name": "Shock Wave",
     "rarity": "normal",
@@ -31188,7 +31188,7 @@
   {
     "id": "clear-ice-ice-marbles",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 954,
     "name": "Ice Marbles",
     "rarity": "common",
@@ -31221,7 +31221,7 @@
   {
     "id": "clear-wood-wild-berries",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 955,
     "name": "Wild Berries",
     "rarity": "normal",
@@ -31254,7 +31254,7 @@
   {
     "id": "clear-water-frog-chorus",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 956,
     "name": "Frog Chorus",
     "rarity": "common",
@@ -31287,7 +31287,7 @@
   {
     "id": "clear-earth-cracked-ground",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 957,
     "name": "Cracked Ground",
     "rarity": "normal",
@@ -31320,7 +31320,7 @@
   {
     "id": "clear-wind-wind-bells",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 958,
     "name": "Wind Bells",
     "rarity": "common",
@@ -31353,7 +31353,7 @@
   {
     "id": "clear-shadow-hundred-tales",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 959,
     "name": "Hundred Tales",
     "rarity": "normal",
@@ -31386,7 +31386,7 @@
   {
     "id": "clear-light-halo-ring",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 960,
     "name": "Halo Ring",
     "rarity": "common",
@@ -31417,7 +31417,7 @@
   {
     "id": "clear-toxic-tainted-well",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 961,
     "name": "Tainted Well",
     "rarity": "normal",
@@ -31448,7 +31448,7 @@
   {
     "id": "clear-fire-sun-ember",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 962,
     "name": "Sun Ember",
     "rarity": "normal",
@@ -31479,7 +31479,7 @@
   {
     "id": "clear-lightning-storm-front",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 963,
     "name": "Storm Front",
     "rarity": "common",
@@ -31511,7 +31511,7 @@
   {
     "id": "clear-ice-snow-cellar",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 964,
     "name": "Snow Cellar",
     "rarity": "normal",
@@ -31544,7 +31544,7 @@
   {
     "id": "clear-wood-tree-rings",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 965,
     "name": "Tree Rings",
     "rarity": "common",
@@ -31576,7 +31576,7 @@
   {
     "id": "clear-water-rain-drumming",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 966,
     "name": "Rain Drumming",
     "rarity": "normal",
@@ -31609,7 +31609,7 @@
   {
     "id": "clear-earth-stone-circle",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 967,
     "name": "Stone Circle",
     "rarity": "common",
@@ -31640,7 +31640,7 @@
   {
     "id": "clear-wind-swift-flock",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 968,
     "name": "Swift Flock",
     "rarity": "normal",
@@ -31673,7 +31673,7 @@
   {
     "id": "clear-shadow-night-chorus-of-crows",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 969,
     "name": "Night Chorus of Crows",
     "rarity": "common",
@@ -31705,7 +31705,7 @@
   {
     "id": "clear-light-prayer-beads",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 970,
     "name": "Prayer Beads",
     "rarity": "normal",
@@ -31738,7 +31738,7 @@
   {
     "id": "clear-toxic-dizzy-spores",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 971,
     "name": "Dizzy Spores",
     "rarity": "common",
@@ -31770,7 +31770,7 @@
   {
     "id": "clear-fire-bellows",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 972,
     "name": "Bellows",
     "rarity": "common",
@@ -31802,7 +31802,7 @@
   {
     "id": "clear-lightning-sheet-lightning",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 973,
     "name": "Sheet Lightning",
     "rarity": "normal",
@@ -31834,7 +31834,7 @@
   {
     "id": "clear-ice-frost-bell",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 974,
     "name": "Frost Bell",
     "rarity": "common",
@@ -31866,7 +31866,7 @@
   {
     "id": "clear-wood-cedar-pollen",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 975,
     "name": "Cedar Pollen",
     "rarity": "normal",
@@ -31898,7 +31898,7 @@
   {
     "id": "clear-water-stream-tally",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 976,
     "name": "Stream Tally",
     "rarity": "common",
@@ -31930,7 +31930,7 @@
   {
     "id": "clear-earth-sand-ripples",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 977,
     "name": "Sand Ripples",
     "rarity": "normal",
@@ -31962,7 +31962,7 @@
   {
     "id": "clear-wind-sudden-squall",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 978,
     "name": "Sudden Squall",
     "rarity": "common",
@@ -31993,7 +31993,7 @@
   {
     "id": "clear-shadow-shadow-dice-cup",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 979,
     "name": "Shadow Dice Cup",
     "rarity": "normal",
@@ -32025,7 +32025,7 @@
   {
     "id": "clear-light-gleaming-dew",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 980,
     "name": "Gleaming Dew",
     "rarity": "common",
@@ -32056,7 +32056,7 @@
   {
     "id": "clear-toxic-rust-flakes",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 981,
     "name": "Rust Flakes",
     "rarity": "normal",
@@ -32087,7 +32087,7 @@
   {
     "id": "clear-fire-fire-serpent",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 982,
     "name": "Fire Serpent",
     "rarity": "normal",
@@ -32121,7 +32121,7 @@
   {
     "id": "clear-lightning-thunder-chorus",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 983,
     "name": "Thunder Chorus",
     "rarity": "common",
@@ -32152,7 +32152,7 @@
   {
     "id": "clear-ice-winter-stars",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 984,
     "name": "Winter Stars",
     "rarity": "normal",
@@ -32186,7 +32186,7 @@
   {
     "id": "clear-wood-nut-scatter",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 985,
     "name": "Nut Scatter",
     "rarity": "common",
@@ -32217,7 +32217,7 @@
   {
     "id": "clear-water-water-lilies",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 986,
     "name": "Water Lilies",
     "rarity": "normal",
@@ -32251,7 +32251,7 @@
   {
     "id": "clear-earth-rubble",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 987,
     "name": "Rubble",
     "rarity": "common",
@@ -32282,7 +32282,7 @@
   {
     "id": "clear-wind-sky-tally",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 988,
     "name": "Sky Tally",
     "rarity": "normal",
@@ -32316,7 +32316,7 @@
   {
     "id": "clear-shadow-fading-footprints",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 989,
     "name": "Fading Footprints",
     "rarity": "common",
@@ -32347,7 +32347,7 @@
   {
     "id": "clear-light-star-shower",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 990,
     "name": "Star Shower",
     "rarity": "normal",
@@ -32381,7 +32381,7 @@
   {
     "id": "clear-toxic-bile",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 991,
     "name": "Bile",
     "rarity": "common",
@@ -32412,7 +32412,7 @@
   {
     "id": "clear-fire-flash-fire",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 992,
     "name": "Flash Fire",
     "rarity": "common",
@@ -32445,7 +32445,7 @@
   {
     "id": "clear-lightning-bright-fork",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 993,
     "name": "Bright Fork",
     "rarity": "normal",
@@ -32478,7 +32478,7 @@
   {
     "id": "clear-ice-slush",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 994,
     "name": "Slush",
     "rarity": "common",
@@ -32509,7 +32509,7 @@
   {
     "id": "clear-wood-green-chorus",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 995,
     "name": "Green Chorus",
     "rarity": "normal",
@@ -32542,7 +32542,7 @@
   {
     "id": "clear-water-sea-spray",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 996,
     "name": "Sea Spray",
     "rarity": "common",
@@ -32575,7 +32575,7 @@
   {
     "id": "clear-earth-ore-vein",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 997,
     "name": "Ore Vein",
     "rarity": "normal",
@@ -32608,7 +32608,7 @@
   {
     "id": "clear-wind-fluttering-sleeves",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 998,
     "name": "Fluttering Sleeves",
     "rarity": "common",
@@ -32641,7 +32641,7 @@
   {
     "id": "clear-shadow-dusk-bells",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 999,
     "name": "Dusk Bells",
     "rarity": "normal",
@@ -32672,7 +32672,7 @@
   {
     "id": "clear-light-sun-tally",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1000,
     "name": "Sun Tally",
     "rarity": "common",
@@ -32703,7 +32703,7 @@
   {
     "id": "clear-toxic-smog",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1001,
     "name": "Smog",
     "rarity": "normal",
@@ -32734,7 +32734,7 @@
   {
     "id": "clear-fire-night-watch-fire",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1002,
     "name": "Night Watch Fire",
     "rarity": "normal",
@@ -32768,7 +32768,7 @@
   {
     "id": "clear-lightning-rolling-thunder",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1003,
     "name": "Rolling Thunder",
     "rarity": "common",
@@ -32801,7 +32801,7 @@
   {
     "id": "clear-ice-snow-blind",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1004,
     "name": "Snow Blind",
     "rarity": "normal",
@@ -32835,7 +32835,7 @@
   {
     "id": "clear-wood-fallen-leaves",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1005,
     "name": "Fallen Leaves",
     "rarity": "common",
@@ -32868,7 +32868,7 @@
   {
     "id": "clear-water-passing-rain",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1006,
     "name": "Passing Rain",
     "rarity": "normal",
@@ -32902,7 +32902,7 @@
   {
     "id": "clear-earth-field-stones",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1007,
     "name": "Field Stones",
     "rarity": "common",
@@ -32935,7 +32935,7 @@
   {
     "id": "clear-wind-four-winds",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1008,
     "name": "Four Winds",
     "rarity": "normal",
@@ -32969,7 +32969,7 @@
   {
     "id": "clear-shadow-moon-shadows",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1009,
     "name": "Moon Shadows",
     "rarity": "common",
@@ -33002,7 +33002,7 @@
   {
     "id": "clear-light-fortune-slip",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1010,
     "name": "Fortune Slip",
     "rarity": "normal",
@@ -33034,7 +33034,7 @@
   {
     "id": "clear-toxic-nettle-patch",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1011,
     "name": "Nettle Patch",
     "rarity": "common",
@@ -33067,7 +33067,7 @@
   {
     "id": "clear-fire-steam-boiler",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1022,
     "name": "Steam Boiler",
     "rarity": "common",
@@ -33099,7 +33099,7 @@
   {
     "id": "clear-lightning-telegraph-spark",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1023,
     "name": "Telegraph Spark",
     "rarity": "common",
@@ -33132,7 +33132,7 @@
   {
     "id": "clear-ice-ice-floe",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1024,
     "name": "Ice Floe",
     "rarity": "common",
@@ -33164,7 +33164,7 @@
   {
     "id": "clear-wood-ships-timber",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1025,
     "name": "Ship's Timber",
     "rarity": "common",
@@ -33197,7 +33197,7 @@
   {
     "id": "clear-water-ebb-tide",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1026,
     "name": "Ebb Tide",
     "rarity": "common",
@@ -33229,7 +33229,7 @@
   {
     "id": "clear-earth-harbor-stones",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1027,
     "name": "Harbor Stones",
     "rarity": "common",
@@ -33262,7 +33262,7 @@
   {
     "id": "clear-wind-fair-wind",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1028,
     "name": "Fair Wind",
     "rarity": "common",
@@ -33294,7 +33294,7 @@
   {
     "id": "clear-shadow-fogbound",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1029,
     "name": "Fogbound",
     "rarity": "common",
@@ -33327,7 +33327,7 @@
   {
     "id": "clear-light-lighthouse",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1030,
     "name": "Lighthouse",
     "rarity": "common",
@@ -33359,7 +33359,7 @@
   {
     "id": "clear-toxic-bilge-water",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1031,
     "name": "Bilge Water",
     "rarity": "common",
@@ -33392,7 +33392,7 @@
   {
     "id": "clear-fire-black-ship-smoke",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1032,
     "name": "Black Ship Smoke",
     "rarity": "normal",
@@ -33425,7 +33425,7 @@
   {
     "id": "clear-lightning-storm-at-sea",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1033,
     "name": "Storm at Sea",
     "rarity": "normal",
@@ -33457,7 +33457,7 @@
   {
     "id": "clear-ice-northern-passage",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1034,
     "name": "Northern Passage",
     "rarity": "normal",
@@ -33490,7 +33490,7 @@
   {
     "id": "clear-wood-mast-pine",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1035,
     "name": "Mast Pine",
     "rarity": "normal",
@@ -33522,7 +33522,7 @@
   {
     "id": "clear-water-pacific-crossing",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1036,
     "name": "Pacific Crossing",
     "rarity": "normal",
@@ -33555,7 +33555,7 @@
   {
     "id": "clear-earth-far-shore",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1037,
     "name": "Far Shore",
     "rarity": "normal",
@@ -33587,7 +33587,7 @@
   {
     "id": "clear-wind-eye-of-the-typhoon",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1038,
     "name": "Eye of the Typhoon",
     "rarity": "normal",
@@ -33620,7 +33620,7 @@
   {
     "id": "clear-shadow-ghost-ship",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1039,
     "name": "Ghost Ship",
     "rarity": "normal",
@@ -33652,7 +33652,7 @@
   {
     "id": "clear-light-star-navigation",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1040,
     "name": "Star Navigation",
     "rarity": "normal",
@@ -33685,7 +33685,7 @@
   {
     "id": "clear-toxic-ship-fever",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1041,
     "name": "Ship Fever",
     "rarity": "normal",
@@ -33717,7 +33717,7 @@
   {
     "id": "clear-fire-galley-fire",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1042,
     "name": "Galley Fire",
     "rarity": "common",
@@ -33749,7 +33749,7 @@
   {
     "id": "clear-lightning-saint-elmos-fire",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1043,
     "name": "Saint Elmo's Fire",
     "rarity": "normal",
@@ -33782,7 +33782,7 @@
   {
     "id": "clear-ice-frozen-rigging",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1044,
     "name": "Frozen Rigging",
     "rarity": "common",
@@ -33814,7 +33814,7 @@
   {
     "id": "clear-wood-rope-and-canvas",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1045,
     "name": "Rope and Canvas",
     "rarity": "normal",
@@ -33847,7 +33847,7 @@
   {
     "id": "clear-water-ships-water-jar",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1046,
     "name": "Ship's Water Jar",
     "rarity": "common",
@@ -33878,7 +33878,7 @@
   {
     "id": "clear-earth-ballast",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1047,
     "name": "Ballast",
     "rarity": "normal",
@@ -33909,7 +33909,7 @@
   {
     "id": "clear-wind-signal-flags",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1048,
     "name": "Signal Flags",
     "rarity": "common",
@@ -33941,7 +33941,7 @@
   {
     "id": "clear-shadow-uncharted-waters",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1049,
     "name": "Uncharted Waters",
     "rarity": "normal",
@@ -33974,7 +33974,7 @@
   {
     "id": "clear-light-captains-lantern",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1050,
     "name": "Captain's Lantern",
     "rarity": "common",
@@ -34005,7 +34005,7 @@
   {
     "id": "clear-toxic-red-tide",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1051,
     "name": "Red Tide",
     "rarity": "normal",
@@ -35317,7 +35317,7 @@
   {
     "id": "clear-shadow-doom",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 1106,
     "name": "Shade Doom",
     "rarity": "normal",
@@ -35350,7 +35350,7 @@
   {
     "id": "clear-light-duel",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 1107,
     "name": "Dawn Duel",
     "rarity": "common",
@@ -35383,7 +35383,7 @@
   {
     "id": "clear-toxic-long-shot",
     "kind": "clear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 1108,
     "name": "Venom Long Shot",
     "rarity": "common",
@@ -35417,7 +35417,7 @@
   {
     "id": "ash-greaves",
     "kind": "gear",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 1109,
     "name": "Ash Greaves",
     "rarity": "common",
@@ -35439,7 +35439,7 @@
   {
     "id": "clear-toxic-reversal",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 1110,
     "name": "Venom Reversal",
     "rarity": "normal",
@@ -35473,7 +35473,7 @@
   {
     "id": "clear-fire-resolve",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 1111,
     "name": "Ember Resolve",
     "rarity": "common",
@@ -35509,7 +35509,7 @@
   {
     "id": "clear-lightning-ward",
     "kind": "clear",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 1112,
     "name": "Thunder Ward",
     "rarity": "common",
@@ -35544,7 +35544,7 @@
   {
     "id": "wado-wager",
     "kind": "item",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 1113,
     "name": "Wadō Wager",
     "rarity": "common",
@@ -35565,7 +35565,7 @@
   {
     "id": "clear-water-breakthrough",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1114,
     "name": "Tide Breakthrough",
     "rarity": "normal",
@@ -35597,7 +35597,7 @@
   {
     "id": "clear-earth-wardbreaker",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1115,
     "name": "Stone Wardbreaker",
     "rarity": "common",
@@ -35629,7 +35629,7 @@
   {
     "id": "clear-wind-reaping",
     "kind": "clear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1116,
     "name": "Gale Reaping",
     "rarity": "common",
@@ -35662,7 +35662,7 @@
   {
     "id": "endurance-sash",
     "kind": "gear",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1117,
     "name": "Endurance Sash",
     "rarity": "common",
@@ -35683,7 +35683,7 @@
   {
     "id": "clear-shadow-contagion",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 1118,
     "name": "Shade Contagion",
     "rarity": "normal",
@@ -35719,7 +35719,7 @@
   {
     "id": "clear-light-doom",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 1119,
     "name": "Dawn Doom",
     "rarity": "common",
@@ -35752,7 +35752,7 @@
   {
     "id": "clear-toxic-duel",
     "kind": "clear",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 1120,
     "name": "Venom Duel",
     "rarity": "common",
@@ -35786,7 +35786,7 @@
   {
     "id": "challenge-letter",
     "kind": "supply",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 1121,
     "name": "Challenge Letter",
     "rarity": "common",
@@ -35809,7 +35809,7 @@
   {
     "id": "clear-fire-long-shot",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 1122,
     "name": "Ember Long Shot",
     "rarity": "normal",
@@ -35842,7 +35842,7 @@
   {
     "id": "clear-fire-reversal",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 1123,
     "name": "Ember Reversal",
     "rarity": "common",
@@ -35875,7 +35875,7 @@
   {
     "id": "clear-lightning-resolve",
     "kind": "clear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 1124,
     "name": "Thunder Resolve",
     "rarity": "common",
@@ -35912,7 +35912,7 @@
   {
     "id": "iron-buckler",
     "kind": "gear",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 1125,
     "name": "Iron Buckler",
     "rarity": "common",
@@ -35933,7 +35933,7 @@
   {
     "id": "clear-ice-ward",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 1126,
     "name": "Frost Ward",
     "rarity": "common",
@@ -35969,7 +35969,7 @@
   {
     "id": "clear-earth-breakthrough",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 1127,
     "name": "Stone Breakthrough",
     "rarity": "normal",
@@ -36002,7 +36002,7 @@
   {
     "id": "clear-wind-wardbreaker",
     "kind": "clear",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 1128,
     "name": "Gale Wardbreaker",
     "rarity": "common",
@@ -36034,7 +36034,7 @@
   {
     "id": "kochosen-wager",
     "kind": "item",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 1129,
     "name": "Kōchōsen Wager",
     "rarity": "common",
@@ -36055,7 +36055,7 @@
   {
     "id": "clear-shadow-reaping",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 1130,
     "name": "Shade Reaping",
     "rarity": "normal",
@@ -36088,7 +36088,7 @@
   {
     "id": "clear-light-contagion",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 1131,
     "name": "Dawn Contagion",
     "rarity": "common",
@@ -36121,7 +36121,7 @@
   {
     "id": "clear-toxic-doom",
     "kind": "clear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 1132,
     "name": "Venom Doom",
     "rarity": "common",
@@ -36153,7 +36153,7 @@
   {
     "id": "willpower-seal",
     "kind": "gear",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 1133,
     "name": "Willpower Seal",
     "rarity": "common",
@@ -36174,7 +36174,7 @@
   {
     "id": "clear-fire-duel",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 1134,
     "name": "Ember Duel",
     "rarity": "normal",
@@ -36207,7 +36207,7 @@
   {
     "id": "clear-lightning-long-shot",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 1135,
     "name": "Thunder Long Shot",
     "rarity": "common",
@@ -36239,7 +36239,7 @@
   {
     "id": "clear-lightning-reversal",
     "kind": "clear",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 1136,
     "name": "Thunder Reversal",
     "rarity": "common",
@@ -36271,7 +36271,7 @@
   {
     "id": "iron-fist-vow",
     "kind": "supply",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 1137,
     "name": "Iron Fist Vow",
     "rarity": "common",
@@ -36292,7 +36292,7 @@
   {
     "id": "clear-ice-resolve",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 1138,
     "name": "Frost Resolve",
     "rarity": "common",
@@ -36328,7 +36328,7 @@
   {
     "id": "clear-wood-ward",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 1139,
     "name": "Bramble Ward",
     "rarity": "common",
@@ -36365,7 +36365,7 @@
   {
     "id": "clear-wind-breakthrough",
     "kind": "clear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 1140,
     "name": "Gale Breakthrough",
     "rarity": "normal",
@@ -36398,7 +36398,7 @@
   {
     "id": "focus-charm",
     "kind": "gear",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 1141,
     "name": "Focus Charm",
     "rarity": "common",
@@ -36419,7 +36419,7 @@
   {
     "id": "clear-shadow-wardbreaker",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 1142,
     "name": "Shade Wardbreaker",
     "rarity": "normal",
@@ -36452,7 +36452,7 @@
   {
     "id": "clear-light-reaping",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 1143,
     "name": "Dawn Reaping",
     "rarity": "common",
@@ -36484,7 +36484,7 @@
   {
     "id": "clear-toxic-contagion",
     "kind": "clear",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 1144,
     "name": "Venom Contagion",
     "rarity": "common",
@@ -36515,7 +36515,7 @@
   {
     "id": "eirakusen-wager",
     "kind": "item",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 1145,
     "name": "Eirakusen Wager",
     "rarity": "common",
@@ -36536,7 +36536,7 @@
   {
     "id": "clear-fire-doom",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 1146,
     "name": "Ember Doom",
     "rarity": "normal",
@@ -36568,7 +36568,7 @@
   {
     "id": "clear-lightning-duel",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 1147,
     "name": "Thunder Duel",
     "rarity": "common",
@@ -36600,7 +36600,7 @@
   {
     "id": "clear-ice-long-shot",
     "kind": "clear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 1148,
     "name": "Frost Long Shot",
     "rarity": "common",
@@ -36633,7 +36633,7 @@
   {
     "id": "nimble-hand",
     "kind": "gear",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 1149,
     "name": "Nimble Hand",
     "rarity": "common",
@@ -36654,7 +36654,7 @@
   {
     "id": "clear-ice-reversal",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 1150,
     "name": "Frost Reversal",
     "rarity": "normal",
@@ -36687,7 +36687,7 @@
   {
     "id": "clear-wood-resolve",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 1151,
     "name": "Bramble Resolve",
     "rarity": "common",
@@ -36723,7 +36723,7 @@
   {
     "id": "clear-water-ward",
     "kind": "clear",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 1152,
     "name": "Tide Ward",
     "rarity": "common",
@@ -36758,7 +36758,7 @@
   {
     "id": "broken-blade",
     "kind": "supply",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 1153,
     "name": "Broken Blade",
     "rarity": "common",
@@ -36779,7 +36779,7 @@
   {
     "id": "clear-shadow-breakthrough",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 1154,
     "name": "Shade Breakthrough",
     "rarity": "normal",
@@ -36811,7 +36811,7 @@
   {
     "id": "clear-light-wardbreaker",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 1155,
     "name": "Dawn Wardbreaker",
     "rarity": "common",
@@ -36844,7 +36844,7 @@
   {
     "id": "clear-toxic-reaping",
     "kind": "clear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 1156,
     "name": "Venom Reaping",
     "rarity": "common",
@@ -36877,7 +36877,7 @@
   {
     "id": "warm-rice-sack",
     "kind": "gear",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 1157,
     "name": "Warm Rice Sack",
     "rarity": "common",
@@ -36898,7 +36898,7 @@
   {
     "id": "clear-fire-contagion",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1158,
     "name": "Ember Contagion",
     "rarity": "normal",
@@ -36932,7 +36932,7 @@
   {
     "id": "clear-lightning-doom",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1159,
     "name": "Thunder Doom",
     "rarity": "common",
@@ -36964,7 +36964,7 @@
   {
     "id": "clear-ice-duel",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1160,
     "name": "Frost Duel",
     "rarity": "common",
@@ -36996,7 +36996,7 @@
   {
     "id": "kosh-sen-wager",
     "kind": "item",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1161,
     "name": "Kōshūsen Wager",
     "rarity": "common",
@@ -37017,7 +37017,7 @@
   {
     "id": "clear-wood-long-shot",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1162,
     "name": "Bramble Long Shot",
     "rarity": "normal",
@@ -37051,7 +37051,7 @@
   {
     "id": "clear-wood-reversal",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1163,
     "name": "Bramble Reversal",
     "rarity": "common",
@@ -37084,7 +37084,7 @@
   {
     "id": "clear-water-resolve",
     "kind": "clear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1164,
     "name": "Tide Resolve",
     "rarity": "common",
@@ -37122,7 +37122,7 @@
   {
     "id": "grace-talisman",
     "kind": "gear",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1165,
     "name": "Grace Talisman",
     "rarity": "common",
@@ -37144,7 +37144,7 @@
   {
     "id": "clear-earth-ward",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1166,
     "name": "Stone Ward",
     "rarity": "common",
@@ -37181,7 +37181,7 @@
   {
     "id": "clear-light-breakthrough",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1167,
     "name": "Dawn Breakthrough",
     "rarity": "normal",
@@ -37214,7 +37214,7 @@
   {
     "id": "clear-toxic-wardbreaker",
     "kind": "clear",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1168,
     "name": "Venom Wardbreaker",
     "rarity": "common",
@@ -37247,7 +37247,7 @@
   {
     "id": "death-lantern",
     "kind": "supply",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1169,
     "name": "Death Lantern",
     "rarity": "common",
@@ -38214,7 +38214,7 @@
   {
     "id": "spirit-tengu-gamble",
     "kind": "yokai",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 1196,
     "name": "Komainu Miko",
     "rarity": "common",
@@ -38251,7 +38251,7 @@
   {
     "id": "shadow-jubokko-reversal",
     "kind": "yokai",
-    "setId": "admin_set_1",
+    "setId": "sengoku",
     "number": 1197,
     "name": "Jinmenju",
     "rarity": "common",
@@ -38289,7 +38289,7 @@
   {
     "id": "spirit-tofu-kozo-resolve",
     "kind": "yokai",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 1198,
     "name": "Kijimuna",
     "rarity": "common",
@@ -38329,7 +38329,7 @@
   {
     "id": "shadow-umibozu-ward",
     "kind": "yokai",
-    "setId": "admin_set_2",
+    "setId": "momoyama",
     "number": 1199,
     "name": "Sazaeoni",
     "rarity": "common",
@@ -38369,7 +38369,7 @@
   {
     "id": "shadow-oni-miner-through",
     "kind": "yokai",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1200,
     "name": "Komainu",
     "rarity": "common",
@@ -38405,7 +38405,7 @@
   {
     "id": "spirit-tanuki-wardbreak",
     "kind": "yokai",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1201,
     "name": "Kenmun",
     "rarity": "common",
@@ -38442,7 +38442,7 @@
   {
     "id": "spirit-umibozu-reap",
     "kind": "yokai",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 1202,
     "name": "Spirit Umibōzu",
     "rarity": "common",
@@ -38481,7 +38481,7 @@
   {
     "id": "shadow-karasu-tengu-spread",
     "kind": "yokai",
-    "setId": "admin_set_4",
+    "setId": "kanei",
     "number": 1203,
     "name": "Tenko",
     "rarity": "common",
@@ -38519,7 +38519,7 @@
   {
     "id": "spirit-oonamazu-doom",
     "kind": "yokai",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 1204,
     "name": "Ushioni",
     "rarity": "common",
@@ -38556,7 +38556,7 @@
   {
     "id": "spirit-oogoi-duel",
     "kind": "yokai",
-    "setId": "admin_set_5",
+    "setId": "genroku",
     "number": 1205,
     "name": "Amabie",
     "rarity": "common",
@@ -38592,7 +38592,7 @@
   {
     "id": "spirit-raijin-gamble",
     "kind": "yokai",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 1206,
     "name": "Fishing Outfit Hienma",
     "rarity": "common",
@@ -38628,7 +38628,7 @@
   {
     "id": "spirit-ame-onna-reversal",
     "kind": "yokai",
-    "setId": "admin_set_6",
+    "setId": "kyoho",
     "number": 1207,
     "name": "Tsukumogami",
     "rarity": "common",
@@ -38665,7 +38665,7 @@
   {
     "id": "spirit-yuki-onna-resolve",
     "kind": "yokai",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 1208,
     "name": "Yukinba",
     "rarity": "common",
@@ -38705,7 +38705,7 @@
   {
     "id": "spirit-oni-miner-ward",
     "kind": "yokai",
-    "setId": "admin_set_7",
+    "setId": "horeki",
     "number": 1209,
     "name": "Yamawaro",
     "rarity": "common",
@@ -38745,7 +38745,7 @@
   {
     "id": "shadow-nurikabe-through",
     "kind": "yokai",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 1210,
     "name": "Tsurube-otoshi",
     "rarity": "common",
@@ -38782,7 +38782,7 @@
   {
     "id": "spirit-nurikabe-wardbreak",
     "kind": "yokai",
-    "setId": "admin_set_8",
+    "setId": "anei",
     "number": 1211,
     "name": "Chopirako",
     "rarity": "common",
@@ -38819,7 +38819,7 @@
   {
     "id": "shadow-ittan-momen-reap",
     "kind": "yokai",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 1212,
     "name": "Yosei",
     "rarity": "common",
@@ -38855,7 +38855,7 @@
   {
     "id": "shadow-hakutaku-spread",
     "kind": "yokai",
-    "setId": "admin_set_9",
+    "setId": "tenmei",
     "number": 1213,
     "name": "Enmadaiou",
     "rarity": "normal",
@@ -38893,7 +38893,7 @@
   {
     "id": "shadow-kitsune-doom",
     "kind": "yokai",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 1214,
     "name": "Hiderigami",
     "rarity": "common",
@@ -38929,7 +38929,7 @@
   {
     "id": "oni-duel",
     "kind": "yokai",
-    "setId": "admin_set_10",
+    "setId": "kansei",
     "number": 1215,
     "name": "Oni",
     "rarity": "common",
@@ -38966,7 +38966,7 @@
   {
     "id": "tengu-gamble",
     "kind": "yokai",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 1216,
     "name": "Tengu",
     "rarity": "common",
@@ -39002,7 +39002,7 @@
   {
     "id": "shadow-makuragaeshi-reversal",
     "kind": "yokai",
-    "setId": "admin_set_11",
+    "setId": "bunka",
     "number": 1217,
     "name": "Byobu-nozoki",
     "rarity": "common",
@@ -39038,7 +39038,7 @@
   {
     "id": "tesso-resolve",
     "kind": "yokai",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 1218,
     "name": "Tesso",
     "rarity": "normal",
@@ -39079,7 +39079,7 @@
   {
     "id": "kappa-ward",
     "kind": "yokai",
-    "setId": "admin_set_12",
+    "setId": "bunsei",
     "number": 1219,
     "name": "Kappa",
     "rarity": "common",
@@ -39119,7 +39119,7 @@
   {
     "id": "nurikabe-through",
     "kind": "yokai",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 1220,
     "name": "Nurikabe",
     "rarity": "normal",
@@ -39157,7 +39157,7 @@
   {
     "id": "shadow-ryu-wardbreak",
     "kind": "yokai",
-    "setId": "admin_set_13",
+    "setId": "tenpo",
     "number": 1221,
     "name": "Yamata no Orochi",
     "rarity": "common",
@@ -39194,7 +39194,7 @@
   {
     "id": "shadow-uwan-reap",
     "kind": "yokai",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1222,
     "name": "Yamauba",
     "rarity": "common",
@@ -39230,7 +39230,7 @@
   {
     "id": "gozu-spread",
     "kind": "yokai",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1223,
     "name": "Gozu",
     "rarity": "normal",
@@ -39267,7 +39267,7 @@
   {
     "id": "rokurokubi-doom",
     "kind": "yokai",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1224,
     "name": "Rokurokubi",
     "rarity": "common",
@@ -39304,7 +39304,7 @@
   {
     "id": "gashadokuro-duel",
     "kind": "yokai",
-    "setId": "admin_set_15",
+    "setId": "ansei",
     "number": 1225,
     "name": "Gashadokuro",
     "rarity": "common",
@@ -39341,7 +39341,7 @@
   {
     "id": "nekomata-gamble",
     "kind": "yokai",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1226,
     "name": "Nekomata",
     "rarity": "rare",
@@ -39379,7 +39379,7 @@
   {
     "id": "oni-festival-spirit-reversal",
     "kind": "yokai",
-    "setId": "admin_set_16",
+    "setId": "manen",
     "number": 1227,
     "name": "Oni Festival Spirit",
     "rarity": "common",
@@ -39452,7 +39452,7 @@
   {
     "id": "tuning-fork",
     "kind": "item",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1229,
     "name": "Tuning Fork",
     "rarity": "legendary",
@@ -39463,9 +39463,9 @@
     "adminOnly": true,
     "effect": "Switch the ki in your Ki Well with your next ki.",
     "artist": null,
-    "art": "assets/brand/icon-512.png",
+    "art": "code:tuning-fork",
     "artFit": {
-      "zoom": 0.65,
+      "zoom": 0.75,
       "x": 0.5,
       "y": 0.5
     }
@@ -39473,7 +39473,7 @@
   {
     "id": "prayer-slip",
     "kind": "item",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1230,
     "name": "Prayer Slip",
     "rarity": "legendary",
@@ -39484,9 +39484,9 @@
     "adminOnly": true,
     "effect": "Choose a type of ki in your deck. Your next ki will be that type.",
     "artist": null,
-    "art": "assets/brand/icon-512.png",
+    "art": "code:prayer-slip",
     "artFit": {
-      "zoom": 0.65,
+      "zoom": 0.75,
       "x": 0.5,
       "y": 0.5
     }
@@ -39494,7 +39494,7 @@
   {
     "id": "element-die",
     "kind": "item",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1231,
     "name": "Element Die",
     "rarity": "legendary",
@@ -39505,7 +39505,7 @@
     "adminOnly": true,
     "effect": "Roll the Element Die. The ki in your Ki Well becomes the element it lands on.",
     "artist": null,
-    "art": "assets/icons/ui/element-die.webp",
+    "art": "code:element-die",
     "artFit": {
       "zoom": 0.7,
       "x": 0.5,
@@ -39515,7 +39515,7 @@
   {
     "id": "cloudy-flask",
     "kind": "item",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1232,
     "name": "Cloudy Flask",
     "rarity": "legendary",
@@ -39536,7 +39536,7 @@
   {
     "id": "overflowing-well",
     "kind": "supply",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1233,
     "name": "Overflowing Well",
     "rarity": "mythic",
@@ -39557,7 +39557,7 @@
   {
     "id": "karasu-tengu-scout",
     "kind": "yokai",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1234,
     "name": "Karasu Tengu",
     "rarity": "legendary",
@@ -39597,7 +39597,7 @@
   {
     "id": "nurikabe-shell",
     "kind": "yokai",
-    "setId": "admin_set_3",
+    "setId": "keicho",
     "number": 1235,
     "name": "Nurikabe",
     "rarity": "mythic",
@@ -39639,7 +39639,7 @@
   {
     "id": "clear-lightning-prepare",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1236,
     "name": "Held Thunder",
     "rarity": "legendary",
@@ -39670,7 +39670,7 @@
   {
     "id": "clear-shadow-execute",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1237,
     "name": "Nightfall Blade",
     "rarity": "legendary",
@@ -39702,7 +39702,7 @@
   {
     "id": "clear-light-guardian",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1238,
     "name": "Guardian Lantern",
     "rarity": "mythic",
@@ -39739,7 +39739,7 @@
   {
     "id": "clear-fire-temp-ki",
     "kind": "clear",
-    "setId": "admin_set_14",
+    "setId": "kaei",
     "number": 1239,
     "name": "Flash Kindling",
     "rarity": "legendary",
@@ -39771,5 +39771,532 @@
       "x": 0.5,
       "y": 0.5
     }
+  },
+  {
+    "id": "clear-weighted-die",
+    "kind": "clear",
+    "setId": "keicho",
+    "number": 1240,
+    "name": "Weighted Die",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Weighted Die",
+      "cost": [
+        "Any"
+      ],
+      "damage": "10+",
+      "text": "Roll the Weighted Die (10 on each face). This attack does that much damage. Then that face gets +10, and the opposite face gets -10."
+    },
+    "artist": null,
+    "art": "code:weighted-die",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-omikuji-box",
+    "kind": "clear",
+    "setId": "kaei",
+    "number": 1241,
+    "name": "Omikuji Box",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Omikuji Box",
+      "cost": [
+        "Any"
+      ],
+      "damage": "30+",
+      "text": "Draw an omikuji. Great Blessing: this attack does 40 more damage. Misfortune: this attack does nothing."
+    },
+    "artist": null,
+    "art": "code:omikuji-box",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-one-more-stick",
+    "kind": "clear",
+    "setId": "kaei",
+    "number": 1242,
+    "name": "One More Stick",
+    "rarity": "mythic",
+    "element": null,
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 2,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "One More Stick",
+      "cost": [
+        "Any",
+        "Any"
+      ],
+      "damage": "50x",
+      "text": "Draw up to 3 omikuji, stopping when you like. This attack does 60 damage for each Blessing and 80 for each Great Blessing. If you draw a Misfortune, this attack does nothing."
+    },
+    "artist": null,
+    "art": "code:omikuji-sticks",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-misfortune",
+    "kind": "clear",
+    "setId": "kaei",
+    "number": 1243,
+    "name": "Shared Misfortune",
+    "rarity": "legendary",
+    "element": "Shadow",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 20,
+    "fits": "any",
+    "attack": {
+      "name": "Shared Misfortune",
+      "cost": [
+        "Shadow"
+      ],
+      "damage": "20+",
+      "text": "Draw an omikuji. Misfortune: this attack does 40 more damage, and your opponent's Active yokai is now Afflicted."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "kitsune-peek",
+    "kind": "yokai",
+    "setId": "kaei",
+    "number": 1244,
+    "name": "Kitsune",
+    "rarity": "legendary",
+    "element": "Fire",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Water",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Fox's Peek",
+      "text": "Once during your turn, you may look at the next stick in the omikuji box. Then you may shake the box."
+    },
+    "attacks": [
+      {
+        "name": "Shrine Trick",
+        "cost": [
+          "Any"
+        ],
+        "damage": "20+",
+        "text": "Draw an omikuji. Great Blessing: this attack does 30 more damage. Misfortune: this attack does nothing."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/kitsune.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Kitsune are fox spirits known for intelligence, illusion magic, and sometimes serving the kami Inari."
+  },
+  {
+    "id": "tanuki-redraw",
+    "kind": "yokai",
+    "setId": "kaei",
+    "number": 1245,
+    "name": "Tanuki",
+    "rarity": "legendary",
+    "element": "Wood",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Fire",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Sleight of Paw",
+      "text": "Once during your turn, after you draw an omikuji, you may put it back, shake the box and draw again. You can't use more than 1 Sleight of Paw ability each turn."
+    },
+    "attacks": [
+      {
+        "name": "Lucky Belly",
+        "cost": [
+          "Any"
+        ],
+        "damage": "20",
+        "text": "Draw an omikuji. Great Blessing: heal 30 damage from this yokai. Blessing: heal 10 damage from this yokai."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/tanuki.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Tanuki are shapeshifting tricksters whose folklore often mixes mischief, cheer, and improbable disguises."
+  },
+  {
+    "id": "oni-unlucky",
+    "kind": "yokai",
+    "setId": "kaei",
+    "number": 1246,
+    "name": "Oni",
+    "rarity": "legendary",
+    "element": "Fire",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Earth",
+    "retreat": 2,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Born Unlucky",
+      "text": "If you drew a Misfortune this turn, attacks used by this yokai do +40 damage to your opponent's Active yokai."
+    },
+    "attacks": [
+      {
+        "name": "Ill-Omen Club",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "30+",
+        "text": "Draw an omikuji. Great Blessing: this attack does 30 more damage."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/oni.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Oni are powerful ogre-like beings, famous for iron clubs, wild strength, and a taste for chaos."
+  },
+  {
+    "id": "new-years-draw",
+    "kind": "item",
+    "setId": "kaei",
+    "number": 1247,
+    "name": "New Year's Draw",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Draw an omikuji. Great Blessing: draw 3 cards. Blessing: draw a card. Misfortune: discard a random card from your hand.",
+    "artist": null,
+    "art": "code:omikuji-slip",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "tie-to-the-pine",
+    "kind": "item",
+    "setId": "kaei",
+    "number": 1248,
+    "name": "Tie It to the Pine",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "During this turn, the first Misfortune you draw doesn't count: tie it to the pine and draw again.",
+    "artist": null,
+    "art": "code:omikuji-tied",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "listen-to-the-box",
+    "kind": "item",
+    "setId": "kaei",
+    "number": 1249,
+    "name": "Listen to the Box",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Choose 1: learn how many sticks are left in the omikuji box, or learn how many Misfortunes are left in the omikuji box.",
+    "artist": null,
+    "art": "code:omikuji-listen",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "omamori",
+    "kind": "gear",
+    "setId": "kaei",
+    "number": 1250,
+    "name": "Omamori",
+    "rarity": "mythic",
+    "element": null,
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "The first Misfortune the yokai this is on draws counts as a Blessing. Then discard this card.",
+    "artist": null,
+    "art": "code:omamori",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-daruma-die",
+    "kind": "clear",
+    "setId": "keicho",
+    "number": 1251,
+    "name": "Daruma Die",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Daruma Die",
+      "cost": [
+        "Any"
+      ],
+      "damage": "10+",
+      "text": "Roll a d6. On 1–4, paint 1 of the daruma's eyes. On 5–6, or instead of rolling when both eyes are painted, this attack does 50 more damage, and both eyes are blank again."
+    },
+    "artist": null,
+    "art": "code:daruma-die",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "kept-die",
+    "kind": "item",
+    "setId": "keicho",
+    "number": 1252,
+    "name": "Kept Die",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Roll a d6 and keep it on the mat. Once, after you roll any d6 for an attack or a card, you may use the kept die in place of 1 of them. You can keep only 1 die at a time.",
+    "artist": null,
+    "art": "code:kept-die",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-chinchirorin",
+    "kind": "clear",
+    "setId": "keicho",
+    "number": 1253,
+    "name": "Chinchirorin",
+    "rarity": "mythic",
+    "element": null,
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 40,
+    "fits": "any",
+    "attack": {
+      "name": "Chinchirorin",
+      "cost": [
+        "Any",
+        "Any"
+      ],
+      "damage": "10x",
+      "text": "Roll 3 d6, up to 3 times; stop when you like. Only the last roll counts. Pair: 10 damage times the third die. Three of a kind or 4-5-6: 100 damage. 1-2-3: no damage, and this yokai does 30 damage to itself. Anything else: no damage."
+    },
+    "artist": null,
+    "art": "code:chinchirorin",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "kitsune-two-faced",
+    "kind": "yokai",
+    "setId": "keicho",
+    "number": 1254,
+    "name": "Kitsune",
+    "rarity": "legendary",
+    "element": "Fire",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Water",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Two-Faced Trick",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "10x",
+        "text": "Roll the Kitsune Die (0, 10, 20, 20, 30, 40). You may turn it upside down. This attack does the top number's damage, and heals the bottom number's damage from this yokai."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/kitsune.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Kitsune are fox spirits known for intelligence, illusion magic, and sometimes serving the kami Inari."
+  },
+  {
+    "id": "tanuki-shifting-die",
+    "kind": "yokai",
+    "setId": "keicho",
+    "number": 1255,
+    "name": "Tanuki",
+    "rarity": "legendary",
+    "element": "Wood",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 70,
+    "weakness": "Fire",
+    "retreat": 1,
+    "clearSlots": 1,
+    "great": false,
+    "attacks": [
+      {
+        "name": "Leaf Trick",
+        "cost": [
+          "Any"
+        ],
+        "damage": "10+",
+        "text": "The Tanuki Die turns into the last die your opponent rolled (or a d6). Roll it. If it lands on its highest number, this attack does 10 times that number more damage. Special dice do what they usually do."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/tanuki.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Tanuki are shapeshifting tricksters whose folklore often mixes mischief, cheer, and improbable disguises."
+  },
+  {
+    "id": "bakecyochin-candles",
+    "kind": "yokai",
+    "setId": "keicho",
+    "number": 1256,
+    "name": "Bakecyochin",
+    "rarity": "mythic",
+    "element": "Fire",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 80,
+    "weakness": "Water",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Teller of Tales",
+      "text": "This yokai takes no damage from the Candle Die."
+    },
+    "attacks": [
+      {
+        "name": "One More Tale",
+        "cost": [
+          "Fire",
+          "Any"
+        ],
+        "damage": "30",
+        "text": "If no Candle Die is lit, light one (d12). At the end of each player's turn, starting with your opponent's next, that player rolls it. On a 1, it goes out, and their Active yokai takes 60 damage. Otherwise it becomes the next smaller die, down to a d4."
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/bakecyochin.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Bakechochin are paper lantern yokai, often shown with one eye and a long tongue."
   }
 ]

@@ -3,9 +3,7 @@
     "id": "set1-fire",
     "setId": "set1",
     "name": "Fire Booster",
-    "prices": {
-      "KB": 100
-    },
+    "prices": {},
     "art": {
       "cover": [
         "nekomata",
@@ -65,9 +63,7 @@
     "id": "set1-water",
     "setId": "set1",
     "name": "Water Booster",
-    "prices": {
-      "KB": 100
-    },
+    "prices": {},
     "art": {
       "cover": [
         "raiko-oni",
@@ -127,9 +123,7 @@
     "id": "set1-wood",
     "setId": "set1",
     "name": "Wood Booster",
-    "prices": {
-      "KB": 100
-    },
+    "prices": {},
     "art": {
       "cover": [
         "nue",
@@ -191,7 +185,7 @@
   "moreSets": ["level"],
   "shopOnly": true,
   "name": "Level-up Pack",
-  "prices": { "ZE": 30, "KB": 100 },
+  "prices": { "ZE": 30, "KB": 10 },
   "art": {
    "cover": ["festival-mask", "gold-chrysanthemum", "woodcutters-axe"],
    "title": "LEVEL UP",

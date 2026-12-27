@@ -4,7 +4,7 @@
  * attack). As it is, it's the tutorial's NPC; with `smart` it also looks at what the opponent can do
  * next turn and at its odds of a knock-out. think.ts builds on that: Auto, and the NPC that looks ahead.
  */
-import { DIE_RANGE, random, randInt, shuffle, type Rng } from './dice';
+import { DIE_RANGE, handOf, random, randInt, shuffle, type Rng } from './dice';
 import { Battle, STUCK, canPay, copying, scaled } from './rules';
 import { ANY, type Ability, type Action, type AttackDef, type BattleRules, type Effect, type InPlay, type Roll, type Side } from './types';
 
@@ -51,6 +51,12 @@ export function npcStep(b: Battle, opts: NpcOptions = {}): Action {
   return playAction(b, side, opts);
 }
 
+/** The NPC's kept die is always ready: it's only used where it helps. */
+export function readyKept(b: Battle): Action | null {
+  const { phase, players, current } = b.state;
+  return phase === 'play' && players[current].kept !== undefined && !players[current].keptReady ? { t: 'readyKept', on: true } : null;
+}
+
 function setupAction(b: Battle, side: Side): Action {
   const hand = b.state.players[side].hand;
   const yokai = hand.map((id, i) => ({ d: b.def(id), i })).filter((x) => x.d.kind === 'yokai');
@@ -82,7 +88,63 @@ function asActive<T>(b: Battle, side: Side, ip: InPlay, look: () => T): T {
   }
 }
 
-const ROLLS = new Set<Effect['k']>(['onRoll', 'rollTable', 'perRoll', 'rollUntilFail', 'allRoll', 'eachRoll']);
+/**
+ * The chance that the next omikuji is a Misfortune, a Blessing or a Great Blessing, as a player would guess it: what a
+ * usual box holds, less what came out. Never by looking inside. Someone who has seen the next stick is sure of it.
+ */
+function omikujiOdds(b: Battle, side: Side): [number, number, number] {
+  const box = b.state.omikuji;
+  if (box?.known[side]) return [0, 1, 2].map((f) => (box.sticks.at(-1) === f ? 1 : 0)) as [number, number, number];
+  const left = [2.5, 4.4, 2].map((n, f) => Math.max(0.4, n - (box?.out[f] ?? 0)));
+  const all = left[0] + left[1] + left[2];
+  return left.map((n) => n / all) as [number, number, number];
+}
+
+/** What stopping after each stick is worth on average: the best of drawing 1, 2… up to `max` sticks. */
+function pushOdds([bad, good, great]: [number, number, number], e: Extract<Effect, { k: 'pushLuck' }>, drawn = 0, sum = 0): number {
+  const go = (n: number) => (drawn + 1 >= e.max ? n : Math.max(n, pushOdds([bad, good, great], e, drawn + 1, n)));
+  return good * go(sum + e.good) + great * go(sum + e.great);
+}
+
+/** Chinchirorin: what the best player gets on average with this many rolls left. */
+const handWorth = new Map<string, number>();
+function chinchirorinWorth(e: Extract<Effect, { k: 'chinchirorin' }>, rolls: number): number {
+  if (rolls <= 0) return 0;
+  const key = [e.per, e.big, e.hurt, rolls].join();
+  const known = handWorth.get(key);
+  if (known !== undefined) return known;
+  const next = chinchirorinWorth(e, rolls - 1);
+  let sum = 0;
+  for (let i = 0; i < 216; i++) {
+    const { hand, n } = handOf([1 + (i % 6), 1 + (Math.floor(i / 6) % 6), 1 + Math.floor(i / 36)], e);
+    // What it does to itself counts for half, as in expected().
+    sum += hand === '123' ? -e.hurt / 2 : Math.max(n, next);
+  }
+  handWorth.set(key, sum / 216);
+  return sum / 216;
+}
+
+/** The Kitsune Die: each way it can lie, as damage and healing. Healing only counts for damage it has. */
+const faceWorth = (attacker: InPlay | null, dmg: number, heal: number) => dmg + Math.min(heal, attacker?.damage ?? 0) * 0.6;
+
+/** What the Tanuki Die is worth on average, as the opponent's last die. */
+function tanukiWorth(b: Battle, side: Side, attacker: InPlay, per: number): number {
+  const as = b.state.players[other(side)].lastDie;
+  if (as?.conditions) return 10;
+  if (as?.elements) return 5;
+  const faces = as?.amounts ?? as?.twoFaced;
+  if (faces) return faces.reduce((n, x, i) => n + (as?.twoFaced ? faceWorth(attacker, x, faces[faces.length - 1 - i]) : x), 0) / faces.length;
+  // One face in n, for n times as much.
+  return per;
+}
+
+/** Can its Active use an attack this turn that draws an omikuji? */
+const drawsStick = (b: Battle, side: Side) => {
+  const A = b.state.players[side].active;
+  return !!A && b.attacksOf(A).some((a, i) => !b.attackProblem(i) && within(a.effects).some((e) => e.k === 'omikuji' || e.k === 'pushLuck'));
+};
+
+const ROLLS = new Set<Effect['k']>(['omikuji', 'onRoll', 'rollTable', 'perRoll', 'weightedDie', 'daruma', 'tanukiDie', 'rollUntilFail', 'allRoll', 'eachRoll']);
 
 /** The damage an attack can do, with the chance of each (from its dice). What it can't work out counts as the average. */
 function damageOdds(b: Battle, atk: AttackDef, attacker: InPlay, side: Side): [number, number][] {
@@ -111,6 +173,24 @@ function damageOdds(b: Battle, atk: AttackDef, attacker: InPlay, side: Side): [n
         ways = (ways * (dice - k)) / (k + 1);
       }
       return out;
+    }
+    case 'omikuji':
+      return omikujiOdds(b, side).map((p, f): [number, number] => [as(e.by[f]), p]);
+    case 'weightedDie': {
+      const faces = b.weightedFaces(attacker, atk.id, e);
+      return faces.map((n): [number, number] => [n ? as([], n) : 0, 1 / faces.length]);
+    }
+    case 'daruma': {
+      const c = (attacker.eyes?.[atk.id] ?? 0) >= 2 ? 1 : chance(e.roll);
+      return [[as([], atk.damage + e.n), c], [as([]), 1 - c]];
+    }
+    case 'tanukiDie': {
+      const last = b.state.players[other(side)].lastDie;
+      if (last?.conditions || last?.elements) break;
+      const faces = last?.amounts ?? last?.twoFaced;
+      if (faces) return faces.map((n): [number, number] => [as([], atk.damage + n), 1 / faces.length]);
+      const top = DIE_RANGE[last?.die ?? 'd6'][1];
+      return [[as([], atk.damage + e.per * top), 1 / top], [as([]), 1 - 1 / top]];
     }
     case 'rollUntilFail': {
       const c = Math.min(chance(e.roll), 0.9);
@@ -214,7 +294,7 @@ const HARMS = new Set<Effect['k']>(['strike', 'discardYokai', 'condition', 'self
 const later = (effects: Effect[]) => effects.reduce((n, e) => n + (e.k === 'faint' ? 1000 : e.k === 'selfDamage' ? e.n : 0), 0);
 
 /** Every effect in a list, and the ones inside them. */
-const within = (effects: Effect[]): Effect[] => effects.flatMap((e) => [e, ...('then' in e && e.then ? within(e.then) : []), ...(e.k === 'chooseOne' ? e.options.flatMap((o) => within(o.then)) : []), ...(e.k === 'rollTable' ? e.bands.flatMap((x) => within(x.then)) : [])]);
+const within = (effects: Effect[]): Effect[] => effects.flatMap((e) => [e, ...('then' in e && e.then ? within(e.then) : []), ...(e.k === 'chooseOne' ? e.options.flatMap((o) => within(o.then)) : []), ...(e.k === 'rollTable' ? e.bands.flatMap((x) => within(x.then)) : []), ...(e.k === 'omikuji' ? e.by.flatMap(within) : [])]);
 
 /** The most damage it would do if it had these ki. */
 const bestWith = (b: Battle, ip: InPlay, side: Side, ki: string[]) => Math.max(0, ...b.attacksOf(ip).map((a) => (canPay(b.kiOf(ip, ki), a.cost) ? expected(b, a, ip, side) : 0)));
@@ -247,7 +327,7 @@ function wantsIn(b: Battle, side: Side, ip: InPlay, ki = ip.ki): boolean {
 /** Do some of these yokai's attacks roll dice, and can it use one now? */
 const rollsDice = (b: Battle, side: Side) => {
   const A = b.state.players[side].active!;
-  const dice = new Set<Effect['k']>(['onRoll', 'rollTable', 'perRoll', 'rollUntilFail', 'allRoll', 'eachRoll', 'rollKiBench']);
+  const dice = new Set<Effect['k']>(['daruma', 'tanukiDie', 'onRoll', 'rollTable', 'perRoll', 'rollUntilFail', 'allRoll', 'eachRoll', 'rollKiBench']);
   return b.attacksOf(A).some((a, i) => !b.attackProblem(i) && within(a.effects).some((e) => dice.has(e.k)));
 };
 
@@ -343,6 +423,8 @@ function abilityHelps(b: Battle, side: Side, ip: InPlay, ability: Ability): bool
       case 'choose':
         // A card to pay with: one it can spare.
         return e.pick.of !== 'cards' || e.pick.zone !== 'hand' || e.pick.side !== 'mine' || me.hand.length > 2;
+      case 'peekOmikuji':
+        return drawsStick(b, side);
       case 'draw':
         return me.deck.length > 0 && me.hand.length < b.rules.handLimit;
       case 'makeCard':
@@ -359,6 +441,9 @@ function choicePicks(b: Battle, side: Side): number[] {
   const c = b.state.choose!;
   // Rolling again: only when nothing succeeded.
   if (b.state.again) {
+    // An omikuji put back: only a Misfortune.
+    const stick = b.state.log.at(-1)?.omikuji;
+    if (stick) return [stick.fortune === 0 && !stick.saved ? 1 : 0];
     const dice = b.state.log.at(-1)?.rolls ?? [];
     // The Element Die has no success: keep an element it can use.
     if (dice[0]?.elements) return [kiHelps(b, side, dice[0].elements[dice[0].faces[0] - 1]) ? 0 : 1];
@@ -366,6 +451,29 @@ function choicePicks(b: Battle, side: Side): number[] {
   }
   if (c.effect.k === 'chooseOne') {
     const { options } = c.effect;
+    // The next stick, which it has just seen: shaken away if it's a Misfortune.
+    const shake = options.findIndex((o) => o.then.some((e) => e.k === 'shakeOmikuji'));
+    if (shake >= 0) return [b.state.omikuji?.known[side] && b.state.omikuji.sticks.at(-1) === 0 ? shake : options.length - 1 - shake];
+    // One more stick: when what it could add is worth the risk to what it has.
+    const more = options.findIndex((o) => o.then.some((e) => e.k === 'pushLuck'));
+    const push = options[more]?.then[0];
+    if (push?.k === 'pushLuck') {
+      const have = b.state.done.luck ?? 0;
+      return [pushOdds(omikujiOdds(b, side), push, push.drawn ?? 0, have) > have ? more : options.length - 1 - more];
+    }
+    // Chinchirorin and the Kitsune Die: the most damage on average, or enough to knock out; healing counts too.
+    if (options.some((o) => o.then.some((e) => e.k === 'bank' || e.k === 'chinchirorin'))) {
+      const { active } = b.state.players[side];
+      const foe = b.state.players[other(side)].active;
+      const hp = foe ? b.hpLeft(foe) : Infinity;
+      const worth = options.map(({ then }) => {
+        const [e, next] = then;
+        if (e.k === 'chinchirorin') return e.dice ? handOf(e.dice, e).n : chinchirorinWorth(e, e.rolls - (e.rolled ?? 0));
+        const n = e.k === 'bank' ? (e.n ?? 0) : 0;
+        return (n >= hp ? 1000 : 0) + faceWorth(active, n, next?.k === 'healSelf' ? next.n : 0);
+      });
+      return [worth.indexOf(Math.max(...worth))];
+    }
     // Which ki goes to its Active: one it needs.
     if (options.every((o) => o.then.some((e) => e.k === 'gatherKi' && e.to === 'active'))) return [Math.max(0, options.findIndex((o) => needsKi(b, b.state.players[side].active!, [o.label])))];
     // An Item or Supply: the first one that does some good.
@@ -478,6 +586,27 @@ function expected(b: Battle, atk: AttackDef, attacker: InPlay, side: Side): numb
         case 'rollTable':
           for (const band of e.bands) walk(band.then, p * chance(band.roll));
           break;
+        case 'omikuji':
+          omikujiOdds(b, side).forEach((c, f) => walk(e.by[f], p * c));
+          break;
+        case 'pushedDamage': {
+          const push = atk.effects.flatMap((x) => (x.k === 'first' ? x.then : [])).find((x) => x.k === 'pushLuck');
+          if (push?.k === 'pushLuck') dmg = pushOdds(omikujiOdds(b, side), push);
+          for (const x of atk.effects.flatMap((y) => (y.k === 'first' ? y.then : []))) {
+            if (x.k === 'chinchirorin') dmg = chinchirorinWorth(x, x.rolls);
+            else if (x.k === 'twoFaced') dmg = x.faces.reduce((n, _, i) => n + Math.max(...[i, x.faces.length - 1 - i].map((j) => faceWorth(attacker, x.faces[j], x.faces[x.faces.length - 1 - j]))), 0) / x.faces.length;
+          }
+          break;
+        }
+        case 'daruma':
+          dmg += e.n * p * ((attacker.eyes?.[atk.id] ?? 0) >= 2 ? 1 : chance(e.roll) + 0.1);
+          break;
+        case 'tanukiDie':
+          dmg += tanukiWorth(b, side, attacker, e.per) * p;
+          break;
+        case 'candle':
+          if (!b.state.candle) dmg += 12 * p;
+          break;
         case 'nothing':
           factor -= p;
           break;
@@ -497,6 +626,11 @@ function expected(b: Battle, atk: AttackDef, attacker: InPlay, side: Side): numb
           dmg = e.per * (e.dice + b.moreDice(attacker, atk.id)) * chance(e.roll);
           if (e.min !== undefined) walk(e.then ?? [], p * Math.min(1, (e.dice * chance(e.roll)) / e.min) * 0.7);
           break;
+        case 'weightedDie': {
+          const faces = b.weightedFaces(attacker, atk.id, e);
+          dmg = faces.reduce((x, y) => x + y, 0) / faces.length;
+          break;
+        }
         case 'rollUntilFail': {
           const c = Math.min(chance(e.roll), 0.9);
           dmg = (e.per * c) / (1 - c);
@@ -522,7 +656,7 @@ function expected(b: Battle, atk: AttackDef, attacker: InPlay, side: Side): numb
           break;
         // What it does first usually pays for more damage: a guess.
         case 'first':
-          if (e.then.some((x) => x.k === 'stripGear')) break;
+          if (e.then.some((x) => x.k === 'stripGear' || x.k === 'pushLuck' || x.k === 'chinchirorin' || x.k === 'twoFaced')) break;
           dmg += 30 * p;
           break;
         case 'strike':
@@ -549,7 +683,7 @@ function expected(b: Battle, atk: AttackDef, attacker: InPlay, side: Side): numb
           if (b.state.realm) dmg += 20 * p;
           break;
         case 'copyRandomAttack': {
-          const pool = b.randomAttacks(side).filter((a) => !a.effects.some((x) => x.k === 'copyRandomAttack' || x.k === 'copyAttack'));
+          const pool = b.randomAttacks(side);
           if (pool.length) dmg = pool.reduce((n, a) => n + a.damage, 0) / pool.length;
           else dmg = 0;
           break;
@@ -652,6 +786,8 @@ function bestAttackScore(b: Battle, ip: InPlay, side: Side): number {
 }
 
 function playAction(b: Battle, side: Side, opts: NpcOptions): Action {
+  const ready = readyKept(b);
+  if (ready) return ready;
   const s = b.state;
   const me = s.players[side];
   const opp = s.players[other(side)];
@@ -885,6 +1021,19 @@ function trainerTarget(b: Battle, side: Side, effects: Effect[], targets: number
         return rollsDice(b, side) ? null : false;
       case 'onRoll':
         return trainerTarget(b, side, e.then, targets) !== false || (e.else && trainerTarget(b, side, e.else, targets) !== false) ? null : false;
+      case 'omikuji':
+        // What a Blessing or better does; a Misfortune is the risk.
+        return e.by.slice(1).some((then) => trainerTarget(b, side, then, targets) !== false) ? null : false;
+      case 'tieOmikuji':
+        return !me.tied && drawsStick(b, side) ? null : false;
+      // It plays by what came out of the box, so counting what's left wouldn't change what it does.
+      case 'countOmikuji':
+        return false;
+      case 'luckyCharm': {
+        const draws = (ip: InPlay) => b.attacksOf(ip).some((a) => within(a.effects).some((x) => x.k === 'omikuji' || x.k === 'pushLuck'));
+        const uid = pick((ip) => (draws(ip) ? 1000 : 0) + (ip === A ? 40 : 0));
+        return typeof uid === 'number' && draws(b.find(side, uid)!) ? uid : false;
+      }
       case 'rollTable':
         return e.bands.some((band) => trainerTarget(b, side, band.then, targets) !== false) ? null : false;
       case 'eachRoll':
@@ -902,6 +1051,9 @@ function trainerTarget(b: Battle, side: Side, effects: Effect[], targets: number
       case 'cycleKi':
       case 'swapKi':
         return !kiHelps(b, side, me.ki) && kiHelps(b, side, me.nextKi) ? null : false;
+      // A new one takes the old one's place: only for a low one.
+      case 'keepDie':
+        return me.kept === undefined || me.kept <= 3 ? null : false;
       case 'elementDie':
         return !kiHelps(b, side, me.ki) && b.rules.elements.some((k) => kiHelps(b, side, k)) ? null : false;
       case 'pickNextKi':

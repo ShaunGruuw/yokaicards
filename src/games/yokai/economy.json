@@ -71,19 +71,19 @@
     "streak10-expert": { "ZE": 10 }
   },
   "shop": [
-    { "id": "lantern-1", "reward": { "items": { "toki-lantern": 1 } }, "prices": [{ "currency": "ZE", "price": 3, "perMonth": 10 }, { "currency": "KB", "price": 10 }] },
-    { "id": "lantern-30", "reward": { "items": { "toki-lantern": 30 } }, "prices": [{ "currency": "ZE", "price": 90, "perMonth": 10 }, { "currency": "KB", "price": 250 }] },
-    { "id": "treat-1", "reward": { "items": { "kitsune-treat": 1 } }, "prices": [{ "currency": "ZE", "price": 2, "perMonth": 12 }] },
-    { "id": "sleeve-ember", "once": true, "reward": { "items": { "sleeve-ember": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
-    { "id": "sleeve-river", "once": true, "reward": { "items": { "sleeve-river": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
-    { "id": "sleeve-forest", "once": true, "reward": { "items": { "sleeve-forest": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
-    { "id": "sleeve-night", "once": true, "reward": { "items": { "sleeve-night": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
-    { "id": "sleeve-sakura", "once": true, "reward": { "items": { "sleeve-sakura": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
-    { "id": "sleeve-gold", "once": true, "reward": { "items": { "sleeve-gold": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }] },
-    { "id": "dice-tiger", "once": true, "reward": { "items": { "dice-tiger": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }] },
-    { "id": "dice-moon", "once": true, "reward": { "items": { "dice-moon": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }] },
-    { "id": "dice-koi", "once": true, "reward": { "items": { "dice-koi": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }] },
-    { "id": "dice-go", "once": true, "reward": { "items": { "dice-go": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }] }
+    { "id": "lantern-1", "reward": { "items": { "toki-lantern": 1 } }, "prices": [{ "currency": "ZE", "price": 3, "perMonth": 10 }, { "currency": "KB", "price": 1 }] },
+    { "id": "lantern-30", "reward": { "items": { "toki-lantern": 30 } }, "prices": [{ "currency": "ZE", "price": 90, "perMonth": 10 }, { "currency": "KB", "price": 25 }] },
+    { "id": "treat-1", "reward": { "items": { "kitsune-treat": 1 } }, "prices": [{ "currency": "ZE", "price": 2, "perMonth": 12 }, { "currency": "KB", "price": 1 }] },
+    { "id": "sleeve-ember", "once": true, "reward": { "items": { "sleeve-ember": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }, { "currency": "KB", "price": 13 }] },
+    { "id": "sleeve-river", "once": true, "reward": { "items": { "sleeve-river": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }, { "currency": "KB", "price": 13 }] },
+    { "id": "sleeve-forest", "once": true, "reward": { "items": { "sleeve-forest": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }, { "currency": "KB", "price": 13 }] },
+    { "id": "sleeve-night", "once": true, "reward": { "items": { "sleeve-night": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }, { "currency": "KB", "price": 13 }] },
+    { "id": "sleeve-sakura", "once": true, "reward": { "items": { "sleeve-sakura": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }, { "currency": "KB", "price": 13 }] },
+    { "id": "sleeve-gold", "once": true, "reward": { "items": { "sleeve-gold": 1 } }, "prices": [{ "currency": "ZE", "price": 40 }, { "currency": "KB", "price": 13 }] },
+    { "id": "dice-tiger", "once": true, "reward": { "items": { "dice-tiger": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }, { "currency": "KB", "price": 8 }] },
+    { "id": "dice-moon", "once": true, "reward": { "items": { "dice-moon": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }, { "currency": "KB", "price": 8 }] },
+    { "id": "dice-koi", "once": true, "reward": { "items": { "dice-koi": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }, { "currency": "KB", "price": 8 }] },
+    { "id": "dice-go", "once": true, "reward": { "items": { "dice-go": 1 } }, "prices": [{ "currency": "ZE", "price": 25 }, { "currency": "KB", "price": 8 }] }
   ],
   "exchange": {
     "tokensPerPack": 1,

@@ -153,6 +153,8 @@ export type Count =
   | { of: 'used'; attack: string; last?: boolean }
   /** Supply cards you played this turn. */
   | { of: 'supplies' }
+  /** Misfortunes you drew this turn (effect omikuji), except ones that didn't count. */
+  | { of: 'misfortunes' }
   /** Whether a Realm is in play (0 or 1). */
   | { of: 'realm' }
   /**
@@ -306,6 +308,27 @@ export type Effect =
    * Only on an ability (see Battle.rerollFor).
    */
   | { k: 'reroll'; for: 'attack' | 'card'; element?: string }
+  /** The same, after its player draws an omikuji for anything: the stick goes back, the box is shaken, and they draw again. */
+  | { k: 'redraw' }
+  // ---- omikuji: a hidden box of sticks (BattleState.omikuji)
+  /** Draw a stick: `by` says what each fortune does (by[0] a Misfortune, by[1] a Blessing, by[2] a Great Blessing). */
+  | { k: 'omikuji'; by: Effect[][] }
+  /**
+   * Draw up to `max` sticks, stopping when the player likes: `good` or `great` damage for each, and none at all
+   * after a Misfortune. Done `first`; `pushedDamage` then does the damage. `drawn`: filled in by the rules.
+   */
+  | { k: 'pushLuck'; max: number; good: number; great: number; drawn?: number }
+  | { k: 'pushedDamage' }
+  /** Look at the next stick, then shake the box or leave it. */
+  | { k: 'peekOmikuji' }
+  /** The sticks in the box change order. */
+  | { k: 'shakeOmikuji' }
+  /** Its player learns how many sticks are in the box, or how many of them are Misfortunes. */
+  | { k: 'countOmikuji'; what: 'sticks' | 'misfortunes' }
+  /** The first Misfortune its player draws this turn doesn't count: they draw again. */
+  | { k: 'tieOmikuji' }
+  /** Always on (Gear): the first Misfortune this yokai draws counts as a Blessing; then the Gear is discarded. */
+  | { k: 'luckyCharm' }
   // ---- inside a trigger (when)
   /** n damage to the other yokai: the attacker, or the opponent's Active. An ability you use: the opponent's Active. */
   | { k: 'hitFoe'; n: number }
@@ -338,6 +361,35 @@ export type Effect =
   | { k: 'damage'; n: number }
   /** Roll `dice` dice: the damage is `per` for each success. With at least `min` of them, `then` too. */
   | { k: 'perRoll'; dice: number; roll: Roll; per: number; min?: number; then?: Effect[] }
+  /**
+   * Roll this attack's own die (the Weighted Die), which starts with `start` on every face: the damage is the
+   * number it lands on. Then that face goes up by `step` and the opposite one down by it, never below 0.
+   * The yokai remembers the faces (InPlay.weighted).
+   */
+  | { k: 'weightedDie'; die: Die; start: number; step: number }
+  /**
+   * The Daruma Die: on a success, `n` more damage, and both its eyes are blank again. A miss paints an eye; with both
+   * painted there's no roll, and it's a sure success. The yokai remembers the eyes (InPlay.eyes).
+   */
+  | { k: 'daruma'; roll: Roll; n: number }
+  /**
+   * Chinchirorin, done `first`: 3 d6 up to `rolls` times, stopping when the player likes. A pair is worth `per` times the
+   * third die, three of a kind or 4-5-6 `big`; 1-2-3 ends it with `hurt` damage to this yokai. `pushedDamage` then does
+   * the damage. Filled in by the rules: `rolled`, how many rolls are done; `dice`, the hand with the kept die in it (at `at`).
+   */
+  | { k: 'chinchirorin'; rolls: number; per: number; big: number; hurt: number; rolled?: number; dice?: number[]; at?: number }
+  /** The Kitsune Die, done `first`: the player picks which way up it stays. The top is the damage (`pushedDamage`), the bottom heals this yokai. Opposite faces: first and last, and so on. */
+  | { k: 'twoFaced'; faces: number[] }
+  /** The damage `pushedDamage` will do; null: the attack does nothing. Turned: the Kitsune Die is shown turning over onto that face. */
+  | { k: 'bank'; n: number | null; turned?: { faces: number[]; face: number } }
+  /** The Tanuki Die: the last die the opponent rolled (PlayerState.lastDie), or a d6. On its highest number, `per` times that more damage; special dice do their own thing. */
+  | { k: 'tanukiDie'; per: number }
+  /** Lights the Candle Die (BattleState.candle), unless one is lit. */
+  | { k: 'candle'; n: number }
+  /** Always on: the Candle Die does no damage to this yokai. */
+  | { k: 'candleProof' }
+  /** Roll a d6 and keep it (PlayerState.kept): once, it can take the place of a d6 its player rolled for an attack or a card. */
+  | { k: 'keepDie' }
   /** Roll until a failure: the damage is `per` for each success. */
   | { k: 'rollUntilFail'; roll: Roll; per: number }
   /** +bonus if the attacker has at least `extra` more `element` ki than the attack costs. */
@@ -611,10 +663,10 @@ export type Effect =
   | { k: 'passKi'; element: string; n: number };
 
 /** Effects that are always on: an ability with one of these has no button. */
-export const ALWAYS_ON: ReadonlySet<Effect['k']> = new Set<Effect['k']>(['aura', 'when', 'power', 'retreatCost', 'attackCost', 'noAttack', 'falter', 'noAbility', 'noWeakness', 'doubleWeakness', 'noDamage', 'noKi', 'poisonUp', 'noHeal', 'noPoints', 'armor', 'lockSupply', 'lockRealm', 'lockGear', 'hpUp', 'immune', 'veil', 'freeRetreat', 'ward', 'endure', 'doubleKi', 'alsoElement', 'gearSlots', 'fitsAs', 'noClear', 'earlyClear', 'moreDice', 'moreHits', 'reroll', 'resist']);
+export const ALWAYS_ON: ReadonlySet<Effect['k']> = new Set<Effect['k']>(['aura', 'when', 'power', 'retreatCost', 'attackCost', 'noAttack', 'falter', 'noAbility', 'noWeakness', 'doubleWeakness', 'noDamage', 'noKi', 'poisonUp', 'noHeal', 'noPoints', 'armor', 'lockSupply', 'lockRealm', 'lockGear', 'hpUp', 'immune', 'veil', 'freeRetreat', 'ward', 'endure', 'doubleKi', 'alsoElement', 'gearSlots', 'fitsAs', 'noClear', 'earlyClear', 'moreDice', 'moreHits', 'reroll', 'redraw', 'luckyCharm', 'candleProof', 'resist']);
 
 /** Effects only an attack can have: what happens to its damage, or after it. The card reader refuses them on an ability. */
-export const ATTACK_ONLY: ReadonlySet<Effect['k']> = new Set<Effect['k']>(['first', 'altCost', 'pierce', 'extraKi', 'nothing', 'bonus', 'damage', 'perRoll', 'rollUntilFail', 'extraKiBonus', 'copyAttack', 'copyRandomAttack', 'allRoll', 'randomHits', 'snipe', 'strike', 'ifKnockedOut', 'returnNewestClear', 'secondAttack', 'discardOwnKi', 'defenderCantAttack', 'defenderCantRetreat', 'benchSpread', 'noSupplyNextTurn', 'reduceNextTurn', 'discardAllKi', 'snipeBench', 'hitOwnBench', 'drain', 'weakenNextTurn', 'shuffleAway', 'shuffleSelf', 'attachKiBench']);
+export const ATTACK_ONLY: ReadonlySet<Effect['k']> = new Set<Effect['k']>(['first', 'altCost', 'pierce', 'extraKi', 'nothing', 'bonus', 'damage', 'perRoll', 'weightedDie', 'daruma', 'chinchirorin', 'twoFaced', 'bank', 'tanukiDie', 'pushLuck', 'pushedDamage', 'rollUntilFail', 'extraKiBonus', 'copyAttack', 'copyRandomAttack', 'allRoll', 'randomHits', 'snipe', 'strike', 'ifKnockedOut', 'returnNewestClear', 'secondAttack', 'discardOwnKi', 'defenderCantAttack', 'defenderCantRetreat', 'benchSpread', 'noSupplyNextTurn', 'reduceNextTurn', 'discardAllKi', 'snipeBench', 'hitOwnBench', 'drain', 'weakenNextTurn', 'shuffleAway', 'shuffleSelf', 'attachKiBench']);
 
 export interface AttackDef {
   /** What other card text calls it: the name as the cards' file writes it, never translated. */
@@ -830,6 +882,10 @@ export interface InPlay {
   warded?: boolean;
   /** Attacks it has used. */
   attacks?: number;
+  /** Its Weighted Dice (effect weightedDie), by attack (AttackDef.id): the number on each face now, face 1 first. Missing until the first roll. They stay with it on the Bench. */
+  weighted?: Record<string, number[]>;
+  /** The painted eyes on its Daruma Dice (effect daruma), 1 or 2, in the same way. */
+  eyes?: Record<string, number>;
   cantAttackUntil: number;
   cantRetreatUntil: number;
   reduce: { n: number; until: number } | null;
@@ -866,6 +922,16 @@ export interface PlayerState {
   retreatDiscount: number;
   /** The first of this player's next dice this turn succeeds (effect sureRoll). */
   sureRoll?: boolean;
+  /** The d6 this player keeps on the mat (effect keepDie), for both to see. */
+  kept?: number;
+  /** They tapped it: it takes the place of the next d6 it would help, without asking (action readyKept). */
+  keptReady?: true;
+  /** The last die this player rolled this battle, for the Tanuki Die. */
+  lastDie?: LastDie;
+  /** The first Misfortune this player draws this turn doesn't count (effect tieOmikuji). */
+  tied?: boolean;
+  /** Misfortunes this player drew, and the turn. */
+  misfortunes?: { turn: number; n: number };
   /** Lasting effects for whoever is in a group (seen from this player). */
   lasting: (Lasting & { on: Group })[];
   /** Spots of this player's where something happens at the end of turn `turn` (effect markSpot): the Active spot, or the one this Benched yokai (uid) is in. */
@@ -891,6 +957,20 @@ export interface PlayerState {
 
 export type Side = 0 | 1;
 
+/** A die someone rolled: its shape, and what was on its faces if they weren't plain numbers (face 1 first). */
+export interface LastDie {
+  die: Die;
+  conditions?: Condition[];
+  elements?: string[];
+  /** A Weighted Die, as it was after the roll. */
+  amounts?: number[];
+  /** A Kitsune Die. */
+  twoFaced?: number[];
+}
+
+/** A Chinchirorin hand. */
+export type Hand = 'pair' | 'triple' | '456' | '123' | 'none';
+
 /** A roll as the screen shows it: the dice that landed, and what counted as a success. */
 export interface RollShown {
   who: Side;
@@ -903,6 +983,10 @@ export interface RollShown {
   ok?: boolean;
   /** Several dice rolled together, each one a success or not (min/max per face). */
   each?: boolean;
+  /** With `each`: one more success wouldn't add anything (e.g. two are still missing from "if all are"). */
+  moot?: true;
+  /** A roll against a table: its good bands, the better ones higher. */
+  bands?: { min: number; max: number }[];
   /** What a success does, e.g. "Raijin wakes up" (for the dice screen's title). */
   what?: string;
   /** A roll at the checkup between turns, for this condition (asleep, burned, frozen, afraid, frostburned). */
@@ -911,16 +995,43 @@ export interface RollShown {
   conditions?: Condition[];
   /** The Element Die: the element on each face, in the same way. */
   elements?: string[];
+  /** A Weighted Die: the number on each face when it was rolled, in the same way. */
+  amounts?: number[];
+  /** One of our own dice, with a look of its own. candle, tanuki, kept: plain faces unless something above says otherwise. */
+  look?: 'chinchirorin' | 'daruma' | 'kitsune' | 'candle' | 'tanuki' | 'kept';
+  /** Chinchirorin: the hand, and its damage. */
+  hand?: Hand;
+  worth?: number;
+  /** Daruma Die: the eyes painted after this roll. `sure`: both were painted, so it wasn't rolled. */
+  eyes?: number;
+  sure?: true;
+  /** Kitsune Die: it was turned over onto this face, not rolled. */
+  turned?: true;
+  /** The kept die took the place of this one (its place in `faces`); the others were rolled before. */
+  kept?: number;
   /** Another die rolled at the same time, as in "Roll the Status Die and a d4" (shown beside it). */
   with?: { die: Die; faces: number[] };
   /** Both players rolled for an attack or a card (effect contest), not for who goes first. */
   contest?: true;
 }
 
+/** An omikuji's fortune: 0 a Misfortune, 1 a Blessing, 2 a Great Blessing. */
+export type Fortune = 0 | 1 | 2;
+
+/** A stick as the screen shows it. */
+export interface StickShown {
+  who: Side;
+  fortune: Fortune;
+  /** It was a Misfortune, but a card made it not count (drawn again), or count as a Blessing. */
+  saved?: 'tied' | 'charm';
+}
+
 export interface LogEntry {
   text: string;
   /** Only this player may see it (e.g. the cards they looked at). */
   only?: Side;
+  /** The omikuji stick drawn for this line. */
+  omikuji?: StickShown;
   /** Dice rolled for this line. */
   rolls?: RollShown[];
   /** Cards shown to `only` (looking at the deck, the opponent's hand). */
@@ -971,6 +1082,8 @@ export type Job =
   | { t: 'knockOuts'; attack?: boolean; any?: boolean; more?: { uid: number; n: number } }
   | { t: 'shuffle'; side: Side }
   | { t: 'endTurn' }
+  /** The current player rolls the Candle Die. */
+  | { t: 'candle' }
   /** `hurt`: the damage in play when the turn ended. */
   | { t: 'checkup'; hurt: number }
   | { t: 'startTurn'; side: Side };
@@ -1007,12 +1120,26 @@ export interface BattleState {
   promote: { players: Side[] } | null;
   /** The choice to make now. */
   choose: Choice | null;
-  /** In a `reroll` choice: what was rolled for, which ability offers it, and the state if the roll is kept. */
-  again: { job: Job; ability: string; after: BattleState } | null;
+  /**
+   * In a choice about dice just rolled: what was rolled for, which ability offers to roll again ('' for none), and the state
+   * if the roll is kept. `picks`: what each option does; `at`: the kept die takes the place of that d6 (counted from the first
+   * one rolled), which showed `face`. `rng`, `end`: the random state before and after the roll, to show the same dice again.
+   */
+  again: { job: Job; ability: string; after: BattleState; picks?: ('keep' | 'again' | { at: number; face: number })[]; rng?: number; end?: number } | null;
+  /** While dice are being shown again: once the random state is `end`, it goes on from `next` (see dice.ts). */
+  replay?: { end: number; next: number };
+  /** The Candle Die (effect candle): one for both players. `lit`: the turn it was lit; it's rolled at the end of every turn after that. */
+  candle?: { die: Die; n: number; lit: number };
   /** What happens next, once nobody has to pick (empty while a player is free to act). */
   todo: Job[];
   /** What the card or attack being played has done so far (Count 'done'). */
-  done: { cards: string[]; ki: string[]; yokai: number };
+  done: { cards: string[]; ki: string[]; yokai: number; /** The damage pushLuck has built up; null after a Misfortune. */ luck?: number | null };
+  /**
+   * The omikuji box: one for the whole battle, nobody's, and missing until a card first needs it. What's in it is a
+   * secret from both players (guessed() hides it from the NPC). `sticks`: the next one to come out is the last.
+   * `out`: how many of each fortune came out since it was filled, which everyone saw. `known`: who has seen the next stick.
+   */
+  omikuji?: { sticks: Fortune[]; out: [number, number, number]; known: [boolean, boolean] };
   /** In the pickFirst phase: the player who decides who goes first. */
   chooser?: Side | null;
   /** Once phase is 'over': who won, or null for a draw. */
@@ -1034,6 +1161,8 @@ export type Action =
   | { t: 'useAbility'; target: number; pick?: number; card?: string }
   | { t: 'retreat'; to: number }
   | { t: 'discardDecoy'; target: number }
+  /** The kept die is to be used on the next d6 it would help, or not after all. */
+  | { t: 'readyKept'; on: boolean }
   /**
    * copy: for copyAttack, the opponent's yokai uid and attack row to use.
    * target: a yokai uid, for attacks that pick one (see Battle.attackTargets).

@@ -13,10 +13,11 @@
 import * as THREE from 'three';
 import { CARD_H, CARD_T, CARD_W, createCardObject, type CardObject } from './cardMesh';
 import { faceIsGlass, getCardFace, getCardFaceSharp, getCardFaceSmall } from './faceRenderer';
-import { foilStrength, RARITIES, sideColor } from '../data/rarities';
+import { foilOf, RARITIES, sideColor } from '../data/rarities';
 import type { CardDef } from '../data/types';
 import type { AppContext } from '../context';
 import { haptic, sfx } from '../audio/sfx';
+import { makeSleeve, type Sleeve } from './sleeve';
 
 /**
  * A small picture fixed to a card's face (e.g. its HP now, over the printed HP). It moves with the
@@ -68,6 +69,8 @@ export type ZoneLayout =
 export interface Landing {
   zone: string;
   key: string;
+  /** It goes into that card's sleeve, over it (a see-through card): held above the open top, then slid down. */
+  slide?: boolean;
 }
 /** Where a played card goes: a zone item, a point on screen (it shrinks into it, e.g. a struck enemy), off screen, or nowhere (null). */
 export type Outcome = Landing | { x: number; y: number } | 'away' | null;
@@ -104,6 +107,12 @@ const LONG_PRESS = 280;
 const TAP_TIME = 350;
 const DRAG_Z = 0.9;
 const FLY_TIME = 0.26;
+/** A card sliding into a sleeve, in seconds: over its top, all the way in, and the last of the light gone. */
+const SLIDE = { over: 0.24, in: 0.66, end: 1.1 };
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** How long until a card that slides into a sleeve is all the way in, and until it's all over (ms). */
+export const SLIDE_IN_MS = REDUCED_MOTION ? 0 : SLIDE.in * 1000;
+export const SLIDE_MS = REDUCED_MOTION ? 0 : SLIDE.end * 1000;
 const LOAD_CONCURRENCY = 3;
 /** Touch: holding a hand card this long (ms) shows its large copy. */
 const PREVIEW_HOLD = 220;
@@ -144,6 +153,17 @@ interface Ent {
   lift?: { dy: number; s: number };
   /** Shaking (shake()) until this time, seconds on the table clock. */
   shakeUntil?: number;
+}
+
+/** A see-through card on its way into `target`'s sleeve. */
+interface Slide {
+  ent: Ent;
+  target: Ent;
+  sleeve: Sleeve;
+  /** Seconds in; it waits at 0 until both cards are drawn, but not for long. */
+  time: number;
+  waited: number;
+  from: { pos: THREE.Vector3; scale: number } | null;
 }
 
 interface Zone {
@@ -265,6 +285,7 @@ function stickerTexture(s: Sticker): THREE.CanvasTexture {
 export class CardTable {
   private zones = new Map<string, Zone>();
   private flyers: Ent[] = [];
+  private slides: Slide[] = [];
   private drag: { ghost: Ent; from: Zone; src: Ent; item: TableItem } | null = null;
   private press: Press | null = null;
   private longTimer: ReturnType<typeof setTimeout> | null = null;
@@ -419,7 +440,65 @@ export class CardTable {
     } else {
       e.fly = { x: to.x, y: to.y, w: to.w ?? from.w * 0.6, until: this.time + time };
     }
+    if ('zone' in to && to.slide && this.slideInto(e, to)) return;
     this.flyers.push(e);
+  }
+
+  /** Starts a loose card sliding into a card's sleeve; false if it should just fly there. */
+  private slideInto(e: Ent, to: Landing): boolean {
+    const target = this.zones.get(to.zone)?.ents.get(to.key);
+    if (!target || REDUCED_MOTION) return false;
+    const sleeve = makeSleeve();
+    sleeve.set(0, 0);
+    this.ctx.stage.scene.add(sleeve.object);
+    e.fly = undefined;
+    e.zone = null;
+    this.slides.push({ ent: e, target, sleeve, time: 0, waited: 0, from: null });
+    return true;
+  }
+
+  private endSlide(s: Slide) {
+    s.sleeve.dispose();
+    this.disposeEnt(s.ent);
+  }
+
+  /** Moves a sliding card on; false when it's in (its target shows it from here). Runs after the target has been placed. */
+  private stepSlide(s: Slide, dt: number): boolean {
+    const on = s.target.obj?.group;
+    if (s.target.disposed || s.waited > 1) return false;
+    const g = s.ent.obj?.group;
+    if (!g || !on) {
+      s.waited += dt;
+      return true;
+    }
+    s.from ??= { pos: s.ent.pos.clone(), scale: s.ent.scale };
+    s.time += dt;
+    const ease = (a: number, b: number) => THREE.MathUtils.smootherstep(s.time, a, b);
+    const over = ease(0, SLIDE.over);
+    const down = ease(SLIDE.over, SLIDE.in);
+    // Held just above the sleeve's mouth, then down until it lies on the card.
+    const place = (up: number, lift: number) => on.localToWorld(new THREE.Vector3(0, up * CARD_H, CARD_T * lift));
+    // Once it's in, it fades into the card (whose own row now shows its attack).
+    const gone = ease(SLIDE.in + 0.1, SLIDE.end - 0.05);
+    g.visible = on.visible && gone < 1;
+    g.position.lerpVectors(s.from.pos, place(1.04 * (1 - down), 2), over);
+    g.scale.setScalar(THREE.MathUtils.lerp(s.from.scale, on.scale.x, over));
+    g.quaternion.copy(on.quaternion);
+    // Over the card, its foil and HP; under the front of the sleeve.
+    g.traverse((o) => {
+      o.renderOrder = 4;
+      const m = (o as THREE.Mesh).material;
+      if (m instanceof THREE.MeshBasicMaterial && m.transparent) m.opacity = 1 - gone;
+      // Foil and edges are shared with other cards, so they can't fade: they go first.
+      else if (m && gone > 0) o.visible = false;
+    });
+    const film = s.sleeve.object;
+    film.visible = on.visible;
+    film.position.copy(place(0, 4));
+    film.scale.copy(on.scale);
+    film.quaternion.copy(on.quaternion);
+    s.sleeve.set(Math.min(ease(0, SLIDE.over * 0.8), 1 - ease(SLIDE.in + 0.12, SLIDE.end)), THREE.MathUtils.clamp((s.time - SLIDE.in + 0.04) / 0.38, 0, 1));
+    return s.time < SLIDE.end;
   }
 
   /** Scrolls a zone back to its start. */
@@ -438,6 +517,8 @@ export class CardTable {
     this.previewEl = null;
     for (const z of this.zones.values()) for (const e of z.ents.values()) this.disposeEnt(e);
     for (const e of this.flyers) this.disposeEnt(e);
+    for (const s of this.slides) this.endSlide(s);
+    this.slides = [];
     if (this.drag) this.disposeEnt(this.drag.ghost);
     this.zones.clear();
     this.flyers = [];
@@ -496,7 +577,7 @@ export class CardTable {
       (sharp ? getCardFaceSharp(ent.card) : getCardFaceSmall(ent.card))
         .then((canvas) => {
           if (ent.disposed || this.disposed) return;
-          ent.obj = createCardObject(canvas, this.handlers.backFor?.(ent.zone ?? null) ?? this.ctx.cardBack, this.ctx.anisotropy, sideColor(ent.card.rarity), foilStrength(ent.card.rarity), { sharp, glass: faceIsGlass(ent.card) });
+          ent.obj = createCardObject(canvas, this.handlers.backFor?.(ent.zone ?? null) ?? this.ctx.cardBack, this.ctx.anisotropy, sideColor(ent.card.rarity), foilOf(ent.card.rarity), { sharp, glass: faceIsGlass(ent.card) });
           ent.obj.group.visible = false;
           this.ctx.stage.scene.add(ent.obj.group);
           const text = ent.badgeText;
@@ -778,6 +859,11 @@ export class CardTable {
     for (const z of this.zones.values()) for (const e of z.ents.values()) step(e, false);
     for (const e of this.flyers) step(e, false);
     if (this.drag) step(this.drag.ghost, true);
+    this.slides = this.slides.filter((s) => {
+      if (this.stepSlide(s, dt)) return true;
+      this.endSlide(s);
+      return false;
+    });
 
     if (this.press && performance.now() - this.press.lastT > 40) {
       this.press.vx *= Math.exp(-dt * 10);
@@ -1031,6 +1117,10 @@ export class CardTable {
       if (target && this.fresh.has(target)) target.showAt = this.time + FLY_TIME * 0.9;
       sfx.place();
       haptic(8);
+      if (outcome.slide && this.slideInto(e, outcome)) {
+        this.fresh.clear();
+        return;
+      }
     } else if (outcome === 'away') {
       sfx.whoosh();
       haptic(6);

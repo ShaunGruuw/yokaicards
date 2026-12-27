@@ -50,7 +50,7 @@ npm run playfab:test # Yokai's server rules against a fake PlayFab
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `#/` | Home: player level, News, Gifts, Missions, wallet, the pack carousel and Open |
 | `#/packs` | Pack screen: Open 1 / Open 10, pay with, History, Odds, points, Change pack |
-| `#/open?count=1&pack=set1-fire&pay=JS` | Pack opening. `count` is 1 or 10; `pay` is `ZN` or `KB` (ignored in Dev mode)                                                                                                                                                                                                                                                           |
+| `#/open?count=1&pack=set1-fire&pay=JS` | Pack opening. `count` is 1 or 10; `pay` is `free`, `timer`, `gift` or a currency the pack takes (ignored in Dev mode)                                                                                                                                                                                                                                                           |
 | `#/gallery`                                | Your collection and collection rewards. `#/gallery?all` reveals every card (dev button on the page too)                                                                                                                                                                                                                                       |
 | `#/battle` | Battle: tutorial, random battle, challenges |
 | `#/decks`, `#/deck?id=…` | Saved decks, and the deck builder |
@@ -175,7 +175,7 @@ Rules for the sequence:
 - Source art is full-body with transparency and varies wildly in size (500px to 6000px tall). The game's copy is resized to max 1536px tall WebP. Each card stores `artFit` (zoom + position) so the character can be framed per card.
 - Text is drawn with the canvas 2D API, so fonts must be loaded (`document.fonts.load`) before rendering faces.
 - Faces for a pack are rendered while the player is tearing, so they are ready before the reveal.
-- **Foil** (`cardMesh.ts`): Epic cards and up get an extra layer over the face: a soft rainbow band that sweeps across on its own and slides further as the card tilts (shader driven by the face's angle to the camera), drawn additively so it only brightens the art. Strength per tier is `foil` in the game's `rarities` (`src/games/yokai/index.ts`). Also on the gallery's 3D card viewer.
+- **Foil** (`cardMesh.ts`; a rarity can add a pattern of rays, stars or waves with `foilPattern`): Epic cards and up get an extra layer over the face: a soft rainbow band that sweeps across on its own and slides further as the card tilts (shader driven by the face's angle to the camera), drawn additively so it only brightens the art. Strength per tier is `foil` in the game's `rarities` (`src/games/yokai/index.ts`). Also on the gallery's 3D card viewer.
 
 ### Pack wrapper
 
@@ -245,7 +245,7 @@ Adapted from Yokai Idle; defined in `rarities` in `src/games/yokai/index.ts`. St
 
 Dropped: `junk` (no place in packs), `intermediate` and `advanced` (too close to their neighbours). `growth`, `quest` and `story` aren't rarities; they can become card tags later if needed.
 
-Each tier has a sort order (reveal order). Reveal treatment so far: Rare and up get a reveal sting (more notes per tier); Epic and up a coloured flare, sparkles, vibration, a screen flash and rainbow foil.
+Each tier has a sort order (reveal order). Reveal treatment so far: Rare and up get a reveal sting (more notes per tier); Epic and up a coloured flare, sparkles, vibration, a screen flash and rainbow foil, plus the rarity's own `moment` (`scene/revealFx.ts`; Yokai: Epic embers, Legendary rays, Mythic and Unique an eclipse).
 
 ### Sets and packs (plan)
 
@@ -262,7 +262,7 @@ Set 1 is split between three packs, **Fire**, **Water** and **Wood**: each card'
   "id": "set1-fire",
   "setId": "set1",
   "name": "Fire Booster",
-  "prices": { "KB": 100, "ZN": 300 },
+  "prices": {},
   "art": {
     "cover": ["kasha", "kyuubi-no-kiune", "yatagarasu"],
     "title": "YOKAI",
@@ -430,7 +430,7 @@ Defined in `src/games/yokai/economy.json` and kept in the player's `wallet` data
 
 | Code | Name             | Icon        | How you get it                                                                                                                                                                                                                            | What it buys                                           |
 | ---- | ---------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `KB` | **Koban**        | koban bag   | **Shared with Yokai Idle** for players of both: one balance, kept in Yokai Idle's PlayFab currency (title `1DDE45`), spendable in both games. Card-game-only players keep it here until they play Yokai Idle. Sold in this game (store not built yet); Yokai Idle's daily login gives 1. | Toki Lanterns in the shop, with no limit. (The server also still takes it for packs, Set 1: 100, but no button offers it.) |
+| `KB` | **Koban**        | koban bag   | **Shared with Yokai Idle** for players of both: one balance, kept in Yokai Idle's PlayFab currency (title `1DDE45`), spendable in both games. Card-game-only players keep it here until they play Yokai Idle. Sold in this game (store not built yet); Yokai Idle's daily login gives 1. | Anything in the shop, with no monthly limit. Never normal boosters. |
 | `ZE` | **Zeni** | yen coin (borrowed until it has its own art) | Missions and challenges, on top of their lanterns. One for a challenge's first win, about two a pack for the pack-opening missions. Every random battle won after a level's first pays 1 to 4 by level (our own numbers). | Toki Lanterns in the shop, a limited number a month. |
 
 **Points** are separate: every pack opened gives 1, and every duplicate pays more by rarity (`duplicatePayout`: Common, Normal and Rare 1, Epic 3, Legendary 6, Mythic 12, Unique 20, about a fifth of what that rarity costs). They're spent in the Point Exchange on the card the player wants. Packs in the same set share one points currency and one shop holding the whole set's cards (`points` in `economy.json`): the Jōmon packs (Fire, Water, Wood) use **Jomon Shells** (`JS`), kept under `tokens` rather than `balances`. Shells used to be the general currency; old balances become Toki Lanterns (as the first Zeni does) and old per-pack points become Jomon Shells when a save loads (client `moveOldWallet`, server `walletNow`). The other ages (`src/games/yokai/ages.json`, with the points currency each will use) show as blacked-out packs in Change pack until they're made.
@@ -464,14 +464,16 @@ Items are `items` in a game's `economy.json` (`ItemDef`: `id`, `name`, `descript
 
 | Offer | Zeni | Koban |
 | --- | --- | --- |
-| 1 Toki Lantern | 3, up to 10 times a month | 10, no limit |
-| 30 Toki Lanterns | 90, up to 10 times a month | 250, no limit |
-| 1 Kitsune Treat | 2, up to 12 times a month | – |
-| Level-up Pack (5 promo and level cards: 3 Common, then 2 that are Normal 60% of the time) | 30, no limit | 100, no limit |
-| A card sleeve (6) | 40, once | – |
-| A dice pattern (4) | 25, once | – |
+| 1 Toki Lantern | 3, up to 10 times a month | 1, no limit |
+| 30 Toki Lanterns | 90, up to 10 times a month | 25, no limit |
+| 1 Kitsune Treat | 2, up to 12 times a month | 1, no limit |
+| Level-up Pack (5 promo and level cards: 3 Common, then 2 that are Normal 60% of the time) | 30, no limit | 10, no limit |
+| A card sleeve (6) | 40, once | 13, once |
+| A dice pattern (4) | 25, once | 8, once |
 
 **Cosmetics** (23 December 2026): sleeves and dice patterns are inventory items with `sleeve` (changes to the game's `cardBack`, drawn in code, so no art) or `dice` (`DiceLook`: colour, accent, pattern), sold by offers with `once: true` (one at a time, never while owned; the server checks the same). They're kept, not used, and left out of the Inventory screen. Each deck picks one of each it owns in the deck builder (`DeckDef.sleeve`, `diceLook`); in battle the player's side wears the sleeve (the NPC keeps the normal back, so the sides look different) and the player's dice roll in the pattern. Packs always show the normal back.
+
+**Koban buys anything in the shop** (27 December 2026), as another way to pay besides Zeni, at about 3 Zeni to 1 Koban; give every new offer both prices. It never opens a normal booster: only `shopOnly` packs have a `KB` price.
 
 The offers are `shop` in `economy.json` (`ShopOffer`: a `reward`, and `prices` with an optional `perMonth` limit for each currency); a game without `shop` has no shop. Months are calendar months in UTC, so the limits start over on the 1st at 00:00 UTC (09:00 in Japan). The month's purchases are saved with the wallet (`wallet.s` on PlayFab, `shop` in a guest's save), and only for offers with a limit. The rule exists twice: `LocalBackend.buyOffer` with `src/engine/services/shop.ts`, and `buyOffer` in `docs/yokai/current code/cloudscript.js`.
 
@@ -500,7 +502,7 @@ The fox mask button on Home, above Missions, with a dot while one is waiting. A 
 - The pack is a random one players can open, rolled with its normal odds. It doesn't count as a pack opened: no points, no bad-luck progress, no mission. A duplicate is just another copy.
 - Every card has the same 1 in 5 chance: the one the player gets is rolled when they choose (`takePick`), whichever card they tap.
 - The cards are saved when dealt, so closing the window or reloading brings back the same five, for as long as it takes to choose.
-- The next trick comes 24 hours after choosing (`everyHours`). **Kitsune Treats** (item `kitsune-treat`, `pickHours: 2`) take 2 hours off each, given in the trick's window; they do nothing for free packs, and Toki Lanterns do nothing here. They come from the daily mission "Play Kitsune's Trick" (1) and the shop (2 Zeni, up to 12 a month, not for Koban).
+- The next trick comes 24 hours after choosing (`everyHours`). **Kitsune Treats** (item `kitsune-treat`, `pickHours: 2`) take 2 hours off each, given in the trick's window; they do nothing for free packs, and Toki Lanterns do nothing here. They come from the daily mission "Play Kitsune's Trick" (1) and the shop (2 Zeni, up to 12 a month, or 1 Koban, no limit).
 - Dev mode with unlimited packs can play again and again.
 - A game turns it on with `dailyPick` in its `GameDef` (name, opening line, picture). The engine's part is `src/engine/services/pick.ts` and `src/engine/ui/pickModal.ts`. Guests and Dev mode only until the server deals it (`docs/yokai/playfab-todo.md`, section 3).
 
@@ -614,7 +616,7 @@ What players of card and gacha games expect around the pack opening, and where e
 | Prices on the Open buttons, choose what to pay with | Done. Disabled with a reason when you can't afford it.                                                                                                                                            |
 | Free packs on a timer                               | Done: one every 12 hours, up to 2, any pack, server clock.                                                                                                                                        |
 | Duplicates feel worth something                     | Done: every duplicate pays Jomon Shells, which buy the card you want.                                                                                                                              |
-| Big pulls feel big                                  | First pass: coloured burst tell before the reveal, flare + flash on reveal, foil on Epic+. Still to come: per-card foil masks, tilt from gyro, tier-specific reveal animations, real sounds. |
+| Big pulls feel big                                  | First pass: coloured burst tell before the reveal, flare + flash on reveal, foil on Epic+. Each top rarity has its own reveal and foil pattern. Still to come: per-card foil masks, tilt from gyro, real sounds. |
 | Published odds                                      | Done: Odds window (rates after fallback, guarantee, prices). Decide regions / loot-box rules before launch.                                                                                       |
 | Bad-luck protection                                 | Done: Epic or better within 10 packs, counter shown in Odds.                                                                                                                                      |
 | Collection goals                                    | Done: rewards at 25/50/75/100% of Set 1, and for every card of each element, Supply, Item and Gear; they claim themselves with a window. Emblems on the player page.                                                                                                                                                          |

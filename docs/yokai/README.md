@@ -10,6 +10,7 @@ Open only what the task needs.
 | --- | --- |
 | Battles: rules, the mat, the NPC, Clear cards | `docs/yokai/current code/yokai-battles.md` |
 | The Status Die (a d12 of conditions): more cards, dice rolled together, other dice with pictures | `docs/yokai/ideas/status-dice.md` |
+| The design of six dice cards, all built since: Chinchirorin, Kept Die, Daruma, Candle Die, Tanuki, Kitsune | `docs/yokai/ideas/new-dice-cards.md` |
 | More for immunities, conditions working together, and dice, with no new art | `docs/yokai/ideas/immunities-and-interactions.md` |
 | Clear card attacks check (a snapshot) | `docs/yokai/current code/yokai-clear-attack-audit.md` |
 | Battle sounds; music ideas | `docs/yokai/current code/yokai-sounds.md`; `docs/yokai/ideas/music.md` |
@@ -45,6 +46,7 @@ Cards:
 
 Art:
 
+- `src/games/yokai/cardObjects.ts`: the card pictures of objects (dice, omikuji, charms), built from 3D shapes and drawn by the game when a card needs one (`"art": "code:<name>"`; no picture files). Add an object there when an Item or Gear has no picture. If it can't be drawn, the card shows its element's icon.
 - `node scripts/build-portraits.mjs`: cuts Yokai's profile pictures (faces) out of the card art into `public/yokai/assets/portraits/`. Run it after adding a yokai to `src/games/yokai/portraits.json` or changing its art.
 - `node scripts/import-idle-art.mjs`: copies Yokai Idle's other character art (not by the artist; Idle credits it to OttoTsuma) into `art/yokai/ai/` and makes the card-sized copies listed in its `CARD_ART` and in `adminLooks.json` (`public/yokai/assets/characters/ai/`; item and place icons need no copy, the cards use Idle's own PNGs in `assets/icons/_ITEMS/` and `assets/icons/_ICONS/SKILLS/`). It never edits `cards.json`. It needs the Yokai Idle repo (`../idle`, or `IDLE_DIR`).
 

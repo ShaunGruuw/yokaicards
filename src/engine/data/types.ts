@@ -33,6 +33,7 @@ export interface CardDef {
   group?: string;
   artist: string | null;
   /** Path under public/<game>/. */
+  /** Its picture: a path under public/<game>/, or "code:<name>" for one the game draws in code (GameDef.artFromCode). */
   art: string;
   /** Draws the art as a silhouette instead (a shadow, a ghost). */
   artTint?: ArtTint;

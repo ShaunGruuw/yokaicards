@@ -7,11 +7,11 @@ What still uses stand-in art in Yokai Cards, as of 16 December 2026.
 | Yokai | 45 of 107 show a finished drawing; 5 of those share it with their Great or ordinary version | 60 drawings (list below) |
 | Clear cards for named yokai | 108 in Jōmon, showing their element's icon | Decide: keep the icon, or draw them |
 | Element Clear cards | 50 in Jōmon, showing their element's icon | Nothing: the icon is their final art |
-| Status Dice and Ward Dice | Yokai Idle's festival firework and torii gate icons | A drawing of dice (the Status Die: a d12 with condition icons) |
-| Pack wrappers | Drawn in code | A design per age, built around its festival float (README, "Sets and packs") |
+| Pack wrappers | Drawn in code, each pack in its own colours | A design per age, built around its festival float (README, "Sets and packs") |
 | Battle mats | Shared look | Mats of their own |
-| Clear card going on a yokai | No animation of its own | A sleeve sliding on |
-| Big pulls | Foil on Epic and up | Foil masks per card, and a reveal per rarity |
+| Big pulls | A foil pattern and a reveal per rarity, made in code | Foil masks per card, so the shine leaves the character alone |
+
+Objects can be made in code instead of drawn: this is the normal way for them. Add the 3D shapes to `src/games/yokai/cardObjects.ts` and set the card's `art` to `code:<name>`; the game draws it when it's needed, with no picture file. These are fine on `dev` and `main`. Yokai and people still need an artist.
 
 ## The 60 silhouettes
 

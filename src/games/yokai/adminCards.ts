@@ -68,6 +68,8 @@ export interface AdminPackRow {
   id: string;
   setId: string;
   name: string;
+  /** Its wrapper's colours, top to bottom (PackArt.colors): every pack has its own. */
+  colors: [string, string, string];
   cards: string[];
   /** A special pack's own odds (First Partners: one card); left out: the usual five cards. */
   slots?: PackDef['slots'];

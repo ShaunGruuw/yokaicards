@@ -120,6 +120,10 @@ function fakePlayFab({ balances, devTools = false, failSave = false, random = Ma
 const kobanReward = { id: 'test-koban', setId: 'set1', percent: 100, reward: { KB: 500 } };
 titleData.milestones.push(kobanReward);
 
+// No normal booster is sold for Koban (only what is in the shop); the server still can, so the tests below that pay for packs use this price.
+const packsForKoban = Object.keys(titleData.packs).filter((id) => !titleData.packs[id].shopOnly && titleData.packs[id].prices?.KB);
+for (const pack of Object.values(titleData.packs)) if (!pack.shopOnly) pack.prices = { ...pack.prices, KB: 100 };
+
 let passed = 0;
 const failures = [];
 function test(name, fn) {
@@ -293,8 +297,8 @@ test('a pack only drops its own cards (Fire, Water, Wood packs)', () => {
   for (const [packId, pack] of Object.entries(titleData.packs)) {
     assert.ok(pack.cards?.length, `${packId} lists its cards`);
     const only = new Set(pack.cards);
-    const pf = fakePlayFab({ balances: { KB: 100000 } });
-    for (let i = 0; i < 10; i++) pf.call('openPacks', { packId, count: 10, currency: 'KB' });
+    const pf = fakePlayFab({ balances: { KB: 100000, ZE: 100000 } });
+    for (let i = 0; i < 10; i++) pf.call('openPacks', { packId, count: 10, currency: pack.prices.KB ? 'KB' : 'ZE' });
     const got = Object.keys(pf.cards());
     assert.ok(got.length > 10);
     assert.deepEqual(got.filter((id) => !only.has(id)), [], `${packId} dropped cards it doesn't hold`);
@@ -416,9 +420,24 @@ test('paying with the timer: waiting packs and time counted down first, lanterns
   assert.equal(r.free.count, 1);
 });
 
+test('Koban buys everything in the shop, never a normal booster', () => {
+  assert.deepEqual(packsForKoban, []);
+  const pf = fakePlayFab({ balances: { KB: 1000 } });
+  let left = 1000;
+  for (const [packId, pack] of Object.entries(titleData.packs).filter(([, p]) => p.shopOnly)) {
+    left -= pack.prices.KB;
+    assert.equal(pf.call('openPacks', { packId, count: 1, currency: 'KB' }).balances?.KB, left, packId);
+  }
+  for (const offer of titleData.shop) {
+    left -= offer.prices.find((p) => p.currency === 'KB').price;
+    assert.equal(pf.call('buyOffer', { id: offer.id, currency: 'KB', count: 1 }).balances?.KB, left, offer.id);
+    if (offer.once) assert.equal(pf.call('buyOffer', { id: offer.id, currency: 'ZE', count: 1 }).error, 'AlreadyOwned', 'one, whichever currency');
+  }
+});
+
 test('shop: lanterns for Zeni, so many a month; for Koban, no limit', () => {
   const LANTERN = 'toki-lantern';
-  const pf = fakePlayFab({ balances: { ZE: 1000, KB: 600 } });
+  const pf = fakePlayFab({ balances: { ZE: 1000, KB: 60 } });
   const buy = (id, currency, count = 1) => pf.call('buyOffer', { id, currency, count });
   const r = buy('lantern-1', 'ZE', 4);
   assert.equal(r.success, true);
@@ -429,14 +448,14 @@ test('shop: lanterns for Zeni, so many a month; for Koban, no limit', () => {
   assert.equal(buy('lantern-30', 'ZE').items[LANTERN], 40, 'each offer has its own limit');
   // Koban: past ten is fine, until it runs out.
   assert.equal(buy('lantern-1', 'KB', 12).items[LANTERN], 52);
-  assert.equal(buy('lantern-30', 'KB').balances.KB, 600 - 120 - 250);
+  assert.equal(buy('lantern-30', 'KB').balances.KB, 60 - 12 - 25);
   assert.equal(buy('lantern-30', 'KB').error, 'InsufficientFunds');
   assert.equal(pf.call('getCollection').items[LANTERN], 82);
   for (const count of [0, -1, 1000, 'x']) assert.equal(buy('lantern-1', 'KB', count).error, 'BadCount', String(count));
   assert.equal(buy('nope', 'KB').error, 'UnknownOffer');
   assert.equal(buy('lantern-1', 'ZN').error, 'BadCurrency');
   // Opening a pack in between keeps the count; the 1st of the next month starts it over.
-  assert.equal(pf.call('openPacks', { packId: 'set1-fire', count: 1, currency: 'KB' }).success, true);
+  assert.equal(pf.call('openPacks', { packId: 'set1-fire', count: 1, currency: 'free' }).success, true);
   assert.equal(pf.call('getCollection').shop.bought['lantern-1:ZE'], 10);
   const d = new Date(pf.state.now);
   const next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1);
@@ -447,12 +466,12 @@ test('shop: lanterns for Zeni, so many a month; for Koban, no limit', () => {
   assert.equal(buy('lantern-1', 'ZE').success, true);
 
   // Koban shared with Yokai Idle is spent there, and given back when the save fails.
-  const shared = fakePlayFab({ sharedKoban: { kb: 300 } });
-  assert.equal(shared.call('buyOffer', { id: 'lantern-30', currency: 'KB', count: 1 }).balances.KB, 50);
-  assert.equal(shared.state.idle.kb, 50);
-  const broken = fakePlayFab({ sharedKoban: { kb: 300 }, failSave: true });
+  const shared = fakePlayFab({ sharedKoban: { kb: 30 } });
+  assert.equal(shared.call('buyOffer', { id: 'lantern-30', currency: 'KB', count: 1 }).balances.KB, 5);
+  assert.equal(shared.state.idle.kb, 5);
+  const broken = fakePlayFab({ sharedKoban: { kb: 30 }, failSave: true });
   assert.equal(broken.call('buyOffer', { id: 'lantern-30', currency: 'KB', count: 1 }).error, 'BuyFailed');
-  assert.equal(broken.state.idle.kb, 300);
+  assert.equal(broken.state.idle.kb, 30);
 });
 
 test('random battles: the first win pays by its mission, every later one pays Zeni', () => {

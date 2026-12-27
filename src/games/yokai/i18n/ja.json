@@ -655,6 +655,92 @@
         "name": "閃きの火種"
       }
     },
+    "clear-weighted-die": {
+      "name": "いかさまダイス",
+      "attack": {
+        "name": "いかさまダイス",
+        "text": "いかさまダイス（すべての面が10）を1回振る。このワザのダメージは、出た目の数になる。その後、出た面は+10、反対の面は-10される。"
+      }
+    },
+    "clear-omikuji-box": {
+      "name": "おみくじ箱",
+      "attack": {
+        "name": "おみくじ箱",
+        "text": "おみくじを1本引く。大吉なら、40ダメージ追加。凶なら、このワザは失敗。"
+      }
+    },
+    "clear-one-more-stick": {
+      "name": "もう一本",
+      "attack": {
+        "name": "もう一本",
+        "text": "おみくじを3本まで、好きなところでやめて引く。吉1本につき60ダメージ、大吉1本につき80ダメージ。凶を引いたら、このワザは失敗。"
+      }
+    },
+    "clear-shadow-misfortune": {
+      "name": "凶のおすそわけ",
+      "attack": {
+        "name": "凶のおすそわけ",
+        "text": "おみくじを1本引く。凶なら、40ダメージ追加し、相手の前衛の妖怪をたたりにする。"
+      }
+    },
+    "kitsune-peek": {
+      "name": "狐",
+      "ability": {
+        "name": "狐ののぞき見",
+        "text": "自分のターンに1回使える。おみくじ箱の次の1本を見る。その後、箱を振ってもよい。"
+      },
+      "attacks": {
+        "0": {
+          "name": "お社のいたずら",
+          "text": "おみくじを1本引く。大吉なら、30ダメージ追加。凶なら、このワザは失敗。"
+        }
+      },
+      "flavor": "人を化かす賢い狐。稲荷神の使いとして祀られるものもいる。"
+    },
+    "tanuki-redraw": {
+      "name": "狸",
+      "ability": {
+        "name": "狸の早わざ",
+        "text": "自分のターンに1回、おみくじを引いた後、それをもどして箱を振り、引き直してよい。自分のターンに「狸の早わざ」は1回しか使えない。"
+      },
+      "attacks": {
+        "0": {
+          "name": "福々腹鼓",
+          "text": "おみくじを1本引く。大吉なら、この妖怪のHPを30回復。吉なら、この妖怪のHPを10回復。"
+        }
+      },
+      "flavor": "化けるのが得意ないたずら者。陽気で、どこか憎めない。"
+    },
+    "oni-unlucky": {
+      "name": "鬼",
+      "ability": {
+        "name": "凶運の生まれ",
+        "text": "このターンに自分が凶を引いていたなら、この妖怪が使うワザの、相手の前衛の妖怪へのダメージは+40。"
+      },
+      "attacks": {
+        "0": {
+          "name": "凶兆の金棒",
+          "text": "おみくじを1本引く。大吉なら、30ダメージ追加。"
+        }
+      },
+      "flavor": "金棒を振り回す怪力の妖怪。気性が荒く、暴れだすと手がつけられない。"
+    },
+    "new-years-draw": {
+      "name": "初詣のおみくじ",
+      "effect": "おみくじを1本引く。大吉なら、山札を3枚引く。吉なら、山札を1枚引く。凶なら、自分の手札をランダムに1枚捨てる。"
+    },
+    "tie-to-the-pine": {
+      "name": "松に結ぶ",
+      "effect": "このターン、自分が最初に引いた凶は数えない。松に結んで、もう1回引く。"
+    },
+    "listen-to-the-box": {
+      "name": "箱に耳をすます",
+      "effect": "次のどちらかを選ぶ。おみくじ箱に残っている本数を知る。または、おみくじ箱に残っている凶の本数を知る。"
+    },
+    "omamori": {
+      "name": "厄除け守り",
+      "effect": "これをつけた妖怪が最初に引いた凶は、吉として数える。その後、このカードを捨てる。"
+    },
     "spirit-ryu": {
       "name": "青の黒狐",
       "attacks": {
@@ -8940,6 +9026,58 @@
         "name": "赤潮",
         "text": "20面ダイスを1回振る。11〜15なら、相手の前衛の妖怪をどくにする。16〜20なら、相手の前衛の妖怪をどくとマヒにする。"
       }
+    },
+    "clear-daruma-die": {
+      "name": "だるまダイス",
+      "attack": {
+        "name": "だるまダイス",
+        "text": "d6を1回振る。1～4なら、だるまの目を1つ描く。5～6なら、50ダメージ追加し、両目を白にもどす。両目が描かれているときは、振らずに50ダメージ追加し、両目を白にもどす。"
+      }
+    },
+    "kept-die": {
+      "name": "とっておきのダイス",
+      "effect": "d6を1回振り、場に取っておく。その後1回だけ、ワザやカードのためにd6を振った後、そのうち1個の代わりに、取っておいたダイスを使ってよい。取っておけるのは1個だけ。"
+    },
+    "clear-chinchirorin": {
+      "name": "チンチロリン",
+      "attack": {
+        "name": "チンチロリン",
+        "text": "3個のd6を、3回まで、好きなところでやめて振る。最後に振った目だけを数える。同じ目が2個なら、残りの1個の数×10ダメージ。3個とも同じ目か4・5・6なら、100ダメージ。1・2・3なら、ダメージはなく、この妖怪にも30ダメージ。それ以外は、ダメージなし。"
+      }
+    },
+    "kitsune-two-faced": {
+      "name": "狐",
+      "attacks": {
+        "0": {
+          "name": "裏表の化かし",
+          "text": "狐ダイス（0、10、20、20、30、40）を1回振る。上下をひっくり返してもよい。上の数だけダメージをあたえ、下の数だけこの妖怪のHPを回復。"
+        }
+      },
+      "flavor": "人を化かす賢い狐。稲荷神の使いとして祀られるものもいる。"
+    },
+    "tanuki-shifting-die": {
+      "name": "狸",
+      "attacks": {
+        "0": {
+          "name": "木の葉の術",
+          "text": "狸ダイスは、相手が最後に振ったダイス（なければd6）に化ける。それを1回振る。一番大きい目なら、その数×10ダメージ追加。特別なダイスなら、そのダイスの効果になる。"
+        }
+      },
+      "flavor": "化けるのが得意ないたずら者。陽気で、どこか憎めない。"
+    },
+    "bakecyochin-candles": {
+      "name": "化け提灯",
+      "ability": {
+        "name": "百物語の語り手",
+        "text": "この妖怪は、ろうそくダイスのダメージを受けない。"
+      },
+      "attacks": {
+        "0": {
+          "name": "もう一話",
+          "text": "ろうそくダイスがともっていなければ、1個（d12）ともす。次の相手のターンから、それぞれのターンの終わりに、そのプレイヤーが振る。1なら、火が消えて、そのプレイヤーの前衛の妖怪に60ダメージ。それ以外なら、1つ小さいダイスになる（d4まで）。"
+        }
+      },
+      "flavor": "古い提灯が化けた妖怪。一つ目で、長い舌を垂らした姿で知られる。"
     }
   },
   "elements": {
@@ -8965,23 +9103,23 @@
   },
   "sets": {
     "set1": "縄文",
-    "admin_set_1": "戦国",
-    "admin_set_2": "桃山",
-    "admin_set_3": "慶長",
-    "admin_set_4": "寛永",
-    "admin_set_5": "元禄",
-    "admin_set_6": "享保",
-    "admin_set_7": "宝暦",
-    "admin_set_8": "安永",
-    "admin_set_9": "天明",
-    "admin_set_10": "寛政",
-    "admin_set_11": "文化",
-    "admin_set_12": "文政",
-    "admin_set_13": "天保",
-    "admin_set_14": "嘉永",
-    "admin_set_15": "安政",
-    "admin_set_16": "万延",
-    "admin_set_17": "式神"
+    "sengoku": "戦国",
+    "momoyama": "桃山",
+    "keicho": "慶長",
+    "kanei": "寛永",
+    "genroku": "元禄",
+    "kyoho": "享保",
+    "horeki": "宝暦",
+    "anei": "安永",
+    "tenmei": "天明",
+    "kansei": "寛政",
+    "bunka": "文化",
+    "bunsei": "文政",
+    "tenpo": "天保",
+    "kaei": "嘉永",
+    "ansei": "安政",
+    "manen": "万延",
+    "shikigami": "式神"
   },
   "ages": {
     "yayoi": "弥生",
@@ -9546,6 +9684,28 @@
     "can't be {0}": "{0}にならない",
     "can't be affected by conditions": "状態異常にならない",
     "🎲 Element Die: {0}.": "🎲 属性ダイス：{0}。",
+    "The next stick in the box is a {0}.": "箱の次の1本は{0}。",
+    "{0} shakes the omikuji box.": "{0}はおみくじ箱を振った。",
+    "Sticks left in the omikuji box: {0}.": "おみくじ箱に残っている本数：{0}。",
+    "Misfortunes left in the omikuji box: {0}.": "おみくじ箱に残っている凶：{0}。",
+    "{0}'s next Misfortune this turn won't count.": "このターン、{0}が次に引く凶は数えない。",
+    "🎋 {0} draws an omikuji: {1}.": "🎋 {0}はおみくじを引いた：{1}。",
+    "That was the last stick: the omikuji box is filled again.": "最後の1本だったので、おみくじ箱はまたいっぱいになった。",
+    "The Misfortune is tied to the pine, and {0} draws again.": "凶を松に結び、{0}はもう1回引く。",
+    "{0} turns the Misfortune into a Blessing.": "{0}が凶を吉に変えた。",
+    "{0} puts the stick back and draws again ({1}).": "{0}はおみくじをもどして引き直した（{1}）。",
+    "Stop: {0} damage": "やめる：{0}ダメージ",
+    "Draw another": "もう1本引く",
+    "Shake the box": "箱を振る",
+    "Keep it": "これにする",
+    "Draw again": "引き直す",
+    "Misfortune": "凶",
+    "Blessing": "吉",
+    "Great Blessing": "大吉",
+    "Learn how many sticks are left in the omikuji box": "残っている本数を知る",
+    "Learn how many Misfortunes are left in the omikuji box": "残っている凶の本数を知る",
+    "🎲 Weighted Die: {0}.": "🎲 いかさまダイス：{0}。",
+    "Weighted Die: that face is now {0}, and the opposite face {1}.": "いかさまダイス：出た面は{0}、反対の面は{1}になった。",
     "An Element Die needs 4, 6, 8, 10, 12 or 20 faces, not {0}.": "属性ダイスの面は4、6、8、10、12、20のどれかです（{0}ではありません）。",
     "There's no ki in your Ki Well now.": "今、気の泉に気がありません。",
     "You can't use this during your first turn.": "自分の最初のターンには使えません。",
@@ -9619,7 +9779,33 @@
     "{0} is now {1} ({2} damage).": "{0}は{1}になった（{2}ダメージ）。",
     "{0} is now {1} ({2} dice to wake up).": "{0}は{1}になった（目を覚ますにはダイス{2}個が成功）。",
     "🎲 {0} {1}: {2} (all need {3}) → {4}.": "🎲 {0}{1}：{2}（すべて{3}が必要）→ {4}。",
-    "{0}, with all {1} dice": "{0}（ダイス{1}個すべて成功で）"
+    "{0}, with all {1} dice": "{0}（ダイス{1}個すべて成功で）",
+    "You have no kept die.": "取っておいたダイスがありません。",
+    "{0} uses the kept {1} in place of the {2}.": "{0}は、{2}の代わりに、取っておいた{1}を使った。",
+    "{0} uses the kept {1}.": "{0}は、取っておいた{1}を使った。",
+    "🎲 {0} keeps a {1}.": "🎲 {0}は{1}を取っておいた。",
+    "The Kitsune Die is turned over: {0} on top.": "狐ダイスをひっくり返した：上は{0}。",
+    "The Candle Die is still burning.": "ろうそくダイスは、まだともっている。",
+    "🕯 The Candle Die is lit.": "🕯 ろうそくダイスに火がともった。",
+    "🕯 Candle Die, {0}: {1}.": "🕯 ろうそくダイス（{0}）：{1}。",
+    "The last candle goes out.": "最後のろうそくが消えた。",
+    "The last candle goes out, but {0} isn't afraid of the dark.": "最後のろうそくが消えたが、{0}は闇を恐れない。",
+    "The last candle goes out: {0} takes {1} damage.": "最後のろうそくが消えた：{0}に{1}ダメージ。",
+    "🎲 Daruma Die: both eyes are painted, so it can't miss.": "🎲 だるまダイス：両目が入っているので、必ず成功。",
+    "🎲 Daruma Die: {0}. It hits, and its eyes are blank again.": "🎲 だるまダイス：{0}。成功、両目は白にもどった。",
+    "🎲 Daruma Die: {0}. Its second eye is painted: the next one can't miss.": "🎲 だるまダイス：{0}。両目が入った。次は必ず成功。",
+    "🎲 Daruma Die: {0}. One of its eyes is painted.": "🎲 だるまダイス：{0}。片目が入った。",
+    "🎲 Tanuki Die, as a {0}: {1} (needs {2}).": "🎲 狸ダイス（{0}に化けた）：{1}（{2}が必要）。",
+    "🎲 Tanuki Die, as the opponent's last die: {0}.": "🎲 狸ダイス（相手の最後のダイスに化けた）：{0}。",
+    "🎲 Kitsune Die: {0} on top, {1} underneath.": "🎲 狐ダイス：上は{0}、下は{1}。",
+    "Leave it: {0} damage, heal {1}": "そのまま：{0}ダメージ、{1}回復",
+    "Turn it over: {0} damage, heal {1}": "ひっくり返す：{0}ダメージ、{1}回復",
+    "🎲 Chinchirorin: {0}, no hand.": "🎲 チンチロリン：{0}、目なし。",
+    "🎲 Chinchirorin: 1-2-3, bad luck!": "🎲 チンチロリン：1-2-3、ヒフミ！",
+    "🎲 Chinchirorin: {0}, worth {1} damage.": "🎲 チンチロリン：{0}、{1}ダメージ。",
+    "Use the kept {0} in place of the {1}: {2} damage": "{1}の代わりに、取っておいた{0}を使う：{2}ダメージ",
+    "Roll again ({0} left)": "振り直す（あと{0}回）",
+    "Stop": "やめる"
   },
   "conditions": {
     "poisoned": "どく",
@@ -9745,6 +9931,16 @@
     "rollsStatus": "{who}：状態異常ダイスを振る",
     "rollsStatusAnd": "{who}：状態異常ダイスと{die}を振る",
     "rollsElement": "{who}：属性ダイスを振る",
+    "rollsWeighted": "{who}：いかさまダイスを振る",
+    "youDrawOmikuji": "あなた：おみくじを引く",
+    "drawsOmikuji": "{who}：おみくじを引く",
+    "misfortune": "凶",
+    "blessing": "吉",
+    "greatBlessing": "大吉",
+    "omikujiTied": "松に結んで、もう1回",
+    "omikujiCharm": "吉として数える",
+    "weighted": "いかさまダイス",
+    "weightedInfo": "今の面（向かい合う面どうし）：{pairs}。出た面は+10、反対の面は-10（0より下がらない）。控えにいても、この妖怪に残る。",
     "statusTurns": "{c} · {n}ターン",
     "hits": "{n}ヒット！",
     "success": "{n} · 成功！",
@@ -9853,6 +10049,11 @@
     "notUsable": "使用不可",
     "buildDeck": "デッキを作る",
     "leftKi": "このターンの気をまだつけていません。",
+    "leftKept": "取っておいた{n}がこのワザに使えます。タップで使用。",
+    "keptTap": "取っておいた{n}を使う",
+    "keptReady": "取っておいた{n}を使います。次に失敗したD6と入れ替わります。",
+    "keptOff": "取っておいた{n}は残しておきます。",
+    "keptInfo": "取っておいた{n}。自分の番にタップすると、次に失敗したD6と入れ替わります。",
     "leftAttack": "前衛の妖怪がワザを使えます。",
     "leftSupply": "サポートカードが使えます。",
     "leftItem": "道具カードが使えます。",
@@ -9877,7 +10078,31 @@
     "pickUpTo": "{n}枚まで選ぶ",
     "pickOne": "1つ選ぶ",
     "pickOrder": "上にしたい順にタップ",
-    "pickFirst": "先に選び終えてください。"
+    "pickFirst": "先に選び終えてください。",
+    "rollsChinchirorin": "{who}：チンチロリン",
+    "chinchirorinHint": "同じ目が2個か3個、または4・5・6",
+    "handPair": "目あり：{n}",
+    "handTriple": "ゾロ目！{n}",
+    "hand456": "シゴロ！{n}",
+    "hand123": "ヒフミ…",
+    "handNone": "目なし",
+    "rollsDaruma": "{who}：だるまダイス",
+    "daruma": "だるまダイス",
+    "darumaBoth": "両目が入っている",
+    "darumaHit": "成功！",
+    "darumaFirst": "片目が入った",
+    "darumaSecond": "両目が入った！",
+    "darumaInfo": "1回失敗して、片目が入っている。もう1回失敗すると、次のワザは必ず成功。控えにいても、この妖怪に残る。",
+    "darumaSure": "両目が入っている。次のワザは必ず成功。",
+    "rollsKitsune": "{who}：狐ダイス",
+    "turnsKitsune": "{who}：ひっくり返した！",
+    "kitsuneFaces": "{n}ダメージ・{heal}回復",
+    "rollsTanuki": "{who}：狸ダイス",
+    "rollsCandle": "{who}：ろうそくダイス（{die}）",
+    "candleHint": "1なら、火が消える",
+    "candleOn": "{n}：まだともっている",
+    "candleOut": "火が消えた…",
+    "rollsKept": "{who}：取っておくダイス"
   },
   "rentals": {
     "rental-fire": "火",

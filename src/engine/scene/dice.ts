@@ -19,6 +19,43 @@ export interface DieFace {
   color: string;
   image?: HTMLImageElement;
   text?: string;
+  /** Or drawn by hand, over the colour: a square of 128, middle at (64, y). `room`: how wide a picture fits there. */
+  paint?: (g: CanvasRenderingContext2D, y: number, room: number) => void;
+}
+
+/** How a die is made, when it isn't plain: rounder corners (d6 only, up to 0.5), or clear like amber, glowing from inside. */
+export interface DieSkin {
+  round?: number;
+  glass?: boolean;
+  /** How sharply its own faces are painted (DieFace), for a die shown large and still: 1 is usual. */
+  detail?: number;
+}
+
+/**
+ * Something that goes with a die without turning with it: a flame, a leaf, a cushion. It's drawn for a die of size 1
+ * round (0, 0, 0), and follows the die. `tick` runs every frame: `t` how far through its throw the die is (0 to 1, then it
+ * stays 1), `time` seconds since it was thrown, and the die itself.
+ */
+export interface DieProp {
+  object: THREE.Object3D;
+  tick?: (t: number, time: number, die: THREE.Mesh) => void;
+}
+
+/** One die to throw. */
+export interface Throw {
+  kind: DieKind;
+  value: number;
+  color?: DieColor;
+  /** A picture on each face instead of numbers. */
+  faces?: DieFace[];
+  skin?: DieSkin;
+  prop?: DieProp;
+  /** It's there already, and doesn't move. */
+  still?: boolean;
+  /** It's there already on this face, and turns over onto `value`. */
+  turnFrom?: number;
+  /** Dropped in from above, after the others. */
+  drop?: boolean;
 }
 
 /**
@@ -35,15 +72,19 @@ export interface Die {
   mesh: THREE.Mesh;
   /** Local normal of each face, by the number on it. */
   normals: Map<number, THREE.Vector3>;
+  /** Which way is up on each face (the top of its number). */
+  ups: Map<number, THREE.Vector3>;
 }
 
 const ROLL_TIME = 0.95;
 
 /** A face's own picture or word, in the middle of its colour; redrawn when the picture finishes loading. */
-function pictureTexture(face: DieFace, triangle: boolean): THREE.CanvasTexture {
+function pictureTexture(face: DieFace, triangle: boolean, detail = 1): THREE.CanvasTexture {
   const c = document.createElement('canvas');
-  c.width = c.height = 128;
+  c.width = c.height = 128 * detail;
   const g = c.getContext('2d')!;
+  g.scale(detail, detail);
+  g.imageSmoothingQuality = 'high';
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
@@ -52,7 +93,8 @@ function pictureTexture(face: DieFace, triangle: boolean): THREE.CanvasTexture {
   const draw = () => {
     g.fillStyle = face.color;
     g.fillRect(0, 0, 128, 128);
-    if (face.image?.complete && face.image.naturalWidth) g.drawImage(face.image, 64 - size / 2, y - size / 2, size, size);
+    if (face.paint) face.paint(g, y, size);
+    else if (face.image?.complete && face.image.naturalWidth) g.drawImage(face.image, 64 - size / 2, y - size / 2, size, size);
     else if (face.text) {
       g.fillStyle = ink(face.color);
       g.textAlign = 'center';
@@ -147,20 +189,21 @@ function ink(color: string): string {
   return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b > 0.22 ? '#1b1426' : '#fff8ea';
 }
 
-function material(n: number, kind: DieKind, color: DieColor, faces?: DieFace[], small = false): THREE.MeshStandardMaterial {
+function material(n: number, kind: DieKind, color: DieColor, faces?: DieFace[], small = false, detail = 1): THREE.MeshStandardMaterial {
   const face = faces?.[n - 1];
   const triangle = kind !== 'd6' && kind !== 'd10' && kind !== 'd12';
-  const map = face ? pictureTexture(face, triangle) : faceTexture(n, triangle, color, small);
+  const map = face ? pictureTexture(face, triangle, detail) : faceTexture(n, triangle, color, small);
   return new THREE.MeshStandardMaterial({ map, roughness: 0.35, metalness: 0.05 });
 }
 
 /** A polyhedron with one material (and number) per triangle. */
-function polyDie(geo: THREE.BufferGeometry, kind: DieKind, color: DieColor, pictures?: DieFace[]): Die {
+function polyDie(geo: THREE.BufferGeometry, kind: DieKind, color: DieColor, pictures?: DieFace[], detail = 1): Die {
   const g = geo.toNonIndexed();
   const pos = g.getAttribute('position');
   const faces = pos.count / 3;
   const uv = new Float32Array(pos.count * 2);
   const normals = new Map<number, THREE.Vector3>();
+  const ups = new Map<number, THREE.Vector3>();
   const mats: THREE.Material[] = [];
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();
@@ -169,22 +212,23 @@ function polyDie(geo: THREE.BufferGeometry, kind: DieKind, color: DieColor, pict
     // Each triangle gets the whole texture's triangle, so the number sits at its centroid.
     uv.set([0.5, 0.93, 0.06, 0.18, 0.94, 0.18], f * 6);
     g.addGroup(f * 3, 3, f);
-    mats.push(material(f + 1, kind, color, pictures));
+    mats.push(material(f + 1, kind, color, pictures, false, detail));
     a.fromBufferAttribute(pos, f * 3);
     b.fromBufferAttribute(pos, f * 3 + 1);
     c.fromBufferAttribute(pos, f * 3 + 2);
     normals.set(f + 1, a.clone().add(b).add(c).normalize());
+    ups.set(f + 1, a.clone().multiplyScalar(2).sub(b).sub(c).normalize());
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   g.computeVertexNormals();
-  return { mesh: new THREE.Mesh(g, mats), normals };
+  return { mesh: new THREE.Mesh(g, mats), normals, ups };
 }
 
 /**
  * A polyhedron whose faces are more than one triangle (the d10's kites, the d12's pentagons):
  * triangles that lie in one plane share a number, drawn at the middle of the face.
  */
-function flatFaceDie(geo: THREE.BufferGeometry, kind: DieKind, color: DieColor, pictures?: DieFace[]): Die {
+function flatFaceDie(geo: THREE.BufferGeometry, kind: DieKind, color: DieColor, pictures?: DieFace[], detail = 1): Die {
   const g = geo.index ? geo.toNonIndexed() : geo;
   const pos = g.getAttribute('position');
   const point = (i: number) => new THREE.Vector3().fromBufferAttribute(pos, i);
@@ -200,6 +244,7 @@ function flatFaceDie(geo: THREE.BufferGeometry, kind: DieKind, color: DieColor, 
   const sorted = new Float32Array(pos.count * 3);
   const uv = new Float32Array(pos.count * 2);
   const normals = new Map<number, THREE.Vector3>();
+  const ups = new Map<number, THREE.Vector3>();
   const mats: THREE.Material[] = [];
   let at = 0;
   faces.forEach((face, n) => {
@@ -217,13 +262,14 @@ function flatFaceDie(geo: THREE.BufferGeometry, kind: DieKind, color: DieColor, 
       at++;
     }
     g.addGroup(at - points.length, points.length, n);
-    mats.push(material(n + 1, kind, color, pictures, true));
+    mats.push(material(n + 1, kind, color, pictures, true, detail));
     normals.set(n + 1, face.normal);
+    ups.set(n + 1, up);
   });
   g.setAttribute('position', new THREE.BufferAttribute(sorted, 3));
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   g.computeVertexNormals();
-  return { mesh: new THREE.Mesh(g, mats), normals };
+  return { mesh: new THREE.Mesh(g, mats), normals, ups };
 }
 
 /** A d10: ten kites round two points (a pentagonal trapezohedron). */
@@ -245,13 +291,15 @@ function d10Geometry(size: number): THREE.BufferGeometry {
   return g;
 }
 
-function cubeDie(color: DieColor, pictures?: DieFace[]): Die {
+function cubeDie(color: DieColor, pictures?: DieFace[], round = 0.12, detail = 1): Die {
   // Opposite faces add up to 7: +x 1, −x 6, +y 2, −y 5, +z 3, −z 4 (BoxGeometry's material order).
   const order = [1, 6, 2, 5, 3, 4];
   const dirs = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -1)];
-  const geo = new RoundedBox(1, 0.12);
-  const mesh = new THREE.Mesh(geo, order.map((n) => material(n, 'd6', color, pictures)));
-  return { mesh, normals: new Map(order.map((n, i) => [n, dirs[i]])) };
+  const geo = new RoundedBox(1, round);
+  const mesh = new THREE.Mesh(geo, order.map((n) => material(n, 'd6', color, pictures, false, detail)));
+  const [y, z] = [dirs[2], dirs[4]];
+  const tops = [y, y, z.clone().negate(), z, y, y];
+  return { mesh, normals: new Map(order.map((n, i) => [n, dirs[i]])), ups: new Map(order.map((n, i) => [n, tops[i]])) };
 }
 
 /** A box with slightly rounded corners (a BoxGeometry whose corners are pulled in). */
@@ -274,13 +322,21 @@ class RoundedBox extends THREE.BoxGeometry {
 }
 
 /** `color`: the faces' colour (e.g. the attack's element); left out, each kind of die has its own. `faces`: a picture on each face instead of numbers. */
-export function makeDie(kind: DieKind, color: DieColor = COLORS[kind], faces?: DieFace[]): Die {
-  if (kind === 'd6') return cubeDie(color, faces);
-  if (kind === 'd4') return polyDie(new THREE.TetrahedronGeometry(0.75), 'd4', color, faces);
-  if (kind === 'd8') return polyDie(new THREE.OctahedronGeometry(0.72), 'd8', color, faces);
-  if (kind === 'd10') return flatFaceDie(d10Geometry(0.68), 'd10', color, faces);
-  if (kind === 'd12') return flatFaceDie(new THREE.DodecahedronGeometry(0.64), 'd12', color, faces);
-  return polyDie(new THREE.IcosahedronGeometry(0.62), 'd20', color, faces);
+export function makeDie(kind: DieKind, color: DieColor = COLORS[kind], faces?: DieFace[], skin?: DieSkin): Die {
+  const die = shape(kind, color, faces, skin);
+  if (skin?.glass) {
+    for (const m of die.mesh.material as THREE.MeshStandardMaterial[]) Object.assign(m, { transparent: true, opacity: 0.9, roughness: 0.08, emissive: new THREE.Color('#ffffff'), emissiveMap: m.map, emissiveIntensity: 0.45 });
+  }
+  return die;
+}
+
+function shape(kind: DieKind, color: DieColor, faces?: DieFace[], { round, detail }: DieSkin = {}): Die {
+  if (kind === 'd6') return cubeDie(color, faces, round, detail);
+  if (kind === 'd4') return polyDie(new THREE.TetrahedronGeometry(0.75), 'd4', color, faces, detail);
+  if (kind === 'd8') return polyDie(new THREE.OctahedronGeometry(0.72), 'd8', color, faces, detail);
+  if (kind === 'd10') return flatFaceDie(d10Geometry(0.68), 'd10', color, faces, detail);
+  if (kind === 'd12') return flatFaceDie(new THREE.DodecahedronGeometry(0.64), 'd12', color, faces, detail);
+  return polyDie(new THREE.IcosahedronGeometry(0.62), 'd20', color, faces, detail);
 }
 
 /** Takes a die off its scene and frees its geometry and textures. */
@@ -293,6 +349,20 @@ export function disposeDie(die: Die) {
   }
 }
 
+/** Takes a prop off its scene and frees what it's made of. */
+export function disposeProp(prop: DieProp) {
+  prop.object.removeFromParent();
+  prop.object.traverse((o) => {
+    const { geometry, material } = o as THREE.Mesh;
+    // Every sprite shares one geometry.
+    if (!(o instanceof THREE.Sprite)) geometry?.dispose();
+    for (const m of material ? [material].flat() : []) {
+      (m as THREE.MeshStandardMaterial).map?.dispose();
+      m.dispose();
+    }
+  });
+}
+
 interface Rolling {
   die: Die;
   from: THREE.Vector3;
@@ -302,6 +372,9 @@ interface Rolling {
   spin: number;
   start: number;
   scale: number;
+  prop?: DieProp;
+  /** Turning over: from this way up. */
+  flip?: THREE.Quaternion;
 }
 
 /** Camera distance; the view is about VIEW_H world units tall at z = 0. */
@@ -318,6 +391,7 @@ export class DiceRoller {
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   private rolling: Rolling[] = [];
+  private cup: DieProp | null = null;
   private time = 0;
   private last = 0;
   private raf = 0;
@@ -352,29 +426,53 @@ export class DiceRoller {
     return { vw: vh * (w / h), vh };
   }
 
-  /** Throws the rows of dice in; resolves when they have all landed. They stay until clear(). A die's `color` is its faces' colour; `faces`, a picture on each face. */
-  roll(rows: { kind: DieKind; value: number; color?: DieColor; faces?: DieFace[] }[][], fast = false): Promise<void> {
+  /**
+   * Throws the rows of dice in; resolves when they have all landed. They stay until clear(). `cup`: one row lands
+   * huddled in this instead (a bowl of radius 1, open towards the camera).
+   */
+  roll(rows: Throw[][], fast = false, cup?: DieProp): Promise<void> {
     this.clear();
     const { vw, vh } = this.viewSize();
     const most = Math.max(1, ...rows.map((r) => r.length));
-    const size = Math.min(vh * (rows.length > 1 ? 0.13 : 0.2), (vw * (rows.length > 1 ? 0.55 : 0.7)) / (most * 1.35));
+    const reach = Math.min(vw * 0.44, vh * 0.22);
+    const size = cup ? reach * 0.52 : Math.min(vh * (rows.length > 1 ? 0.13 : 0.2), (vw * (rows.length > 1 ? 0.55 : 0.7)) / (most * 1.35));
+    if (cup) {
+      this.cup = cup;
+      cup.object.scale.setScalar(reach);
+      cup.object.position.set(0, 0, -size * 0.5);
+      this.scene.add(cup.object);
+    }
     const gap = size * 1.4;
     rows.forEach((row, ri) => {
       const y = rows.length === 1 ? 0 : (0.5 - ri / (rows.length - 1)) * vh * 0.36;
       row.forEach((d, i) => {
-        const die = makeDie(d.kind, d.color, d.faces);
-        const to = new THREE.Vector3((i - (row.length - 1) / 2) * gap, y, 0);
+        const die = makeDie(d.kind, d.color, d.faces, d.skin);
+        const round = Math.PI * (0.5 + (2 * i) / row.length);
+        const to = cup ? new THREE.Vector3(Math.cos(round) * reach * 0.38, Math.sin(round) * reach * 0.36 - reach * 0.05, 0) : new THREE.Vector3((i - (row.length - 1) / 2) * gap, y, 0);
+        const quiet = d.still || d.turnFrom !== undefined;
         // Thrown in from the lower left, towards the camera then down onto the table.
-        const from = to.clone().add(new THREE.Vector3(-vw * 0.55 + Math.random() * size, -vh * 0.35, 3));
-        const n = die.normals.get(d.value) ?? new THREE.Vector3(0, 0, 1);
-        const target = new THREE.Quaternion()
-          .setFromAxisAngle(new THREE.Vector3(0, 0, 1), (Math.random() - 0.5) * 0.5)
-          .multiply(new THREE.Quaternion().setFromUnitVectors(n, new THREE.Vector3(0, 0, 1)));
+        const from = quiet ? to.clone() : to.clone().add(d.drop ? new THREE.Vector3(vw * 0.2, vh * 0.4, 5) : new THREE.Vector3(-vw * 0.55 + Math.random() * size, -vh * 0.35, 3));
+        const lean = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), quiet || d.prop ? 0 : (Math.random() - 0.5) * 0.5);
+        // The face towards the camera, its number the right way up (give or take the lean; a die with a wick or a leaf on top stands straight).
+        const facing = (value: number) => {
+          const front = new THREE.Vector3(0, 0, 1);
+          const q = new THREE.Quaternion().setFromUnitVectors(die.normals.get(value) ?? front, front);
+          const up = (die.ups.get(value) ?? new THREE.Vector3(0, 1, 0)).clone().applyQuaternion(q);
+          return lean.clone().multiply(new THREE.Quaternion().setFromAxisAngle(front, Math.atan2(up.x, up.y))).multiply(q);
+        };
+        const target = facing(d.value);
         const axis = new THREE.Vector3(Math.random() - 0.3, Math.random() - 0.5, Math.random() - 0.5).normalize();
         die.mesh.scale.setScalar(size);
         die.mesh.visible = false;
         this.scene.add(die.mesh);
-        this.rolling.push({ die, from, to, target, axis, spin: Math.PI * (5 + Math.random() * 2), start: i * 0.05, scale: size });
+        if (d.prop) {
+          d.prop.object.scale.setScalar(size);
+          d.prop.object.visible = false;
+          this.scene.add(d.prop.object);
+        }
+        // Already there: as if it had been thrown long ago.
+        const start = d.still ? -ROLL_TIME : d.drop ? 0.25 : quiet ? 0 : i * 0.05;
+        this.rolling.push({ die, from, to, target, axis, spin: quiet ? 0 : Math.PI * (5 + Math.random() * 2), start, scale: size, prop: d.prop, ...(d.turnFrom !== undefined && { flip: facing(d.turnFrom) }) });
       });
     });
     this.speed = fast ? 2.2 : 1;
@@ -392,8 +490,13 @@ export class DiceRoller {
   }
 
   clear() {
-    for (const r of this.rolling) disposeDie(r.die);
+    for (const r of this.rolling) {
+      disposeDie(r.die);
+      if (r.prop) disposeProp(r.prop);
+    }
     this.rolling = [];
+    if (this.cup) disposeProp(this.cup);
+    this.cup = null;
     cancelAnimationFrame(this.raf);
     this.renderer.clear();
     this.done?.();
@@ -420,7 +523,19 @@ export class DiceRoller {
       m.position.z += Math.abs(Math.sin(t * Math.PI * 2.5)) * (1 - t) * r.scale * 2;
       // Spin that slows to a stop on the target face.
       m.quaternion.copy(r.target).premultiply(new THREE.Quaternion().setFromAxisAngle(r.axis, r.spin * (1 - e)));
+      if (r.flip) {
+        // Up into the air, and over.
+        m.quaternion.copy(r.flip).slerp(r.target, e);
+        m.position.y += Math.sin(t * Math.PI) * r.scale * 0.8;
+        m.position.z += Math.sin(t * Math.PI) * r.scale * 1.5;
+      }
+      if (r.prop) {
+        r.prop.object.visible = m.visible;
+        r.prop.object.position.copy(m.position);
+        r.prop.tick?.(t, Math.max(0, this.time - r.start), m);
+      }
     }
+    this.cup?.tick?.(settled ? 1 : 0, this.time, this.rolling[0]?.die.mesh);
     if (settled && this.done && this.rolling.length) {
       const d = this.done;
       this.done = null;

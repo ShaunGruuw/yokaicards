@@ -5,9 +5,10 @@ import { CARD_H, createCardObject, type CardObject } from '../cards/cardMesh';
 import { faceIsGlass, getCardFace } from '../cards/faceRenderer';
 import { getCard, PACKS } from '../data/catalog';
 import { isCurrencyCode, PAY_ORDER, TIMER_ITEM } from '../data/economy';
-import { foilStrength, RARITIES, bigPullLevel, RARITY_LADDER, sideColor } from '../data/rarities';
+import { foilOf, RARITIES, bigPullLevel, RARITY_LADDER, sideColor } from '../data/rarities';
 import type { CardDef, PackResult, Payment, PulledCard } from '../data/types';
 import { glowTexture } from '../scene/textures';
+import { playMoment, type Moment } from '../scene/revealFx';
 import { OpeningHud } from '../ui/hud';
 import { haptic, sfx } from '../audio/sfx';
 import { PACK_ID, type AppContext } from '../context';
@@ -110,6 +111,8 @@ export class OpeningScreen implements Screen {
   /** Bumped on every mount/unmount so async work from an old visit can tell it is stale. */
   private generation = 0;
   private cleanups: (() => void)[] = [];
+  /** The effect round the card just revealed (RarityDef.moment); a hurried one may still be fading. */
+  private moments: Moment[] = [];
 
   constructor(private ctx: AppContext) {}
 
@@ -182,6 +185,8 @@ export class OpeningScreen implements Screen {
     gsap.killTweensOf(this);
     for (const r of this.runs) this.disposeRun(r);
     this.runs = [];
+    for (const m of this.moments) m.dispose();
+    this.moments = [];
     for (const c of this.cleanups) c();
     this.cleanups = [];
     this.hud?.remove();
@@ -213,6 +218,7 @@ export class OpeningScreen implements Screen {
     const run = this.run;
     const k = Math.min(1, dt * 6);
     for (const r of this.runs) r.pack?.update(dt, t);
+    this.moments = this.moments.filter((m) => m.tick(dt) || m.dispose());
 
     if (run?.pack && (this.state === 'PackFocused' || this.state === 'Tearing')) {
       this.spinner.update(dt);
@@ -367,7 +373,7 @@ export class OpeningScreen implements Screen {
       // A Clear card gets a paper backing so the next card doesn't show through it; the set's last
       // card has nothing behind it, so it stays see-through.
       const paper = i < result.cards.length - 1;
-      const obj = createCardObject(faces[i], this.ctx.cardBack, this.ctx.anisotropy, sideColor(rarity), foilStrength(rarity), { glass: faceIsGlass(defs[i]), paper });
+      const obj = createCardObject(faces[i], this.ctx.cardBack, this.ctx.anisotropy, sideColor(rarity), foilOf(rarity), { glass: faceIsGlass(defs[i]), paper });
       obj.group.position.z = inPack ? PACKED_Z0 - i * GAP_PACKED : -i * GAP_OPEN;
       // Inside the wrapper cards face the pack's front; if it was opened from the back they come out
       // face down. Later sets (Open 10) arrive the same way up as the first pack.
@@ -528,7 +534,9 @@ export class OpeningScreen implements Screen {
     const c = run?.cards[this.revealIndex];
     if (!run || !c) return;
     const tier = RARITIES[c.def.rarity];
-    sfx.reveal(tier.order);
+    const moment = REDUCED_MOTION ? undefined : tier.reveal && tier.moment;
+    // In an eclipse, the sound and the flash wait for the light to break.
+    if (moment !== 'eclipse') sfx.reveal(tier.order);
     if (!tier.reveal) {
       if (tier.shine) {
         haptic(15);
@@ -538,10 +546,20 @@ export class OpeningScreen implements Screen {
       return;
     }
     // Epic and up: a flare of the tier colour behind the card, sparkles, and (reveal 2) a flash.
-    haptic([20, 40, 20]);
-    this.ctx.sparkles.burst();
-    this.flare(run, tier.color, 1 + Math.max(0, bigPullLevel(tier.id)) * 0.35);
-    if (tier.reveal === 2) this.hud?.flash(tier.color, 0.3);
+    const burst = () => {
+      haptic([20, 40, 20]);
+      this.ctx.sparkles.burst();
+      this.flare(run, tier.color, 1 + Math.max(0, bigPullLevel(tier.id)) * 0.35);
+      if (tier.reveal === 2) this.hud?.flash(tier.color, 0.3);
+    };
+    if (moment && run.stack) {
+      const onBreak = () => {
+        sfx.reveal(tier.order);
+        burst();
+      };
+      this.moments.push(playMoment(moment, this.scene, run.stack.position, tier.color, onBreak));
+    }
+    if (moment !== 'eclipse') burst();
   }
 
   /** Coloured light swelling and fading behind the stack. */
@@ -587,6 +605,7 @@ export class OpeningScreen implements Screen {
       return;
     }
     this.revealIndex++;
+    for (const m of this.moments) m.hurry();
     this.setHint(null);
     sfx.flick();
     haptic(10);

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { createCardObject, type CardObject } from '../cards/cardMesh';
 import { faceIsGlass, getCardFace } from '../cards/faceRenderer';
-import { foilStrength, sideColor } from '../data/rarities';
+import { foilOf, sideColor } from '../data/rarities';
 import type { CardDef } from '../data/types';
 import type { AppContext } from '../context';
 import { markButton } from '../ui/markButton';
@@ -63,7 +63,7 @@ export class CardInspector {
     const face = await getCardFace(def);
     if (token !== this.token) return;
 
-    const obj = createCardObject(face, this.ctx.cardBack, this.ctx.anisotropy, sideColor(def.rarity), foilStrength(def.rarity), { glass: faceIsGlass(def), clearBack: true });
+    const obj = createCardObject(face, this.ctx.cardBack, this.ctx.anisotropy, sideColor(def.rarity), foilOf(def.rarity), { glass: faceIsGlass(def), clearBack: true });
     this.card = obj;
     this.rotY = -0.5;
     this.rotX = 0.15;
