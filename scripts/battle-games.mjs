@@ -19,8 +19,10 @@ function effectsOf(b, action) {
       return b.def(me.hand[action.hand]).effects;
     case 'useRealm':
       return b.state.realm ? (b.def(b.state.realm.card).use ?? []) : [];
-    case 'useAbility':
-      return b.abilityOf(b.find(s.current, action.target)).effects;
+    case 'useAbility': {
+      const all = b.abilitiesOf(b.find(s.current, action.target));
+      return (all.find((a) => a.card === action.card) ?? all[0]).ability.effects;
+    }
     case 'playYokai':
     case 'playClear': {
       // An always-on ability counts as used when its card comes into play.

@@ -6,7 +6,7 @@
  */
 import { DIE_RANGE, random, randInt, shuffle, type Rng } from './dice';
 import { Battle, STUCK, canPay, copying, scaled } from './rules';
-import { ANY, type Action, type AttackDef, type BattleRules, type Effect, type InPlay, type Roll, type Side } from './types';
+import { ANY, type Ability, type Action, type AttackDef, type BattleRules, type Effect, type InPlay, type Roll, type Side } from './types';
 
 const other = (p: Side): Side => (p === 0 ? 1 : 0);
 const chance = (r: Roll) => {
@@ -222,6 +222,20 @@ const bestWith = (b: Battle, ip: InPlay, side: Side, ki: string[]) => Math.max(0
 /** Is one of its attacks still short of ki that these would pay for? */
 const needsKi = (b: Battle, ip: InPlay, ki: string[]) => b.attacksOf(ip).some((a) => missing(b.kiOf(ip), a.cost) > missing(b.kiOf(ip, [...ip.ki, ...ki]), a.cost));
 
+/** Would this ki from its Ki Well get one of its yokai closer to an attack? */
+const kiHelps = (b: Battle, side: Side, ki: string | null) => !!ki && b.inPlay(side).some((ip) => !b.yokaiOf(ip).decoy && !b.kiProblem(ip) && needsKi(b, ip, [ki]));
+
+/** Would these temporary ki let its Active make a better attack this turn (with the ki in its Ki Well too)? They're gone after it. */
+function tempHelps(b: Battle, side: Side, ki: string[]): boolean {
+  const { active: A, ki: well } = b.state.players[side];
+  if (!A || b.yokaiOf(A).decoy) return false;
+  const now = well && !b.kiProblem(A) ? [...A.ki, well] : A.ki;
+  // Only ki may be what's missing: not when it's Asleep, say.
+  const rows = b.attacksOf(A).filter((_, i) => [null, 'Not enough ki.'].includes(b.attackProblem(i)));
+  const best = (all: string[]) => Math.max(0, ...rows.map((a) => (canPay(b.kiOf(A, all), a.cost) ? expected(b, a, A, side) : 0)));
+  return best([...now, ...ki]) > best(now);
+}
+
 /** Does it want this Benched yokai in the Active spot instead (with these ki)? */
 function wantsIn(b: Battle, side: Side, ip: InPlay, ki = ip.ki): boolean {
   const { active } = b.state.players[side];
@@ -265,6 +279,9 @@ function choiceHelps(b: Battle, side: Side, e: Extract<Effect, { k: 'choose' }>)
       case 'wellKi':
       case 'pileKi':
         return list.some((ip) => needsKi(b, ip, Array<string>(x.n ?? 1).fill(x.element ?? ANY)));
+      case 'attachNextKi':
+        // This turn's ki goes on first.
+        return !me.ki && list.some((ip) => needsKi(b, ip, [me.nextKi]));
       case 'endTurn':
         return !canAttack;
       case 'pullIn':
@@ -286,11 +303,11 @@ function choiceHelps(b: Battle, side: Side, e: Extract<Effect, { k: 'choose' }>)
 }
 
 /** Is this ability worth using now? The rules allow it already (abilityCheck). */
-function abilityHelps(b: Battle, side: Side, ip: InPlay): boolean {
+function abilityHelps(b: Battle, side: Side, ip: InPlay, ability: Ability): boolean {
   const me = b.state.players[side];
   const opp = b.state.players[other(side)];
   const A = me.active!;
-  const all = within(b.abilityOf(ip)!.effects);
+  const all = within(ability.effects);
   /** Does it help what it gives ki or power to? */
   const useful = (e: Effect): boolean => {
     switch (e.k) {
@@ -312,6 +329,8 @@ function abilityHelps(b: Battle, side: Side, ip: InPlay): boolean {
         const ki = b.group(side, on, ip.uid).filter((x) => x !== A).flatMap((x) => x.ki.filter((k) => !e.element || k === e.element));
         return needsKi(b, A, e.n === undefined ? ki : ki.slice(0, e.n));
       }
+      case 'tempKi':
+        return (e.to === 'active' || ip === A) && tempHelps(b, side, Array<string>(e.n).fill(e.element));
       case 'moveDamage':
         // From one that's hurt enough to matter, if it can take it.
         return b.group(side, e.on.spot === 'target' ? { side: 'mine' } : e.on, ip.uid).some((x) => x !== ip && x.damage >= 30 && Math.min(x.damage, e.n ?? x.damage) < b.hpLeft(ip));
@@ -341,6 +360,8 @@ function choicePicks(b: Battle, side: Side): number[] {
   // Rolling again: only when nothing succeeded.
   if (b.state.again) {
     const dice = b.state.log.at(-1)?.rolls ?? [];
+    // The Element Die has no success: keep an element it can use.
+    if (dice[0]?.elements) return [kiHelps(b, side, dice[0].elements[dice[0].faces[0] - 1]) ? 0 : 1];
     return [dice.some((r) => r.ok && r.who === side) ? 0 : 1];
   }
   if (c.effect.k === 'chooseOne') {
@@ -600,6 +621,11 @@ function expected(b: Battle, atk: AttackDef, attacker: InPlay, side: Side): numb
           dmg += Math.min(60, later(e.then) / 2) * p;
           break;
         case 'lasting':
+          // Getting ready for a bigger attack next turn: worth it once, for an attack that does damage.
+          if (e.for === 'myTurn' && e.on.spot === 'self' && e.then.some((x) => x.k === 'power' && !x.attack)) {
+            if (!b.attackPower(attacker, atk) && b.attacksOf(attacker).some((a) => a.damage && canPay(b.kiOf(attacker), a.cost))) dmg += 20 * p;
+            break;
+          }
           dmg += e.then.reduce((n, x) => n + (x.k === 'when' && later(x.then) ? later(x.then) / 2 : e.on.side === 'theirs' ? 10 : x.k === 'noAttack' ? (x.attack ? -5 : -15) : 'n' in x && typeof x.n === 'number' && x.n < 0 ? -5 : 5), 0) * p;
           break;
         case 'selfDamage':
@@ -653,20 +679,20 @@ function playAction(b: Battle, side: Side, opts: NpcOptions): Action {
   }
 
   // 3. Abilities.
-  for (const ip of b.inPlay(side)) {
-    const check = b.abilityCheck(ip);
+  for (const { ip, ability, card } of b.inPlay(side).flatMap((x) => b.abilitiesOf(x).map((a) => ({ ip: x, ...a })))) {
+    const check = b.abilityCheck(ip, card);
     if ('problem' in check) continue;
-    const effects = b.abilityOf(ip)!.effects;
+    const { effects } = ability;
     if (check.pick) {
       // The best one to knock out.
       const hit = effects.reduce((n, e) => n + (e.k === 'abilityHit' ? e.n : 0), 0);
       const pick = byPrize(b, check.pick.uids, hit)[0];
       // Pulling one in is only worth it for a better one to knock out than the Active.
       const pulls = effects.some((e) => e.k === 'pullIn');
-      if (!pulls || (opp.active && byPrize(b, [opp.active.uid, pick])[0] === pick)) return { t: 'useAbility', target: ip.uid, pick };
+      if (!pulls || (opp.active && byPrize(b, [opp.active.uid, pick])[0] === pick)) return { t: 'useAbility', target: ip.uid, pick, card };
       continue;
     }
-    if (abilityHelps(b, side, ip)) return { t: 'useAbility', target: ip.uid };
+    if (abilityHelps(b, side, ip, ability)) return { t: 'useAbility', target: ip.uid, card };
   }
 
   // Use the shared Realm once per turn when its button can help.
@@ -778,8 +804,11 @@ function playAction(b: Battle, side: Side, opts: NpcOptions): Action {
   if (chosen && chosen.score >= 0) return chosen.action;
 
   // 8. With no attack to make, an ability that ends the turn costs nothing.
-  const last = b.inPlay(side).find((ip) => !('problem' in b.abilityCheck(ip)) && b.abilityOf(ip)!.effects.some((e) => e.k === 'endTurn') && !b.kiProblem(ip));
-  return last ? { t: 'useAbility', target: last.uid } : { t: 'endTurn' };
+  for (const ip of b.inPlay(side)) {
+    const last = b.abilitiesOf(ip).find((a) => a.ability.effects.some((e) => e.k === 'endTurn') && !('problem' in b.abilityCheck(ip, a.card)));
+    if (last && !b.kiProblem(ip)) return { t: 'useAbility', target: ip.uid, card: last.card };
+  }
+  return { t: 'endTurn' };
 }
 
 /**
@@ -832,6 +861,8 @@ function trainerTarget(b: Battle, side: Side, effects: Effect[], targets: number
         return b.group(side, e.on).some((ip) => ip.damage >= 20) ? null : false;
       case 'gatherKi':
         return e.to === 'active' && needsKi(b, A, b.group(side, e.on).filter((ip) => ip !== A).flatMap((ip) => ip.ki.filter((k) => !e.element || k === e.element))) ? null : false;
+      case 'tempKi':
+        return e.to === 'active' && tempHelps(b, side, Array<string>(e.n).fill(e.element)) ? null : false;
       case 'pileKi':
         return e.to === 'active' && needsKi(b, A, Array<string>(e.n ?? 1).fill(e.element ?? ANY)) ? null : false;
       case 'spreadPile':
@@ -867,8 +898,14 @@ function trainerTarget(b: Battle, side: Side, effects: Effect[], targets: number
         return me.deck.some((id) => b.def(id).kind === 'yokai') && me.hand.length < b.rules.handLimit ? null : false;
       case 'borrowSupply':
         return (e.zone === 'hand' ? opp.hand : opp.deck).some((id) => b.def(id).kind === 'supply') ? null : false;
+      // Only to get a ki it can use in place of one it can't.
       case 'cycleKi':
-        return me.ki ? null : false;
+      case 'swapKi':
+        return !kiHelps(b, side, me.ki) && kiHelps(b, side, me.nextKi) ? null : false;
+      case 'elementDie':
+        return !kiHelps(b, side, me.ki) && b.rules.elements.some((k) => kiHelps(b, side, k)) ? null : false;
+      case 'pickNextKi':
+        return !kiHelps(b, side, me.nextKi) && (e.to ? [e.to] : me.kiTypes).some((k) => kiHelps(b, side, k)) ? null : false;
       case 'tradeHandCard':
         return me.hand.length > 0 && me.deck.some((id) => e.kinds.includes(b.def(id).kind)) ? null : false;
       case 'heal': {
@@ -994,6 +1031,8 @@ function trainerTarget(b: Battle, side: Side, effects: Effect[], targets: number
   return false;
 }
 
+const KI_CHANGES: ReadonlySet<Effect['k']> = new Set<Effect['k']>(['cycleKi', 'swapKi', 'pickNextKi', 'elementDie']);
+
 /**
  * A random legal deck for tests and for the NPC: 1 element (sometimes 2), its yokai and Clear
  * cards, then Items and Supplies. `elements` picks them instead.
@@ -1054,6 +1093,8 @@ export function randomDeck(rules: BattleRules, rng: Rng, elements?: string[], ma
   const names = new Set(deck.map((id) => rules.cards[id].name));
   const trainers = all.filter((c) => {
     if (c.kind !== 'item' && c.kind !== 'supply' && c.kind !== 'gear' && c.kind !== 'realm') return false;
+    // With one type of ki there's nothing to change it to.
+    if (els.length === 1 && c.kind !== 'realm' && c.effects.some((e) => KI_CHANGES.has(e.k))) return false;
     // Cards that name yokai only go in decks that have one of them.
     const named = [...(c.needs?.names ?? [])].concat(c.effects.flatMap((e) => ('names' in e ? (e.names ?? []) : e.k === 'lasting' ? (e.on.names ?? []) : e.k === 'choose' && e.pick.of === 'yokai' ? (e.pick.group.names ?? []) : [])));
     const element = c.effects.map((e) => ('element' in e ? e.element : e.k === 'lasting' ? e.on.element : undefined)).find(Boolean) ?? c.needs?.element;

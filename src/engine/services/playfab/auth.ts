@@ -26,6 +26,17 @@ function start(data: LoginData, name: string, provider: PlayFabSession['provider
   });
 }
 
+/**
+ * Whether a Google sign-in may make a new account. Only on the dev server (localhost) for now: on the websites
+ * a Google account PlayFab doesn't know is turned away, so existing accounts (the admins) sign in and nobody
+ * new joins. Only our client holds this back (PlayFab can't refuse it without refusing every Google sign-in),
+ * but each account still takes a real Google account. To open sign-up to everyone, make this `true`.
+ */
+const GOOGLE_SIGN_UP: boolean = import.meta.env.DEV;
+
+/** Our own code for a Google account with no PlayFab account while sign-up is closed. */
+const SIGN_UP_CLOSED = 'SignUpClosed';
+
 /** A message a player can act on; the PlayFab details go to the console for the developer. */
 export function authMessage(e: unknown): string {
   console.warn('[PlayFab sign-in]', e instanceof PlayFabError ? `${e.code}: ${e.message}` : e);
@@ -33,6 +44,8 @@ export function authMessage(e: unknown): string {
     return e instanceof TypeError ? t('errors.offline') : t('errors.signInFailed');
   }
   switch (e.code) {
+    case SIGN_UP_CLOSED:
+      return t('errors.signUpClosed');
     case 'AccountNotFound':
     case 'InvalidEmailOrPassword':
     case 'InvalidUsernameOrPassword':
@@ -126,7 +139,7 @@ export function preloadGoogle() {
   if (GOOGLE_CLIENT_ID) void loadGoogle().catch(() => {});
 }
 
-/** Google popup → access token → PlayFab LoginWithGoogleAccount (creates the account on first sign-in). */
+/** Google popup → access token → PlayFab LoginWithGoogleAccount (which makes the account at the first sign-in, where `GOOGLE_SIGN_UP` allows). */
 export async function signInWithGoogle() {
   if (!GOOGLE_CLIENT_ID) throw new Error('Google sign-in is not set up (VITE_GOOGLE_CLIENT_ID)');
   const oauth2 = await loadGoogle();
@@ -152,8 +165,11 @@ export async function signInWithGoogle() {
   const data = await post<LoginData>('Client/LoginWithGoogleAccount', {
     TitleId: PLAYFAB_TITLE_ID,
     AccessToken: token,
-    CreateAccount: true,
+    CreateAccount: GOOGLE_SIGN_UP,
     InfoRequestParameters: PROFILE,
+  }).catch((e: unknown) => {
+    if (!GOOGLE_SIGN_UP && e instanceof PlayFabError && e.code === 'AccountNotFound') throw new PlayFabError(e.message, SIGN_UP_CLOSED, e.status);
+    throw e;
   });
   start(data, name, 'google');
 }

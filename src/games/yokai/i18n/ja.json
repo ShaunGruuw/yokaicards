@@ -575,6 +575,86 @@
       },
       "flavor": "竜の白い霊。手の中のものも、心の中のものも、この霊には隠せない。"
     },
+    "tuning-fork": {
+      "name": "音叉",
+      "effect": "気の泉の気と、自分の次の気を入れ替える。"
+    },
+    "prayer-slip": {
+      "name": "祈りの札",
+      "effect": "自分のデッキの気の属性を1つ選ぶ。自分の次の気はその属性になる。"
+    },
+    "element-die": {
+      "name": "属性ダイス",
+      "effect": "属性ダイスを1回振る。気の泉の気は、出た属性になる。"
+    },
+    "cloudy-flask": {
+      "name": "濁った瓶",
+      "effect": "気の泉の気を捨てる。自分の次の気が出る。"
+    },
+    "overflowing-well": {
+      "name": "あふれる泉",
+      "effect": "自分の次の気を自分の控えの妖怪1体につけ、新しい次の気を出す。自分のターンは終わる。自分の最初のターンには使えない。"
+    },
+    "karasu-tengu-scout": {
+      "name": "烏天狗",
+      "ability": {
+        "name": "先回りの偵察",
+        "text": "この妖怪を控えに出したとき、自分の山札を上から5枚見て、1枚を手札に加えてよい。残りのカードは山札にもどして切る。"
+      },
+      "attacks": {
+        "0": {
+          "name": "槍突き"
+        }
+      },
+      "flavor": "烏のくちばしと翼を持つ天狗。剣術に優れ、山で修行を積む。"
+    },
+    "nurikabe-shell": {
+      "name": "ぬりかべ",
+      "ability": {
+        "name": "最後の砦",
+        "text": "自分のポイントが相手より少ないなら、この妖怪が受けるワザのダメージは-20。"
+      },
+      "attacks": {
+        "0": {
+          "name": "押しつぶし"
+        }
+      },
+      "flavor": "夜道で行く手をふさぐ、見えない壁の妖怪。"
+    },
+    "clear-lightning-prepare": {
+      "name": "溜め雷",
+      "attack": {
+        "name": "溜め雷",
+        "text": "次の自分のターン、この妖怪のワザのダメージは+40。"
+      }
+    },
+    "clear-shadow-execute": {
+      "name": "夜闇の刃",
+      "attack": {
+        "name": "夜闇の刃",
+        "text": "相手の前衛の妖怪の残りHPが50以下なら、20ダメージ追加。"
+      }
+    },
+    "clear-light-guardian": {
+      "name": "守りの灯籠",
+      "ability": {
+        "name": "守り火",
+        "text": "控えにいるかぎり、自分の前衛の妖怪が受けるワザのダメージは-10。この効果は重ならない。"
+      },
+      "attack": {
+        "name": "守りの灯籠"
+      }
+    },
+    "clear-fire-temp-ki": {
+      "name": "閃きの火種",
+      "ability": {
+        "name": "にわか火",
+        "text": "このクリアカードを重ねたとき、火のかりそめの気を1個、この妖怪につけてよい。その気はターンの終わりに消える。"
+      },
+      "attack": {
+        "name": "閃きの火種"
+      }
+    },
     "spirit-ryu": {
       "name": "青の黒狐",
       "attacks": {
@@ -9029,7 +9109,9 @@
     "hp": "HP",
     "weakness": "弱点",
     "retreat": "交代",
-    "none": "なし"
+    "none": "なし",
+    "abilityKept": "この妖怪は、もともと持っていた特性も残る。",
+    "abilityLost": "この妖怪は、もともと持っていた特性を失う。"
   },
   "filter": {
     "label": "属性",
@@ -9272,6 +9354,8 @@
     "{0} takes {1} less damage next turn.": "{0}は次のターン、受けるダメージが{1}減る。",
     "{0} is protected from attacks next turn.": "{0}は次のターン、ワザを受けない。",
     "{0} gets a {1} ki.": "{0}に{1}の気が1個ついた。",
+    "{0} gets a temporary {1} ki.": "{0}に{1}のかりそめの気が1個ついた。",
+    "{0}'s temporary {1} ki fades.": "{0}の{1}のかりそめの気は消えた。",
     "{0} gets an Any ki.": "{0}に無色の気が1個ついた。",
     "No Benched {0} yokai to take the ki.": "気をつけられる{0}の妖怪が控えにいない。",
     "{0} is knocked out! {1} gets {2} points ({3}).": "{0}は倒された！{1}は{2}ポイント獲得（{3}）。",
@@ -9461,6 +9545,10 @@
     "{0}, this turn and {1}'s next {2} turns": "{0}（このターンと{1}の次の{2}ターン）",
     "can't be {0}": "{0}にならない",
     "can't be affected by conditions": "状態異常にならない",
+    "🎲 Element Die: {0}.": "🎲 属性ダイス：{0}。",
+    "An Element Die needs 4, 6, 8, 10, 12 or 20 faces, not {0}.": "属性ダイスの面は4、6、8、10、12、20のどれかです（{0}ではありません）。",
+    "There's no ki in your Ki Well now.": "今、気の泉に気がありません。",
+    "You can't use this during your first turn.": "自分の最初のターンには使えません。",
     "🎲 Status Die: {0}.": "🎲 状態異常ダイス：{0}。",
     "🎲 Status Die: {0}, {1}: {2}.": "🎲 状態異常ダイス：{0}、{1}：{2}。",
     "This game has no Status Die.": "このゲームには状態異常ダイスがありません。",
@@ -9656,6 +9744,7 @@
     "rolls": "{who}：{die}を振る",
     "rollsStatus": "{who}：状態異常ダイスを振る",
     "rollsStatusAnd": "{who}：状態異常ダイスと{die}を振る",
+    "rollsElement": "{who}：属性ダイスを振る",
     "statusTurns": "{c} · {n}ターン",
     "hits": "{n}ヒット！",
     "success": "{n} · 成功！",
@@ -9695,6 +9784,8 @@
     "immuneInfo": "この状態異常にはならない。",
     "immuneAllInfo": "どの状態異常にもならない。",
     "healLater": "回復まち",
+    "tempKi": "かりそめの気",
+    "tempKiInfo": "ふつうの気と同じように使え、気を捨てるときは先に捨てる。使っても使わなくても、ターンの終わりに消える。",
     "doom": "破滅のダイス",
     "doomInfo": "今の目は{left}。ターンの合間ごとに1ずつ減り、1の次で、この妖怪は{n}ダメージを受ける。前衛からいなくなると消える。",
     "healNext": "次の自分のターンの終わりに、どこにいても{n}回復する。",

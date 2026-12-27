@@ -20,6 +20,7 @@ import {
   type CardFilter,
   type Choice,
   type ClearDef,
+  type HeldAbility,
   type Condition,
   type Count,
   type Die,
@@ -99,6 +100,9 @@ export interface BattleFrame {
   /** hit: an attack has landed; checkup: poison or burn did damage; ko: knocked-out yokai have left play. */
   beat: 'hit' | 'checkup' | 'ko';
 }
+
+/** A ki that has come off a yokai. */
+type LooseKi = { k: string; temp: boolean };
 
 export class Battle {
   readonly state: BattleState;
@@ -290,42 +294,52 @@ export class Battle {
     return [...this.yokaiOf(ip).attacks, ...ip.clears.flatMap((id) => (this.def(id) as ClearDef).attacks)];
   }
 
-  /** The ability of a yokai in play: its newest Clear card's, or its own. */
+  /** The newest ability of a yokai in play. It can have more than one: see abilitiesOf. */
   abilityOf(ip: InPlay): Ability | undefined {
-    return this.abilityFrom(ip)?.ability;
+    return this.abilitiesOf(ip)[0]?.ability;
   }
 
-  private abilityFrom(ip: InPlay): { ability: Ability; card: string } | undefined {
-    const own = this.ownAbility(ip);
-    if (!own) return undefined;
+  /** The abilities of a yokai in play, newest first: its Clear cards' and its own, as each Clear card leaves them (AbilityChange). */
+  abilitiesOf(ip: InPlay): HeldAbility[] {
+    const own = this.ownAbilities(ip);
+    if (!own.length) return own;
     // An ability that switches others off. This can't ask alwaysOn, which asks for abilities itself,
     // so one that does this isn't switched off by another, and its group can't go by ability or element.
     for (const side of [0, 1] as Side[]) {
       const { active } = this.state.players[side];
       for (const x of this.inPlay(side)) {
-        const a = this.ownAbility(x)?.ability;
-        if (!a || (x === active ? a.benchOnly : a.activeOnly)) continue;
-        if (a.effects.some((e) => e.k === 'aura' && e.then.some((y) => y.k === 'noAbility') && this.group(side, e.on, x.uid).some((y) => y.uid === ip.uid))) return undefined;
+        for (const { ability: a } of this.ownAbilities(x)) {
+          if (x === active ? a.benchOnly : a.activeOnly) continue;
+          if (a.effects.some((e) => e.k === 'aura' && e.then.some((y) => y.k === 'noAbility') && this.group(side, e.on, x.uid).some((y) => y.uid === ip.uid))) return [];
+        }
       }
     }
     return own;
   }
 
-  /** The ability written on it, unless an attack took it away. Other yokai aren't asked. */
-  private ownAbility(ip: InPlay): { ability: Ability; card: string } | undefined {
-    if (ip.lasting?.some((l) => this.holds(l) && l.effects.some((e) => e.k === 'noAbility'))) return undefined;
-    for (let i = ip.clears.length - 1; i >= 0; i--) {
-      const ability = (this.def(ip.clears[i]) as ClearDef).ability;
-      if (ability) return { ability, card: ip.clears[i] };
-    }
-    const d = this.def(ip.card);
-    return d.kind === 'yokai' && d.ability ? { ability: d.ability, card: d.id } : undefined;
+  /** The ability it has from this card, or its newest. */
+  private held(ip: InPlay, card?: string): HeldAbility | undefined {
+    const all = this.abilitiesOf(ip);
+    return card === undefined ? all[0] : all.find((a) => a.card === card);
   }
 
-  /** Its elements: its own (two on a dual card), and any its ability adds. */
+  /** The abilities written on it, newest first, unless an attack took them away. Other yokai aren't asked. */
+  private ownAbilities(ip: InPlay): HeldAbility[] {
+    if (ip.lasting?.some((l) => this.holds(l) && l.effects.some((e) => e.k === 'noAbility'))) return [];
+    const d = this.def(ip.card);
+    let held: HeldAbility[] = d.kind === 'yokai' && d.ability ? [{ ability: d.ability, card: d.id }] : [];
+    for (const id of ip.clears) {
+      const { ability, abilityChange = ability ? 'replaces' : 'unchanged' } = this.def(id) as ClearDef;
+      if (abilityChange === 'unchanged') continue;
+      held = [...(ability ? [{ ability, card: id }] : []), ...(abilityChange === 'adds' ? held : [])];
+    }
+    return held;
+  }
+
+  /** Its elements: its own (two on a dual card), and any its abilities add. */
   elementsOf(ip: InPlay): string[] {
     const { element, element2 } = this.yokaiOf(ip);
-    const added = (this.abilityFrom(ip)?.ability.effects ?? []).flatMap((e) => (e.k === 'alsoElement' ? e.elements : []));
+    const added = this.abilitiesOf(ip).flatMap((a) => a.ability.effects.flatMap((e) => (e.k === 'alsoElement' ? e.elements : [])));
     return [...new Set([element, element2, ...added].filter((x) => x !== null && x !== undefined))];
   }
 
@@ -374,7 +388,7 @@ export class Battle {
       (!f.kiFrom || this.kiOf(ip).filter((k) => !f.kiFrom!.element || k === f.kiFrom!.element).length >= f.kiFrom.n) &&
       has(f.gear, ip.gear) &&
       (f.ability === undefined || f.ability === !!this.abilityOf(ip)) &&
-      (f.otherAbility === undefined || (this.abilityOf(ip)?.id ?? f.otherAbility) !== f.otherAbility) &&
+      (f.otherAbility === undefined || this.abilitiesOf(ip).some((a) => a.ability.id !== f.otherAbility)) &&
       (f.attack === undefined || this.rowsOf(ip).some((a) => a.id === f.attack)) &&
       (f.clearedNow === undefined || f.clearedNow === (ip.clearedTurn === this.state.turn)) &&
       (f.movedIn === undefined || f.movedIn === (ip.movedTurn === this.state.turn)) &&
@@ -488,9 +502,9 @@ export class Battle {
   /** What its own ability and Gear do for it, auras it gives out included. Cards that can't give a `want` are left out. */
   private ownEffects(ip: InPlay, active: boolean, want: Effect['k']): Source[] {
     const out: Source[] = [];
-    const own = this.ownAbility(ip);
-    const a = own && canGive(own.ability.effects, want) ? this.abilityFrom(ip) : undefined;
-    if (a && !(active ? a.ability.benchOnly : a.ability.activeOnly)) for (const e of a.ability.effects) out.push({ e, card: a.card });
+    if (this.ownAbilities(ip).some((a) => canGive(a.ability.effects, want))) {
+      for (const { ability: a, card } of this.abilitiesOf(ip)) if (canGive(a.effects, want) && !(active ? a.benchOnly : a.activeOnly)) for (const e of a.effects) out.push({ e, card });
+    }
     for (const id of ip.gear) {
       const d = this.def(id) as TrainerDef;
       if (canGive(d.effects, want) && this.gearFits(d, ip) && (d.needs?.clears === undefined || d.needs.clears === this.stageOf(ip))) for (const e of d.effects) out.push({ e, card: d.id });
@@ -829,17 +843,24 @@ export class Battle {
     return y.retreat >= retreat && this.matches(ip, { element, names, tag });
   }
 
-  /** Why the current player can't use this yokai's ability now, or the yokai it must pick one of (null: none). */
-  abilityCheck(ip: InPlay): { problem: string } | { pick: { side: Side; uids: number[] } | null } {
+  /** Has it used this ability this turn? With only one, any it used counts, so a Clear card that replaces it gives no second go. */
+  private abilitySpent(ip: InPlay, card: string): boolean {
+    const me = this.state.players[this.state.current];
+    return me.abilityUsed.includes(ip.uid) && (this.abilitiesOf(ip).length < 2 || !!me.abilityUsedFrom?.includes(`${ip.uid}:${card}`));
+  }
+
+  /** Why the current player can't use this yokai's ability now (the one written on `card`, or the newest), or the yokai it must pick one of (null: none). */
+  abilityCheck(ip: InPlay, card?: string): { problem: string } | { pick: { side: Side; uids: number[] } | null } {
     const s = this.state;
     const side = s.current;
     const me = s.players[side];
     const opp = s.players[other(side)];
-    const a = this.abilityOf(ip);
+    const held = this.held(ip, card);
+    const a = held?.ability;
     if (s.phase !== 'play') return { problem: en`Not now.` };
-    if (!a) return { problem: en`No ability.` };
+    if (!held || !a) return { problem: en`No ability.` };
     if (a.passive) return { problem: en`This ability is always on.` };
-    if (!a.often && me.abilityUsed.includes(ip.uid)) return { problem: en`Already used this turn.` };
+    if (!a.often && this.abilitySpent(ip, held.card)) return { problem: en`Already used this turn.` };
     if (a.activeOnly && me.active !== ip) return { problem: en`Only in the Active spot.` };
     if (a.benchOnly && me.active === ip) return { problem: en`Only on the Bench.` };
     for (const e of a.effects) {
@@ -1094,6 +1115,17 @@ export class Battle {
         case 'cureActive':
           if (!me.active?.conditions.length) return { problem: en`Your Active yokai has no conditions.` };
           break;
+        case 'cycleKi':
+        case 'elementDie':
+          if (!me.ki) return { problem: en`There's no ki in your Ki Well now.` };
+          break;
+        case 'swapKi':
+          if (!me.ki) return { problem: en`There's no ki in your Ki Well now.` };
+          if (me.ki === me.nextKi) return { problem: en`It would do nothing now.` };
+          break;
+        case 'pickNextKi':
+          if (!this.otherKi(me).length) return { problem: en`It would do nothing now.` };
+          break;
         case 'statusDice':
         case 'wardDice':
           if (!this.rules.statusDie?.length) return { problem: en`This game has no Status Die.` };
@@ -1237,7 +1269,7 @@ export class Battle {
         const ip = this.mine(a.target);
         const problem = this.kiProblem(ip);
         if (problem) throw new BattleError(problem);
-        ip.ki.push(me.ki);
+        this.addKi(ip, me.ki);
         this.log(en`${me.name} attaches ${me.ki} ki to ${this.yokaiOf(ip).name}.`);
         const element = me.ki;
         me.ki = null;
@@ -1268,14 +1300,15 @@ export class Battle {
       }
       case 'useAbility': {
         const ip = this.mine(a.target);
-        const check = this.abilityCheck(ip);
+        const check = this.abilityCheck(ip, a.card);
         if ('problem' in check) throw new BattleError(check.problem);
         if (check.pick && (a.pick === undefined || !check.pick.uids.includes(a.pick))) throw new BattleError(en`Pick a yokai for this ability.`);
-        const ability = this.abilityOf(ip)!;
+        const { ability, card } = this.held(ip, a.card)!;
         me.abilityUsed.push(ip.uid);
+        (me.abilityUsedFrom ??= []).push(`${ip.uid}:${card}`);
         this.startDoing();
         this.log(en`${this.yokaiOf(ip).name} uses ${ability.name}.`);
-        this.queue({ t: 'effects', effects: ability.effects, ctx: { side, as: 'ability', self: ip.uid, target: a.pick, from: this.abilityFrom(ip)!.card } });
+        this.queue({ t: 'effects', effects: ability.effects, ctx: { side, as: 'ability', self: ip.uid, target: a.pick, from: card } });
         return;
       }
       case 'retreat': {
@@ -1288,7 +1321,7 @@ export class Battle {
         // The newest first, until it's paid: one that provides 2 pays for 2.
         let pays = 0;
         while (this.kiOf(old, old.ki.slice(old.ki.length - pays)).length < cost) pays++;
-        me.kiPile.push(...old.ki.splice(old.ki.length - pays, pays));
+        this.discardOff(me, old, old.ki.length - pays, pays);
         this.swapIn(me, to);
         me.retreated = true;
         this.log(en`${me.name} retreats ${this.yokaiOf(old).name} (${cost} ki) for ${this.yokaiOf(to).name}.`);
@@ -1363,15 +1396,14 @@ export class Battle {
   }
 
   /** The current player's ability that can roll this job's dice again, if it has one it hasn't used this turn. */
-  private rerollFor(job: Job): { ability: Ability; card: string } | undefined {
+  private rerollFor(job: Job): HeldAbility | undefined {
     const s = this.state;
     const me = s.players[s.current];
     const as = job.t === 'attack' ? 'attack' : job.t === 'effects' && job.ctx.side === s.current ? job.ctx.as : undefined;
     const what = as === 'attack' || as === 'move' ? 'attack' : as === 'card' ? 'card' : null;
     if (!what) return undefined;
-    for (const ip of this.inPlay(s.current)) {
-      const a = this.abilityFrom(ip);
-      if (a && !me.rerolled.includes(a.ability.id) && a.ability.effects.some((e) => e.k === 'reroll' && e.for === what && (what === 'card' || !e.element || (!!me.active && this.is(me.active, e.element))))) return a;
+    for (const a of this.inPlay(s.current).flatMap((ip) => this.abilitiesOf(ip))) {
+      if (!me.rerolled.includes(a.ability.id) && a.ability.effects.some((e) => e.k === 'reroll' && e.for === what && (what === 'card' || !e.element || (!!me.active && this.is(me.active, e.element))))) return a;
     }
     return undefined;
   }
@@ -1580,6 +1612,7 @@ export class Battle {
   /** The one ki the next yokai picked will get, for the screen to say. */
   private kiToGive(e: Effect | undefined, ctx: EffectContext): string | undefined {
     if (e?.k === 'wellKi' || e?.k === 'pileKi') return e.element;
+    if (e?.k === 'attachNextKi') return this.state.players[ctx.side].nextKi;
     if (e?.k === 'willKi') return e.ki?.length === 1 ? e.ki[0] : undefined;
     if (e?.k !== 'giveKi' || e.n !== 1 || e.random) return undefined;
     return e.element ?? this.anyone(ctx.self)?.ki.slice(-1)[0];
@@ -1726,7 +1759,7 @@ export class Battle {
       for (const ip of this.inPlay(side)) if (ip.lasting) ip.lasting = ip.lasting.filter((l) => !over(l));
     }
     const p = s.players[side];
-    Object.assign(p, { supplyUsed: false, retreated: false, boostAll: 0, boostNamed: [], morePoints: [], retreatDiscount: 0, abilityUsed: [], rerolled: [], ki: null });
+    Object.assign(p, { supplyUsed: false, retreated: false, boostAll: 0, boostNamed: [], morePoints: [], retreatDiscount: 0, abilityUsed: [], abilityUsedFrom: [], rerolled: [], ki: null });
     for (const x of s.players) delete x.sureRoll;
     this.log(en`— Turn ${s.turn}: ${p.name} —`);
     this.draw(side, 1, true);
@@ -1751,6 +1784,7 @@ export class Battle {
     me.ki = null;
     const now = s.current;
     for (const ip of [...this.inPlay(0), ...this.inPlay(1)]) {
+      for (const k of this.dropTempKi(ip)) this.log(en`${this.yokaiOf(ip).name}'s temporary ${k} ki fades.`);
       const due = (ip.regen ?? []).filter((r) => r.turn <= s.turn);
       if (!due.length) continue;
       ip.regen = ip.regen!.filter((r) => r.turn > s.turn);
@@ -2212,7 +2246,7 @@ export class Battle {
       if (!A || A.uid !== ctx.self || A.damage >= this.maxHp(A)) return;
       me.active = null;
       me.deck.push(A.card, ...A.clears, ...A.gear);
-      me.kiPile.push(...A.ki);
+      me.kiPile.push(...this.keptKi(A));
       shuffle(s, me.deck);
       this.log(en`${this.yokaiOf(A).name} is shuffled into ${me.name}'s deck.`);
       return;
@@ -2226,7 +2260,7 @@ export class Battle {
       const { name } = this.yokaiOf(D);
       opp.active = null;
       (e.to === 'hand' ? opp.hand : e.to === 'discard' ? opp.discard : opp.deck).push(D.card, ...D.clears);
-      opp.kiPile.push(...D.ki);
+      opp.kiPile.push(...this.keptKi(D));
       opp.discard.push(...D.gear);
       if (!e.to) shuffle(s, opp.deck);
       this.log(e.to === 'hand' ? en`${name} goes back to ${opp.name}'s hand.` : e.to === 'discard' ? en`${name} is discarded from play.` : en`${name} is shuffled into ${opp.name}'s deck.`);
@@ -2372,7 +2406,7 @@ export class Battle {
       }
       case 'willKi': {
         const to = this.anyone(ctx.target);
-        if (to) this.kiMoves(e.ki ?? [], to);
+        if (to) this.kiMoves((e.ki ?? []).map((k) => ({ k, temp: false })), to);
         break;
       }
       case 'pileKi': {
@@ -2381,7 +2415,7 @@ export class Battle {
           const can = me.kiPile.flatMap((k, at) => (!e.element || k === e.element ? [at] : []));
           if (!can.length) break;
           const [k] = me.kiPile.splice(can[randInt(this.state, can.length)], 1);
-          to.ki.push(k);
+          this.addKi(to, k);
           this.log(en`${this.yokaiOf(to).name} gets a ${k} ki.`);
         }
         break;
@@ -2431,6 +2465,15 @@ export class Battle {
         if (!ip || !e.n) break;
         const element = e.element ?? (e.from ? e.from[randInt(this.state, e.from.length)] : this.randomKi(me));
         if (this.fromWell(ip, element, e.n)) this.log(e.n === 1 && element === ANY ? en`${this.yokaiOf(ip).name} gets an Any ki.` : e.n === 1 ? en`${this.yokaiOf(ip).name} gets a ${element} ki.` : en`${this.yokaiOf(ip).name} gets ${e.n} ${element} ki.`);
+        break;
+      }
+      case 'tempKi': {
+        const ip = e.to === 'self' ? own : me.active;
+        if (!ip) break;
+        for (let i = 0; i < e.n; i++) {
+          this.addKi(ip, e.element, true);
+          this.log(en`${this.yokaiOf(ip).name} gets a temporary ${e.element} ki.`);
+        }
         break;
       }
       case 'giveKi': {
@@ -2509,7 +2552,7 @@ export class Battle {
         const { name } = this.yokaiOf(ip);
         if (p.active === ip) p.active = null;
         else p.bench = p.bench.filter((x) => x !== ip);
-        p.kiPile.push(...ip.ki);
+        p.kiPile.push(...this.keptKi(ip));
         if (e.to === 'hand') {
           p.hand.push(ip.card, ...ip.clears);
           p.discard.push(...ip.gear);
@@ -2654,8 +2697,7 @@ export class Battle {
         for (let i = 0; i < e.n; i++) {
           const at = e.element === ANY ? A.ki.length - 1 : A.ki.lastIndexOf(e.element);
           if (at < 0) continue;
-          s.done.ki.push(A.ki[at]);
-          me.kiPile.push(...A.ki.splice(at, 1));
+          s.done.ki.push(...this.discardOff(me, A, at));
         }
         this.log(e.element === ANY ? en`${this.yokaiOf(A).name} discards ${e.n} ki.` : en`${this.yokaiOf(A).name} discards ${e.n} ${e.element} ki.`);
         break;
@@ -2702,9 +2744,7 @@ export class Battle {
         this.log(en`${this.yokaiOf(A).name} takes ${e.n} less damage next turn.`);
         break;
       case 'discardAllKi':
-        me.kiPile.push(...A.ki);
-        s.done.ki.push(...A.ki);
-        A.ki = [];
+        s.done.ki.push(...this.discardOff(me, A, 0, A.ki.length));
         this.log(en`${this.yokaiOf(A).name} discards all its ki.`);
         break;
       case 'snipeBench': {
@@ -2965,6 +3005,33 @@ export class Battle {
         this.log(en`${me.name} replaces ${used} ki with ${me.ki} ki (next: ${me.nextKi}).`);
         break;
       }
+      case 'swapKi':
+        if (!me.ki) break;
+        [me.ki, me.nextKi] = [me.nextKi, me.ki];
+        this.log(en`${me.name}'s ki: ${me.ki} (next: ${me.nextKi}).`);
+        break;
+      case 'pickNextKi': {
+        const kinds = e.to ? [e.to] : this.otherKi(me);
+        if (kinds.length > 1) this.queue({ t: 'effects', effects: [{ k: 'chooseOne', options: kinds.map((to) => ({ label: to, then: [{ k: 'pickNextKi', to }] })) }], ctx });
+        else if (kinds.length) {
+          me.nextKi = kinds[0];
+          this.log(en`${me.name}'s next ki will be ${me.nextKi}.`);
+        }
+        break;
+      }
+      case 'elementDie':
+        if (!me.ki) break;
+        me.ki = this.rollElement(side);
+        this.log(en`${me.name}'s ki: ${me.ki} (next: ${me.nextKi}).`);
+        break;
+      case 'attachNextKi': {
+        const ip = this.anyone(ctx.target);
+        const element = me.nextKi;
+        if (!ip || !this.fromWell(ip, element)) break;
+        me.nextKi = this.randomKi(me);
+        this.log(en`${this.yokaiOf(ip).name} gets a ${element} ki.`);
+        break;
+      }
       case 'tradeHandCard': {
         if (!ctx.cards) {
           this.queue({ t: 'effects', effects: [{ k: 'choose', pick: { of: 'cards', side: 'mine', zone: 'hand' }, then: [{ ...e }] }], ctx });
@@ -3055,7 +3122,7 @@ export class Battle {
         const ip = me.active!;
         me.active = null;
         me.hand.push(ip.card, ...ip.clears);
-        me.kiPile.push(...ip.ki);
+        me.kiPile.push(...this.keptKi(ip));
         me.discard.push(...ip.gear);
         this.log(en`${this.yokaiOf(ip).name} goes back to ${me.name}'s hand.`);
         this.askPromote([side]);
@@ -3076,14 +3143,9 @@ export class Battle {
         break;
       }
       case 'moveBenchKi': {
-        let n = 0;
-        for (const ip of me.bench) {
-          const keep = ip.ki.filter((k) => k !== e.element);
-          n += ip.ki.length - keep.length;
-          ip.ki = keep;
-        }
-        for (let i = 0; i < n; i++) me.active!.ki.push(e.element);
-        this.log(en`${n} ${e.element} ki move to ${this.yokaiOf(me.active!).name}.`);
+        const moved = me.bench.flatMap((ip) => this.takeKi(ip, e));
+        for (const { k, temp } of moved) this.addKi(me.active!, k, temp);
+        this.log(en`${moved.length} ${e.element} ki move to ${this.yokaiOf(me.active!).name}.`);
         break;
       }
       case 'retreatDiscount':
@@ -3116,7 +3178,7 @@ export class Battle {
       case 'attachKiFromPile': {
         const at = me.kiPile.indexOf(e.element);
         if (at < 0) break;
-        me.active!.ki.push(...me.kiPile.splice(at, 1));
+        this.addKi(me.active!, me.kiPile.splice(at, 1)[0]);
         this.log(en`${this.yokaiOf(me.active!).name} gets a ${e.element} ki.`);
         break;
       }
@@ -3187,8 +3249,7 @@ export class Battle {
         const from = t();
         const own = this.yokaiOf(me.active!).element;
         const k = from.ki.find((x) => x === own && e.elements.includes(x)) ?? from.ki.find((x) => e.elements.includes(x))!;
-        from.ki.splice(from.ki.indexOf(k), 1);
-        me.active!.ki.push(k);
+        this.addKi(me.active!, k, this.takeOff(from, from.ki.indexOf(k)).temp);
         this.log(en`${1} ${k} ki move to ${this.yokaiOf(me.active!).name}.`);
         break;
       }
@@ -3319,6 +3380,7 @@ export class Battle {
       lost: [],
       gained: { turn: 0, n: 0 },
       abilityUsed: [],
+      abilityUsedFrom: [],
       rerolled: [],
       ready: false,
     };
@@ -3327,6 +3389,11 @@ export class Battle {
   private newInPlay(card: string): InPlay {
     const s = this.state;
     return { uid: s.nextUid++, card, clears: [], gear: [], damage: 0, ki: [], conditions: [], playedTurn: s.turn, clearedTurn: -1, cantAttackUntil: 0, cantRetreatUntil: 0, reduce: null, protectedUntil: 0 };
+  }
+
+  /** The types of ki in this player's deck that its next one isn't. */
+  private otherKi(p: PlayerState): string[] {
+    return [...new Set(p.kiTypes)].filter((k) => k !== p.nextKi);
   }
 
   private randomKi(p: PlayerState): string {
@@ -3418,27 +3485,64 @@ export class Battle {
     }
   }
 
+  // Every ki that goes on or comes off goes through these, so ip.tempKi stays right: the last ones in
+  // ip.ki are the temporary ones. "The newest first" then takes a temporary ki before one that stays.
+
+  private addKi(ip: InPlay, k: string, temp = false) {
+    if (temp) {
+      ip.ki.push(k);
+      ip.tempKi = (ip.tempKi ?? 0) + 1;
+    } else ip.ki.splice(ip.ki.length - (ip.tempKi ?? 0), 0, k);
+  }
+
+  private takeOff(ip: InPlay, at: number): LooseKi {
+    const temp = at >= ip.ki.length - (ip.tempKi ?? 0);
+    const [k] = ip.ki.splice(at, 1);
+    if (temp && !--ip.tempKi!) delete ip.tempKi;
+    return { k, temp };
+  }
+
+  /** Discards n ki from this spot on: they go to its player's discard pile, but temporary ones are just gone. Returns them all. */
+  private discardOff(p: PlayerState, ip: InPlay, at: number, n = 1): string[] {
+    const off = Array.from({ length: n }, () => this.takeOff(ip, at));
+    p.kiPile.push(...off.filter((x) => !x.temp).map((x) => x.k));
+    return off.map((x) => x.k);
+  }
+
+  /** Its ki without the temporary ones. */
+  private keptKi(ip: InPlay): string[] {
+    return ip.ki.slice(0, ip.ki.length - (ip.tempKi ?? 0));
+  }
+
+  /** Its temporary ki are gone; returns them. */
+  private dropTempKi(ip: InPlay): string[] {
+    const gone = ip.ki.splice(ip.ki.length - (ip.tempKi ?? 0));
+    delete ip.tempKi;
+    return gone;
+  }
+
   /** Takes n ki off a yokai (all, if not set): the newest, or random ones. */
-  private takeKi(ip: InPlay, { n = Infinity, element, random }: { n?: number; element?: string; random?: boolean }): string[] {
-    const out: string[] = [];
+  private takeKi(ip: InPlay, { n = Infinity, element, random }: { n?: number; element?: string; random?: boolean }): LooseKi[] {
+    const out: LooseKi[] = [];
     while (out.length < n) {
       const can = ip.ki.flatMap((k, i) => (!element || k === element ? [i] : []));
       if (!can.length) break;
-      out.push(...ip.ki.splice(can[random ? randInt(this.state, can.length) : can.length - 1], 1));
+      out.push(this.takeOff(ip, can[random ? randInt(this.state, can.length) : can.length - 1]));
     }
     return out;
   }
 
   /** Ki taken off other yokai goes onto this one. */
-  private kiMoves(ki: string[], to: InPlay) {
-    to.ki.push(...ki);
-    for (const k of new Set(ki)) this.log(en`${ki.filter((x) => x === k).length} ${k} ki move to ${this.yokaiOf(to).name}.`);
+  private kiMoves(ki: LooseKi[], to: InPlay) {
+    for (const { k, temp } of ki) this.addKi(to, k, temp);
+    for (const k of new Set(ki.map((x) => x.k))) this.log(en`${ki.filter((x) => x.k === k).length} ${k} ki move to ${this.yokaiOf(to).name}.`);
   }
 
   /** Takes the ki off a knocked-out yokai before it leaves play: its player then picks who on the Bench gets them. */
   private will(side: Side, ip: InPlay, e: Extract<Effect, { k: 'willKi' }>): Effect[] {
     if (!this.state.players[side].bench.some((x) => x !== ip)) return [];
-    const ki = this.takeKi(ip, e);
+    this.dropTempKi(ip);
+    const ki = this.takeKi(ip, e).map((x) => x.k);
     return ki.length ? [{ k: 'choose', pick: { of: 'yokai', group: { side: 'mine', spot: 'bench' } }, then: [{ ...e, ki }] }] : [];
   }
 
@@ -3446,10 +3550,11 @@ export class Battle {
   private passKi(side: Side, ip: InPlay, e: Extract<Effect, { k: 'passKi' }>) {
     const bench = this.state.players[side].bench.filter((x) => x.damage < this.maxHp(x));
     shuffle(this.state, bench);
+    this.dropTempKi(ip);
     for (const to of bench.slice(0, e.n)) {
       const at = ip.ki.indexOf(e.element);
       if (at < 0) return;
-      to.ki.push(...ip.ki.splice(at, 1));
+      this.addKi(to, this.takeOff(ip, at).k);
       this.log(en`${this.yokaiOf(to).name} gets a ${e.element} ki.`);
     }
   }
@@ -3457,8 +3562,7 @@ export class Battle {
   /** A yokai of `p`'s loses a random ki, or the one at `at`. */
   private loseKi(p: PlayerState, ip: InPlay, at?: number) {
     if (!ip.ki.length) return;
-    const [k] = ip.ki.splice(at ?? randInt(this.state, ip.ki.length), 1);
-    p.kiPile.push(k);
+    const [k] = this.discardOff(p, ip, at ?? randInt(this.state, ip.ki.length));
     this.state.done.ki.push(k);
     this.log(en`${this.yokaiOf(ip).name} loses a ${k} ki.`);
   }
@@ -3470,7 +3574,7 @@ export class Battle {
     else p.bench = p.bench.filter((b) => b !== ip);
     (toHand ? p.hand : p.discard).push(ip.card);
     p.discard.push(...ip.clears, ...ip.gear);
-    p.kiPile.push(...ip.ki);
+    p.kiPile.push(...this.keptKi(ip));
   }
 
   private heal(ip: InPlay, n: number) {
@@ -3646,7 +3750,7 @@ export class Battle {
       this.log(problem);
       return false;
     }
-    for (let i = 0; i < n; i++) ip.ki.push(element);
+    for (let i = 0; i < n; i++) this.addKi(ip, element);
     const set = n ? this.kiTriggers(ip, element) : [];
     if (set.length) this.queue(...set, ...this.settle());
     return true;
@@ -3722,11 +3826,27 @@ export class Battle {
     return Math.sign(mine - theirs);
   }
 
+  /** The die with this many faces. */
+  private dieWith(faces: number): Die | undefined {
+    return (Object.keys(DIE_RANGE) as Die[]).find((d) => d !== '2d6' && DIE_RANGE[d][1] === faces);
+  }
+
+  /** The Element Die: the element it lands on. No success or miss, so `sureRoll` isn't for it. */
+  private rollElement(who: Side): string {
+    const { elements } = this.rules;
+    const shape = this.dieWith(elements.length);
+    if (!shape) throw new BattleError(en`An Element Die needs 4, 6, 8, 10, 12 or 20 faces, not ${elements.length}.`);
+    const face = 1 + randInt(this.state, elements.length);
+    const element = elements[face - 1];
+    this.state.log.push({ text: en`🎲 Element Die: ${element}.`, rolls: [{ who, die: shape, faces: [face], elements, what: element }] });
+    return element;
+  }
+
   private rollStatus(who: Side): Condition;
   private rollStatus(who: Side, also: Die): [Condition, number];
   private rollStatus(who: Side, also?: Die): Condition | [Condition, number] {
     const conditions = this.rules.statusDie!;
-    const shape = (Object.keys(DIE_RANGE) as Die[]).find((d) => d !== '2d6' && DIE_RANGE[d][1] === conditions.length);
+    const shape = this.dieWith(conditions.length);
     if (!shape) throw new BattleError(en`A Status Die needs 4, 6, 8, 10, 12 or 20 faces, not ${conditions.length}.`);
     const face = 1 + randInt(this.state, conditions.length);
     const c = conditions[face - 1];

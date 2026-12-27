@@ -750,6 +750,18 @@ body.battle-on .bottom-nav {
   width: 1.5em;
   height: 1.5em;
 }
+/* Temporary ki: gone at the end of the turn. */
+.bt3-ki.temp {
+  box-sizing: border-box;
+  border: 0.12em dashed #fff;
+  border-radius: 50%;
+  animation: bt3-temp-ki 1.6s ease-in-out infinite alternate;
+}
+@keyframes bt3-temp-ki {
+  to {
+    opacity: 0.55;
+  }
+}
 .bt3-tokens {
   position: absolute;
   left: -4%;

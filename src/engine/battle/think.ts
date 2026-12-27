@@ -54,7 +54,7 @@ function bare(s: BattleState): BattleState {
 /** The elements this player has shown: its ki is guessed to be one of these. */
 function shownElements(b: Battle, p: PlayerState): string[] {
   const inPlay = [...(p.active ? [p.active] : []), ...p.bench];
-  const seen = [p.nextKi, p.ki, ...p.kiPile, ...inPlay.flatMap((ip) => ip.ki)].filter((k): k is string => !!k && b.rules.elements.includes(k));
+  const seen = [p.nextKi, p.ki, ...p.kiPile, ...inPlay.flatMap((ip) => ip.ki.slice(0, ip.ki.length - (ip.tempKi ?? 0)))].filter((k): k is string => !!k && b.rules.elements.includes(k));
   return [...new Set(seen)].sort();
 }
 
@@ -181,11 +181,11 @@ export function moves(b: Battle, side: Side): Action[] {
     }
   });
   if (me.ki) for (const ip of mine) if (!b.kiProblem(ip)) out.push({ t: 'attachKi', target: ip.uid });
-  for (const ip of mine) {
-    const check = b.abilityCheck(ip);
+  for (const ip of mine) for (const { card } of b.abilitiesOf(ip)) {
+    const check = b.abilityCheck(ip, card);
     if ('problem' in check) continue;
-    if (check.pick) for (const pick of check.pick.uids) out.push({ t: 'useAbility', target: ip.uid, pick });
-    else out.push({ t: 'useAbility', target: ip.uid });
+    if (check.pick) for (const pick of check.pick.uids) out.push({ t: 'useAbility', target: ip.uid, pick, card });
+    else out.push({ t: 'useAbility', target: ip.uid, card });
   }
   if (!('problem' in b.realmCheck())) out.push({ t: 'useRealm' });
   if (!b.retreatProblem()) for (const ip of me.bench) out.push({ t: 'retreat', to: ip.uid });
@@ -218,9 +218,10 @@ function standing(b: Battle, side: Side): number {
       }
       const left = Math.max(0, b.hpLeft(ip));
       // Ki past what its attacks use is worth little.
-      const useful = Math.min(ip.ki.length, Math.max(0, ...b.attacksOf(ip).map((a) => a.cost.length)));
+      const ki = ip.ki.length - (ip.tempKi ?? 0);
+      const useful = Math.min(ki, Math.max(0, ...b.attacksOf(ip).map((a) => a.cost.length)));
       v += 12 + left / 4 - (1 - left / Math.max(1, b.maxHp(ip))) * 20 * b.worth(ip);
-      v += useful * 14 + (ip.ki.length - useful) * 2 + ip.clears.length * 18 + ip.gear.length * 6 - (ip === me.active ? ip.conditions.length * 8 : 0);
+      v += useful * 14 + (ki - useful) * 2 + ip.clears.length * 18 + ip.gear.length * 6 - (ip === me.active ? ip.conditions.length * 8 : 0);
     }
     return v;
   };

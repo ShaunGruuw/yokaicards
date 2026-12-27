@@ -6,6 +6,7 @@
  */
 import adminCardsJson from './adminCards.json';
 import cardsJson from './cards.json';
+import type { AbilityChange } from '../../engine/battle/types';
 import type { PackDef } from '../../engine/data/types';
 import { LANGUAGE, local, t } from './text';
 
@@ -49,6 +50,8 @@ interface AdminCardRow {
   /** 2: a Great Yokai, 3: an Ancient one. */
   points?: number;
   ability?: { name: string; text: string };
+  /** On a Clear card: what it does to the ability under it (battle/cards.ts). */
+  abilityChange?: AbilityChange;
   /** An Item's, Supply's, Gear's or Realm's text. */
   effect?: string;
   tags?: string[];
@@ -150,6 +153,7 @@ function convert(row: AdminCardRow) {
     ...(row.clearSlots !== undefined ? { clearSlots: row.clearSlots } : {}),
     ...(row.tags ? { tags: row.tags } : {}),
     ...(row.ability ? { ability: row.ability } : {}),
+    ...(row.abilityChange ? { abilityChange: row.abilityChange } : {}),
     ...(row.kind === 'admin' ? { effect: row.effect } : {}),
     artist: row.artist ?? null,
     ...(row.look ? { look: row.look } : {}),

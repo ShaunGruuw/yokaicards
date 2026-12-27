@@ -24,10 +24,10 @@ Updated 17 December 2026. There's no hurry: guests' saves don't have to last unt
 
 1. ~~Lock the title~~: done, live.
 2. ~~Deploy CloudScript and title data~~: done, live (revision 9). The new build reaches the live site once it's committed and pushed.
-3. **Google add-on** on title `139BC9`: the client ID from `.env` and that client's secret, everything else blank. Not confirmed installed. Netlify needs no settings: it reads the committed `.env`.
+3. **Google add-on** on title `139BC9`: the client ID from `.env` and that client's secret, everything else blank. Not confirmed installed. `.env` hasn't been committed since 21 December 2026, so Netlify needs `VITE_GOOGLE_CLIENT_ID` in its own environment variables (and each PC in its own `.env`): without it the sign-in window has no Google button.
 4. **Play it through signed in**, on localhost (see "Order of work").
 5. **Mark the admin account:** read-only player data `admin` = `true`.
-6. **Decide on other ways to sign up.** New accounts are Google only (`EMAIL_SIGN_UP` in `signin.ts` is off, and the title refuses email sign-up). Some players have no Google account. Email can come back with a bigger player limit, or with a "not a robot" check in front of it. Steam, Apple and Google Play each need their PlayFab add-on, a button, and their login unblocked, when we launch in those stores; no server of our own. CrazyGames stays guests only.
+6. **Decide on other ways to sign up.** New accounts are Google only (`EMAIL_SIGN_UP` in `signin.ts` is off, and the title refuses email sign-up), and since 24 December 2026 only on localhost: on the websites a Google account with no PlayFab account is turned away (`GOOGLE_SIGN_UP` in `auth.ts`), so only accounts that exist (the admins) can sign in. Only the client holds that back; PlayFab can't refuse it without refusing every Google sign-in. Make it `true` when sign-up opens. Some players have no Google account. Email can come back with a bigger player limit, or with a "not a robot" check in front of it. Steam, Apple and Google Play each need their PlayFab add-on, a button, and their login unblocked, when we launch in those stores; no server of our own. CrazyGames stays guests only: Settings never offers sign-in there, not even by the seven taps.
 7. **Show the Sign in button to everyone** (`signInOffered` in `src/engine/services/mode.ts`). It shows on localhost and for admins only. Until then every live player is a guest whose save lives only in their browser. Don't raise `saveVersion` before guests have had a chance to move: it wipes guest saves too.
 
 ## Where things stand
@@ -55,6 +55,8 @@ Zeni became Toki Lanterns, so `set1-100` pays 48 lanterns, and the shared Koban 
 ### ~~Size checks no longer mean anything~~ (done 17 December 2026)
 
 The title's real limits are still unconfirmed (Game Manager → Settings → Limits), but the live title accepted every key on 17 December 2026. The tests allow 20 KB for a title data key and 12 KB for a player data value.
+
+**To check: 20 saved decks** (the limit went from 10 to 20 on 27 December 2026). A signed-in player's decks are all one player data value (`decks`, written by `src/engine/services/decks.ts`). By estimate, 20 full decks are about 10 to 14 KB, and 19 KB at worst, so they can pass the 12 KB the tests allow. Confirm the title's real limit. If it's too small, split the decks over two keys, and delete both where `cloudscript.js` removes `decks`. Guests aren't affected: their decks are saved on the device.
 
 ## 2. Out of date: the data the server gets
 

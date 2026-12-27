@@ -105,6 +105,7 @@ function factsOf(b: Battle, ip: InPlay): Fact[] {
     const g = b.def(id);
     out.push({ icon: gearIcon(id), name: g.name, text: 'text' in g ? g.text : '' });
   }
+  if (ip.tempKi) out.push({ icon: ip.ki.slice(-ip.tempKi).map((k) => kiIcon(k, 'bt3-ki temp')).join(''), name: tx('battle.tempKi'), text: tx('battle.tempKiInfo'), onMat: false });
   const leaves = tx('battle.conditionLeaves');
   for (const c of ip.conditions) {
     const n = c === 'poisoned' ? (ip.poison ?? 10) : c === 'envenomed' ? (ip.venom ?? 10) : c === 'frostburned' ? b.frostburn(ip) : 0;
@@ -147,12 +148,30 @@ function conditionFx(c: string, fresh: boolean): string {
   return `<div class="bt3-fx ${c}${fresh ? ' fresh' : ''}" aria-hidden="true">${bits}</div>`;
 }
 
+const elementImages = new Map<string, HTMLImageElement>();
+
+/** A face of the Element Die: the element's icon on paper, so its own colours show. */
+function elementFace(id: string): DieFace {
+  const icon = getElement(id)?.icon;
+  if (!icon) return { color: '#f4ead6', text: id[0] };
+  let image = elementImages.get(id);
+  if (!image) {
+    image = new Image();
+    image.src = assetUrl(icon);
+    elementImages.set(id, image);
+  }
+  return { color: '#f4ead6', image };
+}
+
 /** A ki icon (element icon, or a grey dot for Any). */
 function kiIcon(el: string, cls = 'bt3-ki') {
   const e = getElement(el);
   if (!e) return `<span class="${cls} any" title="${tx('battle.any')}"></span>`;
   return `<img class="${cls}" src="${assetUrl(e.icon)}" alt="${e.name}" title="${e.name}" draggable="false">`;
 }
+
+/** The ki on a yokai: temporary ones (its last) have a dashed ring, and fade in and out. */
+const kisOn = (ip: InPlay) => ip.ki.map((k, i) => kiIcon(k, i >= ip.ki.length - (ip.tempKi ?? 0) ? 'bt3-ki temp' : 'bt3-ki')).join('');
 
 /**
  * An attack row's contents, laid out like the printed row: cost, name and damage, and under them the
@@ -229,7 +248,7 @@ type Mode =
   | { k: 'idle' }
   | { k: 'retreat' }
   | { k: 'ki' }
-  | { k: 'target'; index: number; copy?: { uid: number; index: number }; uids: number[]; side: Side; ability?: number; play?: number };
+  | { k: 'target'; index: number; copy?: { uid: number; index: number }; uids: number[]; side: Side; ability?: number; /** Which ability: the card it's on. */ card?: string; play?: number };
 
 interface Snapshot {
   /** In-play cards by key: where they were and what they were. */
@@ -1381,7 +1400,7 @@ export class BattleTableScreen implements Screen {
     const b = this.battle!;
     const s = b.state;
     if (!this.myDecision || s.phase !== 'play' || s.current !== ME) return false;
-    if (!('problem' in b.abilityCheck(ip))) return true;
+    if (b.abilitiesOf(ip).some((a) => !('problem' in b.abilityCheck(ip, a.card)))) return true;
     if (s.players[ME].active !== ip) return false;
     return b.attacksOf(ip).some((_, i) => !b.attackProblem(i)) || !b.retreatProblem();
   }
@@ -1583,7 +1602,7 @@ export class BattleTableScreen implements Screen {
           ${ip.conditions.map((c) => conditionFx(c, !!was && !was.conds.includes(c))).join('')}
           ${tokensHtml(b, ip)}
           <div class="bt3-hp ${hp <= max / 4 ? 'low' : hp <= max / 2 ? 'mid' : ''}"><b>${from}</b><div class="bar"><div style="width:${(100 * from) / max}%"></div></div></div>
-          <div class="bt3-kis">${ip.ki.map((k) => kiIcon(k)).join('')}</div>`;
+          <div class="bt3-kis">${kisOn(ip)}</div>`;
         if (was && was.zone === zone && was.conds.some((c) => !ip.conditions.includes(c as Condition))) cured = true;
         newCondition ??= (was && ip.conditions.find((c) => !was.conds.includes(c))) || null;
         if (from !== hp) {
@@ -2101,6 +2120,7 @@ export class BattleTableScreen implements Screen {
     if (rolls.length > 1 && r0.contest) title.innerHTML = `<b>${tx('battle.duel', { die: r0.die.toUpperCase() })}</b><small>${tx('battle.duelHint')}</small>`;
     else if (rolls.length > 1) title.innerHTML = `<b>${tx('battle.whoFirst')}</b><small>${tx('battle.whoFirstHint')}</small>`;
     else if (r0.conditions) title.innerHTML = `<b>${r0.with ? tx('battle.rollsStatusAnd', { who: name(r0.who), die: r0.with.die.toUpperCase() }) : tx('battle.rollsStatus', { who: name(r0.who) })}</b>`;
+    else if (r0.elements) title.innerHTML = `<b>${tx('battle.rollsElement', { who: name(r0.who) })}</b>`;
     else if (r0.each && !r0.checkup) title.innerHTML = `<b>${tx('battle.rollsMany', { who: name(r0.who), n: r0.faces.length, die: r0.die.toUpperCase() })}</b><small>${tx('battle.eachHit', { need: need(r0) })}</small>`;
     else if (r0.checkup) {
       // A checkup between turns: the condition, and what a success does.
@@ -2130,6 +2150,7 @@ export class BattleTableScreen implements Screen {
       rows[0][0].faces = this.statusFaces(r0.conditions);
       if (r0.with) rows[0].push(...r0.with.faces.map((value) => ({ kind: r0.with!.die as DieKind, value, color: this.dieColor(r0.who) })));
     }
+    if (r0.elements) rows[0][0].faces = r0.elements.map(elementFace);
     rollSound(rows.flat().map((d) => d.kind));
     await this.dice!.roll(rows, fast);
     if (!this.el) return;
@@ -2137,6 +2158,9 @@ export class BattleTableScreen implements Screen {
     if (r0.conditions) {
       const c = conditionName(r0.conditions[r0.faces[0] - 1]);
       result.textContent = r0.with ? tx('battle.statusTurns', { c, n: r0.with.faces.reduce((x, y) => x + y, 0) }) : c;
+    } else if (r0.elements) {
+      const el = r0.elements[r0.faces[0] - 1];
+      result.textContent = getElement(el)?.name ?? el;
     } else if (rolls.length > 1) {
       rolls.forEach((r, i) => (rowsEl.children[i].querySelector('span')!.textContent = String(total(r))));
       const [a, c] = rolls.map(total);
@@ -2686,7 +2710,7 @@ export class BattleTableScreen implements Screen {
       }
       if (m.k === 'target') {
         if (m.play !== undefined && m.uids.includes(uid)) void this.perform({ t: 'playTrainer', hand: m.play, target: uid }, ME);
-        else if (m.ability !== undefined && m.uids.includes(uid)) void this.perform({ t: 'useAbility', target: m.ability, pick: uid }, ME);
+        else if (m.ability !== undefined && m.uids.includes(uid)) void this.perform({ t: 'useAbility', target: m.ability, pick: uid, card: m.card }, ME);
         else if (m.uids.includes(uid)) void this.perform({ t: 'attack', index: m.index, copy: m.copy, target: uid }, ME);
         else this.toast(tx('battle.cantPick'));
         return;
@@ -2769,7 +2793,7 @@ export class BattleTableScreen implements Screen {
       ${rows}
       ${tokensHtml(b, ip)}
       <div class="bt3-hp ${hp <= max / 4 ? 'low' : hp <= max / 2 ? 'mid' : ''}"><b>${hp}</b><div class="bar"><div style="width:${(100 * hp) / max}%"></div></div></div>
-      <div class="bt3-kis">${ip.ki.map((k) => kiIcon(k)).join('')}</div>`;
+      <div class="bt3-kis">${kisOn(ip)}</div>`;
   }
 
   /** The big card's width: as large as the screen allows. */
@@ -2888,30 +2912,32 @@ export class BattleTableScreen implements Screen {
     // On your Active the rows are buttons, stacked from the last row up: a row with text grows to
     // show all of it, pushing the rows above it up (faceRows order: Clear II, Clear I, ability, attacks).
     const stack: { at: number; html: string }[] = [];
-    const ability = b.abilityOf(ip);
-    // The Clear row its ability came on (-1: it's the yokai's own).
-    const abilityRow = ip.clears.findIndex((id) => !!ability && (b.def(id) as ClearDef).ability === ability);
+    const abilities = b.abilitiesOf(ip);
+    // An ability on the Bench needs the room too: two lines of text, or a second ability, don't fit its row.
+    const stacked = live || (canAct && abilities.length > 0);
     attacks.forEach((printed, i) => {
       const clear = clearRows[i - y.attacks.length];
       // A Clear card's ability is written under its attack, unless it has a button of its own.
-      const atk = clear?.d.ability && !(live && clear.d.ability === ability) ? underAttack(attacks.slice(i - clear.i, i - clear.i + clear.d.attacks.length), clear.d.ability)[clear.i] : printed;
+      const atk = clear?.d.ability && !(stacked && abilities.some((a) => a.card === clear.d.id)) ? underAttack(attacks.slice(i - clear.i, i - clear.i + clear.d.attacks.length), clear.d.ability)[clear.i] : printed;
       // Printed rows are on the face already; they become buttons on your Active.
-      if (!live && !clear) return;
+      if (!stacked && !clear) return;
       const at = clear ? rowsAt.clear(clear.k, clear.i) : rowsAt.attack(i);
       const problem = live ? b.attackProblem(i) : null;
       const cls = !live ? 'show' : problem ? 'off' : 'go';
       const why = problem ? ` data-why="${esc(problem)}"` : '';
       const btn = (style: string) => `<button class="bt3-frow ${cls}${atk.text ? ' has-text' : ''}" style="${style}" data-attack="${i}"${why}${live ? '' : ' disabled'}>${rowInner(atk, live ? b.previewDamage(side, printed) : null)}</button>`;
-      if (live) stack.push({ at, html: btn('') });
+      if (stacked) stack.push({ at, html: btn('') });
       else rows.push(btn(rowPos(rowsAt.n, at, 0)));
     });
-    if (ability && canAct) {
-      const check = b.abilityCheck(ip);
+    if (canAct) for (const { ability, card } of abilities) {
+      // The Clear row it came on (-1: it's the yokai's own).
+      const abilityRow = ip.clears.indexOf(card);
+      const check = b.abilityCheck(ip, card);
       const why = 'problem' in check ? ` data-why="${esc(check.problem)}"` : '';
-      const html = `<button class="bt3-frow ${why ? 'off' : 'go'} ability has-text" data-ability="1"${why}><span class="line"><b>${esc(ability.name)}</b></span><small>${esc(ability.text)}</small></button>`;
+      const html = `<button class="bt3-frow ${why ? 'off' : 'go'} ability has-text" data-ability="${esc(card)}"${why}><span class="line"><b>${esc(ability.name)}</b></span><small>${esc(ability.text)}</small></button>`;
       // A Clear card's ability sits just above its attack; on the Bench it covers the attack's row.
       const at = abilityRow >= 0 ? rowsAt.clear(abilityRow) : rowsAt.ability;
-      if (live) stack.push({ at: abilityRow >= 0 ? at - 0.5 : at, html });
+      if (stacked) stack.push({ at: abilityRow >= 0 ? at - 0.5 : at, html });
       else rows.push(html.replace('data-ability', `style="${rowPos(rowsAt.n, at, ROW_GAP)}" data-ability`));
     }
     if (stack.length) rows.push(rowStack(rowsAt.n, stack));
@@ -2983,13 +3009,14 @@ export class BattleTableScreen implements Screen {
     if (btn.dataset.ability) {
       this.closeFocus();
       const ip = b.find(ME, uid);
-      const check = ip && b.abilityCheck(ip);
+      const card = btn.dataset.ability;
+      const check = ip && b.abilityCheck(ip, card);
       if (check && 'pick' in check && check.pick) {
-        this.mode = { k: 'target', index: 0, uids: check.pick.uids, side: check.pick.side, ability: uid };
+        this.mode = { k: 'target', index: 0, uids: check.pick.uids, side: check.pick.side, ability: uid, card };
         this.say(tx('battle.tapTarget'));
         return this.sync(null);
       }
-      void this.perform({ t: 'useAbility', target: uid }, ME);
+      void this.perform({ t: 'useAbility', target: uid, card }, ME);
     } else if (btn.dataset.decoy) {
       this.closeFocus();
       void this.perform({ t: 'discardDecoy', target: uid }, ME);

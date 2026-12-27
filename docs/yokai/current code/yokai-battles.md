@@ -175,6 +175,34 @@ A d12 with a condition on each face instead of numbers: Poisoned, Burned, Asleep
 - The dice screen shows the Status Die (and the d4 beside it) and names the result: "Frozen", or "Frozen · 3 turns".
 - Code: the effects `statusDice` and `wardDice` (`src/engine/battle/types.ts`); the roll is `RollShown.conditions` (the face → condition list) and `RollShown.with` (a second die rolled at the same time). The 3D dice take a picture per face (`DieFace` in `src/engine/scene/dice.ts`).
 
+#### Your own Ki Well (since 27 December 2026)
+
+Five cards change your own ki. "The ki in your Ki Well" is this turn's, not attached yet: once it's attached, or on turn 1 for whoever goes first, there is none, and the first three can't be played.
+
+| Card | Text | Effect |
+|---|---|---|
+| Tuning Fork (Item, 1229) | Switch the ki in your Ki Well with your next ki. | `swapKi` (not when both are the same type) |
+| Element Die (Item, 1231) | Roll the Element Die. The ki in your Ki Well becomes the element it lands on. | `elementDie` |
+| Cloudy Flask (Item, 1232) | Discard the ki in your Ki Well. Your next ki is produced. | `cycleKi`, as the Muromachi Festival |
+| Prayer Slip (Item, 1230) | Choose a type of ki in your deck. Your next ki will be that type. | `pickNextKi`: asks for one of the deck's other types; with only one other, it's that one |
+| Overflowing Well (Supply, 1233) | Attach your next ki to 1 of your Benched yokai, and a new next ki is produced. Your turn ends. You can't use this during your first turn. | `attachNextKi`, then `endTurn` |
+
+- The Element Die is a d10 with the ten elements' icons (`RollShown.elements`). It has no success or miss, so a sure roll doesn't change it.
+- The NPC plays the Items only to get a ki one of its yokai needs in place of one none can use. It plays Overflowing Well only after attaching this turn's ki, when its Active can't attack. Its random decks leave the Items out when they have one type of ki.
+
+#### Temporary ki (since 27 December 2026)
+
+"Attach a temporary Fire ki to this yokai. It's gone at the end of the turn." (or "2 temporary …", "to your Active yokai", "They're gone …"). One card has it: Flash Kindling (Clear I, 1239), once, when it slides on.
+
+- It counts and pays like any other ki, for attacks, retreating and anything that counts ki.
+- At the end of the turn it fades, used or not, before anything else that happens then.
+- When ki is discarded or moved, a temporary one of that type goes first (a random pick can take any). Discarded, it's just gone: it never goes to the discard pile. Moved, it's still temporary. It isn't passed on when its yokai is knocked out.
+- It isn't from the Ki Well, so "when you attach ki from your Ki Well" doesn't see it, and nothing that blocks the Ki Well stops it.
+- **On screen** it has a dashed ring and fades in and out, and a chip under the big card explains it.
+- The NPC uses a button or Item that gives it only when it means a better attack this turn.
+- Whoever goes first could attack on turn 1 with one. Flash Kindling can't do that (no Clear cards that early), but give an Item or a yokai's ability "You can't use this during your first turn."
+- Code: the effect `tempKi`. The last `InPlay.tempKi` entries of `InPlay.ki` are the temporary ones: in `rules.ts`, put ki on and take it off only with `addKi`, `takeOff`, `discardOff` and `dropTempKi`, which keep that true.
+
 **A Doom die** (Tide Doom, Hex Scroll and the later sets' Doom cards): "Put a Doom d6 on your opponent's Active yokai: it counts down at each checkup, and after 1, that yokai takes 60 damage." The die is rolled at once; it goes down by 1 at each checkup, and the checkup after it shows 1 does the damage. It's gone if the yokai leaves the Active spot.
 
 - **On the mat** it's a small 3D die in dark purple, on the card's left edge a little below the middle, showing the number it's on now. At each checkup it hops and tumbles onto the next number; it drops in when it's put there and shrinks away when it runs out or the yokai leaves. Ward Dice's d4 (shrine green) sits the same way, above it if both are there. Its chip under the big card explains it; the card's side on the mat has no Doom token, since the die is there.
@@ -276,7 +304,19 @@ All 1,051 are in `src/games/yokai/cards.json`, which is hand-edited: 107 yokai, 
 - A Clear card can have two attacks (`attacks` in `cards.json` instead of `attack`). Great Blood Tree does: Crimson Branch is its first attack. Crimson Hellfire and Great Deluge leave theirs out, because the Clear I under them already has it.
 - **Not** on the turn the yokai was played, **not** on your first turn, and only **one per yokai per turn**.
 - Damage stays. Conditions are removed. Weakness and retreat stay the yokai's own unless a Clear card changes them.
-- 12 also give an ability, written under the attack. The newest Clear card's ability replaces any other.
+- 12 also give an ability, written under the attack. What happens to the ability under a Clear card is up to that card: `"abilityChange"` in `cards.json` (or `adminCards.json`). Guardian Lantern has `"adds"`; every other card follows the defaults.
+
+| `"abilityChange"` | The ability under it | The Clear card's own ability |
+|---|---|---|
+| `"adds"` | Stays | Needs one: the yokai has both |
+| `"replaces"` (left out, with an ability) | Is gone | Needs one |
+| `"unchanged"` (left out, with none) | Stays | Has none |
+| `"removes"` | Is gone | Has none |
+
+  - A Clear II goes by what the Clear I left, so a yokai can have up to three abilities. Each can be used once a turn, and each has its own button on the big card.
+  - "Adds" and "removes" write their sentence on the card by themselves, in the player's language (`abilityNote.ts`): "This yokai also keeps the ability it had." and "This yokai loses the ability it had." Don't put it in the card's text.
+  - The wrong pairing (`"adds"` with no ability, say) fails `npm run battle:test`.
+  - Code: `Battle.abilitiesOf` lists them, newest first, each with the card it's on; the `useAbility` action names that card.
 - **Evolutions from later sets:** a yokai of ours takes every Clear card made for it in any set. Where that needs more rows than it has in Jōmon (14 yokai, Kamaitachi among them), the extra row (`ownSlots`, worked out in `battle/cards.ts`) only takes those cards, never the ones for any yokai. It isn't printed on the card.
 - **Great Clear cards** (`great: true`) make the yokai they're on worth 2 points (`points: 3`: Ancient, worth 3).
 

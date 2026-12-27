@@ -39448,5 +39448,328 @@
       "y": 0.6
     },
     "flavor": "The pale spirit of a ryu. Nothing held in the hand or the heart stays hidden from it."
+  },
+  {
+    "id": "tuning-fork",
+    "kind": "item",
+    "setId": "admin_set_3",
+    "number": 1229,
+    "name": "Tuning Fork",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Switch the ki in your Ki Well with your next ki.",
+    "artist": null,
+    "art": "assets/brand/icon-512.png",
+    "artFit": {
+      "zoom": 0.65,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "prayer-slip",
+    "kind": "item",
+    "setId": "admin_set_3",
+    "number": 1230,
+    "name": "Prayer Slip",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Choose a type of ki in your deck. Your next ki will be that type.",
+    "artist": null,
+    "art": "assets/brand/icon-512.png",
+    "artFit": {
+      "zoom": 0.65,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "element-die",
+    "kind": "item",
+    "setId": "admin_set_3",
+    "number": 1231,
+    "name": "Element Die",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Roll the Element Die. The ki in your Ki Well becomes the element it lands on.",
+    "artist": null,
+    "art": "assets/icons/ui/element-die.webp",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "cloudy-flask",
+    "kind": "item",
+    "setId": "admin_set_14",
+    "number": 1232,
+    "name": "Cloudy Flask",
+    "rarity": "legendary",
+    "element": null,
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Discard the ki in your Ki Well. Your next ki is produced.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/ui/icon_skill_13potion.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "overflowing-well",
+    "kind": "supply",
+    "setId": "admin_set_14",
+    "number": 1233,
+    "name": "Overflowing Well",
+    "rarity": "mythic",
+    "element": null,
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "effect": "Attach your next ki to 1 of your Benched yokai, and a new next ki is produced. Your turn ends. You can't use this during your first turn.",
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/icon_elem_water_logo.png",
+    "artFit": {
+      "zoom": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "karasu-tengu-scout",
+    "kind": "yokai",
+    "setId": "admin_set_3",
+    "number": 1234,
+    "name": "Karasu Tengu",
+    "rarity": "legendary",
+    "element": "Light",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 60,
+    "weakness": "Shadow",
+    "retreat": 1,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Scout Ahead",
+      "text": "When you put this yokai on your Bench, you may look at the top 5 cards of your deck and put 1 of them into your hand. Shuffle the other cards back into your deck."
+    },
+    "attacks": [
+      {
+        "name": "Spear Thrust",
+        "cost": [
+          "Any"
+        ],
+        "damage": "30",
+        "text": null
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/karasu-tengu.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Karasu Tengu are crow-like tengu, swift mountain beings associated with swordsmanship and discipline."
+  },
+  {
+    "id": "nurikabe-shell",
+    "kind": "yokai",
+    "setId": "admin_set_3",
+    "number": 1235,
+    "name": "Nurikabe",
+    "rarity": "mythic",
+    "element": "Earth",
+    "packs": [
+      "admin-a4b-pack-1"
+    ],
+    "adminOnly": true,
+    "hp": 110,
+    "weakness": "Water",
+    "retreat": 4,
+    "clearSlots": 0,
+    "great": false,
+    "ability": {
+      "name": "Last Rampart",
+      "text": "If you have fewer points than your opponent, this yokai takes -20 damage from attacks."
+    },
+    "attacks": [
+      {
+        "name": "Wall Crush",
+        "cost": [
+          "Earth",
+          "Earth",
+          "Earth"
+        ],
+        "damage": "60",
+        "text": null
+      }
+    ],
+    "artist": "Erdjie Bund",
+    "art": "assets/characters/nurikabe.webp",
+    "artFit": {
+      "zoom": 1.15,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "flavor": "Nurikabe is an invisible wall yokai that blocks travelers and makes paths feel impossible to pass."
+  },
+  {
+    "id": "clear-lightning-prepare",
+    "kind": "clear",
+    "setId": "admin_set_14",
+    "number": 1236,
+    "name": "Held Thunder",
+    "rarity": "legendary",
+    "element": "Lightning",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 30,
+    "fits": "any",
+    "attack": {
+      "name": "Held Thunder",
+      "cost": [
+        "Lightning"
+      ],
+      "damage": null,
+      "text": "During your next turn, this yokai's attacks do +40 damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_lightning.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-shadow-execute",
+    "kind": "clear",
+    "setId": "admin_set_14",
+    "number": 1237,
+    "name": "Nightfall Blade",
+    "rarity": "legendary",
+    "element": "Shadow",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 20,
+    "fits": "any",
+    "attack": {
+      "name": "Nightfall Blade",
+      "cost": [
+        "Shadow",
+        "Any"
+      ],
+      "damage": "30+",
+      "text": "If your opponent's Active yokai's remaining HP is 50 or less, this attack does 20 more damage."
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_shadow.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-light-guardian",
+    "kind": "clear",
+    "setId": "admin_set_14",
+    "number": 1238,
+    "name": "Guardian Lantern",
+    "rarity": "mythic",
+    "element": "Light",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 20,
+    "fits": "any",
+    "ability": {
+      "name": "Guard Light",
+      "text": "On the Bench, your Active yokai takes -10 damage from attacks. This effect doesn't stack."
+    },
+    "abilityChange": "adds",
+    "attack": {
+      "name": "Guardian Lantern",
+      "cost": [
+        "Light",
+        "Any"
+      ],
+      "damage": "20",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_light.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  {
+    "id": "clear-fire-temp-ki",
+    "kind": "clear",
+    "setId": "admin_set_14",
+    "number": 1239,
+    "name": "Flash Kindling",
+    "rarity": "legendary",
+    "element": "Fire",
+    "packs": [
+      "admin-b4b-pack-1"
+    ],
+    "adminOnly": true,
+    "clearStage": 1,
+    "hpBonus": 20,
+    "fits": "any",
+    "ability": {
+      "name": "Sudden Flame",
+      "text": "When you slide this Clear card on, you may attach a temporary Fire ki to this yokai. It's gone at the end of the turn."
+    },
+    "attack": {
+      "name": "Flash Kindling",
+      "cost": [
+        "Fire",
+        "Any"
+      ],
+      "damage": "30",
+      "text": null
+    },
+    "artist": "Erdjie Bund",
+    "art": "assets/icons/elements/big/icon_elem_fire.png",
+    "artFit": {
+      "zoom": 0.6,
+      "x": 0.5,
+      "y": 0.5
+    }
   }
 ]

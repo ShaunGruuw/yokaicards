@@ -19,7 +19,9 @@ import economyJson from './economy.json';
 import giftsJson from './gifts.json';
 import type { CardStatRow, CardStats } from '../../engine/data/game';
 import { DECK_COLORS, ELEMENTS, WEAKNESS_BONUS, elementBackground, getElement } from './elements';
+import { withAbilityNote } from './abilityNote';
 import { faceRows, underAttack } from './faceRows';
+import type { AbilityChange } from '../../engine/battle/types';
 import { FEEDBACK, otherGames, SOCIALS } from './links';
 import { LANGUAGE, local, t } from './text';
 import { taskMissions } from './battle/taskStats';
@@ -66,6 +68,8 @@ interface YokaiCard extends CardDef {
   /** Blank rows for Clear cards (0–2). */
   clearSlots?: number;
   ability?: { name: string; text: string };
+  /** On a Clear card: what it does to the ability under it (battle/cards.ts). */
+  abilityChange?: AbilityChange;
   // clear
   clearStage?: 1 | 2;
   /** The Clear I cards (ids) a Clear II goes over. */
@@ -103,7 +107,7 @@ const KIND_LABEL: Record<YokaiCard['kind'], (c: YokaiCard) => string> = {
 function localCard(c: YokaiCard): YokaiCard {
   const k = `cards.${c.id}`;
   const atk = (a: Attack, key: string): Attack => ({ ...a, name: local(`${key}.name`, a.name), text: a.text && local(`${key}.text`, a.text) });
-  return {
+  return withAbilityNote({
     ...c,
     name: local(`${k}.name`, c.name),
     ...(c.flavor ? { flavor: local(`${k}.flavor`, c.flavor) } : {}),
@@ -111,7 +115,7 @@ function localCard(c: YokaiCard): YokaiCard {
     ...(c.ability ? { ability: { name: local(`${k}.ability.name`, c.ability.name), text: local(`${k}.ability.text`, c.ability.text) } } : {}),
     ...(c.attack ? { attack: atk(c.attack, `${k}.attack`) } : {}),
     ...(c.effect ? { effect: local(`${k}.effect`, c.effect) } : {}),
-  };
+  });
 }
 
 /** "look" in cards.json: until it has its own drawing, a Shadow is another yokai's in black, with a glow of its element, and a Spirit in white. */
@@ -354,7 +358,7 @@ export const game: GameDef = {
     maxCopies: 2,
     // Every Raiko Oni counts together, and a Great or Ancient one has a name (and 2 copies) of its own.
     copiesByName: true,
-    maxDecks: 10,
+    maxDecks: 20,
     // Each deck picks the ki it gets each turn (docs/yokai/current code/yokai-battles.md).
     boxColors: DECK_COLORS,
     // Each deck's dice take any of the same colours (the NPC's: one the player isn't using).

@@ -464,6 +464,7 @@
     "offline": "Can't connect. Check your internet connection and try again.",
     "signInFailed": "Sign-in failed. Please try again.",
     "wrongLogin": "Wrong email or password.",
+    "signUpClosed": "New accounts aren't open yet. You can keep playing as a guest.",
     "emailTaken": "That email already has an account. Sign in instead.",
     "nameTaken": "That name is taken. Try another.",
     "passwordLength": "Passwords need 6 to 100 characters.",

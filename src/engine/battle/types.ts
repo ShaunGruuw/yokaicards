@@ -379,6 +379,14 @@ export type Effect =
   | { k: 'tradeHandCard'; kinds: BattleCardDef['kind'][] }
   /** Discard this turn's ki and generate the next one now. */
   | { k: 'cycleKi' }
+  /** This turn's ki and the next one change places. */
+  | { k: 'swapKi' }
+  /** Your next ki becomes one of your deck's types: the player picks it. `to`: filled in by the rules. */
+  | { k: 'pickNextKi'; to?: string }
+  /** Roll the Element Die (one of BattleRules.elements on each face): this turn's ki becomes what it lands on. */
+  | { k: 'elementDie' }
+  /** Your next ki goes onto the yokai picked, and a new next one is generated. */
+  | { k: 'attachNextKi' }
   | { k: 'discardOwnKi'; element: string; n: number }
   | { k: 'selfDamage'; n: number }
   | { k: 'healSelf'; n: number }
@@ -442,6 +450,8 @@ export type Effect =
   /** Attach an `element` ki to this yokai (the attacker, or the one with the ability). */
   | { k: 'attachKiSelf'; element: string }
   // ---- ki, cards and yokai: anywhere
+  /** n temporary ki (InPlay.tempKi) to this yokai or your Active: not from the Ki Well, and gone at the end of the turn, used or not. */
+  | { k: 'tempKi'; n: number; element: string; to: 'self' | 'active' }
   /** n ki from the Ki Well to the yokai picked (`self`: to this one). `from`: one of these at random; with neither, one of your deck's at random. An `element` of ANY is an Any ki: it pays only Any costs. */
   | { k: 'wellKi'; n: number; element?: string; from?: string[]; self?: boolean }
   /**
@@ -633,6 +643,21 @@ export interface Ability {
   often?: boolean;
 }
 
+/**
+ * What a Clear card does to the ability the yokai has under it:
+ *   adds       the yokai keeps it, and gets the Clear card's too
+ *   replaces   the Clear card's takes its place (and that of every other under it)
+ *   unchanged  it stays as it is; the Clear card has none
+ *   removes    it's gone; the Clear card has none
+ */
+export type AbilityChange = 'adds' | 'replaces' | 'unchanged' | 'removes';
+
+/** An ability a yokai in play has, and the card (id) it's written on: its own or a Clear card's. */
+export interface HeldAbility {
+  ability: Ability;
+  card: string;
+}
+
 export interface YokaiDef {
   kind: 'yokai';
   id: string;
@@ -676,8 +701,10 @@ export interface ClearDef {
   hp?: number;
   /** The rows it adds to its yokai: 1 or 2. */
   attacks: AttackDef[];
-  /** The yokai it's on gets this ability (in place of any other). */
+  /** The yokai it's on gets this ability. */
   ability?: Ability;
+  /** What happens to the ability under it. Left out: 'replaces' with an ability of its own, 'unchanged' without. */
+  abilityChange?: AbilityChange;
   /** The yokai it's on is worth at least this many points when knocked out. */
   points: number;
   /** Groups the yokai it's on belongs to as well. */
@@ -771,7 +798,10 @@ export interface InPlay {
   /** The Gear attached to it: one, unless it has room for more (effect gearSlots). */
   gear: string[];
   damage: number;
+  /** Element ids, oldest first; temporary ones (tempKi) always at the end. */
   ki: string[];
+  /** How many of its ki are temporary: the last ones in `ki`. They count and pay like any other, are the first to go, and fade at the end of the turn. */
+  tempKi?: number;
   conditions: Condition[];
   /** Conditions that got past its immunities (effect condition `through`): they stay anyway. */
   through?: Condition[];
@@ -851,6 +881,8 @@ export interface PlayerState {
   gained: { turn: number; n: number };
   /** uids whose ability was used this turn. */
   abilityUsed: number[];
+  /** Which ability that was: "uid:card id" (see HeldAbility). A yokai with several can use each once. Not in older saves. */
+  abilityUsedFrom?: string[];
   /** Abilities (Ability.id) that rolled dice again this turn (effect reroll). */
   rerolled: string[];
   /** Done with setup (Active and Bench chosen). */
@@ -877,6 +909,8 @@ export interface RollShown {
   checkup?: Condition;
   /** The Status Die: the condition on each face, face 1 first. `faces` are still numbers (face 3 is conditions[2]). */
   conditions?: Condition[];
+  /** The Element Die: the element on each face, in the same way. */
+  elements?: string[];
   /** Another die rolled at the same time, as in "Roll the Status Die and a d4" (shown beside it). */
   with?: { die: Die; faces: number[] };
   /** Both players rolled for an attack or a card (effect contest), not for who goes first. */
@@ -996,8 +1030,8 @@ export type Action =
   /** target: a yokai uid, when the card needs one. cards: hand indexes, for a card that picks some (trim). */
   | { t: 'playTrainer'; hand: number; target?: number; cards?: number[] }
   | { t: 'useRealm' }
-  /** pick: a yokai uid, for abilities that pick one (see Battle.abilityCheck). */
-  | { t: 'useAbility'; target: number; pick?: number }
+  /** pick: a yokai uid, for abilities that pick one (see Battle.abilityCheck). card: which ability, by the card it's written on (HeldAbility); left out: the newest. */
+  | { t: 'useAbility'; target: number; pick?: number; card?: string }
   | { t: 'retreat'; to: number }
   | { t: 'discardDecoy'; target: number }
   /**

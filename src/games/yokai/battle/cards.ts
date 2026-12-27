@@ -7,8 +7,10 @@ import { ADMIN_CARDS, REPRINTS, localName, wholeHp } from '../adminCards';
 import cardsJson from '../cards.json';
 import { WEAKNESS_BONUS } from '../elements';
 import elementsJson from '../elements.json';
+import { withAbilityNote } from '../abilityNote';
 import { local } from '../text';
 import {
+  type AbilityChange,
   ANY,
   ATTACK_ONLY,
   CONDITIONS,
@@ -61,6 +63,8 @@ export interface RawCard {
   /** A yokai's attacks, or a Clear card's two. */
   attacks?: RawAttack[];
   ability?: { name: string; text: string };
+  /** On a Clear card: what it does to the ability under it (AbilityChange). Left out: it replaces it, or with no ability of its own leaves it alone. */
+  abilityChange?: AbilityChange;
   /** With "clearSlots" on an Item: only Clear cards that name it go on. */
   ownClears?: boolean;
   clearStage?: 1 | 2;
@@ -335,6 +339,7 @@ const TESTS: [string, (m: RegExpMatchArray, where: string) => Test][] = [
   // Their Active
   ["your opponent's active yokai has (no clear cards|a clear card)", (m) => some({ ...DEFENDER, clears: /^no/i.test(m[1]) ? [0, 0] : [1, 2] })],
   ["your opponent's active yokai has a gear attached", () => some({ ...DEFENDER, gear: true })],
+  ["your opponent's active yokai's remaining hp is (\\d+) or less", (m) => some({ ...DEFENDER, hpUpTo: Number(m[1]) })],
   ["your opponent's active yokai has an ability", () => some({ ...DEFENDER, ability: true })],
   ["your opponent's active yokai is a great yokai", () => some({ ...DEFENDER, ...GREAT })],
   ["your opponent's active yokai is an? ([^,]+ yokai)", (m, w) => some({ ...DEFENDER, ...which(m[1], w) })],
@@ -362,6 +367,7 @@ const TESTS: [string, (m: RegExpMatchArray, where: string) => Test][] = [
   ['you have no cards in your deck', () => ({ count: { of: 'cards', side: 'mine', zone: 'deck' }, only: [0] })],
   ["you haven't gotten any points", () => ({ count: { of: 'points', side: 'mine' }, only: [0] })],
   ["your opponent hasn't gotten any points", () => ({ count: { of: 'points', side: 'theirs' }, only: [0] })],
+  ['you have fewer points than your opponent', () => ({ count: { of: 'points', side: 'theirs' }, than: { of: 'points', side: 'mine' } })],
   ['your opponent has gotten at least (\\d+) points?', (m) => ({ count: { of: 'points', side: 'theirs' }, min: Number(m[1]) })],
   ['your opponent has gotten exactly (\\d+) points?', (m) => ({ count: { of: 'points', side: 'theirs' }, only: [Number(m[1])] })],
   // What happened before
@@ -414,6 +420,7 @@ const PHRASES: Phrase[] = [
   // ---- for a while: this yokai
   [/^during your next turn, this yokai can't attack$/i, () => lasting(SELF, 'myTurn', { k: 'noAttack' })],
   [/^during your next turn, this yokai can't use (.+)$/i, (m, w) => lasting(SELF, 'myTurn', { k: 'noAttack', attack: attackId(m[1], w) })],
+  [/^during your next turn, this yokai's attacks do \+(\d+) damage$/i, (m) => lasting(SELF, 'myTurn', { k: 'power', n: Number(m[1]) })],
   [/^during your next turn, this yokai's (.+) attack does ([+-]\d+) damage$/i, (m, w) => lasting(SELF, 'myTurn', { k: 'power', attack: attackId(m[1], w), n: Number(m[2]) })],
   [/^until this yokai leaves the active spot, its (.+) attack does \+(\d+) damage, and this adds up$/i, (m, w) => lasting(SELF, 'active', { k: 'power', attack: attackId(m[1], w), n: Number(m[2]) })],
   [/^during your opponent's next turn, if this yokai is damaged by an attack, do (\d+) damage to the attacker$/i, (m) => lasting(SELF, 'foeTurn', hitsBack(m[1]))],
@@ -917,6 +924,15 @@ const TRAINERS: Whole[] = [
   [/^Move a (.+?) ki from 1 of your Benched yokai to your Active yokai\.$/, (m, w) => [{ k: 'moveKi', elements: m[1].split(/, | or /).map((x) => element(x, w)) }]],
   [/^Shuffle (\d+) other cards from your hand into your deck, then draw a card\.$/, (m) => [{ k: 'trim', n: Number(m[1]) }, { k: 'draw', n: 1 }]],
   [/^Heal (\d+) damage from your Active yokai, and cure 1 of its conditions at random\.$/, (m) => [{ k: 'healCure', n: Number(m[1]) }]],
+  // Your own Ki Well.
+  [/^Switch the ki in your Ki Well with your next ki\.$/, () => [{ k: 'swapKi' }]],
+  [/^Choose a type of ki in your deck\. Your next ki will be that type\.$/, () => [{ k: 'pickNextKi' }]],
+  [/^Roll the Element Die\. The ki in your Ki Well becomes the element it lands on\.$/, () => [{ k: 'elementDie' }]],
+  [/^Discard the ki in your Ki Well\. Your next ki is produced\.$/, () => [{ k: 'cycleKi' }]],
+  [/^Attach your next ki to 1 of your Benched yokai, and a new next ki is produced\. Your turn ends\. You can't use this during your first turn\.$/, () => [
+    { k: 'needs', test: { count: { of: 'myTurn' }, min: 2 }, why: "You can't use this during your first turn." },
+    pickYokai(BENCH, 1, [{ k: 'attachNextKi' }, { k: 'endTurn' }]),
+  ]],
   // The Status Die (battleRules.statusDie): one condition on each face.
   [/^Roll the Status Die\. Both Active yokai are now affected by the condition it lands on\.$/, () => [{ k: 'statusDice' }]],
   [new RegExp(`^Roll the Status Die and an? ${DICE}\\. For as many of your opponent's turns as the \\1 shows, your Active yokai can't be affected by the condition the Status Die lands on\\.$`), (m) => [{ k: 'wardDice', die: m[1] as Die }]],
@@ -1004,9 +1020,6 @@ const CARD_DEEDS: Phrase[] = [
   }],
   [/^look at the top card of your deck\. Then, you may shuffle your deck$/i, () => [
     HAS_DECK, { k: 'lookTop', n: 1 }, { k: 'chooseOne', options: [{ label: 'Shuffle the deck', then: [{ k: 'shuffleDeck' }] }, { label: 'Leave it', then: [] }] },
-  ]],
-  [/^look at the top (\d+) cards of your deck and put 1 of them into your hand\. Shuffle the other cards back into your deck$/i, (m) => [
-    { k: 'choose', pick: { of: 'cards', side: 'mine', zone: 'deck', top: Number(m[1]) }, then: [toHand] }, { k: 'shuffleDeck' },
   ]],
   [/^for each of (your .+) in play, look at that many cards from the top of (your|your opponent's) deck and put them back in any order$/i, (m, w) => [
     { k: 'per', count: { of: 'yokai', group: groupOf(m[1], w) }, then: [{ k: 'arrange', side: m[2].toLowerCase() === 'your' ? 'mine' : 'theirs', n: 1 }] },
@@ -1176,6 +1189,11 @@ function may(effects: Effect[]): Effect[] {
 
 /** What an ability does, when attacks say it another way or can't do it. One sentence, or a few that belong together. */
 const DEEDS: Phrase[] = [
+  [/^look at the top (\d+) cards of your deck and put 1 of them into your hand\. Shuffle the other cards back into your deck$/i, (m) => [
+    { k: 'choose', pick: { of: 'cards', side: 'mine', zone: 'deck', top: Number(m[1]) }, then: [toHand] }, { k: 'shuffleDeck' },
+  ]],
+  // Temporary ki: the card says it doesn't last.
+  [/^attach (an?|\d+) temporary (\w+) ki to (this|your active) yokai\. (?:It's|They're) gone at the end of the turn$/i, (m, w) => [{ k: 'tempKi', n: /^an?$/i.test(m[1]) ? 1 : Number(m[1]), element: element(m[2], w), to: /^this$/i.test(m[3]) ? 'self' : 'active' }]],
   // ---- damage and healing
   [/^do (\d+) damage to (?:your opponent's active yokai|the attacker|that yokai)$/i, (m) => [{ k: 'hitFoe', n: Number(m[1]) }]],
   [/^do (\d+) damage to each of (your .+)$/i, (m, w) => [{ k: 'hitGroup', on: groupOf(m[2], w), n: Number(m[1]) }]],
@@ -1268,7 +1286,7 @@ const PASSIVES: Phrase[] = [
   // "On the Bench, your Ice yokai can't be Frozen.": the whole side, while this one is there.
   [/^(your (?:.+ )?yokai) can't be (?:affected by any conditions|(\w+(?: or \w+)*))$/i, (m, w) => give(m[1], w, m[2] ? { k: 'immune', to: conditions(m[2], w) } : { k: 'immune' })],
   // ---- damage
-  [/^(this yokai|it|all of (?:your .+?)) takes? -(\d+) damage from attacks(?: from (.+?))?$/i, (m, w) =>
+  [/^(this yokai|it|your active yokai|all of (?:your .+?)) takes? -(\d+) damage from attacks(?: from (.+?))?$/i, (m, w) =>
     give(m[1].replace(/^all of /i, ''), w, { k: 'armor', n: Number(m[2]), ...(m[3] ? { from: which(m[3].replace(/^your opponent's /i, ''), w) } : {}) })],
   [/^prevent all damage done to this yokai by attacks(?: from (.+))?$/i, (m, w) => [{ k: 'noDamage', ...(m[1] ? { from: which(m[1].replace(/^your opponent's /i, ''), w) } : {}) }]],
   [/^prevent all effects of attacks used by your opponent's yokai done to this yokai$/i, () => [{ k: 'veil' }]],
@@ -1475,6 +1493,16 @@ function ability(c: RawCard, where: string): Ability | undefined {
   return { id: c.ability.name, ...c.ability, ...readAbility(c.ability.text, `${where} · ${c.ability.name}`) };
 }
 
+/** cards.json "abilityChange" on a Clear card: "adds" and "replaces" go with an ability of its own, "unchanged" and "removes" without. */
+function abilityChange(c: RawCard, where: string): { abilityChange?: AbilityChange } {
+  const change = c.abilityChange;
+  if (change === undefined) return {};
+  const wants = { adds: true, replaces: true, unchanged: false, removes: false }[change];
+  if (wants === undefined) problems.push(`${where}: "abilityChange" must be "adds", "replaces", "unchanged" or "removes".`);
+  else if (wants !== !!c.ability) problems.push(`${where}: "abilityChange": "${change}" is for a Clear card ${wants ? 'with' : 'without'} an ability.`);
+  return { abilityChange: change };
+}
+
 function convert(c: RawCard): BattleCardDef | null {
   const where = c.name;
   switch (c.kind) {
@@ -1514,6 +1542,7 @@ function convert(c: RawCard): BattleCardDef | null {
         ...(c.wholeHp === undefined ? {} : { hp: c.wholeHp }),
         attacks: attacks.map((a) => attack(a, c.element, where)),
         ability: ability(c, where),
+        ...abilityChange(c, where),
         points: points(c, where),
         tags: tags(c, where),
         // Left out: the yokai keeps its own (see ClearDef).
@@ -1619,6 +1648,7 @@ export function readCards(raw: RawCard[]): ReadCards {
   const out: ReadCards = { cards: {}, problems, problemsOf: {} };
   for (const c of raw) {
     const before = problems.length;
+    if (c.abilityChange !== undefined && c.kind !== 'clear') problems.push(`${c.name}: only a Clear card can have "abilityChange".`);
     const d = convert(c);
     if (d) out.cards[c.id] = localize(d);
     if (problems.length > before) out.problemsOf[c.id] = problems.slice(before);
@@ -1639,7 +1669,8 @@ function localize(d: BattleCardDef): BattleCardDef {
     out.attacks = out.attacks.map((a, i) => atk(a, `${k}.attacks.${i}`));
   } else if (out.kind === 'clear') out.attacks = out.attacks.map((a, i, all) => atk(a, all.length > 1 ? `${k}.attacks.${i}` : `${k}.attack`));
   if ((out.kind === 'yokai' || out.kind === 'clear') && out.ability) out.ability = { ...out.ability, name: local(`${k}.ability.name`, out.ability.name), text: local(`${k}.ability.text`, out.ability.text) };
-  if (out.kind !== 'yokai' && out.kind !== 'clear') out.text = local(`${k}.effect`, out.text);
+  if (out.kind === 'clear') return withAbilityNote(out);
+  if (out.kind !== 'yokai') out.text = local(`${k}.effect`, out.text);
   return out;
 }
 

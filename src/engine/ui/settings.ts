@@ -211,12 +211,14 @@ export function openSettings(backend: Backend) {
 
   // ---- Account (a guest on a shared build has nothing to do here: no sign-in yet)
   // Sign in shows for admins only, and for a sign-in that expired (that player already has an account).
-  const offerSignIn = signInOffered() || (SIGN_IN_POSSIBLE && backend.mode !== 'guest');
+  // Never on CrazyGames: it's guests only there, with no way in for an admin either.
+  const canSignIn = SIGN_IN_POSSIBLE && !onCrazyGames();
+  const offerSignIn = canSignIn && (signInOffered() || backend.mode !== 'guest');
   const signIn = () => {
     close();
     openSignIn({ fromGuest: backend.mode === 'guest' });
   };
-  if (SIGN_IN_POSSIBLE && !dev && !backend.account && !offerSignIn) {
+  if (canSignIn && !dev && !backend.account && !offerSignIn) {
     // The admin's way in on a device that hasn't signed in: seven taps on the title.
     let taps = 0;
     body.closest('.modal')?.querySelector('h2')?.addEventListener('click', () => {

@@ -141,7 +141,9 @@
     "hp": "HP",
     "weakness": "Weakness",
     "retreat": "Retreat",
-    "none": "none"
+    "none": "none",
+    "abilityKept": "This yokai also keeps the ability it had.",
+    "abilityLost": "This yokai loses the ability it had."
   },
   "filter": {
     "label": "Element",
@@ -382,6 +384,8 @@
     "immuneInfo": "This condition can't be given to it.",
     "immuneAllInfo": "No condition can affect it.",
     "healLater": "Healing on its way",
+    "tempKi": "Temporary ki",
+    "tempKiInfo": "It counts and pays like any other ki, and is the first to be discarded. Gone at the end of the turn, used or not.",
     "doom": "Doom die",
     "doomInfo": "It shows {left}. It goes down by 1 at each checkup, and after 1 this yokai takes {n} damage. Gone if it leaves the Active spot.",
     "healNext": "Heals {n} damage at the end of its next turn, wherever it is by then.",
@@ -408,6 +412,7 @@
     "rolls": "{who} rolls {die}",
     "rollsStatus": "{who} rolls the Status Die",
     "rollsStatusAnd": "{who} rolls the Status Die and a {die}",
+    "rollsElement": "{who} rolls the Element Die",
     "statusTurns": {
       "one": "{c} · {n} turn",
       "other": "{c} · {n} turns"

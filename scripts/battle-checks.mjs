@@ -36,6 +36,7 @@ const CARDS = [
   yokai('heavy', 'Boulder', 'Earth', { retreat: 3 }),
   clear('clear1', 'Glow'),
   clear('clear2', 'Blaze', { clearStage: 2 }),
+  clear('costly', 'Toll', { attack: attack(null, '200', ['Water', 'Water']) }),
   { id: 'item', kind: 'item', name: 'Tea', element: null, effect: 'Draw 2 cards.' },
   { id: 'supply', kind: 'supply', name: 'Friend', element: null, effect: 'Draw 2 cards.' },
   { id: 'targetSupply', kind: 'supply', name: 'Medic', element: null, effect: 'Heal 20 damage from 1 of your yokai.' },
@@ -2453,6 +2454,97 @@ check('changeKi: their next one', { attack: 'Change the type of the next ki that
   t.attack();
   t.eq(['Ice', 'Water'].includes(t.opp.ki), true, 'ki');
 });
+check('swapKi: this turn\'s ki and the next change places', { item: 'Switch the ki in your Ki Well with your next ki.' }, (t) => {
+  Object.assign(t.me, { ki: null, nextKi: 'Water' });
+  t.fails(() => t.play(), 'with no ki');
+  t.me.ki = 'Water';
+  t.fails(() => t.play(), 'with two the same');
+  t.me.ki = 'Fire';
+  t.play();
+  t.eq([t.me.ki, t.me.nextKi], ['Water', 'Fire'], 'ki');
+});
+check('pickNextKi: a type of the deck, picked', { item: 'Choose a type of ki in your deck. Your next ki will be that type.' }, (t) => {
+  Object.assign(t.me, { kiTypes: ['Fire'], nextKi: 'Fire' });
+  t.fails(() => t.play(), 'with one type');
+  t.me.kiTypes = ['Fire', 'Water', 'Wood'];
+  t.play();
+  t.eq(t.b.state.choose.options, ['Water', 'Wood'], 'the other types');
+  t.pick(1);
+  t.eq(t.me.nextKi, 'Wood', 'next ki');
+  const u = t.again();
+  Object.assign(u.me, { kiTypes: ['Fire', 'Water'], nextKi: 'Fire' });
+  u.play();
+  u.eq([u.b.state.choose, u.me.nextKi], [null, 'Water'], 'only one other: nothing to ask');
+});
+check('elementDie: this turn\'s ki becomes what it lands on', { item: 'Roll the Element Die. The ki in your Ki Well becomes the element it lands on.' }, (t) => {
+  t.me.ki = null;
+  t.fails(() => t.play(), 'with no ki');
+  t.me.ki = 'Fire';
+  const all = t.b.rules.elements;
+  t.diceOf(`d${all.length}`, all.indexOf('Ice') + 1);
+  t.play();
+  t.eq(t.me.ki, 'Ice', 'ki');
+  const roll = t.b.state.log.findLast((l) => l.rolls).rolls[0];
+  t.eq([roll.faces, roll.elements, roll.ok], [[all.indexOf('Ice') + 1], all, undefined], 'the roll the screen shows');
+});
+check('cycleKi on an Item: the next ki takes its place', { item: 'Discard the ki in your Ki Well. Your next ki is produced.' }, (t) => {
+  Object.assign(t.me, { ki: null, nextKi: 'Water', kiTypes: ['Wood'] });
+  t.fails(() => t.play(), 'with no ki');
+  t.me.ki = 'Fire';
+  t.play();
+  t.eq([t.me.ki, t.me.nextKi], ['Water', 'Wood'], 'ki');
+});
+check('attachNextKi: onto the Bench, a new one comes, the turn ends', { supply: "Attach your next ki to 1 of your Benched yokai, and a new next ki is produced. Your turn ends. You can't use this during your first turn." }, (t) => {
+  Object.assign(t.me, { nextKi: 'Water', kiTypes: ['Wood'] });
+  const [one, two] = t.me.bench;
+  const n = two.ki.length;
+  t.play();
+  t.eq(t.b.state.choose.uids, [one.uid, two.uid], 'only the Bench');
+  t.eq(t.b.state.choose.ki, 'Water', 'the ki the screen names');
+  t.pick(two.uid);
+  t.eq([two.ki.length, two.ki.at(-1), t.me.nextKi, t.b.state.current], [n + 1, 'Water', 'Wood', 1], 'attached, a new next ki, their turn');
+  const u = t.again();
+  u.b.state.turn = u.b.state.first === u.b.state.current ? 1 : 2;
+  u.fails(() => u.play(), 'on my first turn');
+});
+for (const [name, item, helps, not] of [
+  ['swapKi', 'Switch the ki in your Ki Well with your next ki.', { ki: 'Fire', nextKi: 'Water' }, { ki: 'Water', nextKi: 'Fire' }],
+  ['pickNextKi', 'Choose a type of ki in your deck. Your next ki will be that type.', { ki: null, nextKi: 'Fire' }, { ki: null, nextKi: 'Water' }],
+  ['elementDie', 'Roll the Element Die. The ki in your Ki Well becomes the element it lands on.', { ki: 'Fire', nextKi: 'Fire' }, { ki: 'Water', nextKi: 'Fire' }],
+  ['cycleKi', 'Discard the ki in your Ki Well. Your next ki is produced.', { ki: 'Fire', nextKi: 'Water' }, { ki: 'Water', nextKi: 'Water' }],
+]) check(`${name}: the NPC plays it only for a ki it needs`, { item }, (t) => {
+  // Only the Active needs ki, and only Water.
+  const set = (x, ki) => {
+    Object.assign(x.me, { hand: ['test'], bench: [], kiTypes: ['Fire', 'Wood', 'Water'], ...ki });
+    Object.assign(x.A, { clears: ['costly'], ki: [] });
+    x.npc();
+  };
+  set(t, helps);
+  t.eq(t.me.hand, [], 'played');
+  if (name === 'pickNextKi') {
+    t.npc();
+    t.eq(t.me.nextKi, 'Water', 'its pick');
+  }
+  const u = t.again();
+  set(u, not);
+  u.eq(u.me.hand, ['test'], 'kept');
+});
+check('attachNextKi: the NPC attaches this turn\'s ki first, and never gives up an attack', { supply: "Attach your next ki to 1 of your Benched yokai, and a new next ki is produced. Your turn ends. You can't use this during your first turn." }, (t) => {
+  const set = (x, stuck) => {
+    Object.assign(x.me, { hand: ['test'], ki: 'Fire', nextKi: 'Water', kiTypes: ['Water'] });
+    if (stuck) x.A.conditions = ['paralyzed'];
+    x.me.bench.length = 1;
+    Object.assign(x.me.bench[0], { clears: ['costly'], ki: [] });
+    x.npc();
+    x.eq([x.me.ki, x.me.hand], [null, ['test']], 'ki first');
+    x.npc();
+  };
+  set(t, true);
+  t.eq([t.me.hand, t.me.bench[0].ki.includes('Water')], [[], true], 'then the Supply');
+  const u = t.again();
+  set(u, false);
+  u.eq(u.me.hand, ['test'], 'it attacks instead');
+});
 check('healGroup: each, and one picked', { attack: 'Heal 20 damage from each of your Fire yokai. Heal 30 damage from 1 of your Benched yokai.' }, (t) => {
   t.A.damage = 50;
   for (const x of t.me.bench) x.damage = 50;
@@ -3652,6 +3744,228 @@ check('a Realm that keeps both Benches safe', { realm: "Benched yokai in play (b
   t.eq([t.D.damage, t.opp.bench.map((x) => x.damage), t.me.bench.map((x) => x.damage)], [30, [0, 0], [10, 10]], 'theirs is safe; my own attack still hurts mine');
 });
 
+check('Scouting: 1 of the top 5, once, when it goes on the Bench', { ability: 'When you put this yokai on your Bench, you may look at the top 5 cards of your deck and put 1 of them into your hand. Shuffle the other cards back into your deck.' }, (t) => {
+  t.me.hand = ['test'];
+  t.me.deck = ['fire', 'item', 'item', 'item', 'water', 'item'];
+  t.act({ t: 'playYokai', hand: 0 });
+  const { cards } = t.b.state.choose;
+  t.eq([cards.length, cards.includes('fire')], [5, false], 'the top 5');
+  t.pick(cards.indexOf('water'));
+  t.eq([t.me.hand, t.me.deck.length, t.b.state.phase], [['water'], 5, 'play'], 'state');
+});
+check('Shell: only while behind on points', { ability: 'If you have fewer points than your opponent, this yokai takes -20 damage from attacks.' }, (t) => {
+  const armor = (mine, theirs) => {
+    Object.assign(t.me, { points: mine });
+    Object.assign(t.opp, { points: theirs });
+    return t.b.armor(t.A, t.D);
+  };
+  t.eq([armor(0, 1), armor(1, 1), armor(2, 1), armor(0, 0)], [20, 0, 0, 0], 'behind, level, ahead, at the start');
+});
+check('Executioner: more damage at 50 HP or less left', { attack: "If your opponent's Active yokai's remaining HP is 50 or less, this attack does 20 more damage." }, (t) => {
+  const hit = (left) => {
+    const u = t.again();
+    u.b.rules.cards.other.hp = 200;
+    u.D.damage = 200 - left;
+    u.attack();
+    return u.D.damage - (200 - left);
+  };
+  const [full, more] = [hit(60), hit(50)];
+  t.eq(more - full, 20, '60 and 50 left');
+});
+check('Preparation: +40 next turn, and the NPC does it once', { attack: "During your next turn, this yokai's attacks do +40 damage." }, (t) => {
+  t.attack();
+  t.eq(t.b.attackPower(t.A, { id: 'x' }), 0, "the opponent's turn");
+  t.end();
+  t.eq(t.b.attackPower(t.A, { id: 'x' }), 40, 'my next turn');
+  t.end();
+  t.end();
+  t.eq(t.b.attackPower(t.A, { id: 'x' }), 0, 'the turn after');
+  const u = t.again();
+  const { attacks } = u.b.rules.cards.test;
+  attacks[0].damage = 0;
+  attacks.push({ id: 'Poke', name: 'Poke', cost: ['Fire'], damage: 10, text: '', effects: [] });
+  u.b.rules.cards.other.hp = 200;
+  u.me.ki = null;
+  u.eq(u.npcAction(), { t: 'attack', index: 0 }, 'ready first');
+  u.attack();
+  u.end();
+  Object.assign(u.me, { ki: null, hand: [] });
+  u.eq(u.npcAction(), { t: 'attack', index: 1 }, 'then the attack');
+});
+check("Guardian: from the Bench, for the Active, and two don't add up", { ability: "On the Bench, your Active yokai takes -10 damage from attacks. This effect doesn't stack." }, (t) => {
+  t.eq(t.b.armor(t.A, t.D), 0, 'in the Active spot');
+  t.swap();
+  t.eq([t.b.armor(t.me.active, t.D), t.b.armor(t.A, t.D)], [10, 0], 'on the Bench');
+  t.me.bench[1].card = 'test';
+  t.eq(t.b.armor(t.me.active, t.D), 10, 'two of them');
+});
+
+// ------------------------------------------------------------------ temporary ki
+
+/** Gives a yokai temporary ki, as the rules do. */
+const temps = (ip, ...ki) => Object.assign(ip, { ki: [...ip.ki, ...ki], tempKi: ki.length });
+const SPARK = "Once during your turn, you may attach a temporary Fire ki to this yokai. It's gone at the end of the turn.";
+
+check('temporary ki: pays for an attack, and is gone after it', { ability: SPARK }, (t) => {
+  t.A.ki = [];
+  t.use();
+  t.eq([t.A.ki, t.A.tempKi], [['Fire'], 1], 'on it');
+  t.attack();
+  t.eq([t.A.ki, t.A.tempKi, t.me.kiPile], [[], undefined, []], 'after the attack');
+});
+check('temporary ki: gone when not used, and other ki stays', { ability: SPARK }, (t) => {
+  t.A.ki = ['Fire', 'Water'];
+  t.use();
+  t.me.ki = 'Wood';
+  t.act({ t: 'attachKi', target: t.A.uid });
+  t.eq([t.A.ki, t.A.tempKi], [['Fire', 'Water', 'Wood', 'Fire'], 1], 'the ki from the Ki Well goes before it');
+  t.end();
+  t.eq([t.A.ki, t.A.tempKi, t.me.kiPile], [['Fire', 'Water', 'Wood'], undefined, []], 'the end of the turn');
+});
+check('temporary ki: an Item for the Active yokai, not a ki from the Ki Well', { item: "Attach 2 temporary Water ki to your Active yokai. They're gone at the end of the turn." }, (t) => {
+  t.A.ki = [];
+  t.play();
+  t.eq([t.A.ki, t.A.tempKi, t.me.bench[0].ki], [['Water', 'Water'], 2, []], 'ki');
+});
+check('temporary ki: a retreat takes it first, and it is not in the discard pile', { ability: 'Once during your turn, you may draw a card.' }, (t) => {
+  t.A.ki = ['Fire', 'Water'];
+  temps(t.A, 'Wood');
+  t.b.rules.cards.test.retreat = 2;
+  t.act({ t: 'retreat', to: t.me.bench[0].uid });
+  t.eq([t.A.ki, t.A.tempKi, t.me.kiPile], [['Fire'], undefined, ['Water']], 'a cost of 2');
+});
+check('temporary ki: an attack that discards ki takes it first', { attack: 'Discard a Fire ki from this yokai.' }, (t) => {
+  t.A.ki = ['Fire', 'Fire', 'Fire'];
+  temps(t.A, 'Fire');
+  t.attack();
+  t.eq([t.A.ki.length, t.me.kiPile], [3, []], 'only the temporary one');
+});
+check('temporary ki: an attack that discards all ki', { attack: 'Discard all ki from this yokai.' }, (t) => {
+  t.A.ki = ['Fire', 'Fire', 'Fire'];
+  temps(t.A, 'Fire');
+  t.attack();
+  t.eq([t.A.ki, t.A.tempKi, t.me.kiPile], [[], undefined, ['Fire', 'Fire', 'Fire']], 'ki');
+});
+check('temporary ki: still temporary on the yokai it moves to', { ability: [{ k: 'gatherKi', on: { side: 'mine', spot: 'bench' }, to: 'self' }] }, (t) => {
+  const B = t.me.bench[0];
+  t.A.ki = ['Water'];
+  B.ki = ['Wood'];
+  temps(B, 'Fire');
+  t.use();
+  t.eq([t.A.ki, t.A.tempKi, B.ki, B.tempKi], [['Water', 'Wood', 'Fire'], 1, [], undefined], 'moved');
+  t.end();
+  t.eq(t.A.ki, ['Water', 'Wood'], 'the end of the turn');
+});
+check('temporary ki: the NPC takes it only for an attack this turn', { ability: SPARK }, (t) => {
+  const { attacks } = t.b.rules.cards.test;
+  attacks[0].cost = ['Fire', 'Fire'];
+  attacks[0].damage = 40;
+  t.me.ki = null;
+  t.A.ki = ['Fire'];
+  t.eq(t.npcAction().t, 'useAbility', 'one short');
+  t.A.ki = [];
+  t.eq(t.npcAction().t, 'endTurn', 'two short');
+  t.A.ki = ['Fire', 'Fire'];
+  t.eq(t.npcAction().t, 'attack', 'none short');
+  t.A.ki = ['Fire'];
+  t.A.conditions = ['asleep'];
+  t.eq(t.npcAction().t === 'useAbility', false, 'asleep');
+});
+
+// ------------------------------------------------------------------ what a Clear card does to the ability under it
+
+const MEND = { id: 'Mend', name: 'Mend', text: '', effects: [{ k: 'healEach', n: 20 }] };
+const DRAW = { id: 'Draw', name: 'Draw', text: '', effects: [{ k: 'draw', n: 1 }] };
+const WARD = { id: 'Ward', name: 'Ward', text: '', passive: true, effects: [{ k: 'armor', n: 10 }] };
+const DRAWS = 'Once during your turn, you may draw a card.';
+const namesOn = (t, ip = t.A) => t.b.abilitiesOf(ip).map((a) => a.ability.name);
+/** Gives a Clear card in play this ability and change. */
+const clearIs = (t, id, ability, abilityChange) => Object.assign(t.b.rules.cards[id], { ability, abilityChange });
+
+check('abilityChange: adds, replaces, unchanged, removes, and what it is when left out', { ability: DRAWS }, (t) => {
+  t.A.clears = ['clear1'];
+  const with1 = (ability, change) => (clearIs(t, 'clear1', ability, change), namesOn(t));
+  t.eq(with1(MEND, 'adds'), ['Mend', 'Test Ability'], 'adds: the newest first');
+  t.eq(with1(MEND, 'replaces'), ['Mend'], 'replaces');
+  t.eq(with1(MEND, undefined), ['Mend'], 'left out, with an ability');
+  t.eq(with1(undefined, 'unchanged'), ['Test Ability'], 'unchanged');
+  t.eq(with1(undefined, undefined), ['Test Ability'], 'left out, with none');
+  t.eq(with1(undefined, 'removes'), [], 'removes');
+  t.eq([t.b.abilityOf(t.A) ?? null, t.b.matches(t.A, { ability: true }), 'problem' in t.b.abilityCheck(t.A)], [null, false, true], 'nothing left to use');
+});
+check('abilityChange: a Clear II goes by what the Clear I left', { ability: DRAWS }, (t) => {
+  t.A.clears = ['clear1', 'clear2'];
+  const both = (one, two) => (clearIs(t, 'clear1', ...one), clearIs(t, 'clear2', ...two), namesOn(t));
+  t.eq(both([MEND, 'adds'], [WARD, 'adds']), ['Ward', 'Mend', 'Test Ability'], 'adds twice');
+  t.eq(both([MEND, 'adds'], [WARD, 'replaces']), ['Ward'], 'replaces both');
+  t.eq(both([undefined, 'removes'], [WARD, 'adds']), ['Ward'], 'adds to nothing');
+  t.eq(both([MEND, 'adds'], [undefined, 'removes']), [], 'removes both');
+  t.eq(both([MEND, 'replaces'], [undefined, 'unchanged']), ['Mend'], 'unchanged keeps the Clear I ability');
+});
+check('abilityChange adds: each ability once a turn, and again next turn', { ability: DRAWS }, (t) => {
+  t.A.clears = ['clear1'];
+  clearIs(t, 'clear1', MEND, 'adds');
+  t.A.damage = 30;
+  const can = () => ['clear1', 'test'].map((card) => !('problem' in t.b.abilityCheck(t.A, card)));
+  t.eq(can(), [true, true], 'both ready');
+  t.act({ t: 'useAbility', target: t.A.uid, card: 'test' });
+  t.eq([t.me.hand.length, t.A.damage, can()], [1, 30, [true, false]], 'its own, by its card');
+  t.fails(() => t.act({ t: 'useAbility', target: t.A.uid, card: 'test' }), 'the same one twice');
+  t.fails(() => t.act({ t: 'useAbility', target: t.A.uid, card: 'clear2' }), 'one it does not have');
+  t.act({ t: 'useAbility', target: t.A.uid });
+  t.eq([t.me.hand.length, t.A.damage, can()], [1, 10, [false, false]], "the Clear card's: the newest, if none is named");
+  t.end();
+  t.end();
+  t.eq(can(), [true, true], 'next turn');
+});
+check('abilityChange adds: used before the Clear card went on', { ability: DRAWS }, (t) => {
+  t.A.damage = 30;
+  t.act({ t: 'useAbility', target: t.A.uid });
+  t.A.clears = ['clear1'];
+  const used = () => t.b.abilitiesOf(t.A).map((a) => 'problem' in t.b.abilityCheck(t.A, a.card));
+  clearIs(t, 'clear1', MEND, 'adds');
+  t.eq(used(), [false, true], 'the added one is still to use');
+  clearIs(t, 'clear1', MEND, 'replaces');
+  t.eq(used(), [true], 'a replaced one gives no second go');
+});
+check('abilityChange adds: always-on ones add up, and are switched off together', { attack: null }, (t) => {
+  t.b.rules.cards.other.ability = WARD;
+  t.D.clears = ['clear1'];
+  clearIs(t, 'clear1', { ...WARD, id: 'Shell', name: 'Shell', effects: [{ k: 'armor', n: 10 }] }, 'adds');
+  t.eq([t.b.matches(t.D, { otherAbility: 'Ward' }), t.b.matches(t.D, { otherAbility: 'Nothing' })], [true, true], 'has one other than Ward');
+  t.D.lasting = [{ from: 0, until: null, effects: [{ k: 'noAbility' }], card: 'test' }];
+  t.eq(namesOn(t, t.D), [], 'both off');
+  delete t.D.lasting;
+  t.attack();
+  t.eq(t.D.damage, 10, '30, less 10 twice');
+});
+check('abilityChange adds: the NPC uses both', { ability: DRAWS }, (t) => {
+  t.A.clears = ['clear1'];
+  clearIs(t, 'clear1', MEND, 'adds');
+  t.A.damage = 30;
+  t.me.ki = null;
+  const used = [];
+  for (let i = 0; i < 2; i++) {
+    const a = t.npcAction();
+    if (a.t !== 'useAbility') throw new Error(`it did ${a.t}`);
+    used.push(a.card);
+    t.act(a);
+  }
+  t.eq(used.sort(), ['clear1', 'test'], 'one after the other');
+});
+check('abilityChange: read from the card, with its words on it', { clear: null, more: { ability: { name: 'Second Draw', text: DRAWS }, abilityChange: 'adds' } }, (t) => {
+  t.act({ t: 'playClear', hand: 0, target: t.A.uid });
+  const d = t.b.def('test');
+  t.eq([d.abilityChange, d.ability.text], ['adds', `${DRAWS} This yokai also keeps the ability it had.`], 'adds');
+  t.eq(namesOn(t), ['Second Draw'], 'on a yokai with none');
+});
+check('abilityChange removes: read from the card, with its words on it', { clear: null, more: { abilityChange: 'removes' } }, (t) => {
+  t.b.rules.cards.fire.ability = DRAW;
+  t.eq(namesOn(t), ['Draw'], 'before');
+  t.act({ t: 'playClear', hand: 0, target: t.A.uid });
+  t.eq([namesOn(t), t.b.def('test').attacks[0].text], [[], 'This yokai loses the ability it had.'], 'after');
+});
+
 // ------------------------------------------------------------------ running them
 
 /** Puts a battle on the table: turn 5, player 0 to move, both sides with 3 yokai. */
@@ -3703,6 +4017,7 @@ function table(engine, card, problems) {
     act: (a) => b.act(a),
     pick: (...picks) => b.act({ t: 'choose', player: s.choose.player, picks }),
     npc: () => b.act(npcStep(b)),
+    npcAction: () => npcStep(b),
     attack: (target, index = 0) => b.act({ t: 'attack', index, target }),
     play: (target, cards) => b.act({ t: 'playTrainer', hand: me.hand.indexOf('test'), target, cards }),
     use: (pick) => b.act({ t: 'useAbility', target: A.uid, pick }),
