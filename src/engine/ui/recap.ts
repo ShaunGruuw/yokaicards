@@ -2,7 +2,7 @@ import { getCard, getPack } from '../data/catalog';
 import { DUPLICATE_CURRENCY, DUPLICATES_PAY_POINTS, EXCHANGE, formatAmount } from '../data/economy';
 import { RARITIES } from '../data/rarities';
 import type { CardDef, PackResult } from '../data/types';
-import { getCardThumb } from '../cards/faceRenderer';
+import { getCardThumbOrBackup } from '../cards/faceRenderer';
 import { haptic, sfx } from '../audio/sfx';
 import { markBadge } from './markButton';
 import { currencyIcon, pointsIcon, pointsText } from './wallet';
@@ -77,7 +77,7 @@ export function showRecap(container: HTMLElement, results: PackResult[], newCard
       );
       const img = document.createElement('img');
       img.alt = '';
-      void getCardThumb(card).then((url) => (img.src = url));
+      void getCardThumbOrBackup(card).then((url) => (img.src = url)).catch(() => {});
       tile.append(img);
       if (p.isNew) {
         const tag = document.createElement('span');
@@ -140,7 +140,7 @@ function newCardStack(footer: HTMLElement, cards: CardDef[], onGo: () => void): 
     img.alt = '';
     img.style.setProperty('--i', String(i));
     img.style.zIndex = String(shown.length - i);
-    void getCardThumb(card).then((url) => (img.src = url)).catch(() => {});
+    void getCardThumbOrBackup(card).then((url) => (img.src = url)).catch(() => {});
     stack.append(img);
   });
   const count = document.createElement('span');

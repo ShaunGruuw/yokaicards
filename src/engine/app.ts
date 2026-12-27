@@ -4,7 +4,7 @@ import { Stage } from './scene/stage';
 import { createSparkles } from './scene/sparkles';
 import { PackAssets } from './pack/packMesh';
 import { createBackTexture, updateFoil } from './cards/cardMesh';
-import { assetUrl, ensureFonts, getCardBack, loadImage } from './cards/faceRenderer';
+import { assetUrl, ensureFonts, getCardBack, loadImageOrNull } from './cards/faceRenderer';
 import { getCard, PACKS, setAdminCatalogVisible } from './data/catalog';
 import { GUEST_KEY, LocalCollectionStore } from './services/CollectionStore';
 import { LocalBackend } from './services/LocalBackend';
@@ -74,13 +74,13 @@ export async function startApp(root: HTMLElement, opts: { reset: boolean }) {
   });
 
   await ensureFonts();
-  // Build every pack design's wrapper up front (a few small images each).
+  // Build every pack design's wrapper up front (a few small images each). One that doesn't load is left off its cover.
   const packAssets = new Map<string, PackAssets>();
   await Promise.all(
     PACKS.map(async (def) => {
       const coverArt = def.art.picture
-        ? [null, await loadImage(assetUrl(def.art.picture)), null]
-        : await Promise.all(def.art.cover.map((id) => loadImage(assetUrl(getCard(id).art))));
+        ? [null, await loadImageOrNull(assetUrl(def.art.picture)), null]
+        : await Promise.all(def.art.cover.map((id) => loadImageOrNull(assetUrl(getCard(id).art))));
       packAssets.set(def.id, new PackAssets(def, coverArt, stage.maxAnisotropy));
     }),
   );

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { PackObject, PACK_D, PACK_H, PACK_W, TEAR_Y } from '../pack/packMesh';
 import { CARD_H, createCardObject, type CardObject } from '../cards/cardMesh';
-import { faceIsGlass, getCardFace } from '../cards/faceRenderer';
+import { faceIsGlass, getCardFace, getCardFaceOrBackup } from '../cards/faceRenderer';
 import { getCard, PACKS } from '../data/catalog';
 import { isCurrencyCode, PAY_ORDER, TIMER_ITEM } from '../data/economy';
 import { foilOf, RARITIES, bigPullLevel, RARITY_LADDER, sideColor } from '../data/rarities';
@@ -300,7 +300,11 @@ export class OpeningScreen implements Screen {
     opening.catch((e: unknown) => {
       if (gen === this.generation) this.fail(e);
     });
-    const firstReady = this.prepareRun(0).catch(() => false as const);
+    const firstReady = this.prepareRun(0).catch((e: unknown) => {
+      // Not when the opening itself failed: fail() has taken over.
+      void this.results?.then(() => this.showWithoutReveal(e, gen), () => {});
+      return false as const;
+    });
 
     const tl = gsap.timeline();
     this.activeTl = tl;
@@ -323,7 +327,7 @@ export class OpeningScreen implements Screen {
       tl.add(pack.tearOff(0.55 * M), at);
     });
     tl.then(async () => {
-      if ((await firstReady) === false) return; // failed: fail() has taken over
+      if ((await firstReady) === false) return; // failed: the recap or fail() has taken over
       if (gen === this.generation && this.state === 'AutoRip') this.exitWrapper();
     });
   }
@@ -341,6 +345,15 @@ export class OpeningScreen implements Screen {
     this.hud?.showError(message, () => navigate('/'));
   }
 
+  /** The packs are open and paid for, but their cards can't be laid out: go straight to the recap, or say what's wrong. */
+  private showWithoutReveal(e: unknown, gen: number) {
+    if (gen !== this.generation || this.state === 'Done') return;
+    console.error('Showing the recap without the reveal', e);
+    this.finish().catch((err: unknown) => {
+      if (gen === this.generation) this.fail(err);
+    });
+  }
+
   /**
    * Builds a run's card stack. The first pack's stack goes inside its wrapper, ready for the
    * wrapper to drop; later stacks are created already out of the pack, just below the screen.
@@ -350,7 +363,7 @@ export class OpeningScreen implements Screen {
     const results = await this.results!;
     const result = results[index];
     const defs = result.cards.map((p) => getCard(p.cardId));
-    const faces = await Promise.all(defs.map((d) => getCardFace(d)));
+    const faces = await Promise.all(defs.map((d) => getCardFaceOrBackup(d)));
     if (gen !== this.generation) return;
     const run = this.runs[index];
     if (!run || run.stack) return;
@@ -388,7 +401,7 @@ export class OpeningScreen implements Screen {
     void this.results
       ?.then((results) => {
         const r = results[index];
-        if (r) for (const p of r.cards) void getCardFace(getCard(p.cardId));
+        if (r) for (const p of r.cards) getCardFace(getCard(p.cardId)).catch(() => {}); // prepareRun tries again
       })
       .catch(() => {});
   }
@@ -644,7 +657,12 @@ export class OpeningScreen implements Screen {
       return;
     }
 
-    await this.prepareRun(this.current);
+    try {
+      await this.prepareRun(this.current);
+    } catch (e) {
+      this.showWithoutReveal(e, gen);
+      return;
+    }
     const run = this.run;
     if (gen !== this.generation || !run?.stack) return;
     const stack = run.stack;

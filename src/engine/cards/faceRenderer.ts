@@ -23,7 +23,10 @@ export function ensureFonts(): Promise<void> {
     document.fonts.load(`64px ${FONT_TITLE}`, `AaZzōū${game.cardBack.glyph}`),
     document.fonts.load(`500 38px ${FONT_BODY}`, 'Aaōū'),
     document.fonts.load(`700 38px ${FONT_BODY}`, 'Aaōū'),
-  ]).then(() => undefined);
+  ]).then(
+    () => undefined,
+    () => void (fontsReady = null), // Draw with the device's own font this time, and try again next time.
+  );
   return fontsReady;
 }
 
@@ -43,8 +46,22 @@ export function loadImage(url: string, cache = true): Promise<HTMLImageElement> 
     img.onerror = () => reject(new Error(`Failed to load ${url}`));
     img.src = url;
   });
-  if (cache) imageCache.set(url, p);
+  if (cache) {
+    imageCache.set(url, p);
+    p.catch(() => imageCache.delete(url));
+  }
   return p;
+}
+
+/** How long the game's start may wait for one picture. Long, because a slow connection should still get its pack covers. */
+const START_WAIT_MS = 20_000;
+
+/** An image the game can start without: tried twice, then null, also when it takes too long. */
+export function loadImageOrNull(url: string): Promise<HTMLImageElement | null> {
+  return within(START_WAIT_MS, loadImage(url).catch(() => loadImage(url))).catch((e) => {
+    console.warn(`Starting without ${url}`, e);
+    return null;
+  });
 }
 
 /** A picture to draw: a loaded one, or a tinted copy. */
@@ -162,6 +179,45 @@ export function getCardFace(card: CardDef): Promise<HTMLCanvasElement> {
   return p;
 }
 
+/** How long an opened card may take to load before its backup face is shown. */
+const FACE_WAIT_MS = 10_000;
+/** Cards that didn't load last time: they get a short wait, so the results don't make the player wait all over again. */
+const slowCards = new Set<string>();
+
+async function inTime<T>(card: CardDef, p: Promise<T>): Promise<T> {
+  try {
+    const done = await within(slowCards.has(card.id) ? 1000 : FACE_WAIT_MS, p);
+    slowCards.delete(card.id);
+    return done;
+  } catch (e) {
+    slowCards.add(card.id);
+    throw e;
+  }
+}
+
+/**
+ * A card's face, whatever happens: for cards the player has just been given, which must show even when a picture doesn't load
+ * (tried twice) or takes too long. The backup face has the card's name and text, with the game's backup picture or none.
+ */
+export async function getCardFaceOrBackup(card: CardDef): Promise<HTMLCanvasElement> {
+  try {
+    return await inTime(card, getCardFace(card).catch(() => getCardFace(card)));
+  } catch (e) {
+    console.warn(`Showing ${card.id} without its picture`, e);
+    const path = game.artFromCode?.backup(card);
+    const art: Art = (path && (await within(2000, loadImage(assetUrl(path))).catch(() => null))) || document.createElement('canvas');
+    // Not kept, so the real face is tried again next time. The crop is for the real picture.
+    return drawCardFace({ ...card, artFit: { zoom: 0.5, x: 0.5, y: 0.4 } }, art, [null, null], game.card.stats?.(card) ?? null);
+  }
+}
+
+function within<T>(ms: number, p: Promise<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`Not loaded after ${ms / 1000} s`)), ms);
+    p.then(resolve, reject).finally(() => clearTimeout(timer));
+  });
+}
+
 const SMALL_W = 320;
 const smallCache = new Map<string, Promise<HTMLCanvasElement>>();
 
@@ -218,6 +274,11 @@ export function getCardThumb(card: CardDef): Promise<string> {
     thumbCache.set(card.id, p);
   }
   return p;
+}
+
+/** Like getCardThumb, but never fails to load (getCardFaceOrBackup). */
+export function getCardThumbOrBackup(card: CardDef): Promise<string> {
+  return inTime(card, getCardThumb(card)).catch(async () => canvasToUrl(scaleCanvas(await getCardFaceOrBackup(card), THUMB_W)));
 }
 
 const silhouetteCache = new Map<string, Promise<string>>();
@@ -1082,7 +1143,7 @@ async function drawCardBack(back: CardBackStyle): Promise<HTMLCanvasElement> {
   ctx.strokeStyle = back.ring;
   ctx.stroke();
   // The game's picture on the disc, or its symbol (also if the picture won't load).
-  const img = back.image ? await loadImage(assetUrl(back.image)).catch(() => null) : null;
+  const img = back.image ? await loadImageOrNull(assetUrl(back.image)) : null;
   if (img) {
     const scale = 400 / Math.max(img.naturalWidth, img.naturalHeight);
     const w = img.naturalWidth * scale;
