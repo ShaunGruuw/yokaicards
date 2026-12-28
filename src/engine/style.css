@@ -3319,7 +3319,8 @@ body[data-screen='deck'] .bottom-nav {
 .screen.deck-builder {
   display: grid;
   grid-template-areas: 'top' 'panel' 'deck' 'bar' 'tray';
-  grid-template-rows: auto auto minmax(0, 1fr) auto minmax(132px, 21%);
+  /* The deck's cards shrink to fit; the collection gets the rest. */
+  grid-template-rows: auto auto minmax(96px, 30%) auto minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   overflow: hidden;
@@ -3360,17 +3361,96 @@ body[data-screen='deck'] .bottom-nav {
   border-color: rgba(90, 200, 130, 0.9);
 }
 
-/* Under the deck's name: its choices (e.g. its ki) and its cover cards. */
+/* Beside or under the deck's name: the Edit button (its ki) and how many cards it has. */
 .deck-panel {
   grid-area: panel;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  gap: 4px 10px;
+  justify-content: space-between;
+  gap: 8px;
   min-width: 0;
 }
-.deck-panel:empty {
+.deck-edit-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.deck-edit-open img {
+  width: 24px;
+  height: 24px;
+}
+.deck-edit-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.deck-edit-label svg {
+  width: 16px;
+  height: 16px;
+}
+.deck-edit-dot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+.deck-edit-open.need {
+  border-color: var(--vermilion);
+  animation: deck-need 1.2s ease-in-out infinite alternate;
+}
+
+/* The Edit window's sections. */
+.deck-edit-modal .deck-choice {
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.deck-edit-modal .deck-choice-lbl {
+  flex: 0 0 100%;
+  font-size: 14px;
+  color: var(--text);
+}
+.deck-edit-modal .deck-choice .modal-note {
+  flex: 0 0 100%;
+  margin: 0;
+}
+.deck-edit-modal .deck-swatch {
+  width: 32px;
+  height: 32px;
+}
+.deck-edit-modal .deck-chip img {
+  width: 34px;
+  height: 34px;
+}
+.deck-cover-picks {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+}
+
+/* Phones: the filters as buttons in a sheet. */
+.tray-filters {
   display: none;
+}
+.deck-filter-modal h3 {
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+.deck-filter-modal h3:first-child {
+  margin-top: 0;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filter-chips .deck-chip {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.filter-clear {
+  margin-top: 16px;
 }
 .deck-choice {
   display: flex;
@@ -3442,32 +3522,29 @@ body[data-screen='deck'] .bottom-nav {
 .deck-chip.on img {
   opacity: 1;
 }
-.deck-cover-slots {
-  grid-column: 2;
-  grid-row: 1 / span 9;
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-}
 .deck-cover-slot {
-  width: 40px;
+  position: relative;
   aspect-ratio: 63 / 88;
   padding: 0;
-  font: 700 18px var(--font-title);
-  color: var(--text-muted);
   cursor: pointer;
-  border: 2px dashed var(--border-soft);
-  border-radius: 8px;
+  border: 2px solid var(--border-soft);
+  border-radius: 6px;
   background: var(--input-bg);
   overflow: hidden;
 }
-.deck-cover-slot.big {
-  width: 50px;
-}
-.deck-cover-slot.picking {
+.deck-cover-slot.on {
   border-color: var(--gold-light);
-  color: var(--gold-light);
-  box-shadow: 0 0 12px var(--gold-light);
+  box-shadow: 0 0 0 2px var(--gold-light);
+}
+.deck-cover-slot span {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  min-width: 20px;
+  font: 800 13px/20px var(--font-body);
+  color: #fff;
+  border-radius: 10px;
+  background: rgba(16, 10, 32, 0.9);
 }
 .deck-cover-slot img {
   display: block;
@@ -3578,10 +3655,18 @@ body[data-screen='deck'] .bottom-nav {
   color: var(--text-muted);
 }
 
-/* Phones: the search box needs the room, and the empty deck says the same. */
-@media (max-width: 520px) {
+/* Phones, sideways too: the search box and one button for the filters. */
+@media (max-width: 600px), (max-height: 600px) {
+  .deck-builder .tray-bar {
+    flex-wrap: nowrap;
+  }
+  .deck-builder .tray-bar select,
   .deck-builder .tray-hint {
     display: none;
+  }
+  .tray-filters {
+    display: block;
+    white-space: nowrap;
   }
 }
 
@@ -3621,12 +3706,13 @@ body[data-screen='deck'] .bottom-nav {
   padding-left: 20px;
 }
 
-/* Wide screens: collection on the left, deck on the right. */
+/* Wide screens: collection on the left, a smaller deck on the right. */
 @media (min-width: 820px) and (min-aspect-ratio: 5/4) {
   .screen.deck-builder {
-    grid-template-areas: 'top top' 'bar panel' 'tray deck';
+    grid-template-areas: 'top panel' 'bar deck' 'tray deck';
     grid-template-rows: auto auto minmax(0, 1fr);
-    grid-template-columns: minmax(260px, 36%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 12px;
   }
 
   .deck-toast {
@@ -3665,6 +3751,25 @@ body[data-screen='deck'] .bottom-nav {
 
 .card-preview.show canvas {
   transform: none;
+}
+
+/* From a zone of small cards (the deck builder): as large as fits. Opened with the magnifier, it stays until tapped. */
+.card-preview.big {
+  padding-bottom: 0;
+  background: rgba(10, 5, 25, 0.62);
+}
+.card-preview .btn {
+  display: none;
+}
+.card-preview.pinned.show {
+  pointer-events: auto;
+  cursor: zoom-out;
+}
+.card-preview.pinned .btn {
+  position: absolute;
+  top: calc(var(--safe-top) + 10px);
+  right: 10px;
+  display: block;
 }
 
 /* ---------- First-time player steps (GameDef.onboarding): parts held back until unlocked ---------- */

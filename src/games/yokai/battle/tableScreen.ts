@@ -1184,6 +1184,8 @@ export class BattleTableScreen implements Screen {
       if (this.myDecision && !this.busy) void this.perform({ t: 'useRealm' }, ME);
     });
     el.addEventListener('pointerdown', (e) => this.kiPointerDown(e));
+    // Holding a finger on a picture (the ki) must not open the phone's "Save image" menu.
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
     requestAnimationFrame(() => this.placeMats());
   }
 
@@ -1222,6 +1224,12 @@ export class BattleTableScreen implements Screen {
     el.style.setProperty('--b', `${Math.floor(b)}px`);
     el.style.setProperty('--ph', `${Math.floor(ph)}px`);
     el.style.setProperty('--gap', `${Math.floor(gap)}px`);
+    // On a phone the ki pool sits in the space between the Active and the deck: its size, and how
+    // far its middle is from the mat's.
+    const inner = (a * R) / 2;
+    const outer = (3 * b * R + 2 * gap) / 2 + gap * 1.5;
+    el.style.setProperty('--pool', `${Math.floor(Math.max(40, Math.min(60, outer - inner - 16)))}px`);
+    el.style.setProperty('--pool-x', `${Math.round((inner + outer) / 2)}px`);
     el.classList.toggle('wide', wide);
   }
 
@@ -2931,6 +2939,7 @@ export class BattleTableScreen implements Screen {
     const y0 = e.clientY;
     let moved = false;
     const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== e.pointerId) return;
       if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) moved = true;
       ghost.style.transform = `translate(${ev.clientX}px, ${ev.clientY}px)`;
       this.el?.querySelectorAll('.bt3-slot.can').forEach((s) => s.classList.remove('can'));
@@ -2939,10 +2948,14 @@ export class BattleTableScreen implements Screen {
       if (slot && over && !b.kiProblem(over)) slot.classList.add('can');
     };
     const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== e.pointerId) return;
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
       ghost.remove();
       this.clearHighlights();
+      // The phone took the touch over (its back swipe, a call): the ki goes back.
+      if (ev.type === 'pointercancel') return;
       if (!moved) {
         // A tap: pick the yokai next.
         this.mode = this.mode.k === 'ki' ? { k: 'idle' } : { k: 'ki' };
@@ -2957,6 +2970,7 @@ export class BattleTableScreen implements Screen {
     move(e);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   }
 
   // ------------------------------------------------------------------ a card, big: on your Active its rows are the buttons

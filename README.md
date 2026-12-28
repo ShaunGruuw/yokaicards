@@ -6,7 +6,7 @@
 
 **Next PlayFab pass — player statistics.** Record more of what players do, for a statistics page and achievements. PlayFab side only; nothing is built yet. Plan: [Player statistics (planned)](#player-statistics-planned).
 
-**Needs a PlayFab deploy (once merged to `main`):** collection goals, emblem stats (element wins, streaks), spaced level packs, the once-only cosmetics and the Level-up Pack (23 December 2026). Until then signed-in players get the old level rewards, their group goals fail quietly (`celebrate.ts` tries again next session), and element wins and streaks aren't counted for them.
+**Live on PlayFab since 27 December 2026:** collection goals, emblem stats (element wins, streaks), spaced level packs, the once-only cosmetics and the Level-up Pack.
 
 **Next PlayFab pass — everything else.** The server was brought up to date on 17 December 2026. Next: install the Google add-on and play through signed in on localhost, then daily missions and Kitsune's Trick for signed-in players. The full list, in order: `docs/yokai/playfab-todo.md`.
 
@@ -669,7 +669,7 @@ Settled so far:
 - Build and run: `npm run dev`, `npm run build` → `dist/yokai/`.
 - Code: `src/engine/` and `src/games/yokai/`. Art: `public/yokai/`. Settings: `.env` (PlayFab title ID, Google client ID).
 
-How the game plugs in (`src/engine/data/game.ts`, the `GameDef` that `src/games/yokai/index.ts` exports): its hand-edited battle cards and packs; rarities (Common … Mythic, Unique); economy (Koban (paid), Zeni (shop), Toki Lanterns; Jomon Shells as points and for duplicates); card face hooks (element colours and icon, "Fire · Yokai", waves, battle stats); card back 妖, the Element filter and the shrine theme; PlayFab title `139BC9`; and `storagePrefix` `yokai-cards` for saves (never change it, or players' local saves are lost).
+How the game plugs in (`src/engine/data/game.ts`, the `GameDef` that `src/games/yokai/index.ts` exports): its hand-edited battle cards and packs; rarities (Common … Mythic, Unique); economy (Koban (paid), Zeni (shop), Toki Lanterns; Jomon Shells as points and for duplicates); card face hooks (element colours and icon, "Fire · Yokai", waves, battle stats); card back 妖; card filters in the gallery and the deck builder (Element, Type, Stage, Attack cost); the shrine theme; PlayFab title `139BC9`; and `storagePrefix` `yokai-cards` for saves (never change it, or players' local saves are lost).
 
 Still to do: **card groups with completion rewards** (Yokai's set-progress milestones are the same idea; the cards already carry `group`).
 

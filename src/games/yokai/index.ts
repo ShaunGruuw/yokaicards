@@ -88,6 +88,14 @@ const yokai = (card: CardDef) => card as YokaiCard;
 /** Its element, then a dual card's second; none on Items and the like. */
 const elementsOf = (c: YokaiCard) => [c.element, c.element2].filter((e) => !!e) as string[];
 
+/** The elements its attacks need, or "Any" when none of them needs one (it fits a deck of any ki). None without an attack. */
+function costsOf(c: YokaiCard): string[] {
+  const attacks = c.attacks ?? (c.attack ? [c.attack] : []);
+  if (!attacks.length) return [];
+  const needs = [...new Set(attacks.flatMap((a) => a.cost))].filter((k) => k !== 'Any');
+  return needs.length ? needs : ['Any'];
+}
+
 /** The name of its tier, by its points: Great (2), Ancient (3), or none. */
 const tier = (c: YokaiCard) => {
   const points = c.points ?? (c.great ? 2 : 1);
@@ -430,12 +438,43 @@ export const game: GameDef = {
     backup: (card) => getElement((card as YokaiCard).element)?.icon ?? 'assets/icons/elements/big/icon_elem_physical.png',
   },
   cardBack: { colors: ['#4b2a8a', '#140b2e'], disc: '#c8463d', ring: '#f2d48a', glyph: '妖', image: 'assets/brand/kitsune-mask.png', glyphColor: '#fff6e0', pattern: 'waves' },
-  filter: {
-    label: t('filter.label'),
-    allLabel: t('filter.all'),
-    options: ELEMENTS.filter((e) => cards.some((c) => elementsOf(c).includes(e.id))).map((e) => ({ id: e.id, name: e.name })),
-    value: (card) => elementsOf(yokai(card)),
-  },
+  filters: [
+    {
+      id: 'element',
+      label: t('filter.label'),
+      allLabel: t('filter.all'),
+      options: [...ELEMENTS.map((e) => ({ id: e.id, name: e.name })), { id: 'none', name: t('filter.noElement') }],
+      value: (card) => (elementsOf(yokai(card)).length ? elementsOf(yokai(card)) : 'none'),
+    },
+    {
+      id: 'kind',
+      label: t('filter.kind'),
+      allLabel: t('filter.allKinds'),
+      options: (['yokai', 'clear', 'item', 'supply', 'gear', 'realm'] as const).map((k) => ({ id: k, name: k === 'clear' ? t('filter.clear') : t(`kind.${k}`) })),
+      value: (card) => yokai(card).kind,
+    },
+    {
+      id: 'stage',
+      label: t('filter.stage'),
+      allLabel: t('filter.allStages'),
+      options: [
+        { id: 'base', name: t('filter.base') },
+        { id: 'clear1', name: t('kind.clear1') },
+        { id: 'clear2', name: t('kind.clear2') },
+      ],
+      value: (card) => {
+        const c = yokai(card);
+        return c.kind === 'yokai' ? 'base' : c.kind === 'clear' ? (c.clearStage === 2 ? 'clear2' : 'clear1') : null;
+      },
+    },
+    {
+      id: 'cost',
+      label: t('filter.cost'),
+      allLabel: t('filter.allCosts'),
+      options: [{ id: 'Any', name: t('filter.anyCost') }, ...ELEMENTS.map((e) => ({ id: e.id, name: t('filter.costs', { element: e.name }) }))],
+      value: (card) => costsOf(yokai(card)),
+    },
+  ],
   searchNames: (card) => fitsNames(yokai(card)),
   // Collection goals (economy.json milestones with a "group"): every card of an element, or of a kind. The server is given
   // each goal's cards by groupCards in scripts/playfab-build.mjs, which must match this.

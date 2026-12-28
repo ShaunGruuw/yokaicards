@@ -147,7 +147,18 @@
   },
   "filter": {
     "label": "Element",
-    "all": "All elements"
+    "all": "All elements",
+    "noElement": "Any (no element)",
+    "kind": "Type",
+    "allKinds": "All types",
+    "clear": "Clear",
+    "stage": "Stage",
+    "allStages": "All stages",
+    "base": "Base",
+    "cost": "Attack cost",
+    "allCosts": "All attack costs",
+    "anyCost": "Any ki only",
+    "costs": "Needs {element} ki"
   },
   "deck": {
     "ki": "Ki",

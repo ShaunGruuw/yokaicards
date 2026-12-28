@@ -17,6 +17,7 @@ import { foilOf, RARITIES, sideColor } from '../data/rarities';
 import type { CardDef } from '../data/types';
 import type { AppContext } from '../context';
 import { haptic, sfx } from '../audio/sfx';
+import { html } from '../text';
 import { makeSleeve, type Sleeve } from './sleeve';
 
 /**
@@ -46,12 +47,12 @@ export interface TableItem {
 
 export type ZoneLayout =
   /** Rows of cards; uses the fewest columns that fit without scrolling, else scrolls vertically. */
-  | { kind: 'grid'; maxCardW?: number; minCols?: number; preview?: boolean }
+  | { kind: 'grid'; maxCardW?: number; minCols?: number; preview?: boolean; compact?: boolean }
   /**
    * A row that scrolls sideways when the zone is wider than tall; otherwise a scrolling grid whose
    * cards are at least `minCardW` px wide (default 96).
    */
-  | { kind: 'strip'; minCardW?: number; preview?: boolean }
+  | { kind: 'strip'; minCardW?: number; preview?: boolean; compact?: boolean }
   /** One card, as large as fits. */
   | { kind: 'slot'; preview?: boolean; sharp?: boolean }
   /**
@@ -61,6 +62,9 @@ export type ZoneLayout =
   | { kind: 'fan'; sharp?: boolean }
   // `preview: true` on any other zone: hovering (mouse) or holding (touch) one of its cards shows the
   // same large reading copy as a fan. Holding then reads the card instead of picking it up; drag to move it.
+  // `compact: true` (grid, strip): many small cards. They're cut off at the zone's edges, a strip always scrolls up and
+  // down, and the count and a magnifier sit in the bottom corners. The large copy shows on holding (mouse too, hovering
+  // doesn't), or stays open after a tap on the magnifier.
   // `sharp: true` (slot, fan): the cards use a larger face texture, for cards shown big (a battle).
   /** No cards: only somewhere to drop (e.g. the character). */
   | { kind: 'target' };
@@ -100,6 +104,10 @@ export interface TableHandlers {
 const ASPECT = CARD_H / CARD_W;
 /** Zones whose cards show the large reading copy on hover / hold. */
 const previewable = (z: { layout: ZoneLayout }) => z.layout.kind === 'fan' || ('preview' in z.layout && !!z.layout.preview);
+const isCompact = (z: { layout: ZoneLayout } | null | undefined) => !!z && 'compact' in z.layout && !!z.layout.compact;
+/** On a compact zone's cards, by card width (all CSS px): the magnifier's size, and the count's height (it's twice as wide). */
+const zoomSize = (w: number) => clamp(w * 0.26, 22, 34);
+const countHeight = (w: number) => clamp(w * 0.2, 15, 26);
 const GAP = 8;
 const PAD = 10;
 const DRAG_START = 8;
@@ -116,6 +124,8 @@ export const SLIDE_MS = REDUCED_MOTION ? 0 : SLIDE.end * 1000;
 const LOAD_CONCURRENCY = 3;
 /** Touch: holding a hand card this long (ms) shows its large copy. */
 const PREVIEW_HOLD = 220;
+/** The same in a compact zone, where a slow click must still count as a tap. */
+const COMPACT_HOLD = 320;
 /** Mouse: hovering a hand card this long (ms) shows its large copy. */
 const HOVER_DELAY = 110;
 
@@ -133,6 +143,8 @@ interface Ent {
   fly?: { x: number; y: number; w: number; until: number };
   badgeText: string;
   badge: THREE.Sprite | null;
+  /** The magnifier, in a compact zone. */
+  zoom: THREE.Sprite | null;
   sticker: Sticker | null;
   stickerMesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial> | null;
   dim: boolean;
@@ -177,6 +189,8 @@ interface Zone {
   scroll: number;
   vel: number;
   max: number;
+  /** Draws only inside the zone (compact). */
+  clip?: { before: (renderer: THREE.WebGLRenderer) => void; after: (renderer: THREE.WebGLRenderer) => void };
 }
 
 interface Press {
@@ -271,6 +285,33 @@ function badgeTexture(text: string): THREE.CanvasTexture {
   return tex;
 }
 
+/** The magnifier on a compact zone's cards; one material for all of them. */
+let zoomMat: THREE.SpriteMaterial | null = null;
+function zoomMaterial(): THREE.SpriteMaterial {
+  if (zoomMat) return zoomMat;
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const g = c.getContext('2d')!;
+  g.fillStyle = 'rgba(16, 10, 32, 0.85)';
+  g.strokeStyle = 'rgba(255, 215, 140, 0.95)';
+  g.lineWidth = 5;
+  g.beginPath();
+  g.arc(48, 48, 43, 0, Math.PI * 2);
+  g.fill();
+  g.stroke();
+  g.strokeStyle = '#ffffff';
+  g.lineCap = 'round';
+  g.lineWidth = 8;
+  g.beginPath();
+  g.arc(43, 43, 17, 0, Math.PI * 2);
+  g.moveTo(56, 56);
+  g.lineTo(69, 69);
+  g.stroke();
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return (zoomMat = new THREE.SpriteMaterial({ map, depthTest: false, transparent: true, toneMapped: false }));
+}
+
 const stickerTextures = new Map<string, THREE.CanvasTexture>();
 function stickerTexture(s: Sticker): THREE.CanvasTexture {
   let tex = stickerTextures.get(s.id);
@@ -304,6 +345,8 @@ export class CardTable {
   private previewEl: HTMLElement | null = null;
   private previewKey = '';
   private previewToken = 0;
+  /** The large copy was opened with the magnifier: it stays until it's tapped. */
+  private pinned = false;
 
   constructor(
     private ctx: AppContext,
@@ -321,6 +364,15 @@ export class CardTable {
 
   addZone(id: string, el: HTMLElement, layout: ZoneLayout) {
     const z: Zone = { id, el, layout, items: [], ents: new Map(), rect: el.getBoundingClientRect(), axis: null, scroll: 0, vel: 0, max: 0 };
+    if (isCompact(z)) {
+      z.clip = {
+        before: (renderer) => {
+          renderer.setScissor(z.rect.left, window.innerHeight - z.rect.bottom, z.rect.width, z.rect.height);
+          renderer.setScissorTest(true);
+        },
+        after: (renderer) => renderer.setScissorTest(false),
+      };
+    }
     this.zones.set(id, z);
     this.ro.observe(el);
     if (layout.kind === 'target') return;
@@ -513,6 +565,7 @@ export class CardTable {
     this.cleanups = [];
     if (this.longTimer) clearTimeout(this.longTimer);
     if (this.hoverTimer) clearTimeout(this.hoverTimer);
+    this.unpin();
     this.previewEl?.remove();
     this.previewEl = null;
     for (const z of this.zones.values()) for (const e of z.ents.values()) this.disposeEnt(e);
@@ -543,6 +596,7 @@ export class CardTable {
       showAt: 0,
       badgeText: '',
       badge: null,
+      zoom: null,
       sticker: null,
       stickerMesh: null,
       dim: false,
@@ -585,6 +639,11 @@ export class CardTable {
           this.setBadge(ent, text);
           this.setSticker(ent, ent.sticker);
           this.applyDim(ent);
+          if (isCompact(z)) {
+            ent.zoom = new THREE.Sprite(zoomMaterial());
+            ent.zoom.renderOrder = 10;
+            ent.obj.group.add(ent.zoom);
+          }
           if (ent.glow) ent.obj.group.add(ent.glow);
         })
         .catch(() => {
@@ -746,7 +805,7 @@ export class CardTable {
   }
 
   private layoutStrip(z: Zone, ents: Ent[]) {
-    if (z.rect.width >= z.rect.height) {
+    if (z.rect.width >= z.rect.height && !isCompact(z)) {
       z.axis = 'x';
       const h = z.rect.height - PAD * 2;
       const w = h / ASPECT;
@@ -759,7 +818,7 @@ export class CardTable {
     } else {
       z.axis = 'y';
       const minW = (z.layout.kind === 'strip' && z.layout.minCardW) || 96;
-      const cols = Math.max(1, Math.min(6, Math.floor((z.rect.width - PAD * 2 + GAP) / (minW + GAP))));
+      const cols = Math.max(1, Math.min(isCompact(z) ? 14 : 6, Math.floor((z.rect.width - PAD * 2 + GAP) / (minW + GAP))));
       const w = (z.rect.width - PAD * 2 - GAP * (cols - 1)) / cols;
       const h = w * ASPECT;
       ents.forEach((e, i) => {
@@ -782,9 +841,38 @@ export class CardTable {
   }
 
   private inView(z: Zone, e: Ent, p: { x: number; y: number }): boolean {
+    if (z.clip) return p.y + (e.w * ASPECT) / 2 >= z.rect.top && p.y - (e.w * ASPECT) / 2 <= z.rect.bottom;
     if (z.axis === 'y') return p.y >= z.rect.top - 4 && p.y <= z.rect.bottom + 4;
     if (z.axis === 'x') return p.x >= z.rect.left - e.w && p.x <= z.rect.right + e.w;
     return true;
+  }
+
+  /** Compact zones: the count and the magnifier in the card's bottom corners, and nothing drawn outside the zone. */
+  private dressCompact(z: Zone, e: Ent) {
+    const px = CARD_W / e.w;
+    const edge = px * 2;
+    if (e.badge) {
+      const h = countHeight(e.w) * px;
+      e.badge.scale.set(h * 2, h, 1);
+      e.badge.position.set(-CARD_W / 2 + h + edge, -CARD_H / 2 + h / 2 + edge, 0.05);
+    }
+    if (e.zoom) {
+      const d = zoomSize(e.w) * px;
+      e.zoom.scale.set(d, d, 1);
+      e.zoom.position.set(CARD_W / 2 - d / 2 - edge, -CARD_H / 2 + d / 2 + edge, 0.05);
+    }
+    e.obj?.group.traverse((o) => {
+      o.onBeforeRender = z.clip!.before;
+      o.onAfterRender = z.clip!.after;
+    });
+  }
+
+  /** Is this point on the card's magnifier? */
+  private onZoom(z: Zone, e: Ent, x: number, y: number): boolean {
+    if (!isCompact(z) || e.faceDown) return false;
+    const p = this.screenPos(e);
+    const d = zoomSize(p.w) + 4;
+    return x >= p.x + p.w / 2 - d && y >= p.y + (p.w * ASPECT) / 2 - d;
   }
 
   // ------------------------------------------------------------------ frame
@@ -832,6 +920,8 @@ export class CardTable {
       }
       g.visible = visible;
       if (!visible && e.placed) return;
+      const home = !lifted && e.zone ? this.zones.get(e.zone) : null;
+      if (home?.clip) this.dressCompact(home, e);
       const world = stage.screenToWorld(p.x, p.y, zDepth);
       const scale = (p.w * this.upp * ((camZ - zDepth) / camZ)) / CARD_W;
       if (!e.placed) {
@@ -931,7 +1021,7 @@ export class CardTable {
     z.vel = 0;
     const fan = previewable(z);
     if (!this.press.touch) this.hidePreview();
-    if (this.press.touch && this.press.ent) {
+    if ((this.press.touch || isCompact(z)) && this.press.ent) {
       if (fan && !this.press.ent.faceDown) {
         // Hold to read: the card rises and its large copy shows while held.
         const ent = this.press.ent;
@@ -940,7 +1030,7 @@ export class CardTable {
           this.press.previewed = true;
           this.hover = ent;
           this.showPreview(ent.card);
-        }, PREVIEW_HOLD);
+        }, isCompact(z) ? COMPACT_HOLD : PREVIEW_HOLD);
       } else {
         this.longTimer = setTimeout(() => {
           if (this.press?.mode === 'pending') this.pickUp();
@@ -1004,7 +1094,8 @@ export class CardTable {
     } else if (p.mode === 'scroll') {
       p.zone.vel = -(p.zone.axis === 'x' ? p.vx : p.vy);
     } else if (!cancelled && p.ent && performance.now() - p.t0 < TAP_TIME) {
-      this.tap(p.zone, p.ent);
+      if (this.onZoom(p.zone, p.ent, p.x0, p.y0)) this.pin(p.ent.card);
+      else this.tap(p.zone, p.ent);
     }
     this.press = null;
     this.clearHover();
@@ -1149,6 +1240,7 @@ export class CardTable {
       this.hidePreview();
       return;
     }
+    if (ent.zone && isCompact(this.zones.get(ent.zone))) return;
     this.hoverTimer = setTimeout(() => this.showPreview(ent.card), HOVER_DELAY);
   }
 
@@ -1166,12 +1258,24 @@ export class CardTable {
       if (!el) {
         el = document.createElement('div');
         el.className = 'card-preview';
-        el.innerHTML = '<canvas></canvas>';
+        el.innerHTML = `<canvas></canvas><button type="button" class="btn small">${html('common.close')}</button>`;
+        // Only a tap that starts here closes it: the click of the tap that opened it can land here too (touch).
+        let pressed = false;
+        el.addEventListener('pointerdown', () => (pressed = true));
+        el.addEventListener('click', (e) => {
+          // detail 0: the Close button pressed with a key or a screen reader.
+          if (pressed || e.detail === 0) this.unpin();
+          pressed = false;
+        });
         this.ctx.root.append(el);
         this.previewEl = el;
       }
       const canvas = el.querySelector('canvas')!;
-      const cssW = Math.min(window.innerWidth * 0.72, 380, (window.innerHeight * 0.62) / ASPECT);
+      // Small cards need the largest copy that fits; over a battle or a doll it leaves room round it.
+      const big = this.pinned || isCompact(this.press?.zone);
+      el.classList.toggle('big', big);
+      el.classList.toggle('pinned', this.pinned);
+      const cssW = big ? Math.min(window.innerWidth * 0.9, 460, (window.innerHeight * 0.84) / ASPECT) : Math.min(window.innerWidth * 0.72, 380, (window.innerHeight * 0.62) / ASPECT);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(cssW * dpr);
       canvas.height = Math.round(cssW * ASPECT * dpr);
@@ -1188,7 +1292,32 @@ export class CardTable {
     });
   }
 
+  /** Opens the large copy to stay (the magnifier): a tap anywhere or Esc closes it. */
+  private pin(card: CardDef) {
+    this.pinned = true;
+    window.addEventListener('keydown', this.onPinKey, true);
+    this.showPreview(card);
+  }
+
+  private onPinKey = (e: KeyboardEvent) => {
+    e.stopPropagation();
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      this.unpin();
+    }
+  };
+
+  private unpin() {
+    if (!this.pinned) return;
+    this.pinned = false;
+    window.removeEventListener('keydown', this.onPinKey, true);
+    this.previewEl?.classList.remove('pinned');
+    this.hover = null;
+    this.hidePreview();
+  }
+
   private hidePreview() {
+    if (this.pinned) return;
     this.previewToken++;
     this.previewKey = '';
     if (this.previewEl?.classList.contains('show')) {

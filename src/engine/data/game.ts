@@ -118,8 +118,8 @@ export interface GameDef {
   cardBack: CardBackStyle;
   /** Cards the player doesn't own: a dark silhouette (the default), or an uncoloured outline like a colouring book's. */
   missingCards?: 'silhouette' | 'outline';
-  /** One extra gallery filter and sort for a game-specific card field (Yokai: element). */
-  filter?: CardFilter;
+  /** Extra filters for game-specific card fields, in the gallery and the deck builder (Yokai: element, type, stage, attack cost). The gallery also sorts by the first. */
+  filters?: CardFilter[];
   /** More names the search boxes find a card by, besides its own (Yokai: the yokai a Clear card goes on). */
   searchNames?(card: CardDef): string[];
 
@@ -347,6 +347,8 @@ export interface CardBackStyle {
 }
 
 export interface CardFilter {
+  /** Remembered with the player's gallery view. */
+  id: string;
   /** Filter label and the "all" option, e.g. "Element" / "All elements". */
   label: string;
   allLabel: string;

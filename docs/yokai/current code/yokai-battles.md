@@ -565,7 +565,7 @@ The deck is kept with the saved battle, so a battle carried on later still count
 ### Layout
 
 - From the top: the versus bar with both players' points, the NPC's hand, the NPC's mat, your mat, your hand.
-- The two Actives face each other in the middle, each with its Bench behind it. Your deck and discard pile are on the right. On a phone your ki pool is at the bottom left of your mat; on a wide screen it's right beside your discard pile. The NPC's side is the same turned round.
+- The two Actives face each other in the middle, each with its Bench behind it. Your deck and discard pile are on the right. On a phone your ki pool is on the right, between your Active and your deck: easy for a right thumb, and away from the screen's edges, where Android takes a swipe as Back; on a wide screen it's right beside your discard pile. The NPC's side is the same turned round.
 - End turn (Ready during setup) is on the right, between the two mats. The ☰ menu at the top left has Rules, Give up, sound, Day/Night, "Ask before ending a turn" and the log.
 - **Auto**, a small pill on the NPC's side, plays your turns until you turn it off, a level below the NPC ("How the NPC thinks", below). It's hidden in the tutorial.
 - The mats use two Yokai Idle backgrounds. The mat of the player whose turn it is lights up.

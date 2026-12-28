@@ -1,5 +1,5 @@
-import { game } from '@game';
 import { CardTable, type Outcome, type TableItem } from '../cards/cardTable';
+import { filterMenus, matchesPicks, type FilterPicks } from '../data/cardFilters';
 import { CARDS } from '../data/catalog';
 import { cantAddReason, COVER_CARDS, DECK_RULES, deckSize, rulesSummary, validateDeck } from '../data/decks';
 import { cardSearch } from '../data/search';
@@ -9,16 +9,17 @@ import { dieFacePicture } from '../scene/dice';
 import { RARITIES, RARITY_LADDER } from '../data/rarities';
 import type { AppContext } from '../context';
 import { navigate, type Screen } from '../router';
-import { filterValues } from '../ui/galleryFilters';
+import { ICONS } from '../ui/icons';
 import { backButton, muteButton } from '../ui/widgets';
-import { openModal } from '../ui/modal';
+import { openModal, type Modal } from '../ui/modal';
 import { html, t } from '../text';
 
 /**
  * #/deck?id=… — build a deck with 3D cards. The deck is on top (or on the right on wide screens),
  * the player's collection in a tray below (or on the left). Tap a tray card to add a copy, tap a
- * deck card to take one out, or drag cards between the two. Every change is checked against the
- * game's deck rules and saved automatically.
+ * deck card to take one out, or drag cards between the two; hold a card or tap its magnifier to read
+ * it. The deck's ki, cover, colours and sleeve are behind the Edit button. Every change is checked
+ * against the game's deck rules and saved automatically.
  */
 export class DeckBuilderScreen implements Screen {
   private el: HTMLElement | null = null;
@@ -30,9 +31,9 @@ export class DeckBuilderScreen implements Screen {
 
   private deckId = '';
   private cards: Record<string, number> = {};
-  private filter = { attr: '', rarity: '', query: '' };
-  /** An empty cover slot was tapped: the next deck card tapped goes on the box. */
-  private coverPick = false;
+  private filter: { picks: FilterPicks; rarity: string; query: string } = { picks: {}, rarity: '', query: '' };
+  /** The open Edit or Filters window. */
+  private sheet: Modal | null = null;
 
   constructor(private ctx: AppContext) {}
 
@@ -61,22 +62,22 @@ export class DeckBuilderScreen implements Screen {
     el.innerHTML = `
       <header class="topbar deck-top">
         <input class="deck-name-input" maxlength="32" aria-label="${html('builder.name')}" />
-        <button type="button" class="pill deck-count" aria-label="${html('builder.rulesAria')}"></button>
       </header>
-      <div class="deck-panel"></div>
+      <div class="deck-panel">
+        <button type="button" class="btn small deck-edit-open"></button>
+        <button type="button" class="pill deck-count" aria-label="${html('builder.rulesAria')}"></button>
+      </div>
       <div class="deck-zone"><p class="zone-hint deck-hint">${html('builder.dropHint')}</p></div>
       <div class="tray-bar">
         <input type="search" class="tray-search" enterkeyhint="search" autocomplete="off" placeholder="${html('builder.search')}" aria-label="${html('gallery.searchAria')}" />
-        <select class="tray-attr" aria-label="${game.filter?.label ?? t('builder.filter')}" ${game.filter ? '' : 'hidden'}>
-          <option value="">${game.filter?.allLabel ?? ''}</option>
-          ${(game.filter?.options ?? []).map((o) => `<option value="${o.id}">${o.name}</option>`).join('')}
-        </select>
+        ${filterMenus()}
         <select class="tray-rarity" aria-label="${html('builder.rarity')}">
           <option value="">${html('builder.allRarities')}</option>
           ${RARITY_LADDER.filter((r) => CARDS.some((c) => c.rarity === r))
             .map((r) => `<option value="${r}">${RARITIES[r].label}</option>`)
             .join('')}
         </select>
+        <button type="button" class="btn small tray-filters"></button>
         <span class="tray-hint">${html('builder.trayHint')}</span>
       </div>
       <div class="tray-zone"><p class="zone-hint tray-empty" hidden>${html('builder.trayEmpty')}</p></div>
@@ -96,16 +97,18 @@ export class DeckBuilderScreen implements Screen {
       if (e.key === 'Enter') name.blur();
     });
     el.querySelector('.deck-count')!.addEventListener('click', () => this.openRules());
+    el.querySelector('.deck-edit-open')!.addEventListener('click', () => this.openEdit());
+    el.querySelector('.tray-filters')!.addEventListener('click', () => this.openFilters());
 
-    const attr = el.querySelector<HTMLSelectElement>('.tray-attr')!;
+    const menus = [...el.querySelectorAll<HTMLSelectElement>('.tray-bar select[data-filter]')];
     const rarity = el.querySelector<HTMLSelectElement>('.tray-rarity')!;
     const search = el.querySelector<HTMLInputElement>('.tray-search')!;
     const onFilter = () => {
-      this.filter = { attr: attr.value, rarity: rarity.value, query: search.value };
+      this.filter = { picks: Object.fromEntries(menus.map((m) => [m.dataset.filter!, m.value])), rarity: rarity.value, query: search.value };
       this.table?.resetScroll('tray');
       this.refresh();
     };
-    attr.addEventListener('change', onFilter);
+    for (const m of menus) m.addEventListener('change', onFilter);
     rarity.addEventListener('change', onFilter);
     search.addEventListener('input', onFilter);
     // Puts the phone's keyboard away, which covers the tray.
@@ -118,7 +121,7 @@ export class DeckBuilderScreen implements Screen {
     this.el = el;
 
     const table = new CardTable(this.ctx, {
-      tap: (zone, item) => (zone === 'tray' ? this.add(item.card.id) : this.coverPick ? this.pickCover(item.card.id) : this.remove(item.card.id)),
+      tap: (zone, item) => (zone === 'tray' ? this.add(item.card.id) : this.remove(item.card.id)),
       canLift: (zone, item) => (zone === 'tray' ? (cantAddReason(this.cards, item.card, this.owned) ?? true) : true),
       check: (from, item, to) => {
         if (from === 'tray') return to === 'deck' ? (cantAddReason(this.cards, item.card, this.owned) ?? 'ok') : null;
@@ -135,8 +138,16 @@ export class DeckBuilderScreen implements Screen {
       },
       notify: (text) => this.toast(text),
     });
-    table.addZone('deck', el.querySelector('.deck-zone')!, { kind: 'grid', preview: true });
-    table.addZone('tray', el.querySelector('.tray-zone')!, { kind: 'strip', minCardW: 140, preview: true });
+    table.addZone('deck', el.querySelector('.deck-zone')!, { kind: 'grid', maxCardW: 120, preview: true, compact: true });
+    table.addZone('tray', el.querySelector('.tray-zone')!, {
+      kind: 'strip',
+      // Read at every layout: three or four cards across on a phone, turned either way.
+      get minCardW() {
+        return Math.min(window.innerWidth, window.innerHeight) < 600 ? 88 : 118;
+      },
+      preview: true,
+      compact: true,
+    });
     this.table = table;
     this.refresh();
 
@@ -147,6 +158,8 @@ export class DeckBuilderScreen implements Screen {
   unmount() {
     this.token++;
     this.ctx.decks.flush();
+    this.sheet?.close();
+    this.sheet = null;
     for (const c of this.cleanups) c();
     this.cleanups = [];
     if (this.toastTimer) clearTimeout(this.toastTimer);
@@ -194,7 +207,7 @@ export class DeckBuilderScreen implements Screen {
     return CARDS.filter(
       (c) =>
         (this.owned[c.id] ?? 0) > 0 &&
-        (!this.filter.attr || filterValues(c).includes(this.filter.attr)) &&
+        matchesPicks(c, this.filter.picks) &&
         (!this.filter.rarity || c.rarity === this.filter.rarity) &&
         found(c),
     )
@@ -221,7 +234,9 @@ export class DeckBuilderScreen implements Screen {
     table.setItems('tray', tray);
     this.el.querySelector<HTMLElement>('.deck-hint')!.hidden = deck.length > 0;
     const empty = this.el.querySelector<HTMLElement>('.tray-empty')!;
-    const filtered = !!(this.filter.attr || this.filter.rarity || this.filter.query.trim());
+    const on = Object.values(this.filter.picks).filter(Boolean).length + (this.filter.rarity ? 1 : 0);
+    this.el.querySelector('.tray-filters')!.textContent = on ? t('builder.filtersOn', { n: on }) : t('builder.filters');
+    const filtered = !!(Object.values(this.filter.picks).some(Boolean) || this.filter.rarity || this.filter.query.trim());
     empty.textContent = filtered && Object.values(this.owned).some((n) => n > 0) ? t('gallery.noMatch') : t('builder.trayEmpty');
     empty.hidden = tray.length > 0 || this.ctx.backend.status === 'loading';
     this.renderHeader();
@@ -233,7 +248,7 @@ export class DeckBuilderScreen implements Screen {
     const total = deckSize(this.cards);
     const problems = validateDeck(this.cards, this.owned, this.deck?.picks);
     btn.textContent = `${total} / ${DECK_RULES.size.max}${problems.length ? '' : ' ✓'}`;
-    this.renderPanel();
+    this.renderEditButton();
     btn.classList.toggle('ok', !problems.length);
     // Missions: the first deck that's ready to play (engine stat "decksReady").
     if (!problems.length && !this.ctx.backend.state.stats.decksReady) void this.ctx.backend.addStat('decksReady');
@@ -244,17 +259,105 @@ export class DeckBuilderScreen implements Screen {
     return this.ctx.decks.get(this.deckId);
   }
 
-  /**
-   * Under the name: the game's deck choices (Yokai: its 1–3 ki) as chips, and the cards shown on
-   * the deck's box when picking a deck (up to COVER_CARDS; none picked = its best cards). Tap an
-   * empty cover slot, then a card in the deck; tap a filled slot to clear it.
-   */
-  private renderPanel() {
-    const panel = this.el?.querySelector<HTMLElement>('.deck-panel');
+  /** The Edit button: the ki picked (or how many to pick), and the box's colour if it has its own. */
+  private renderEditButton() {
+    const btn = this.el?.querySelector<HTMLButtonElement>('.deck-edit-open');
     const deck = this.deck;
-    if (!panel || !deck) return;
+    if (!btn || !deck) return;
+    btn.replaceChildren();
+    let need = false;
+    for (const c of DECK_RULES.choices ?? []) {
+      const picked = c.options.filter((o) => deck.picks?.[c.id]?.includes(o.id));
+      need ||= picked.length < c.min;
+      if (!picked.length) btn.append(t('builder.choiceCount', { label: c.label, n: 0, max: c.max }));
+      for (const o of picked) {
+        if (!o.icon) {
+          btn.append(o.name);
+          continue;
+        }
+        const img = document.createElement('img');
+        img.src = assetUrl(o.icon);
+        img.alt = o.name;
+        btn.append(img);
+      }
+    }
+    if (deck.color) {
+      const dot = document.createElement('span');
+      dot.className = 'deck-edit-dot';
+      dot.style.background = deck.color;
+      btn.append(dot);
+    }
+    const label = document.createElement('span');
+    label.className = 'deck-edit-label';
+    label.innerHTML = `${ICONS.edit}${html('builder.edit')}`;
+    btn.append(label);
+    btn.classList.toggle('need', need);
+  }
+
+  /** Everything about the deck besides its cards: ki, cover cards, colours, sleeve and dice pattern. */
+  private openEdit() {
+    const m = this.openSheet(t('builder.editTitle'), 'deck-edit-modal');
+    this.renderEdit(m.body);
+  }
+
+  private openSheet(title: string, className: string): Modal {
+    this.sheet?.close();
+    const m = openModal(title, { className, sheet: window.innerWidth <= 600, onClose: () => (this.sheet = this.sheet === m ? null : this.sheet) });
+    return (this.sheet = m);
+  }
+
+  /** Phones: the filter menus as buttons in a sheet. The menus in the bar hold what's picked. */
+  private openFilters() {
+    const m = this.openSheet(t('builder.filters'), 'deck-filter-modal');
+    const menus = [...this.el!.querySelectorAll<HTMLSelectElement>('.tray-bar select')];
+    const chips: (() => void)[] = [];
+    const set = (menu: HTMLSelectElement, value: string) => {
+      menu.value = value;
+      menu.dispatchEvent(new Event('change'));
+      for (const c of chips) c();
+    };
+    for (const menu of menus) {
+      const h = document.createElement('h3');
+      h.textContent = menu.getAttribute('aria-label');
+      const row = document.createElement('div');
+      row.className = 'filter-chips';
+      for (const o of menu.options) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'deck-chip';
+        b.textContent = o.text;
+        const mark = () => {
+          b.classList.toggle('on', menu.value === o.value);
+          b.setAttribute('aria-pressed', String(menu.value === o.value));
+        };
+        mark();
+        chips.push(mark);
+        // A second tap on a picked one takes it off.
+        b.addEventListener('click', () => set(menu, menu.value === o.value ? '' : o.value));
+        row.append(b);
+      }
+      m.body.append(h, row);
+    }
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'btn small filter-clear';
+    clear.textContent = t('builder.clearFilters');
+    clear.addEventListener('click', () => menus.forEach((menu) => set(menu, '')));
+    m.body.append(clear);
+  }
+
+  private renderEdit(body: HTMLElement) {
+    const deck = this.deck;
+    if (!deck) return;
     const store = this.ctx.decks;
-    panel.replaceChildren();
+    const panel = document.createDocumentFragment();
+    /** After a change: draws the window again, with the focus on the same button. */
+    const changed = () => {
+      const at = [...body.querySelectorAll('button')].indexOf(document.activeElement as HTMLButtonElement);
+      this.renderHeader();
+      this.renderEdit(body);
+      body.querySelectorAll('button')[at]?.focus({ preventScroll: true });
+    };
     for (const c of DECK_RULES.choices ?? []) {
       const picked = deck.picks?.[c.id] ?? [];
       const group = document.createElement('div');
@@ -277,12 +380,50 @@ export class DeckBuilderScreen implements Screen {
           if (on) store.setPicks(deck.id, c.id, picked.filter((v) => v !== o.id));
           // Full: the newest pick replaces the oldest.
           else store.setPicks(deck.id, c.id, [...picked, o.id].slice(-c.max));
-          this.renderHeader();
+          changed();
         });
         group.append(b);
       }
       panel.append(group);
     }
+
+    // The cards on the deck's box (none picked = its best cards): the deck's own cards, the first one picked is the big one.
+    const cover = this.cover();
+    const box = document.createElement('div');
+    box.className = 'deck-choice';
+    const boxLabel = document.createElement('span');
+    boxLabel.className = 'deck-choice-lbl';
+    boxLabel.textContent = t('builder.choiceCount', { label: t('builder.cover'), n: cover.length, max: COVER_CARDS });
+    const hint = document.createElement('p');
+    hint.className = 'modal-note';
+    const ids = Object.keys(this.cards);
+    hint.textContent = ids.length ? t('builder.coverHint') : t('builder.addFirst');
+    const thumbs = document.createElement('div');
+    thumbs.className = 'deck-cover-picks';
+    for (const id of ids) {
+      const on = cover.indexOf(id);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `deck-cover-slot${on >= 0 ? ' on' : ''}`;
+      b.title = CARDS.find((c) => c.id === id)?.name ?? id;
+      b.setAttribute('aria-label', b.title);
+      b.setAttribute('aria-pressed', String(on >= 0));
+      b.append(this.thumb(id));
+      if (on >= 0) {
+        const n = document.createElement('span');
+        n.textContent = String(on + 1);
+        b.append(n);
+      }
+      b.addEventListener('click', () => {
+        if (on >= 0) store.setCover(deck.id, cover.filter((x) => x !== id));
+        // Full: the newest pick replaces the last.
+        else store.setCover(deck.id, [...cover.slice(0, COVER_CARDS - 1), id]);
+        changed();
+      });
+      thumbs.append(b);
+    }
+    box.append(boxLabel, hint, thumbs);
+    panel.append(box);
 
     // The box's colour and the dice's: "auto" (the game's default, e.g. the deck's element) or one of the game's colours.
     const swatches = (colors: string[] | undefined, label: string, auto: string, now: string | undefined, set: (color: string | undefined) => void) => {
@@ -302,7 +443,7 @@ export class DeckBuilderScreen implements Screen {
         b.setAttribute('aria-label', `${label}: ${b.title}`);
         b.addEventListener('click', () => {
           set(color ?? undefined);
-          this.renderPanel();
+          changed();
         });
         group.append(b);
       }
@@ -338,7 +479,7 @@ export class DeckBuilderScreen implements Screen {
         } else b.textContent = '–';
         b.addEventListener('click', () => {
           store.setLook(deck.id, which, item?.id);
-          this.renderPanel();
+          changed();
         });
         group.append(b);
       }
@@ -353,51 +494,12 @@ export class DeckBuilderScreen implements Screen {
     };
     looks('sleeve', t('builder.sleeve'));
     looks('diceLook', t('builder.diceLook'));
-
-    const cover = this.cover();
-    const slots = document.createElement('div');
-    slots.className = 'deck-cover-slots';
-    slots.title = t('builder.coverHint');
-    for (let i = 0; i < COVER_CARDS; i++) {
-      const slot = document.createElement('button');
-      slot.type = 'button';
-      const id = cover[i];
-      slot.className = `deck-cover-slot${i === 0 ? ' big' : ''}${!id && this.coverPick && i === cover.length ? ' picking' : ''}`;
-      if (id) {
-        slot.append(this.thumb(id));
-        slot.setAttribute('aria-label', t('builder.coverClear'));
-      } else slot.textContent = '+';
-      slot.addEventListener('click', () => {
-        if (id) {
-          store.setCover(deck.id, cover.filter((x) => x !== id));
-          this.coverPick = false;
-        } else if (!Object.keys(this.cards).length) return this.toast(t('builder.addFirst'));
-        else {
-          this.coverPick = !this.coverPick;
-          if (this.coverPick) this.toast(t('builder.coverPick'));
-        }
-        this.renderPanel();
-      });
-      slots.append(slot);
-    }
-    panel.append(slots);
+    body.replaceChildren(panel);
   }
 
   /** The deck's cover cards that are still in it. */
   private cover(): string[] {
     return (this.deck?.cover ?? []).filter((id) => this.cards[id]);
-  }
-
-  /** Cover-picking: a tapped deck card goes on the box (it stays in the deck). */
-  private pickCover(id: string): Outcome {
-    const cover = this.cover();
-    this.coverPick = false;
-    if (!cover.includes(id)) {
-      if (cover.length >= COVER_CARDS) this.toast(t('builder.coverFull', { n: COVER_CARDS }));
-      else this.ctx.decks.setCover(this.deckId, [...cover, id]);
-    }
-    this.renderPanel();
-    return null;
   }
 
   private thumb(id: string): HTMLImageElement {

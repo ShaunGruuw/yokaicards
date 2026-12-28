@@ -9253,7 +9253,18 @@
   },
   "filter": {
     "label": "属性",
-    "all": "すべての属性"
+    "all": "すべての属性",
+    "noElement": "属性なし",
+    "kind": "種類",
+    "allKinds": "すべての種類",
+    "clear": "クリア",
+    "stage": "段階",
+    "allStages": "すべての段階",
+    "base": "基本",
+    "cost": "技のコスト",
+    "allCosts": "すべてのコスト",
+    "anyCost": "どの気でもOK",
+    "costs": "{element}の気が必要"
   },
   "deck": {
     "ki": "気",

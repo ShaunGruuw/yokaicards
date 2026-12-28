@@ -404,6 +404,7 @@ body.battle-on .bottom-nav {
   flex-direction: column;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
   --hand-h: clamp(120px, 20vh, 250px);
   --a: 140px;
   --b: 118px;
@@ -2267,33 +2268,53 @@ body.battle-on .bottom-nav {
   right: 88%;
 }
 
-/* Narrow screens: the discard sits away from the corner the ki pool takes. */
+/* Narrow screens: the discard lines up with the Bench's near edge. */
 .bt3-game:not(.wide) .bt3-side.me .bt3-at.discard {
   align-self: start;
 }
 .bt3-game:not(.wide) .bt3-side.opp .bt3-at.discard {
   align-self: end;
 }
+/* The ki pool is between the Active and the deck: on the right for a right thumb, near every yokai,
+   and far from the screen's edges, where a swipe is the phone's own Back. The NPC's is the same
+   turned round. layout() sets --pool and --pool-x. */
 .bt3-game:not(.wide) .bt3-pool {
-  width: calc(var(--ph) * 0.44);
+  position: relative;
+  inset: auto;
+  align-self: center;
+  justify-self: center;
+  width: var(--pool);
+  /* Room for the next ki under it. */
+  margin-bottom: calc(var(--pool) * 0.45);
 }
-/* …and the ki pool takes the empty outer column, so it never covers the discard: bottom left for
-   you, top right for the NPC. */
 .bt3-game:not(.wide) .bt3-side.me .bt3-pool {
-  right: auto;
-  left: var(--gap);
+  grid-area: 1 / 2;
+  left: var(--pool-x);
 }
 .bt3-game:not(.wide) .bt3-side.opp .bt3-pool {
-  left: auto;
-  right: var(--gap);
+  grid-area: 2 / 2;
+  left: calc(var(--pool-x) * -1);
 }
-.bt3-game:not(.wide) .bt3-side.me .bt3-kinext {
-  right: auto;
-  left: 88%;
+/* The whole pool can be grabbed, not only the picture. */
+.bt3-game:not(.wide) .bt3-kinow {
+  position: absolute;
+  inset: 0;
+  padding: 0;
 }
-.bt3-game:not(.wide) .bt3-side.opp .bt3-kinext {
-  left: auto;
-  right: 88%;
+.bt3-game:not(.wide) .bt3-pool .bt3-ki.big {
+  width: calc(var(--pool) * 0.72);
+  height: calc(var(--pool) * 0.72);
+}
+.bt3-game:not(.wide) .bt3-side .bt3-kinext {
+  inset: calc(100% + 4px) auto auto 50%;
+  transform: translateX(-50%);
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 3px;
+}
+.bt3-game:not(.wide) .bt3-kinext .bt3-ki {
+  width: calc(var(--pool) * 0.3);
+  height: calc(var(--pool) * 0.3);
 }
 
 /* ---------- Big moments: the VS intro, points, the end ---------- */

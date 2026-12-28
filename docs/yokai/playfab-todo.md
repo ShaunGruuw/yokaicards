@@ -2,7 +2,7 @@
 
 Snapshot of 15 December 2026, updated 23 December 2026. This lists everything on the PlayFab side (`docs/yokai/current code/cloudscript.js`, title `139BC9`) that is wrong, missing or risky.
 
-Items marked done are in the repo. **CloudScript and title data were last deployed on 23 December 2026.** Signing in against them hasn't been played through yet.
+Items marked done are in the repo. **CloudScript and title data were last deployed on 27 December 2026 (revision 11), from `main` at `1318b82`.** Signing in against them hasn't been played through yet.
 
 ## Done and deployed 17 December 2026
 
@@ -23,7 +23,7 @@ Items marked done are in the repo. **CloudScript and title data were last deploy
 Updated 17 December 2026. There's no hurry: guests' saves don't have to last until we start selling things.
 
 1. ~~Lock the title~~: done, live.
-2. ~~Deploy CloudScript and title data~~: done, live (revision 9). The new build reaches the live site once it's committed and pushed.
+2. ~~Deploy CloudScript and title data~~: done, live (revision 11). The new build reaches the live site once it's committed and pushed.
 3. **Google add-on** on title `139BC9`: the client ID from `.env` and that client's secret, everything else blank. Not confirmed installed. `.env` hasn't been committed since 21 December 2026, so Netlify needs `VITE_GOOGLE_CLIENT_ID` in its own environment variables (and each PC in its own `.env`): without it the sign-in window has no Google button.
 4. **Play it through signed in**, on localhost (see "Order of work").
 5. **Mark the admin account:** read-only player data `admin` = `true`.
