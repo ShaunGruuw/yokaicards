@@ -9640,6 +9640,7 @@
     "The healing stops {0}'s bleeding.": "回復で{0}のしゅっけつが止まった。",
     "The blow breaks the ice: {0} is no longer Frozen.": "一撃で氷が割れた：{0}のこおりが解けた。",
     "{0} is Envenomed already.": "{0}はすでにもうどくだ。",
+    "{0} is {1} already: no roll needed.": "{0}はすでに{1}なので、ダイスはふらない。",
     "{0} is Asleep already.": "{0}はすでにねむっている。",
     "An ability stops both players attaching Gear.": "特性のため、おたがいに装備をつけられない。",
     "may give no points when knocked out": "倒されてもポイントを取られないことがある",

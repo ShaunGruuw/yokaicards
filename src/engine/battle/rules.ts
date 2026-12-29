@@ -77,6 +77,8 @@ const POISON = 10;
 const ROTATION: readonly Condition[] = ['asleep', 'paralyzed', 'confused', 'frozen'];
 /** It can't attack or retreat. */
 export const STUCK: readonly Condition[] = ['asleep', 'paralyzed', 'frozen'];
+/** Does this lasting effect only keep conditions off? */
+const onlyImmune = (l: Lasting) => l.effects.length > 0 && l.effects.every((e) => e.k === 'immune');
 /** Our conditions' numbers (types.ts, Condition). */
 const BLEED = 20;
 const VENOM_STEP = 10;
@@ -734,13 +736,53 @@ export class Battle {
     }
   }
 
-  /** What's on this yokai or its spot for a while, in words (for the screen). */
-  lastingText(ip: InPlay): string[] {
+  /** The effects that last a while on this yokai, those that start on a coming turn included. */
+  private lastingOn(ip: InPlay): Lasting[] {
     const s = this.state;
-    const side: Side = this.find(0, ip.uid) ? 0 : 1;
     const live = ([0, 1] as Side[]).flatMap((x) => s.players[x].lasting.filter((l) => this.group(x, l.on).some((y) => y.uid === ip.uid)));
+    return [...(ip.lasting ?? []), ...live].filter((l) => l.until === null || l.until >= s.turn);
+  }
+
+  /**
+   * The conditions this yokai can't get (for the screen): `always`, from abilities and Gear, and
+   * `forNow`, from effects that last a while, each in words that say until when (no `to`: every condition).
+   */
+  immunitySpans(ip: InPlay): { always: Condition[] | 'all'; forNow: { to?: Condition[]; text: string; left: number | null }[] } {
+    const spans = this.lastingOn(ip).filter(onlyImmune);
+    const passing = new Set(spans.flatMap((l) => l.effects));
+    const list = this.alwaysOn(ip, 'immune').flatMap(({ e }) => (e.k === 'immune' && !passing.has(e) ? [e.to] : []));
+    return {
+      always: list.some((to) => !to) ? 'all' : [...new Set(list.flat() as Condition[])],
+      forNow: spans.map((l) => {
+        const to = l.effects.map((e) => (e.k === 'immune' ? e.to : undefined));
+        return { to: to.some((x) => !x) ? undefined : (to.flat() as Condition[]), text: this.describe(l, ip), left: l.until === null ? null : this.turnsLeft(l.until) };
+      }),
+    };
+  }
+
+  /** The turns left of whoever's turn it ends on, that one and the current one included (what an icon's number shows). */
+  turnsLeft(until: number): number {
+    return Math.max(1, Math.ceil((until - this.state.turn + 1) / 2));
+  }
+
+  /** The turns until the last of lastingText's effects ends, or null if one has no set end. */
+  lastingLeft(ip: InPlay): number | null {
+    const ends = this.lastingOn(ip).filter((l) => !onlyImmune(l)).map((l) => l.until).concat(this.marksOn(this.find(0, ip.uid) ? 0 : 1, ip).map((m) => m.turn));
+    return !ends.length || ends.includes(null) ? null : this.turnsLeft(Math.max(...(ends as number[])));
+  }
+
+  /** The turns until a condition ends by itself (or Drowsy turns to sleep), or null if only a roll or a card ends it. */
+  conditionLeft(ip: InPlay, c: Condition): number | null {
+    if (c === 'paralyzed') return 1;
+    const until = c === 'slowed' ? ip.slowUntil : c === 'drowsy' ? ip.drowsyUntil : undefined;
+    return until === undefined ? null : this.turnsLeft(until);
+  }
+
+  /** What's on this yokai or its spot for a while, in words (for the screen). Immunities are in immunitySpans. */
+  lastingText(ip: InPlay): string[] {
+    const side: Side = this.find(0, ip.uid) ? 0 : 1;
     const marks = this.marksOn(side, ip);
-    return [...(ip.lasting ?? []), ...live].filter((l) => l.until === null || l.until >= s.turn).map((l) => this.describe(l, ip))
+    return this.lastingOn(ip).filter((l) => !onlyImmune(l)).map((l) => this.describe(l, ip))
       .concat(marks.map((m) => this.describe({ effects: [{ k: 'when', on: 'turnEnd', then: m.effects }], from: m.turn, until: m.turn, card: m.card })));
   }
 
@@ -1633,8 +1675,10 @@ export class Battle {
     const then = (effects: Effect[] = []) => this.queue({ t: 'effects', effects, ctx });
     switch (e.k) {
       case 'onRoll':
+        if (this.pointless(e, this.find(ctx.side, ctx.self ?? -1), this.state.players[other(ctx.side)].active)) return;
         return then(this.roll(e.roll, en`Success`, ctx.side) ? e.then : e.else);
       case 'rollTable':
+        if (this.pointless(e, this.find(ctx.side, ctx.self ?? -1), this.state.players[other(ctx.side)].active)) return;
         return then(this.rollTable(e, ctx.side));
       case 'if':
         return then(this.test(ctx.side, e.test, ctx.self, ctx.target) ? e.then : e.else);
@@ -2247,11 +2291,16 @@ export class Battle {
     const A = me.active!;
     const D = opp.active!;
     const ctx = { damage: atk.damage, nothing: false, after: [] as Effect[], snipe: null as number | null, hits: new Map<number, number>(), pierce: { weakness: false, effects: false } };
+    // The dice come before the damage. A condition it has now may be gone by the time the attack's effects
+    // come (the hit breaks ice or sets off a reaction, a trigger, an earlier effect): then the roll counts.
+    const mayChange = D.conditions.includes('frozen') || this.reactions(A, D).some((r) => r.cures) || this.alwaysOn(D, 'when').some(({ e }) => e.k === 'when' && e.on === 'damaged');
+    const skips = (e: Extract<Effect, { k: 'onRoll' | 'rollTable' }>) => !mayChange && !ctx.after.length && this.pointless(e, A, D);
     const run = (effects: Effect[]) => {
       for (const e of effects) {
         if (ctx.nothing) return;
         switch (e.k) {
           case 'onRoll': {
+            if (skips(e)) break;
             // "On 1–3, this attack does nothing": the dice show it the attacker's way round, as
             // what the attack needs (4–6), so a success on screen is always good news.
             const flip = !e.else?.length && e.then.some((x) => x.k === 'nothing') ? flipRoll(e.roll) : null;
@@ -2261,6 +2310,7 @@ export class Battle {
             break;
           }
           case 'rollTable':
+            if (skips(e)) break;
             run(this.rollTable(e, side));
             break;
           case 'nothing':
@@ -3863,6 +3913,39 @@ export class Battle {
     const l: Lasting = { effects: [{ k: 'immune', to: [c] }], from: turn, until: turn, card: ip.card };
     (ip.lasting ??= []).push(l);
     this.log(en`${this.yokaiOf(ip).name}: ${this.describe(l, ip)}.`);
+  }
+
+  /**
+   * Would this condition change nothing, because the yokai has it already (or a stronger one that
+   * keeps it off)? Not when it would be a stronger poison, a deeper sleep or a longer slow. As in inflict.
+   */
+  private hasAlready(ip: InPlay, c: Condition, how: { poison?: number; wake?: number; through?: true }): boolean {
+    if (how.through && this.immuneTo(ip, c) && !ip.through?.includes(c)) return false;
+    if (c === 'poisoned' && ip.conditions.includes('envenomed')) return true;
+    if (c === 'drowsy' && ip.conditions.includes('asleep')) return true;
+    if (!ip.conditions.includes(c)) return false;
+    if (c === 'poisoned') return (ip.poison ?? POISON) >= (how.poison ?? POISON);
+    if (c === 'asleep') return (ip.wake ?? 1) >= (how.wake ?? 1);
+    if (c === 'slowed') return (ip.slowUntil ?? 0) >= this.nextTurnOf(this.sideOf(ip));
+    return true;
+  }
+
+  /**
+   * A roll that only gives conditions the yokai has already, whatever it lands on: it's skipped, with a
+   * log line in its place.
+   */
+  private pointless(e: Extract<Effect, { k: 'onRoll' | 'rollTable' }>, own: InPlay | null | undefined, foe: InPlay | null): boolean {
+    const effects = e.k === 'onRoll' ? [...e.then, ...(e.else ?? [])] : e.bands.flatMap((b) => b.then);
+    let first: { ip: InPlay; c: Condition } | undefined;
+    for (const x of effects) {
+      if (x.k !== 'condition') return false;
+      const ip = x.to === 'self' ? own : foe;
+      if (!ip || !this.hasAlready(ip, x.c, x)) return false;
+      first ??= { ip, c: ip.conditions.includes(x.c) ? x.c : x.c === 'drowsy' ? 'asleep' : 'envenomed' };
+    }
+    if (!first) return false;
+    this.log(en`${this.yokaiOf(first.ip).name} is ${title(first.c)} already: no roll needed.`);
+    return true;
   }
 
   /** `how`: a stronger poison, or a deeper sleep. A weaker one doesn't replace it. */

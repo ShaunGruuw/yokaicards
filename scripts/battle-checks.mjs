@@ -506,6 +506,43 @@ check('condition: asleep until 4–6, and it replaces confused', { attack: "Your
   t.attack();
   t.eq([t.D.conditions, !!t.b.attackProblem(0)], [['poisoned', 'asleep'], true], 'their turn');
 });
+// A roll that can only give a condition it has already is skipped (patch notes 2026-12-28).
+const sleepRoll = "Roll a d6. On 4–6, your opponent's Active yokai is now Asleep.";
+const attackRolls = (t) => t.b.state.log.flatMap((l) => l.rolls ?? []).filter((r) => !r.checkup).length;
+check('no roll: already Asleep', { attack: sleepRoll }, (t) => {
+  t.D.conditions = ['asleep'];
+  t.me.sureRoll = true;
+  const before = attackRolls(t);
+  t.dice(1);
+  t.attack();
+  t.eq([attackRolls(t) - before, t.D.conditions, t.D.damage], [0, ['asleep'], 30], 'only the roll to wake up');
+  t.eq(t.b.state.log.some((l) => l.text.includes('already: no roll needed')), true, 'the log says so');
+});
+check('no roll: it still rolls when the condition is new', { attack: sleepRoll }, (t) => {
+  t.D.conditions = ['paralyzed'];
+  const before = attackRolls(t);
+  t.dice(5, 1);
+  t.attack();
+  t.eq([attackRolls(t) - before, t.D.conditions], [1, ['asleep']], 'Asleep takes the place of Paralyzed');
+});
+check('no roll: it still rolls when another result would add something', { attack: "Roll a d6. On 1–3, your opponent's Active yokai is now Asleep. On 4–6, your opponent's Active yokai is now Asleep and Burned." }, (t) => {
+  t.D.conditions = ['asleep'];
+  const before = attackRolls(t);
+  t.attack();
+  t.eq(attackRolls(t) - before, 1, 'it could be Burned too');
+});
+check('no roll: it still rolls when the hit breaks the ice', { attack: "Roll a d6. On 4–6, your opponent's Active yokai is now Frozen." }, (t) => {
+  t.D.conditions = ['frozen'];
+  const before = attackRolls(t);
+  t.attack();
+  t.eq(attackRolls(t) - before, 1, 'a roll');
+});
+check('no roll: an ability too', { ability: "Once during your turn, you may roll a d6. On 4–6, your opponent's Active yokai is now Asleep." }, (t) => {
+  t.D.conditions = ['asleep'];
+  const before = attackRolls(t);
+  t.use();
+  t.eq([attackRolls(t) - before, t.D.conditions], [0, ['asleep']], 'no roll');
+});
 // ---- our own conditions (types.ts, Condition)
 check('condition: bleeding costs 20 for each attack', { attack: "Your opponent's Active yokai is now Bleeding." }, (t) => {
   t.attack();
@@ -1680,6 +1717,10 @@ check('immune to one condition', { ability: "This yokai can't be Asleep." }, (t)
   theirAttack(t, { k: 'condition', c: 'asleep' }, { k: 'condition', c: 'poisoned' });
   t.end();
   t.eq(t.A.conditions, [], 'it wakes at once');
+  t.eq(t.b.immunitySpans(t.A), { always: ['asleep'], forNow: [] }, 'shown as lasting for good');
+  t.D.lasting = [{ effects: [{ k: 'immune', to: ['asleep'] }], from: t.b.state.turn + 1, until: t.b.state.turn + 1, card: t.D.card }];
+  const { always, forNow } = t.b.immunitySpans(t.D);
+  t.eq([always, forNow.map((x) => [x.to, x.left]), t.b.lastingText(t.D)], [[], [[['asleep'], 1]], []], 'one for a while is an immunity too, before it starts, not just an effect that lasts');
   t.foe.attack();
   t.eq(t.A.conditions, ['poisoned'], 'only poison');
 });

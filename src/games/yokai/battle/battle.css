@@ -892,20 +892,24 @@ body.battle-on .bottom-nav {
   transform: rotate(-45deg);
   box-shadow: 0 0 0 0.04em rgba(0, 0, 0, 0.5);
 }
-/* Healing on its way: the turns of its owner's left. */
-.bt3-status.heal b {
+/* The turns left (healing, a passing immunity, Slowed…): half the badge high, white outlined in black, as in Yokai Idle. */
+.bt3-lasting { position: relative; }
+.bt3-turns {
   position: absolute;
-  right: -0.25em;
-  bottom: -0.2em;
-  min-width: 1.2em;
-  padding: 0 0.15em;
-  box-sizing: border-box;
-  border-radius: 1em;
-  background: #fff;
-  color: #14603c;
-  font-size: 0.5em;
-  line-height: 1.2em;
-  text-align: center;
+  z-index: 1;
+  right: -0.12em;
+  bottom: -0.1em;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 0.85em;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 0.8;
+  text-shadow:
+    0.08em 0 0 #000, -0.08em 0 0 #000, 0 0.08em 0 #000, 0 -0.08em 0 #000,
+    0.08em 0.08em 0 #000, -0.08em -0.08em 0 #000, 0.08em -0.08em 0 #000, -0.08em 0.08em 0 #000,
+    0 0 0.12em #000;
+  pointer-events: none;
 }
 .bt3-token {
   display: flex;

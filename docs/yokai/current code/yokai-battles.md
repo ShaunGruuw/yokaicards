@@ -100,6 +100,8 @@ The rules also know these dice, though no card of ours uses them yet (23 Decembe
 
 Asleep, Paralyzed and Confused replace each other. Poisoned and Burned can be there with any of them. Moving to the Bench or getting a Clear card removes every condition.
 
+**No roll for a condition it has already:** "Roll a d6. On 4–6, your opponent's Active yokai is now Asleep." doesn't roll against a yokai that is Asleep; the log says so. It still rolls whenever a result could change something: another condition, a stronger poison, a deeper sleep, a longer slow, or a condition the attack itself may end first (its hit breaks ice, Earth wakes a sleeper). Code: `pointless` in `src/engine/battle/rules.ts`.
+
 The rules also know these, though no card of ours uses them yet:
 
 - **Stronger poison** (20 a checkup, say). A weaker poison doesn't replace it. An ability can add to poison damage.
@@ -590,7 +592,9 @@ The deck is kept with the saved battle, so a battle carried on later still count
 - **Dice** roll big in 3D over the dimmed battle, tinted by who is rolling, with what the roll is for. "On 1–3, this attack does nothing" shows as needing 4–6, so a success always looks like good news.
 - **Hits** burst in the attacker's element, and knock-outs go up in smoke (`battle/fx.ts`; pictures from Kenney's CC0 packs). Skipped when the device asks for reduced motion.
 - **Conditions** loop on the card while they last: bubbles, embers, Zs, sparks, circling stars. Each one is also a round badge down the card's side, with Yokai Idle's status icons (`public/yokai/assets/icons/STATUSFX/`; Confused has none and keeps its emoji). A condition the yokai can't get is the same badge struck through, and healing on its way is a heart with the turns left.
-- **Effects that last a while** show as ⏳ on the card.
+- **Effects that last a while** show as ⏳ on the card, except immunities: those show their own icon, like a lasting one's, and the chip says until when (`immunitySpans` in `rules.ts`).
+- **Turns left:** a small white number with a black outline on the icon's bottom right, as in Yokai Idle (`.bt3-turns`). It's on passing immunities, healing on its way, ⏳, Paralyzed, Slowed and Drowsy. No number: it has no set end (a roll or a card ends it).
+- **Bench spots:** a yokai stays in the spot you drop it on, even with free spots to its left.
 - **Tap the card, then a chip:** under the big card, its Gear, conditions, immunities, healing on its way and lasting effects are chips. Tapping one shows what it does, with the live numbers (`factsOf` in `tableScreen.ts`, texts in `conditionInfo`). A single chip is open already.
 - **The end:** Victory, Defeat or Draw with the card that did the most damage, then a panel with turns, points, damage and XP.
 

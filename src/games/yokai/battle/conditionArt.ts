@@ -53,8 +53,11 @@ export const statusFaces = (conditions: Condition[]): DieFace[] =>
     return art ? { color, image: statusImage(art) } : { color, text: CONDITION_ICON[c] ?? '?' };
   });
 
-/** A condition's round badge. */
-export function conditionBadge(c: Condition): string {
+/** The turns left, on the bottom right of a badge: white with a black outline, as in Yokai Idle. */
+export const turnsHtml = (n: number | null | undefined) => (n ? `<span class="bt3-turns">${n}</span>` : '');
+
+/** A condition's round badge, with the turns it has left if it ends by itself. */
+export function conditionBadge(c: Condition, turns?: number | null): string {
   const art = STATUS_ART[c];
-  return `<span class="bt3-status"${STATUS_COLOR[c] ? ` style="--c: ${STATUS_COLOR[c]}"` : ''}>${art ? statusArt(art) : (CONDITION_ICON[c] ?? '?')}</span>`;
+  return `<span class="bt3-status"${STATUS_COLOR[c] ? ` style="--c: ${STATUS_COLOR[c]}"` : ''}>${art ? statusArt(art) : (CONDITION_ICON[c] ?? '?')}${turnsHtml(turns)}</span>`;
 }

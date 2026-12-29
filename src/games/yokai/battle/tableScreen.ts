@@ -63,7 +63,7 @@ import type { SoundName } from './sounds';
 import { local, t as tx } from '../text';
 import { t as tEngine } from '../../../engine/text';
 import { conditionName, says } from './words';
-import { CONDITION_ICON, conditionBadge, HEAL_ART, IMMUNE_ART, STATUS_ART, statusArt, statusFaces, statusImage } from './conditionArt';
+import { CONDITION_ICON, conditionBadge, HEAL_ART, IMMUNE_ART, STATUS_ART, statusArt, statusFaces, statusImage, turnsHtml } from './conditionArt';
 import { openRules } from './rulesPage';
 import { loadOpponent, OPPONENT_SET, opponentChallenge, opponentOf, opponentSay, openOpponents, type OpponentChallenge } from './opponents';
 
@@ -100,6 +100,8 @@ interface Fact {
   onMat?: false;
 }
 
+const sentence = (x: string) => x[0].toUpperCase() + x.slice(1);
+
 function factsOf(b: Battle, ip: InPlay): Fact[] {
   const s = b.state;
   const out: Fact[] = [];
@@ -112,24 +114,29 @@ function factsOf(b: Battle, ip: InPlay): Fact[] {
   for (const c of ip.conditions) {
     const n = c === 'poisoned' ? (ip.poison ?? 10) : c === 'envenomed' ? (ip.venom ?? 10) : c === 'frostburned' ? b.frostburn(ip) : 0;
     out.push({
-      icon: conditionBadge(c),
+      icon: conditionBadge(c, b.conditionLeft(ip, c)),
       name: conditionName(c),
       text: `${local(`conditionInfo.${c}`, '').replace('{n}', String(n))} ${leaves}`.trim(),
     });
   }
-  const immune = b.immunities(ip);
-  if (immune === 'all') out.push({ icon: `<span class="bt3-status immune">${statusArt(IMMUNE_ART.paralyzed!)}</span>`, name: tx('battle.immuneAll'), text: tx('battle.immuneAllInfo') });
+  // Immunities, for good or for a while (after waking up, a Status Die's ward): the same pictures. One that lasts says until when.
+  const { always, forNow } = b.immunitySpans(ip);
+  const all = always === 'all' ? '' : forNow.find((x) => !x.to)?.text;
+  /** The number on an immunity's icon: the turns until the longest of these ends (none has no set end). */
+  const longest = (list: typeof forNow) => turnsHtml(list.some((x) => x.left === null) ? null : Math.max(0, ...list.map((x) => x.left!)));
+  if (all !== undefined) out.push({ icon: `<span class="bt3-status immune">${statusArt(IMMUNE_ART.paralyzed!)}${all ? longest(forNow.filter((x) => !x.to)) : ''}</span>`, name: tx('battle.immuneAll'), text: all ? sentence(says(all)) : tx('battle.immuneAllInfo') });
   else {
-    for (const c of immune) {
+    const lasts = (c: Condition) => forNow.filter((x) => x.to?.includes(c)).map((x) => sentence(says(x.text)));
+    for (const c of new Set([...(always as Condition[]), ...forNow.flatMap((x) => x.to ?? [])])) {
       const art = IMMUNE_ART[c];
       // No "can't be" picture of its own: the condition's, struck through.
       const icon = art ? statusArt(art) : STATUS_ART[c] ? statusArt(STATUS_ART[c]!) : (CONDITION_ICON[c] ?? '?');
-      out.push({ icon: `<span class="bt3-status immune${art ? '' : ' struck'}">${icon}</span>`, name: tx('battle.immuneTo', { c: conditionName(c) }), text: tx('battle.immuneInfo') });
+      out.push({ icon: `<span class="bt3-status immune${art ? '' : ' struck'}">${icon}${always.includes(c) ? '' : longest(forNow.filter((x) => x.to?.includes(c)))}</span>`, name: tx('battle.immuneTo', { c: conditionName(c) }), text: always.includes(c) ? tx('battle.immuneInfo') : lasts(c).join('\n') });
     }
   }
   for (const r of ip.regen ?? []) {
     const t = Math.max(1, Math.ceil((r.turn - s.turn) / 2));
-    out.push({ icon: `<span class="bt3-status heal">${statusArt(HEAL_ART)}<b>${t}</b></span>`, name: tx('battle.healLater'), text: t === 1 ? tx('battle.healNext', { n: r.n }) : tx('battle.healIn', { n: r.n, t }) });
+    out.push({ icon: `<span class="bt3-status heal">${statusArt(HEAL_ART)}${turnsHtml(t)}</span>`, name: tx('battle.healLater'), text: t === 1 ? tx('battle.healNext', { n: r.n }) : tx('battle.healIn', { n: r.n, t }) });
   }
   // A Doom die: the number it shows now; it runs out after 1. On the mat it's a 3D die (syncMatDice), so only its chip shows it.
   if (ip.doom) out.push({ icon: `<span class="bt3-status doom"><i>${ip.doom.left}</i></span>`, name: tx('battle.doom'), text: tx('battle.doomInfo', { left: ip.doom.left, n: ip.doom.n }), onMat: false });
@@ -142,7 +149,7 @@ function factsOf(b: Battle, ip: InPlay): Fact[] {
   for (const n of Object.values(ip.eyes ?? {})) if (n) out.push({ icon: '<span class="bt3-status daruma"><i>' + '●'.repeat(n) + '○'.repeat(2 - n) + '</i></span>', name: tx('battle.daruma'), text: tx(n > 1 ? 'battle.darumaSure' : 'battle.darumaInfo'), onMat: false });
   if (ip.protectedUntil >= s.turn && s.turn) out.push({ icon: '<span>🛡</span>', name: tx('battle.protected'), text: tx('battle.protectedInfo') });
   const lasting = b.lastingText(ip).map(says);
-  if (lasting.length) out.push({ icon: '<span class="bt3-lasting">⏳</span>', name: tx('battle.lasting'), text: lasting.map((x) => x[0].toUpperCase() + x.slice(1)).join('\n') });
+  if (lasting.length) out.push({ icon: `<span class="bt3-lasting">⏳${turnsHtml(b.lastingLeft(ip))}</span>`, name: tx('battle.lasting'), text: lasting.map(sentence).join('\n') });
   return out;
 }
 
@@ -317,6 +324,8 @@ export class BattleTableScreen implements Screen {
    * closes up; on screen each yokai stays in the spot it was put in.
    */
   private benchView: [(number | null)[], (number | null)[]] = [[], []];
+  /** The yokai being dropped on the Bench, and the spot it was dropped on: that's where it goes. */
+  private benchDrop: { uid: number; spot: number } | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
   /** Goes up whenever the NPC should think again: a move thought out for an earlier number is dropped. */
   private thinking = 0;
@@ -1333,6 +1342,11 @@ export class BattleTableScreen implements Screen {
       });
       for (const u of uids) {
         if (view.includes(u)) continue;
+        const drop = side === ME && this.benchDrop?.uid === u ? this.benchDrop.spot : -1;
+        if (view[drop] === null) {
+          view[drop] = u;
+          continue;
+        }
         const i = freed.length ? freed.shift()! : view.indexOf(null);
         if (i >= 0) view[i] = u;
       }
@@ -2831,7 +2845,10 @@ export class BattleTableScreen implements Screen {
     const known = new Set(b.inPlay(ME).map((ip) => ip.uid));
     const added = trial.inPlay(ME).find((ip) => !known.has(ip.uid));
     const key = added ? yKey(added.uid) : a.t === 'playClear' ? yKey(a.target) : undefined;
+    const spot = to.match(/^me-bench-(\d)$/);
+    this.benchDrop = added && spot ? { uid: added.uid, spot: Number(spot[1]) } : null;
     void this.perform(a, ME, key ?? '-');
+    this.benchDrop = null;
     if (added) {
       const z = this.zoneOfUid(added.uid);
       if (z) return { zone: z, key: yKey(added.uid) };
