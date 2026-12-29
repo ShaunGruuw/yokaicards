@@ -336,7 +336,7 @@ Defined in `milestones` in `src/games/yokai/economy.json`. Progress counts **dis
 
 ### Emblems
 
-Badges on the player page (`GameDef.emblems`, `src/engine/services/emblems.ts`; Yokai's in `src/games/yokai/emblems.ts`). Nothing is saved for them: each is worked out from stats, the player level or a claimed collection reward, so signed-in players keep them on every device. A new one is announced once per device in the same window as the collection rewards. Yokai's 23: all of a set's challenges, the full collection, Expert wins (1 and 10), win streaks (3, 5, 10 in a row), battles won (25, 100, 250), levels 10 and 25, 10 wins with each element in the deck's ki, and all ten elements. The pictures are icons the game already had (`docs/yokai/ideas/missing-from-pocket.md`, "Emblems").
+Badges on the player page (`GameDef.emblems`, `src/engine/services/emblems.ts`; Yokai's in `src/games/yokai/emblems.ts`). Nothing is saved for them: each is worked out from stats, the player level or a claimed collection reward, so signed-in players keep them on every device. A new one is announced once per device in the same window as the collection rewards. Yokai's 23: all of a set's challenges, the full collection, Expert wins (1 and 10), win streaks (3, 5, 10 in a row), battles won (25, 100, 250), levels 10 and 25, 10 wins with each element in the deck's ki, and all ten elements. The pictures are icons the game already had.
 
 An emblem's stats must be counted by the server (a mission, XP or a repeat reward), so element wins and streaks are missions:
 

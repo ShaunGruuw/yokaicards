@@ -1664,7 +1664,7 @@ function tags(c: RawCard, where: string): string[] | undefined {
   return c.tags;
 }
 
-/** cards.json "clearSlots" on a yokai: how many Clear cards its line takes (its Pokémon's evolutions). */
+/** cards.json "clearSlots" on a yokai: how many Clear cards its line takes. */
 function clearSlots(c: RawCard, where: string): number {
   const n = c.clearSlots ?? 0;
   if (![0, 1, 2].includes(n)) problems.push(`${where}: clearSlots must be 0, 1 or 2.`);
